@@ -63,7 +63,7 @@ input[type=number]{width:5rem;font:500 1rem var(--fm);padding:.2rem;border:2px s
 #thm label{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;display:block}#thm input{position:absolute;opacity:0}
 #thm input:checked+span{outline:3px solid var(--ink);outline-offset:2px}#thm label span{display:block;width:100%;height:100%;border-radius:50%}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid hsl(260 80% 60%);outline-offset:2px}
-</style></head><body>
+</style><link rel="stylesheet" href="./study-timer.css"></head><body>
 <div id="prog"></div>
 <div class="wrap"><nav id="nav"><div class="tl">DS Guide</div><button class="bt" id="blr">Blur Recall</button><button class="bt" id="dl">Download HTML</button><button class="bt" id="fn">Finals Only</button></nav>
 <main>
@@ -951,4 +951,5 @@ Q.push(['Trees','Preorder A B D E C F, inorder D B E A F C. Postorder is','D E B
 Q.push(['Merge/Quick','MergeSort worst-case running time','O(n log n)|O(n^2)|O(n)|O(log n)',0,'It always halves the array, so there are about log n levels, each merged in O(n).'],['Merge/Quick','QuickSort on sorted input with the first element as pivot','O(n^2)|O(n log n)|O(n)|O(n log^2 n)',0,'Each partition peels off one element, so there are n levels of O(n) work.'],['Merge/Quick','Is merge sort stable?','Yes, if ties take from the left run|No, never|Only for distinct keys|Only with a heap',0,'Taking the left element on equal keys keeps their input order.'],['Merge/Quick','Extra space for array-based MergeSort','O(n) auxiliary|O(1)|O(log n)|O(n^2)',0,'Merging needs a temporary buffer the size of the input.'],['Merge/Quick','Which pivot choice avoids the O(n^2) trap on sorted input?','random or median-of-three pivot|always the first element|always the largest element|the array length',0,'A random or median-of-three pivot makes bad splits unlikely: expected O(n log n).'],['Non-Comparison','Counting sort on n keys in range 0..k runs in','O(n + k)|O(n log n)|O(n^2)|O(k log n)',0,'One pass to count, one pass to place, plus k for the count array.'],['Non-Comparison','Which of these never compares two elements?','Counting sort|Merge sort|Heap sort|Quick sort',0,'It uses key values as array indices.'],['Non-Comparison','LSD radix sort on d-digit keys in base b runs in','O(d(n + b))|O(n^2)|O(n log n) always|O(b^d)',0,'Each of the d passes is a stable counting sort costing O(n + b).'],['Non-Comparison','Why must the per-digit sort in LSD radix sort be stable?','Earlier digit order must survive ties|It must not be stable|Stability only matters for negatives|It does not matter',0,'Each pass keeps the order set by earlier, less significant digits.'],['Non-Comparison','How many passes does LSD radix sort need for 4-digit decimal keys?','4|3|10|1',0,'One stable pass per digit place.']);
 gr();qr();
 </script>
+<script src="./study-timer.js" defer></script>
 </body></html>

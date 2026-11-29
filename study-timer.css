@@ -1,0 +1,234 @@
+#study-timer-root {
+  position: fixed;
+  z-index: 2147483000;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  color: #1e302d;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+#study-timer-root *,
+#study-timer-root *::before,
+#study-timer-root *::after {
+  box-sizing: border-box;
+}
+
+#study-timer-root [hidden] {
+  display: none !important;
+}
+
+#study-timer-launcher,
+#study-timer-root button {
+  border: 1px solid #245e4b;
+  border-radius: 9px;
+  background: #245e4b;
+  color: #fff;
+  font: 600 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+#study-timer-launcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 13px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .2);
+}
+
+#study-timer-launcher:hover,
+#study-timer-root button:hover {
+  background: #194b3b;
+}
+
+#study-timer-launcher:focus-visible,
+#study-timer-root button:focus-visible,
+#study-timer-root input:focus-visible,
+#study-timer-root select:focus-visible {
+  outline: 3px solid #86c9a7;
+  outline-offset: 2px;
+}
+
+#study-timer-launcher-clock {
+  font-variant-numeric: tabular-nums;
+  opacity: .88;
+}
+
+#study-timer-panel {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: flex;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(78vh, 680px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d5ded8;
+  border-radius: 13px;
+  background: #fffefa;
+  box-shadow: 0 8px 32px rgba(14, 33, 25, .24);
+}
+
+.study-timer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 15px 11px;
+  border-bottom: 1px solid #dce5dc;
+}
+
+.study-timer-header h2 {
+  margin: 0;
+  color: #1e302d;
+  font: 700 17px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.study-timer-file {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  color: #65756e;
+  font-size: 12px;
+}
+
+#study-timer-close {
+  flex: none;
+  padding: 4px 9px !important;
+  font-size: 18px !important;
+}
+
+.study-timer-content {
+  overflow-y: auto;
+  padding: 12px 15px 15px;
+}
+
+.study-timer-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.study-timer-fields label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: #53665c;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.study-timer-fields label:first-child {
+  grid-column: 1 / -1;
+}
+
+.study-timer-fields input,
+.study-timer-fields select {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 9px;
+  border: 1px solid #cbd6cf;
+  border-radius: 7px;
+  background: #fff;
+  color: #1e302d;
+  font: 14px system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.study-timer-fields input:disabled,
+.study-timer-fields select:disabled {
+  background: #f0f3f0;
+  color: #65756e;
+}
+
+.study-timer-clock {
+  margin: 14px 0 10px;
+  color: #245e4b;
+  font: 700 clamp(38px, 12vw, 52px)/1.1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .025em;
+  text-align: center;
+}
+
+.study-timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#study-timer-root .study-timer-controls button {
+  min-width: 110px;
+  padding: 8px 11px;
+}
+
+#study-timer-root button:disabled {
+  cursor: default;
+  opacity: .48;
+}
+
+.study-timer-status {
+  min-height: 1.4em;
+  margin: 9px 0 12px;
+  color: #53665c;
+  font-size: 12px;
+  text-align: center;
+}
+
+.study-timer-history {
+  padding-top: 10px;
+  border-top: 1px solid #dce5dc;
+}
+
+.study-timer-history h3 {
+  margin: 0 0 7px;
+  color: #1e302d;
+  font: 700 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#study-timer-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.study-timer-total {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #e6f1e9;
+  color: #245e4b;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+#study-timer-sessions {
+  max-height: 130px;
+  overflow-y: auto;
+  margin: 8px 0;
+  padding-left: 20px;
+  color: #53665c;
+  font-size: 11px;
+}
+
+#study-timer-sessions li {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+#study-timer-root .study-timer-clear {
+  padding: 5px 8px;
+  border-color: #9c4545;
+  background: #fff;
+  color: #8d3434;
+  font-size: 11px;
+}
+
+#study-timer-root .study-timer-clear:hover {
+  background: #f8eaea;
+}
+
+@media print {
+  #study-timer-root {
+    display: none !important;
+  }
+}

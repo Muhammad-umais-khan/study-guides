@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software Engineering Study Guide: Agile and Scrum</title>
+<link rel="stylesheet" href="./study-timer.css">
 <style>
 :root{
   --ink:#14202b;
@@ -833,8 +834,9 @@ sres.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();sq.focus();}
+  if(e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();sq.focus();}
 });
 </script>
+<script src="./study-timer.js" defer></script>
 </body>
 </html>
