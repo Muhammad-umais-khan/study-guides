@@ -1120,6 +1120,7 @@ details.qa .a { padding: .7rem .95rem .85rem; display: grid; gap: .65rem; }
     <li><strong>Click Run, then click Write after every toggle.</strong><span class="why-line">Clicking a bit button only stages the value in software—nothing changes on the physical DIO pin until you press <strong>Write</strong>.</span></li>
     <li><strong>Latched Output:</strong> DIO pins hold their last written logic state until you press Write again or stop the instrument.</li>
   </ol>
+  <p class="small"><strong>Optional Digital Reader:</strong> choose a different bank under Lines to Read (for example, <code>DIO 8:15</code>), connect the signal you want to measure to DIO 8, and run continuously. The instrument reports each line as 0 or 1. Do not use the same DIO bank for both the Writer and Reader.</p>
 
   <h3>The 10-Step Universal Build Routine</h3>
   <ol class="steps">
@@ -1247,6 +1248,23 @@ details.qa .a { padding: .7rem .95rem .85rem; display: grid; gap: .65rem; }
   <div class="fig"><div data-fig="chain"></div></div>
   <p class="fig-cap">Series resistor chain between the 74LS47 open-collector outputs and the common-anode 7-segment display.</p>
 
+  <h3>Build it on the ELVIS II</h3>
+  <ol class="steps">
+    <li><strong>Board power OFF.</strong> Seat the 74LS47 across the breadboard centre trench, with the notch oriented as shown in the pinout.</li>
+    <li><strong>Power the IC:</strong> pin 16 to <span class="r pwr">+5V</span>, pin 8 to <span class="r gnd">GROUND</span>.</li>
+    <li><strong>Set the control pins:</strong> pins 3 (<o>LT</o>), 4 (<o>BI</o>/<o>RBO</o>), and 5 (<o>RBI</o>) each to +5V for normal decoding.</li>
+    <li><strong>Connect the BCD inputs:</strong> pin 7 (A0) to DIO 0, pin 1 (A1) to DIO 1, pin 2 (A2) to DIO 2, and pin 6 (A3) to DIO 3.</li>
+    <li><strong>Place the display:</strong> use a common-anode display and connect every common-anode pin to +5V.</li>
+    <li><strong>Wire the segments:</strong> connect output pins 13, 12, 11, 10, 9, 15, and 14 (a–g) to their matching display segments through individual 330 &Omega; series resistors.</li>
+    <li><strong>Check every connection</strong> against the pinout, then follow the ELVIS II power-on sequence above. In Digital Writer select <code>DIO 0:7</code>, Manual, and click Run.</li>
+    <li><strong>Test digits 0–9:</strong> set DIO 3–0 to each BCD code from <code>0000</code> to <code>1001</code>. Click Write after each change and record the displayed digit.</li>
+  </ol>
+  <div class="card-note trap">
+    <span class="card-tag">Bench Note • Open-Collector Outputs</span>
+    <span class="t">Reading the 74LS47 output pins directly</span>
+    <p>The 74LS47 can pull an output LOW but cannot drive it HIGH. If you measure its segment outputs with an ELVIS LED or Digital Reader, add a pull-up resistor (for example, 1 k&Omega; from the measured output to +5V) so the inactive HIGH level is defined. For the simplest bench check, watch the display itself: an active LOW output lights its segment.</p>
+  </div>
+
   <h3>Interactive 74LS47 Decoder Simulator</h3>
   <div data-widget="seg47"></div>
 
@@ -1323,6 +1341,25 @@ details.qa .a { padding: .7rem .95rem .85rem; display: grid; gap: .65rem; }
     <p>In handout Table 8.2, the select columns are labeled `A, B` counting `00, 01, 10, 11`—meaning <strong>A is the Most Significant Bit (MSB)</strong>. On the `74LS153`, <strong>pin 2 (`A1` / `B`)</strong> is the MSB and <strong>pin 14 (`A0` / `A`)</strong> is the LSB. Wire your MSB switch to <strong>pin 2</strong> and LSB switch to <strong>pin 14</strong>, or `D1` and `D2` will swap! Also ensure pin 1 (`<o>1G</o>`) is tied to `GROUND`.</p>
   </div>
 
+  <h3>Build it on the ELVIS II</h3>
+  <h4>Experiment 1: 2-to-1 MUX</h4>
+  <ol class="steps">
+    <li><strong>Board power OFF.</strong> Place the 74LS153 across the centre trench. Connect pin 16 to +5V and pin 8 to GROUND.</li>
+    <li><strong>Enable and fixed inputs:</strong> connect pin 1 (<o>1G</o>), pin 2 (A1), and unused data pins 3 (1D3) and 4 (1D2) to GROUND.</li>
+    <li><strong>Data:</strong> connect pin 6 (1D0) to DIO 0 and pin 5 (1D1) to DIO 1.</li>
+    <li><strong>Select:</strong> connect pin 14 (A0, S) to DIO 2. Pin 2 stays at GROUND, making the selector a 2-to-1 MUX.</li>
+    <li><strong>Output:</strong> connect pin 7 (1Y) to LED 0.</li>
+    <li><strong>Test:</strong> follow the ELVIS II power-on sequence, then use Digital Writer on <code>DIO 0:7</code> in Manual mode. Set D0 = 1 and D1 = 0; S = 0 should light LED 0, and S = 1 should turn it off. Record Table 8.1.</li>
+  </ol>
+  <h4>Lab activity: 4-to-1 MUX</h4>
+  <ol class="steps">
+    <li><strong>Keep power, ground, and enable</strong> as wired above. Disconnect pin 2 (A1) from GROUND.</li>
+    <li><strong>Data:</strong> connect pins 6, 5, 4, and 3 (1D0–1D3) to DIO 0, 1, 2, and 3.</li>
+    <li><strong>Select:</strong> connect pin 2 (A1, MSB) to DIO 4 and pin 14 (A0, LSB) to DIO 5.</li>
+    <li><strong>Output:</strong> keep pin 7 connected to LED 0.</li>
+    <li><strong>Test:</strong> set D0–D3 to <code>1, 0, 0, 1</code>, then step A1 A0 through <code>00</code>, <code>01</code>, <code>10</code>, and <code>11</code>. LED 0 should show ON, OFF, OFF, ON. Click Write after each change and record Table 8.2.</li>
+  </ol>
+
   <h3>Interactive 74LS153 Multiplexer Simulator</h3>
   <div data-widget="mux"></div>
 
@@ -1387,6 +1424,24 @@ details.qa .a { padding: .7rem .95rem .85rem; display: grid; gap: .65rem; }
   <h4>Lab Activity Wiring: Full 1-to-4 DEMUX</h4>
   <div class="fig"><div data-dip="ls155b"></div></div>
   <p class="fig-cap">B (pin 3) is the MSB and A (pin 13) is the LSB. Enable <o>1G</o> (pin 2) must be grounded.</p>
+
+  <h3>Build it on the ELVIS II</h3>
+  <h4>Experiment 1: 1-to-2 DEMUX</h4>
+  <ol class="steps">
+    <li><strong>Board power OFF.</strong> Place the 74LS155 across the centre trench. Connect pin 16 to +5V and pin 8 to GROUND.</li>
+    <li><strong>Enable and address:</strong> connect pin 2 (<o>1G</o>) and pin 3 (B, MSB) to GROUND.</li>
+    <li><strong>Data and select:</strong> connect pin 1 (1C) to DIO 0 and pin 13 (A, S) to DIO 1.</li>
+    <li><strong>Outputs:</strong> connect pin 7 (<o>1Y0</o>) to LED 0 and pin 6 (<o>1Y1</o>) to LED 1.</li>
+    <li><strong>Test:</strong> follow the ELVIS II power-on sequence, then use Digital Writer on <code>DIO 0:7</code> in Manual mode. Set 1C = 1 and step S from 0 to 1. The selected output LED goes dark; the unselected one stays lit. Record Table 7.1.</li>
+  </ol>
+  <h4>Lab activity: 1-to-4 DEMUX</h4>
+  <ol class="steps">
+    <li><strong>Keep power and enable</strong> as wired above. Disconnect pin 3 (B) from GROUND.</li>
+    <li><strong>Data:</strong> keep pin 1 (1C) connected to DIO 0 and set it to 1.</li>
+    <li><strong>Address:</strong> connect pin 13 (A, LSB) to DIO 1 and pin 3 (B, MSB) to DIO 2.</li>
+    <li><strong>Outputs:</strong> connect pins 7, 6, 5, and 4 (<o>1Y0</o>–<o>1Y3</o>) to LED 0, 1, 2, and 3 respectively.</li>
+    <li><strong>Test:</strong> step B A through <code>00</code>, <code>01</code>, <code>10</code>, and <code>11</code>, clicking Write after each change. The selected output LED should go dark while the other three stay lit. Record Table 7.2.</li>
+  </ol>
 
   <h3>Interactive 74LS155 De-Multiplexer Simulator</h3>
   <div data-widget="demux"></div>
@@ -1470,6 +1525,18 @@ details.qa .a { padding: .7rem .95rem .85rem; display: grid; gap: .65rem; }
     <span class="t">Why S = R = 1 (NOR) and <o>S</o> = <o>R</o> = 0 (NAND) are forbidden</span>
     <p>Asserting both inputs simultaneously forces both outputs to the same level (`0,0` in NOR; `1,1` in NAND), violating $Q \neq \overline{Q}$. Worse, if both inputs return to the hold state at the exact same instant, a <strong>race condition</strong> occurs—whichever gate switches nanoseconds faster wins, leaving the final bit unpredictable. Always initialize the latch with Set or Reset right after power-up before testing Hold.</p>
   </div>
+
+  <h3>Test it on the ELVIS II</h3>
+  <p>With the board power OFF, wire either latch using the side-by-side table and its pinout diagram. Then follow the ELVIS II power-on sequence and set Digital Writer to <code>DIO 0:7</code>, Manual. Click Write after every input change.</p>
+  <ol class="steps">
+    <li><strong>74LS00 NAND latch:</strong> Set S = 0, R = 1; Q (LED 2) should be 1 / lit. Return to S = 1, R = 1 and confirm Q holds 1.</li>
+    <li>Set S = 1, R = 0; Q should be 0 / dark. Return to S = 1, R = 1 and confirm Q holds 0.</li>
+    <li>For the NAND invalid row, set S = R = 0 and observe both outputs at 1. Record it, then return to the hold inputs; do not rely on which state wins.</li>
+    <li><strong>74LS02 NOR latch:</strong> Set S = 1, R = 0; Q (LED 0) should be 1 / lit. Return to S = R = 0 and confirm Q holds 1.</li>
+    <li>Set S = 0, R = 1; Q should be 0 / dark. Return to S = R = 0 and confirm Q holds 0.</li>
+    <li>For the NOR invalid row, set S = R = 1 and observe both outputs at 0. Record it, then return to the hold inputs.</li>
+    <li>Write <strong>hold</strong> in the observation table for each rest-state row, adding the retained Q value when possible. Always initialize the latch before testing a hold row.</li>
+  </ol>
 
   <h3>Interactive Dual S-R Latch Simulator (NOR &amp; NAND)</h3>
   <div data-widget="latch"></div>
