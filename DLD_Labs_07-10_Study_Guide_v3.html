@@ -1,0 +1,2451 @@
+<!doctype html>
+<html lang="en" data-theme="blueprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DLD Labs 07–10 Master Study Guide &amp; Bench Simulator (v3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 6 Curated Themes (Cool Editorial & Dark Oscilloscope Palettes) ===== */
+:root, :root[data-theme="blueprint"] {
+  --bg: #eef3f8;
+  --grid-c: rgba(0, 0, 0, 0.06);
+  --surface: #ffffff;
+  --surface-2: #e3ecf5;
+  --ink: #0f1c2e;
+  --ink-2: #41556e;
+  --border: #162840;
+  --shadow: #162840;
+  --line: #b8c9dc;
+  --accent: #1d5fd6;
+  --accent-soft: #dce8ff;
+  --def-bg: #eef5ff; --def-b: #1d5fd6;
+  --lay-bg: #eefaf6; --lay-b: #0d8a6a;
+  --mem-bg: #f4f0ff; --mem-b: #6d3fd1;
+  --trap-bg: #fff5eb; --trap-b: #c85200;
+  --pwr: #d12c2c; --gnd: #2a3744; --in: #1a5fd0; --out: #c26d00; --ctl: #6d3fd1; --link: #0b8783; --nc: #7e8d9c;
+  --hi: #0f9d50; --lo: #7c8b99; --warn: #c85200;
+  --chip: #16202c; --chip-ink: #edf2f7; --seg-off: #26323f; --seg-off-text: #f8fafc; --seg-on: #ff4538;
+  color-scheme: light;
+}
+:root[data-theme="mint"] {
+  --bg: #ebf5f1;
+  --grid-c: rgba(0, 0, 0, 0.06);
+  --surface: #ffffff;
+  --surface-2: #dff0e9;
+  --ink: #0d241d;
+  --ink-2: #3b5c52;
+  --border: #12362b;
+  --shadow: #12362b;
+  --line: #b2d3c6;
+  --accent: #0c8566;
+  --accent-soft: #d3f3e8;
+  --def-bg: #eaf6f9; --def-b: #0b7285;
+  --lay-bg: #ebfaf3; --lay-b: #0c8566;
+  --mem-bg: #f1f0ff; --mem-b: #5c45c9;
+  --trap-bg: #fff4ea; --trap-b: #c45100;
+  --pwr: #cc2b2b; --gnd: #263b35; --in: #0b69b8; --out: #b86800; --ctl: #633bc9; --link: #098276; --nc: #7a9189;
+  --hi: #0d9954; --lo: #788f87; --warn: #c45100;
+  --chip: #132620; --chip-ink: #eaf5f0; --seg-off: #223830; --seg-on: #ff483b;
+  color-scheme: light;
+}
+:root[data-theme="lavender"] {
+  --bg: #f1f0f9;
+  --grid-c: rgba(0, 0, 0, 0.06);
+  --surface: #ffffff;
+  --surface-2: #e7e5f6;
+  --ink: #191533;
+  --ink-2: #4c4670;
+  --border: #251e4d;
+  --shadow: #251e4d;
+  --line: #c4bfe3;
+  --accent: #5538c8;
+  --accent-soft: #e3ddff;
+  --def-bg: #efeeff; --def-b: #5538c8;
+  --lay-bg: #ecf9f5; --lay-b: #0d8568;
+  --mem-bg: #f7efff; --mem-b: #8232c9;
+  --trap-bg: #fff4eb; --trap-b: #c45100;
+  --pwr: #cf2b38; --gnd: #2e2b45; --in: #2959d1; --out: #bf6900; --ctl: #6936cc; --link: #0b8585; --nc: #85809e;
+  --hi: #109956; --lo: #827d9c; --warn: #c45100;
+  --chip: #1b1733; --chip-ink: #efeeff; --seg-off: #2b2647; --seg-on: #ff4747;
+  color-scheme: light;
+}
+:root[data-theme="parchment"] {
+  --bg: #f6f3eb;
+  --grid-c: rgba(0, 0, 0, 0.06);
+  --surface: #fffdf9;
+  --surface-2: #ede7da;
+  --ink: #241e16;
+  --ink-2: #594f42;
+  --border: #332a1e;
+  --shadow: #332a1e;
+  --line: #cfc5b4;
+  --accent: #b84a14;
+  --accent-soft: #fbe5d8;
+  --def-bg: #eef4fa; --def-b: #1e5cb3;
+  --lay-bg: #edf7f1; --lay-b: #167a54;
+  --mem-bg: #f4effa; --mem-b: #683ab7;
+  --trap-bg: #fdf1e6; --trap-b: #b84a14;
+  --pwr: #c92a2a; --gnd: #363028; --in: #1c5bbf; --out: #b56500; --ctl: #683ab7; --link: #0b7d79; --nc: #8a8175;
+  --hi: #158f4c; --lo: #857c70; --warn: #b84a14;
+  --chip: #241f19; --chip-ink: #f7f3eb; --seg-off: #362f27; --seg-on: #f54236;
+  color-scheme: light;
+}
+:root[data-theme="oscilloscope"] {
+  --bg: #0b1219;
+  --grid-c: rgba(255, 255, 255, 0.06);
+  --surface: #121c27;
+  --surface-2: #192736;
+  --ink: #e6eff8;
+  --ink-2: #9ab0c7;
+  --border: #3a5573;
+  --shadow: #04080c;
+  --line: #273a4f;
+  --accent: #38bdf8;
+  --accent-soft: #153147;
+  --def-bg: #112336; --def-b: #38bdf8;
+  --lay-bg: #0f2924; --lay-b: #2dd4bf;
+  --mem-bg: #1e1938; --mem-b: #a78bfa;
+  --trap-bg: #2e1d12; --trap-b: #fb923c;
+  --pwr: #ff6b63; --gnd: #b7c6d6; --in: #5ca8ff; --out: #ffba42; --ctl: #b594ff; --link: #34d6cf; --nc: #6f8296;
+  --hi: #2ed67b; --lo: #576a7d; --warn: #fb923c;
+  --chip: #080d12; --chip-ink: #e8f1fa; --seg-off: #1e2d3d; --seg-on: #ff5547;
+  color-scheme: dark;
+}
+:root[data-theme="obsidian"] {
+  --bg: #121316;
+  --grid-c: rgba(255, 255, 255, 0.06);
+  --surface: #191b20;
+  --surface-2: #23262e;
+  --ink: #f0f1f5;
+  --ink-2: #a5aab8;
+  --border: #484e5e;
+  --shadow: #07080a;
+  --line: #313540;
+  --accent: #f59e0b;
+  --accent-soft: #362811;
+  --def-bg: #172333; --def-b: #60a5fa;
+  --lay-bg: #142923; --lay-b: #34d399;
+  --mem-bg: #231b36; --mem-b: #c084fc;
+  --trap-bg: #302013; --trap-b: #f59e0b;
+  --pwr: #ff6e66; --gnd: #c0c5d1; --in: #66abff; --out: #ffbe47; --ctl: #c29eff; --link: #3bd9d2; --nc: #757b8a;
+  --hi: #34d67e; --lo: #5e6473; --warn: #f59e0b;
+  --chip: #0c0d10; --chip-ink: #f0f1f5; --seg-off: #262932; --seg-on: #ff594a;
+  color-scheme: dark;
+}
+
+/* ===== Font Stack & Base ===== */
+:root {
+  --display: "Bricolage Grotesque", Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-c) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-c) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 16.5px/1.64 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+o, .ol { text-decoration: overline; text-decoration-thickness: 1.6px; text-underline-offset: 0; }
+code, .mono { font-family: var(--mono); font-size: .89em; }
+code {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: .08em .38em;
+  border-radius: 5px;
+  font-weight: 600;
+}
+hr { border: 0; border-top: 2px solid var(--border); margin: 2.2rem 0; }
+
+/* ===== Top Scroll Progress Bar ===== */
+.progress-wrap {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: transparent;
+  z-index: 200;
+  pointer-events: none;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--hi));
+  transition: width 0.08s linear;
+}
+
+/* ===== Layout: Sticky Desktop Sidebar + Sticky Mobile Pill Strip ===== */
+.app {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 18px 28px;
+  border-right: 2px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+.side-brand {
+  border: 2px solid var(--border);
+  background: var(--accent-soft);
+  box-shadow: 3px 3px 0 var(--shadow);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.side-brand h2 {
+  font: 800 1.12rem/1.15 var(--display);
+  margin: 0 0 3px;
+  border: 0; padding: 0;
+}
+.side-brand .sub {
+  color: var(--ink-2);
+  font-size: .8rem;
+  font-weight: 600;
+  margin: 0;
+}
+.side nav ol { list-style: none; margin: 0; padding: 0; }
+.side nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: .36rem .62rem;
+  margin: 2px 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  font-size: .89rem;
+  font-weight: 500;
+}
+.side nav a:hover { background: var(--surface-2); border-color: var(--line); }
+.side nav a.on {
+  background: var(--accent-soft);
+  border-color: var(--border);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-weight: 700;
+}
+.side nav .grp {
+  margin: .85rem 0 .25rem .4rem;
+  color: var(--ink-2);
+  font: 700 .73rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Sidebar Controls: Recall, Themes, Print */
+.side-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+}
+.side-label {
+  display: block;
+  font: 700 .74rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.recall-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 .86rem var(--body);
+  padding: .5rem .75rem;
+  border: 2px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.recall-btn:hover { transform: translate(-1px, -1px); }
+.recall-btn[aria-pressed="true"] {
+  background: var(--warn);
+  color: #fff;
+}
+.recall-pill {
+  font: 700 .72rem var(--mono);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.th-btn {
+  font: 600 .74rem var(--body);
+  padding: 5px 4px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.th-btn .dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  flex: none;
+}
+.th-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.legend {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--line);
+  font-size: .81rem;
+}
+.legend ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 6px; }
+.legend li { display: flex; align-items: center; gap: .4rem; font-weight: 600; }
+.sw-line { display: inline-block; width: 20px; height: 0; border-top: 4px solid var(--c); border-radius: 2px; flex: none; }
+.btn {
+  font: 700 .84rem var(--body);
+  padding: .42rem .78rem;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 7px;
+  box-shadow: 2px 2px 0 var(--shadow);
+  cursor: pointer;
+}
+.btn:hover { transform: translate(-1px, -1px); background: var(--surface-2); }
+.btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.07); }
+
+/* Mobile Sticky Pill Bar */
+.mobile-bar {
+  display: none;
+}
+@media (max-width: 940px) {
+  .app { display: block; }
+  .side { display: none; }
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: sticky;
+    top: 4px;
+    z-index: 95;
+    overflow-x: auto;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 3px 0 var(--shadow);
+    scrollbar-width: none;
+  }
+  .mobile-bar::-webkit-scrollbar { display: none; }
+  .m-pill {
+    flex: none;
+    text-decoration: none;
+    font: 700 .78rem var(--body);
+    padding: 5px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .m-pill.on { background: var(--accent); color: #fff; }
+  .m-act {
+    flex: none;
+    font: 700 .76rem var(--mono);
+    padding: 5px 9px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .m-act[aria-pressed="true"] { background: var(--warn); color: #fff; }
+  html { scroll-padding-top: 56px; }
+}
+
+main {
+  padding: 38px clamp(16px, 4vw, 56px) 96px;
+  max-width: 1080px;
+  min-width: 0;
+}
+main p, main li { max-width: 76ch; }
+section { margin: 0; }
+
+/* ===== Typography ===== */
+h1 {
+  font: 800 clamp(2rem, 4.8vw, 3.25rem)/1.06 var(--display);
+  letter-spacing: -.02em;
+  margin: 0 0 .9rem;
+  text-wrap: balance;
+}
+h2 {
+  font: 800 clamp(1.6rem, 3.3vw, 2.15rem)/1.12 var(--display);
+  letter-spacing: -.015em;
+  margin: 4.2rem 0 1rem;
+  padding: .75rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 9px;
+  text-wrap: balance;
+}
+h3 {
+  font: 700 1.32rem/1.22 var(--display);
+  margin: 2.3rem 0 .6rem;
+  text-wrap: balance;
+}
+h4 {
+  font: 700 1.05rem/1.3 var(--body);
+  margin: 1.5rem 0 .35rem;
+}
+.lead {
+  font-size: 1.12rem;
+  line-height: 1.58;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 9px;
+  padding: 1rem 1.2rem;
+  max-width: 74ch;
+}
+.labno {
+  font: 700 .56em/1 var(--mono);
+  background: var(--accent);
+  color: #fff;
+  border: 1.5px solid var(--border);
+  padding: .28em .58em;
+  border-radius: 5px;
+  margin-right: .6rem;
+  vertical-align: .24em;
+  white-space: nowrap;
+}
+.small { font-size: .9rem; color: var(--ink-2); }
+.fig-cap {
+  font-size: .88rem;
+  color: var(--ink-2);
+  font-weight: 500;
+  margin: .45rem 0 1.4rem;
+  max-width: 80ch;
+}
+
+/* ===== Role Marks (Wire Color Language) ===== */
+.r {
+  --c: var(--ink-2);
+  display: inline-block;
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--c);
+  padding: 0 .45rem;
+  background: color-mix(in srgb, var(--c) 14%, var(--surface));
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: .86em;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+.r.pwr { --c: var(--pwr); } .r.gnd { --c: var(--gnd); } .r.in { --c: var(--in); }
+.r.out { --c: var(--out); } .r.ctl { --c: var(--ctl); } .r.link { --c: var(--link); } .r.nc { --c: var(--nc); }
+
+/* ===== Neo-Brutalist Semantic Callout Cards (.def, .layman, .mem, .trap) ===== */
+.card-note {
+  margin: 1.35rem 0;
+  padding: .95rem 1.15rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-left-width: 7px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 8px;
+  max-width: 78ch;
+}
+.card-note > :first-child { margin-top: 0; }
+.card-note > :last-child { margin-bottom: 0; }
+.card-note p { margin: .42rem 0; }
+.card-tag {
+  display: inline-block;
+  font: 700 .72rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border);
+  margin-bottom: 6px;
+}
+.card-note .t {
+  font: 700 1.05rem/1.25 var(--display);
+  display: block;
+  margin-bottom: .28rem;
+}
+.card-note.def { background: var(--def-bg); border-left-color: var(--def-b); }
+.card-note.def .card-tag { background: var(--def-b); color: #fff; }
+.card-note.layman { background: var(--lay-bg); border-left-color: var(--lay-b); }
+.card-note.layman .card-tag { background: var(--lay-b); color: #fff; }
+.card-note.mem { background: var(--mem-bg); border-left-color: var(--mem-b); }
+.card-note.mem .card-tag { background: var(--mem-b); color: #fff; }
+.card-note.trap { background: var(--trap-bg); border-left-color: var(--trap-b); }
+.card-note.trap .card-tag { background: var(--trap-b); color: #fff; }
+.card-note.say { border-style: dashed; border-left-style: solid; border-left-color: var(--accent); }
+.card-note.say .card-tag { background: var(--accent); color: #fff; }
+
+/* ===== Tables & Active Recall Blur ===== */
+.tbl {
+  overflow-x: auto;
+  margin: 1rem 0 1.4rem;
+  max-width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--shadow);
+  background: var(--surface);
+}
+table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--surface); }
+th, td { text-align: left; padding: .52rem .75rem; vertical-align: top; border-bottom: 1.5px solid var(--line); }
+thead th {
+  border-bottom: 2px solid var(--border);
+  background: var(--surface-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+td.c, th.c { text-align: center; }
+td.m, .mono td.m { font-family: var(--mono); }
+tr.hl td { background: color-mix(in srgb, var(--hi) 18%, var(--surface)); font-weight: 700; }
+td.n { font-family: var(--mono); color: var(--ink-2); font-weight: 600; }
+.tbl caption {
+  caption-side: top;
+  text-align: left;
+  font-size: .87rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: .5rem .75rem;
+  background: var(--surface-2);
+  border-bottom: 1.5px solid var(--line);
+}
+.drillbar {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  margin: .9rem 0 .45rem;
+  font-size: .88rem;
+  color: var(--ink-2);
+  flex-wrap: wrap;
+}
+.drill-on .ans:not(.show),
+body.global-recall .ans:not(.show),
+body.global-recall .blur-target:not(.show) {
+  filter: blur(7px);
+  cursor: pointer;
+  user-select: none;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 4px;
+}
+.ans, .blur-target { transition: filter .15s; }
+
+/* ===== Steps & Glance Cards ===== */
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 1rem 0 1.5rem; }
+ol.steps > li { counter-increment: s; position: relative; padding: .15rem 0 .95rem 3.1rem; max-width: 76ch; }
+ol.steps > li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: 0;
+  width: 2.15rem; height: 2.15rem;
+  border-radius: 7px;
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--shadow);
+  background: var(--accent);
+  color: #fff;
+  display: grid; place-items: center;
+  font: 800 .95rem var(--mono);
+}
+ol.steps > li::after {
+  content: "";
+  position: absolute; left: 1.02rem; top: 2.25rem; bottom: .15rem;
+  width: 2px; background: var(--line);
+}
+ol.steps > li:last-child::after { display: none; }
+ol.steps b { font-weight: 700; }
+.why-line { display: block; color: var(--ink-2); font-size: .92rem; margin-top: 2px; }
+ul.tight { padding-left: 1.25rem; }
+ul.tight li { margin: .3rem 0; }
+
+.glance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 0;
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  background: var(--surface);
+  margin: 0 0 1.6rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.glance div { padding: .75rem 1rem; border-right: 2px solid var(--border); }
+.glance div:last-child { border-right: 0; }
+.glance dt { font: 700 .76rem/1 var(--mono); text-transform: uppercase; color: var(--ink-2); margin: 0; }
+.glance dd { margin: .25rem 0 0; font-weight: 700; font-size: .98rem; }
+@media (max-width: 720px) {
+  .glance div { border-right: 0; border-bottom: 2px solid var(--border); }
+  .glance div:last-child { border-bottom: 0; }
+}
+
+/* ===== Checklists ===== */
+.ck {
+  list-style: none;
+  padding: .6rem .8rem;
+  margin: .6rem 0 1.4rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 8px;
+  max-width: 78ch;
+}
+.ck li { margin: .18rem 0; }
+.ck label {
+  display: flex; gap: .7rem; align-items: flex-start;
+  padding: .42rem .6rem; border-radius: 6px; cursor: pointer;
+}
+.ck label:hover { background: var(--surface-2); }
+.ck input { width: 1.15rem; height: 1.15rem; margin-top: .25rem; accent-color: var(--hi); flex: none; }
+.ck input:checked + span { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-2); }
+.ck .tm { font-family: var(--mono); font-size: .8rem; font-weight: 700; color: var(--accent); margin-left: .45rem; white-space: nowrap; }
+
+/* ===== Hero Chip Cards ===== */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 1.6rem 0 1.2rem;
+}
+.chiplink {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 9px;
+  padding: .75rem .95rem 1rem;
+  transition: transform .12s, box-shadow .12s;
+}
+.chiplink:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.chiplink svg { width: 100%; height: auto; display: block; margin-bottom: .5rem; }
+.chiplink b { display: block; font: 700 1.08rem var(--display); }
+.chiplink span { font-size: .9rem; font-weight: 400; color: var(--ink-2); }
+.chip-body { fill: var(--chip); } .chip-leg { fill: var(--nc); } .chip-txt { fill: var(--chip-ink); font-family: var(--mono); }
+
+/* ===== Diagrams ===== */
+.fig {
+  margin: 1.4rem 0 .45rem;
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: .75rem;
+  overflow-x: auto;
+}
+.fig svg { display: block; min-width: 640px; width: 100%; height: auto; }
+.fig.narrow svg { min-width: 0; max-width: 540px; margin: 0 auto; }
+.fig.seg-guide { padding: 24px; }
+.fig.seg-guide + .fig-cap { margin-top: 16px; }
+.fig .legend-row {
+  display: flex; flex-wrap: wrap; gap: .35rem 1.1rem;
+  font-size: .82rem; font-weight: 600; color: var(--ink-2);
+  padding: .55rem .5rem 0; border-top: 1.5px solid var(--line); margin-top: .5rem;
+}
+.fig .legend-row span { display: flex; align-items: center; gap: .4rem; }
+.svg-chipbody { fill: var(--chip); stroke: var(--border); stroke-width: 1.5; }
+.svg-chiptxt { fill: var(--chip-ink); font-family: var(--mono); }
+.svg-pinname { fill: var(--chip-ink); font-family: var(--mono); font-size: 12.5px; }
+.svg-pinnum { fill: var(--ink-2); font-family: var(--mono); font-size: 11px; font-weight: 700; }
+.svg-tag { font-family: var(--mono); font-size: 12px; font-weight: 700; fill: var(--ink); }
+.svg-tag2 { font-family: var(--mono); font-size: 10.8px; fill: var(--ink-2); }
+.svg-text { fill: var(--ink); font-family: var(--body); font-size: 13px; }
+.svg-text-2 { fill: var(--ink-2); font-family: var(--body); font-size: 12px; }
+.svg-mono { fill: var(--ink); font-family: var(--mono); font-size: 12.5px; }
+.svg-ttl { fill: var(--ink); font-family: var(--display); font-size: 14px; font-weight: 700; }
+.ol-s { text-decoration: overline; }
+.t-box { stroke-width: 1.8; fill: var(--surface); }
+.role-pwr { --c: var(--pwr); } .role-gnd { --c: var(--gnd); } .role-in { --c: var(--in); }
+.role-out { --c: var(--out); } .role-ctl { --c: var(--ctl); } .role-link { --c: var(--link); } .role-nc { --c: var(--nc); }
+.t-box.rb { stroke: var(--c); fill: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.wire { stroke: var(--c); stroke-width: 3.6; stroke-linecap: round; fill: none; }
+.leg { fill: var(--c); }
+.role-nc .wire { stroke-dasharray: 3 5; stroke-width: 2.4; }
+.role-nc .t-box.rb { stroke-dasharray: 4 3; fill: none; }
+.role-nc .svg-tag { fill: var(--ink-2); }
+.seg { fill: var(--seg-off); transition: fill .12s, filter .12s; }
+.seg-label { fill: var(--seg-off-text); dominant-baseline: central; }
+.seg.on { fill: var(--seg-on); filter: drop-shadow(0 0 5px var(--seg-on)); }
+.bbfig text { paint-order: stroke; stroke: var(--surface-2); stroke-width: 4px; stroke-linejoin: round; }
+.bbfig .svg-chiptxt { stroke: none; }
+
+/* ===== Interactive Hardware Practice Simulators ===== */
+.widget {
+  margin: 1.6rem 0;
+  border: 2px solid var(--border);
+  box-shadow: 5px 5px 0 var(--shadow);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.widget > header {
+  display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap;
+  padding: .7rem 1.1rem;
+  background: var(--chip);
+  color: var(--chip-ink);
+  border-bottom: 2px solid var(--border);
+}
+.widget > header b { font: 700 1.08rem var(--display); }
+.widget > header span { font-size: .86rem; opacity: .88; }
+.wbody { padding: 1.15rem; display: flex; flex-wrap: wrap; gap: 1.4rem 2rem; align-items: flex-start; }
+.wcol { min-width: 0; }
+.wcol h5 { margin: 0 0 .5rem; font: 700 .86rem var(--mono); text-transform: uppercase; color: var(--ink-2); }
+.swrow { display: flex; gap: .55rem; flex-wrap: wrap; }
+.sw { display: grid; justify-items: center; gap: 4px; font-family: var(--mono); font-size: .78rem; background: none; border: 0; padding: 2px; cursor: pointer; color: var(--ink); width: 58px; }
+.sw .nm { font-weight: 700; font-size: .86rem; min-height: 1.2em; }
+.sw .track { width: 34px; height: 62px; border-radius: 7px; background: var(--surface-2); border: 2px solid var(--border); position: relative; }
+.sw .knob { position: absolute; left: 2px; right: 2px; bottom: 2px; height: 27px; border-radius: 4px; background: var(--lo); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: .85rem; transition: bottom .12s, background .12s; }
+.sw[aria-pressed="true"] .knob { bottom: calc(100% - 29px); background: var(--hi); }
+.sw .dio { color: var(--ink-2); font-size: .72rem; min-height: 1.1em; font-weight: 600; }
+.sw[disabled] { opacity: .35; cursor: not-allowed; }
+.sw.fixed .track { border-style: dashed; }
+.readout { font-family: var(--mono); font-size: .94rem; margin: .8rem 0 0; padding: .55rem .75rem; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 6px; max-width: 48ch; }
+.lvl { display: inline-block; min-width: 1.5em; text-align: center; border-radius: 4px; font-family: var(--mono); font-weight: 700; padding: 0 .22em; }
+.lvl.h { background: var(--hi); color: #fff; }
+.lvl.l { background: var(--surface-2); color: var(--ink-2); border: 1.5px solid var(--line); }
+.lvl.q { background: transparent; color: var(--warn); border: 1.5px dashed var(--warn); }
+.outgrid { display: grid; grid-template-columns: repeat(7, auto); gap: .25rem .55rem; font-family: var(--mono); text-align: center; font-size: .9rem; }
+.outgrid .hd { color: var(--ink-2); font-size: .8rem; font-weight: 700; }
+.lamp { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--border); display: inline-block; vertical-align: middle; transition: background .12s, box-shadow .12s; }
+.lamp.on { background: var(--hi); border-color: var(--border); box-shadow: 0 0 8px var(--hi); }
+.segdisp { width: 132px; height: auto; background: #10161c; border: 2px solid var(--border); border-radius: 8px; padding: 10px; }
+.tabs { display: flex; gap: .45rem; margin: 0 0 .75rem; flex-wrap: wrap; }
+.tab { font: 700 .86rem var(--body); padding: .35rem .8rem; border: 2px solid var(--border); background: var(--surface); border-radius: 6px; cursor: pointer; color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--accent); color: #fff; box-shadow: 2px 2px 0 var(--shadow); }
+.msg { margin: .75rem 0 0; padding: .55rem .8rem; border: 1.5px solid var(--border); border-left: 5px solid var(--hi); background: color-mix(in srgb, var(--hi) 12%, var(--surface)); font-size: .92rem; max-width: 56ch; border-radius: 6px; }
+.msg.bad { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--surface)); }
+.msg.unk { border-left-color: var(--ink-2); background: var(--surface-2); }
+.lsvg { width: 100%; max-width: 420px; height: auto; }
+.lw { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke: var(--lo); }
+.lw.hi { stroke: var(--hi); }
+.gate { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+.junc { fill: var(--lo); } .junc.hi { fill: var(--hi); }
+.ledc { fill: var(--surface-2); stroke: var(--border); stroke-width: 2; transition: fill .12s; }
+.ledc.on { fill: var(--hi); filter: drop-shadow(0 0 5px var(--hi)); }
+.minitbl { font-size: .85rem; margin: .7rem 0 0; box-shadow: 2px 2px 0 var(--shadow); }
+.minitbl table { width: auto; }
+.minitbl th, .minitbl td { padding: .3rem .62rem; }
+.btnrow { display: flex; gap: .5rem; flex-wrap: wrap; margin: .7rem 0 0; }
+.chk { display: inline-flex; gap: .45rem; align-items: center; font-size: .9rem; font-weight: 600; margin: .65rem 0 0; cursor: pointer; }
+.chk input { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
+.hist { margin: .65rem 0 0; padding: .4rem .6rem; list-style: none; font-family: var(--mono); font-size: .79rem; color: var(--ink-2); background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 6px; max-width: 44ch; }
+.hist li { padding: .12rem 0; border-bottom: 1px dotted var(--line); }
+.hist li:last-child { border-bottom: 0; }
+
+/* ===== Dual-Format Rubric Viva & Exam Q&A Cards ===== */
+details.qa {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
+  border-radius: 8px;
+  margin: .6rem 0;
+  max-width: 82ch;
+}
+details.qa summary {
+  cursor: pointer;
+  padding: .68rem .95rem;
+  font-weight: 700;
+  list-style: none;
+  display: flex; gap: .65rem; align-items: flex-start;
+}
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary::before {
+  content: "+";
+  font: 800 1.1rem/1.35 var(--mono);
+  color: var(--accent);
+  width: 1.1rem;
+  flex: none;
+}
+details.qa[open] summary::before { content: "\2212"; }
+details.qa[open] summary { border-bottom: 1.5px solid var(--line); background: var(--surface-2); border-radius: 6px 6px 0 0; }
+details.qa .a { padding: .7rem .95rem .85rem; display: grid; gap: .65rem; }
+.rubric-box {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: .55rem .8rem;
+  background: var(--surface);
+}
+.rubric-box.short { border-left: 5px solid var(--hi); background: color-mix(in srgb, var(--hi) 7%, var(--surface)); }
+.rubric-box.deep { border-left: 5px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.r-badge {
+  display: inline-block;
+  font: 700 .72rem/1 var(--mono);
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+.rubric-box.short .r-badge { background: var(--hi); color: #fff; }
+.rubric-box.deep .r-badge { background: var(--accent); color: #fff; }
+.rubric-box p { margin: 0; font-size: .94rem; }
+
+/* ===== Section 9: Scored Written Exam & Viva Simulator ===== */
+.sim-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 9px;
+  padding: .85rem 1.1rem;
+  margin: 1rem 0 1.4rem;
+  max-width: 82ch;
+}
+.score-pill {
+  font: 800 .95rem var(--mono);
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 2px solid var(--border);
+}
+.mcq-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 8px;
+  padding: .95rem 1.1rem;
+  margin: .9rem 0;
+  max-width: 82ch;
+}
+.mcq-q { font-weight: 700; margin: 0 0 .65rem; }
+.mcq-q .qnum {
+  font: 700 .78rem var(--mono);
+  background: var(--chip);
+  color: var(--chip-ink);
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+.mcq-opts { display: grid; gap: 7px; }
+.mcq-opt {
+  text-align: left;
+  font: 500 .93rem var(--body);
+  padding: .5rem .75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.mcq-opt:hover:not(:disabled) { background: var(--accent-soft); }
+.mcq-opt:disabled { cursor: default; }
+.mcq-opt.correct { background: color-mix(in srgb, var(--hi) 22%, var(--surface)); border-color: var(--hi); font-weight: 700; }
+.mcq-opt.wrong { background: color-mix(in srgb, var(--warn) 20%, var(--surface)); border-color: var(--warn); text-decoration: line-through; }
+.mcq-exp {
+  display: none;
+  margin-top: .65rem;
+  padding: .55rem .75rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 5px;
+  font-size: .9rem;
+}
+.mcq-exp.show { display: block; }
+
+.viva-drill {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 8px;
+  padding: .95rem 1.1rem;
+  margin: .9rem 0;
+  max-width: 82ch;
+}
+.viva-ctx {
+  font: 600 .8rem var(--mono);
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.viva-prompt { font-weight: 700; margin: 0 0 .65rem; }
+.viva-ans { display: none; margin-top: .7rem; display: none; gap: .6rem; }
+.viva-ans.open { display: grid; }
+
+/* ===== Cheat Sheet ===== */
+.cheat { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 1rem 0; }
+.cheat .card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  border-radius: 8px;
+  padding: .85rem 1rem;
+}
+.cheat h4 { margin: .1rem 0 .45rem; font: 700 1.08rem var(--display); color: var(--accent); }
+.recipe { font-family: var(--mono); font-size: .86rem; line-height: 1.72; }
+
+/* ===== Print-Ready Handout Mode ===== */
+@media print {
+  .side, .mobile-bar, .progress-wrap, .widget, .tools, .drillbar, #simulator { display: none !important; }
+  .app { display: block; }
+  body { background: #fff !important; background-image: none !important; color: #000 !important; font-size: 10.5pt; }
+  main { padding: 0; max-width: none; }
+  h2 { break-before: page; margin-top: 0; box-shadow: none; }
+  .fig, .card-note, .tbl, details.qa, .cheat .card, .glance { break-inside: avoid; box-shadow: none; }
+  .drill-on .ans:not(.show), body.global-recall .ans:not(.show), body.global-recall .blur-target:not(.show) { filter: none !important; }
+  details.qa .a { display: grid !important; }
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- Mobile Sticky Pill Strip -->
+<nav class="mobile-bar" aria-label="Mobile quick navigation">
+  <a class="m-pill" href="#start">Start</a>
+  <a class="m-pill" href="#elvis">ELVIS II</a>
+  <a class="m-pill" href="#ideas">Core Ideas</a>
+  <a class="m-pill" href="#lab07">Lab 07</a>
+  <a class="m-pill" href="#lab08">Lab 08</a>
+  <a class="m-pill" href="#lab09">Lab 09</a>
+  <a class="m-pill" href="#lab10">Lab 10</a>
+  <a class="m-pill" href="#simulator">Exam Sim</a>
+  <a class="m-pill" href="#cheat">Cheat Sheet</a>
+  <a class="m-pill" href="#exam">Exam Day</a>
+  <button class="m-act" id="mRecallBtn" type="button" aria-pressed="false">Recall: OFF</button>
+  <button class="m-act" id="mThemeBtn" type="button">Theme</button>
+</nav>
+
+<div class="app">
+<aside class="side">
+  <div class="side-brand">
+    <h2>DLD Lab Master Guide</h2>
+    <p class="sub">Labs 07–10 • NI ELVIS II &amp; Viva Prep (v3)</p>
+  </div>
+
+  <nav aria-label="Sections">
+    <ol>
+      <li><a href="#start">00. Start Here &amp; 1-Hr Plan</a></li>
+      <li class="grp">Bench &amp; Theory</li>
+      <li><a href="#elvis">01. Working with ELVIS II</a></li>
+      <li><a href="#ideas">02. Ideas Used in Every Lab</a></li>
+      <li class="grp">Hardware &amp; Simulators</li>
+      <li><a href="#lab07">03. Lab 07: BCD to 7-Segment</a></li>
+      <li><a href="#lab08">04. Lab 08: Multiplexer</a></li>
+      <li><a href="#lab09">05. Lab 09: De-Multiplexer</a></li>
+      <li><a href="#lab10">06. Lab 10: S-R Latch</a></li>
+      <li class="grp">Exam &amp; Viva Mastery</li>
+      <li><a href="#simulator">07. Written Exam &amp; Viva Sim</a></li>
+      <li><a href="#cheat">08. One-Page Cheat Sheet</a></li>
+      <li><a href="#exam">09. Exam Day Checklist</a></li>
+    </ol>
+  </nav>
+
+  <div class="side-panel">
+    <span class="side-label">Active Recall Mode</span>
+    <button class="recall-btn" id="globalRecallBtn" type="button" aria-pressed="false">
+      <span>Blur All Answers</span>
+      <span class="recall-pill" id="recallState">OFF</span>
+    </button>
+
+    <span class="side-label">Color Theme (Saved)</span>
+    <div class="theme-grid" role="group" aria-label="Color theme">
+      <button class="th-btn" data-set-theme="blueprint" type="button"><i class="dot" style="background:#1d5fd6"></i>Blue</button>
+      <button class="th-btn" data-set-theme="mint" type="button"><i class="dot" style="background:#0c8566"></i>Mint</button>
+      <button class="th-btn" data-set-theme="lavender" type="button"><i class="dot" style="background:#5538c8"></i>Lav</button>
+      <button class="th-btn" data-set-theme="parchment" type="button"><i class="dot" style="background:#b84a14"></i>Warm</button>
+      <button class="th-btn" data-set-theme="oscilloscope" type="button"><i class="dot" style="background:#38bdf8"></i>Scope</button>
+      <button class="th-btn" data-set-theme="obsidian" type="button"><i class="dot" style="background:#f59e0b"></i>Dark</button>
+    </div>
+
+    <div class="tools" style="margin-top:8px">
+      <button class="btn" id="printBtn" type="button" style="width:100%">Print / Save Handout PDF</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="side-label">Diagram Wire Colours</span>
+    <ul>
+      <li><i class="sw-line" style="--c:var(--pwr)"></i>+5V</li>
+      <li><i class="sw-line" style="--c:var(--gnd)"></i>GROUND</li>
+      <li><i class="sw-line" style="--c:var(--in)"></i>Input</li>
+      <li><i class="sw-line" style="--c:var(--out)"></i>Output</li>
+      <li><i class="sw-line" style="--c:var(--ctl)"></i>Control</li>
+      <li><i class="sw-line" style="--c:var(--link)"></i>Jumper</li>
+    </ul>
+  </div>
+</aside>
+
+<main>
+<!-- =================== START =================== -->
+<section id="start">
+  <h1>Four labs, one bench: wire them, simulate them, explain them</h1>
+  <p class="lead">This guide fuses complete NI ELVIS II bench wiring schematics and live circuit simulators for <strong>Labs 07, 08, 09, and 10</strong> with exam-rubric viva answers, active-recall drills, and a scored practice exam. Flip virtual switches before touching hardware, blur answers to self-test, and use the dual-mark answers to ace both written questions and bench vivas.</p>
+
+  <div class="chips">
+    <a class="chiplink" href="#lab07">
+      <svg viewBox="0 0 220 100" aria-hidden="true"><g class="chip-leg"><rect x="34" y="82" width="8" height="12"/><rect x="58" y="82" width="8" height="12"/><rect x="82" y="82" width="8" height="12"/><rect x="106" y="82" width="8" height="12"/><rect x="130" y="82" width="8" height="12"/><rect x="154" y="82" width="8" height="12"/><rect x="34" y="6" width="8" height="12"/><rect x="58" y="6" width="8" height="12"/><rect x="82" y="6" width="8" height="12"/><rect x="106" y="6" width="8" height="12"/><rect x="130" y="6" width="8" height="12"/><rect x="154" y="6" width="8" height="12"/></g><rect class="chip-body" x="22" y="14" width="152" height="72" rx="5"/><path d="M90,14 a8,8 0 0 0 16,0" fill="var(--surface)"/><text class="chip-txt" x="98" y="58" text-anchor="middle" font-size="17" font-weight="700">74LS47</text></svg>
+      <b>Lab 07: BCD to 7-segment</b><span>Turns 4 BCD bits into a digit on a common-anode display.</span>
+    </a>
+    <a class="chiplink" href="#lab08">
+      <svg viewBox="0 0 220 100" aria-hidden="true"><g class="chip-leg"><rect x="34" y="82" width="8" height="12"/><rect x="58" y="82" width="8" height="12"/><rect x="82" y="82" width="8" height="12"/><rect x="106" y="82" width="8" height="12"/><rect x="130" y="82" width="8" height="12"/><rect x="154" y="82" width="8" height="12"/><rect x="34" y="6" width="8" height="12"/><rect x="58" y="6" width="8" height="12"/><rect x="82" y="6" width="8" height="12"/><rect x="106" y="6" width="8" height="12"/><rect x="130" y="6" width="8" height="12"/><rect x="154" y="6" width="8" height="12"/></g><rect class="chip-body" x="22" y="14" width="152" height="72" rx="5"/><path d="M90,14 a8,8 0 0 0 16,0" fill="var(--surface)"/><text class="chip-txt" x="98" y="58" text-anchor="middle" font-size="17" font-weight="700">74LS153</text></svg>
+      <b>Lab 08: Multiplexer</b><span>Routes 1 of 4 data inputs to a single output via select lines.</span>
+    </a>
+    <a class="chiplink" href="#lab09">
+      <svg viewBox="0 0 220 100" aria-hidden="true"><g class="chip-leg"><rect x="34" y="82" width="8" height="12"/><rect x="58" y="82" width="8" height="12"/><rect x="82" y="82" width="8" height="12"/><rect x="106" y="82" width="8" height="12"/><rect x="130" y="82" width="8" height="12"/><rect x="154" y="82" width="8" height="12"/><rect x="34" y="6" width="8" height="12"/><rect x="58" y="6" width="8" height="12"/><rect x="82" y="6" width="8" height="12"/><rect x="106" y="6" width="8" height="12"/><rect x="130" y="6" width="8" height="12"/><rect x="154" y="6" width="8" height="12"/></g><rect class="chip-body" x="22" y="14" width="152" height="72" rx="5"/><path d="M90,14 a8,8 0 0 0 16,0" fill="var(--surface)"/><text class="chip-txt" x="98" y="58" text-anchor="middle" font-size="17" font-weight="700">74LS155</text></svg>
+      <b>Lab 09: De-multiplexer</b><span>Distributes 1 input across 4 active-low outputs.</span>
+    </a>
+    <a class="chiplink" href="#lab10">
+      <svg viewBox="0 0 220 100" aria-hidden="true"><g class="chip-leg"><rect x="34" y="82" width="8" height="12"/><rect x="58" y="82" width="8" height="12"/><rect x="82" y="82" width="8" height="12"/><rect x="106" y="82" width="8" height="12"/><rect x="130" y="82" width="8" height="12"/><rect x="154" y="82" width="8" height="12"/><rect x="34" y="6" width="8" height="12"/><rect x="58" y="6" width="8" height="12"/><rect x="82" y="6" width="8" height="12"/><rect x="106" y="6" width="8" height="12"/><rect x="130" y="6" width="8" height="12"/><rect x="154" y="6" width="8" height="12"/></g><rect class="chip-body" x="22" y="14" width="152" height="72" rx="5"/><path d="M90,14 a8,8 0 0 0 16,0" fill="var(--surface)"/><text class="chip-txt" x="98" y="50" text-anchor="middle" font-size="15" font-weight="700">74LS02</text><text class="chip-txt" x="98" y="70" text-anchor="middle" font-size="15" font-weight="700">74LS00</text></svg>
+      <b>Lab 10: S-R latch</b><span>Stores 1 bit of state via cross-coupled NOR/NAND feedback.</span>
+    </a>
+  </div>
+
+  <h3>If you only have an hour, follow this sprint</h3>
+  <ul class="ck" data-ck="plan">
+    <li><label><input type="checkbox"><span>Read <a href="#elvis">Working with the ELVIS II</a>: power-on sequence, Digital Writer rules, and the 10-step build routine.<span class="tm">10 min</span></span></label></li>
+    <li><label><input type="checkbox"><span>Read <a href="#ideas">Ideas used in every lab</a>, including the Formal Terminology Translator table.<span class="tm">5 min</span></span></label></li>
+    <li><label><input type="checkbox"><span>For each lab: trace the procedural pinout diagram, then recite the wiring out loud with the page covered.<span class="tm">8 min/lab</span></span></label></li>
+    <li><label><input type="checkbox"><span>Turn on <b>Blur All Answers</b> in the sidebar and complete every observation table + circuit simulator.<span class="tm">5 min/lab</span></span></label></li>
+    <li><label><input type="checkbox"><span>Run the <a href="#simulator">Scored Exam &amp; Viva Simulator</a> (12 MCQs + 6 fault-diagnosis drills) and review the cheat sheet.<span class="tm">13 min</span></span></label></li>
+  </ul>
+
+  <div class="card-note trap">
+    <span class="card-tag">Trap Shield • Hardware Check</span>
+    <span class="t">Verify these three bench details with lab staff</span>
+    <p>1. Labs 07 and 08 handouts were originally written for the KL-33001 trainer (which has built-in toggle switches and LEDs). On the NI ELVIS II, you use the <strong>Digital Writer</strong> (`DIO 0:7`) for switches and the board's `LED 0`–`LED 7` sockets for lamps. For Lab 07, ask staff for a separate <strong>common-anode 7-segment display</strong> and 330 &Omega; resistors.</p>
+    <p>2. Specific DIO and LED numbers (`DIO 0`, `LED 0`, etc.) in the wiring tables are clean defaults. Any free DIO or LED socket works as long as your Digital Writer channel matches the physical pin you wired.</p>
+    <p>3. Standard lab exam format: build one assigned circuit on the ELVIS II breadboard, fill its observation table, show the NI Multisim simulation, and answer 2–4 viva questions.</p>
+  </div>
+</section>
+
+<!-- =================== ELVIS II =================== -->
+<section id="elvis">
+  <h2><span class="labno">01</span>Working with the NI ELVIS II</h2>
+  <p class="lead">The NI ELVIS II is a benchtop workstation with a detachable solderless breadboard connected to the PC via USB. NI ELVISmx software turns your screen into virtual digital instruments that replace physical trainer switches and indicator lamps.</p>
+
+  <div class="fig"><div data-fig="flow"></div></div>
+  <p class="fig-cap">Every experiment in Labs 07–10 follows this exact signal chain: Digital Writer drives DIO lines, your 74LS IC processes logic levels, and ELVIS LED pins display the output.</p>
+
+  <h3>Handout-to-ELVIS II Hardware Mapping</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>The lab handout says</th><th>On the NI ELVIS II you use</th></tr></thead>
+    <tbody>
+      <tr><td>Data switches (`SW0`, `SW1`, …)</td><td><strong>Digital Writer</strong> in NI ELVISmx. Each virtual button drives one `DIO` pin wired to your chip input.</td></tr>
+      <tr><td>LED indicators</td><td>The <span class="r out">LED 0</span> to <span class="r out">LED 7</span> sockets (lights at logic 1 / 5 V), or <strong>Digital Reader</strong> on screen.</td></tr>
+      <tr><td>+5 V supply</td><td>The <span class="r pwr">+5V</span> rail socket on the prototyping board.</td></tr>
+      <tr><td>GND</td><td>The <span class="r gnd">GROUND</span> rail socket on the prototyping board.</td></tr>
+      <tr><td>Trainer breadboard</td><td>The central solderless breadboard on the ELVIS II prototyping board.</td></tr>
+      <tr><td>7-segment display (Lab 07)</td><td>External <strong>common-anode</strong> 7-segment display + seven 330 &Omega; current-limiting resistors.</td></tr>
+      <tr><td>Multisim simulation</td><td>NI Multisim on the lab PC (required for report screenshots).</td></tr>
+    </tbody></table></div>
+
+  <h3>Key Board Zones You Will Touch</h3>
+  <ul class="tight">
+    <li><strong>Solderless Breadboard:</strong> Vertical 5-hole terminal strips are electrically joined; the horizontal centre trench isolates top pins from bottom pins.</li>
+    <li><span class="r pwr">+5V</span> and <span class="r gnd">GROUND</span>: Every 74LS TTL chip requires both before any signal wires are connected.</li>
+    <li><strong>DIO 0 to DIO 23:</strong> Bidirectional TTL digital I/O channels grouped into bytes (`DIO 0:7`, `DIO 8:15`, `DIO 16:23`).</li>
+    <li><strong>LED 0 to LED 7:</strong> Buffered indicator lamps that illuminate when driven HIGH (~5 V).</li>
+    <li><strong>Dual Power Switches:</strong> Rear workstation master switch (enables USB communication) and top prototyping-board switch (powers breadboard rails).</li>
+  </ul>
+
+  <div class="card-note trap">
+    <span class="card-tag">Critical Hardware Warning</span>
+    <span class="t">Never connect &plusmn;15 V or variable SUPPLY pins to 74LS chips</span>
+    <p>The ELVIS II board includes <code>+15V</code>, <code>-15V</code>, and variable <code>SUPPLY</code> sockets for analog op-amp labs. Standard 74LS TTL chips operate strictly at <strong>5.0 V (&plusmn;0.25 V)</strong>—connecting 15 V permanently destroys the IC.</p>
+  </div>
+
+  <div class="fig"><div data-fig="breadboard"></div></div>
+  <p class="fig-cap">Breadboard connectivity anatomy: plug jumper wires into any of the remaining 4 holes in the same 5-hole vertical strip as the IC leg. Always straddle the centre trench.</p>
+
+  <h3>Power-On Sequence</h3>
+  <ol class="steps">
+    <li><strong>Wire completely with prototyping board power OFF.</strong><span class="why-line">Prevents accidental +5V-to-GROUND shorts while inserting jumpers.</span></li>
+    <li><strong>Turn on the rear workstation switch and wait for the USB READY LED.</strong><span class="why-line">NI ELVISmx cannot detect the device until the USB controller initializes.</span></li>
+    <li><strong>Switch on the prototyping board power.</strong><span class="why-line">Verify that the board's supply indicator LEDs are lit. If dark, power off immediately—a short circuit tripped the current limiter.</span></li>
+    <li><strong>Launch NI ELVISmx Instrument Launcher</strong> (Start &rarr; National Instruments &rarr; NI ELVISmx).</li>
+    <li><strong>Open Digital Writer</strong> (and Digital Reader on a separate DIO bank if desired).</li>
+  </ol>
+
+  <h3>Digital Writer Operating Rules</h3>
+  <ol class="steps">
+    <li><strong>Lines to Write:</strong> select <code>DIO 0:7</code>.<span class="why-line">Only the active 8-line bank is driven; lines outside this range float.</span></li>
+    <li><strong>Pattern Mode:</strong> select <strong>Manual</strong> so each bit has an individual 0/1 toggle button.</li>
+    <li><strong>Click Run, then click Write after every toggle.</strong><span class="why-line">Clicking a bit button only stages the value in software—nothing changes on the physical DIO pin until you press <strong>Write</strong>.</span></li>
+    <li><strong>Latched Output:</strong> DIO pins hold their last written logic state until you press Write again or stop the instrument.</li>
+  </ol>
+
+  <h3>The 10-Step Universal Build Routine</h3>
+  <ol class="steps">
+    <li><strong>Board power OFF.</strong></li>
+    <li><strong>Verify IC part number and orientation notch.</strong> With the notch on the left (or top), pin 1 is bottom-left (or top-left) and counts counter-clockwise around the package.<span class="why-line">Miscounting pins around the U-turn is the #1 cause of failed lab builds.</span></li>
+    <li><strong>Seat the DIP IC firmly across the centre trench.</strong></li>
+    <li><strong>Wire power first:</strong> `VCC` to <span class="r pwr">+5V</span>, `GND` to <span class="r gnd">GROUND</span>.</li>
+    <li><strong>Tie all control/enable pins</strong> (`~1G~`, `~LT~`, `~BI~`, `~RBI~`) to their required static logic level.<span class="why-line">Floating TTL inputs drift HIGH (~1.4–2 V) or oscillate unpredictably.</span></li>
+    <li><strong>Wire data &amp; select inputs</strong> from `DIO` pins.</li>
+    <li><strong>Wire outputs</strong> to `LED` sockets (or 330 &Omega; resistors + 7-segment display).</li>
+    <li><strong>Finger-trace every wire</strong> against the pinout diagram before applying power.</li>
+    <li><strong>Power on, open Digital Writer</strong>, and step systematically through every row of the observation table.</li>
+    <li><strong>Record observed states</strong>, capture Multisim screenshots, and power off the board.</li>
+  </ol>
+
+  <h3>Rapid Bench Fault-Diagnosis Matrix</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Symptom on Bench</th><th>Probable Root Cause</th><th>Immediate Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Zero reaction on any LED</td><td>Missing `VCC`/`GND` or prototyping board switch is OFF</td><td>Verify `VCC` &rarr; `+5V`, `GND` &rarr; `GROUND`, and check board power LED.</td></tr>
+      <tr><td>Board supply LEDs turn OFF</td><td>Direct short between `+5V` and `GROUND`</td><td>Power OFF, remove shorted jumper, power cycle to reset thermal limiter.</td></tr>
+      <tr><td>LEDs ignore Digital Writer clicks</td><td>Forgot to press <strong>Write</strong>, wrong `DIO` bank, or offset pin</td><td>Confirm `DIO 0:7`, press <strong>Run</strong> then <strong>Write</strong>, recount IC pins from notch.</td></tr>
+      <tr><td>Output LEDs look inverted</td><td>IC uses <strong>active-low</strong> outputs (`74LS47`, `74LS155`, NAND latch)</td><td>Normal hardware behavior—see <a href="#ideas">Active-Low Logic</a> below.</td></tr>
+      <tr><td>MUX output stuck at 0</td><td>Active-low enable pin `~1G~` (pin 1) is floating or HIGH</td><td>Jumper pin 1 (`~1G~`) firmly to <span class="r gnd">GROUND</span>.</td></tr>
+      <tr><td>7-segment display dark or garbled</td><td>Common-cathode display used, missing resistors, or floating pins 3–5</td><td>Ensure common anode &rarr; `+5V`, 330 &Omega; per segment, pins 3, 4, 5 &rarr; `+5V`.</td></tr>
+      <tr><td>S-R latch acts erratically</td><td>Undefined power-up state, or `74LS02` NOR pins confused with `74LS00`</td><td>Pulse Set or Reset first; remember `74LS02` outputs are pins <strong>1 &amp; 4</strong>.</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- =================== IDEAS =================== -->
+<section id="ideas">
+  <h2><span class="labno">02</span>Core Concepts Used in Every Lab</h2>
+
+  <div class="card-note def">
+    <span class="card-tag">Core Definition • TTL Voltage Thresholds</span>
+    <span class="t">Logic 0 and Logic 1 on 74LS Hardware</span>
+    <p>In 5 V TTL (Transistor-Transistor Logic), <strong>Logic 0 (LOW)</strong> is 0.0 V to 0.8 V at an input, and <strong>Logic 1 (HIGH)</strong> is 2.0 V to 5.0 V. Any voltage between 0.8 V and 2.0 V lies in the undefined noise region—which is why unused control or select pins must always be tied to `+5V` or `GROUND` rather than left floating.</p>
+  </div>
+
+  <div class="card-note mem">
+    <span class="card-tag">Memory Hook • Active-Low Overbars</span>
+    <span class="t">A bar over a pin name (<o>LT</o>, <o>1G</o>, <o>Y0</o>) means "0 turns it ON"</span>
+    <p>Whenever you see an overbar on a datasheet or schematic, the pin performs its named function when pulled to <strong>0 V (LOW)</strong>, and stays inactive/disabled at <strong>5 V (HIGH)</strong>.</p>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Lab &amp; Chip</th><th>Active-Low Pins</th><th>Practical Bench Consequence</th></tr></thead>
+    <tbody>
+      <tr><td>Lab 07 (`74LS47`)</td><td>Outputs <o>a</o> to <o>g</o></td><td><strong>0</strong> sinks current and lights the segment; <strong>1</strong> turns it off.</td></tr>
+      <tr><td>Lab 07 (`74LS47`)</td><td><o>LT</o>, <o>BI</o>/<o>RBO</o>, <o>RBI</o></td><td>Each triggers test/blanking at <strong>0</strong>. Tie all three to <strong>+5V (1)</strong> for normal decoding.</td></tr>
+      <tr><td>Lab 08 (`74LS153`)</td><td>Enable <o>1G</o> (Pin 1)</td><td>Chip works only when <o>1G</o> = <strong>0</strong>. Tie to `GROUND`.</td></tr>
+      <tr><td>Lab 09 (`74LS155`)</td><td>Outputs <o>Y0</o>–<o>Y3</o> &amp; enables <o>1G</o>, <o>2G</o></td><td>Selected output drops to <strong>0</strong> (LED goes DARK); unselected outputs stay <strong>1</strong> (LEDs LIT).</td></tr>
+      <tr><td>Lab 10 (`74LS00`)</td><td>NAND Latch inputs <o>S</o>, <o>R</o></td><td><strong>0</strong> sets or resets the latch; <strong>1 1</strong> is the memory hold state.</td></tr>
+    </tbody></table></div>
+
+  <h3>Bench-to-Formal Viva Terminology Translator</h3>
+  <p>Examiners award full marks when you explain physical bench observations using standard digital design terminology:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>What you observe on the bench</th><th>Examiner-ready formal terminology</th></tr></thead>
+    <tbody>
+      <tr><td>"The chip works backwards—a 0 turns the segment or output on."</td><td>"The IC uses <strong>active-low</strong> outputs (and open-collector current sinking on the 74LS47) that assert at logic LOW (0 V)."</td></tr>
+      <tr><td>"Labs 07–09 change immediately, but Lab 10 remembers my last button."</td><td>"Labs 07–09 are <strong>combinational circuits</strong> (outputs depend solely on present inputs), whereas Lab 10 is a <strong>sequential bi-stable element</strong> using cross-coupled feedback."</td></tr>
+      <tr><td>"If I leave pin 1 disconnected, the multiplexer stops working."</td><td>"Leaving the active-low strobe/enable (<o>1G</o>) floating allows TTL input drift into the HIGH state, disabling the output stage."</td></tr>
+      <tr><td>"Pressing Set and Reset together makes both LEDs match and then glitch."</td><td>"Asserting both inputs simultaneously enters the <strong>forbidden/invalid state</strong> ($Q = \overline{Q}$), causing a <strong>race condition</strong> upon simultaneous release."</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- =================== LAB 07 =================== -->
+<section id="lab07">
+  <h2><span class="labno">Lab 07</span>BCD to 7-Segment Decoder (74LS47)</h2>
+  <dl class="glance">
+    <div><dt>IC Part Number</dt><dd>74LS47 (BCD-to-7-Segment Decoder/Driver)</dd></div>
+    <div><dt>Display Type</dt><dd>Common-Anode LED Display + 7 &times; 330 &Omega;</dd></div>
+    <div><dt>Core Verification</dt><dd>BCD inputs 0000–1001 display digits 0–9 via active-low outputs</dd></div>
+  </dl>
+
+  <div class="card-note layman">
+    <span class="card-tag">Plain-English Intuition</span>
+    <span class="t">A 4-bit-to-7-wire visual translator</span>
+    <p>Digital counters store decimal digits in <strong>BCD (Binary-Coded Decimal)</strong>—four wires representing `0000` (0) through `1001` (9). A 7-segment display has seven individual bar LEDs (`a` through `g`). The `74LS47` acts as a hardware lookup table: it reads the 4-bit BCD code and pulls the exact combination of segment wires LOW to draw that digit.</p>
+  </div>
+
+  <h3>How a Common-Anode 7-Segment Display Works</h3>
+  <div class="fig narrow seg-guide"><div data-fig="segdisp"></div></div>
+  <p class="fig-cap">Standard segment layout (a–g). Example from handout: BCD 0110 (6) pulls a, c, d, e, f, g LOW (lit) while keeping b HIGH (dark).</p>
+
+  <div class="card-note def">
+    <span class="card-tag">Electrical Principle • Open-Collector Sinking</span>
+    <span class="t">Why the 74LS47 requires a Common-Anode display and 330 &Omega; resistors</span>
+    <p>The `74LS47` has <strong>open-collector, active-low outputs</strong>: each output pin contains an internal transistor to ground that can <em>sink</em> current (pull down to ~0.2 V) when active, but cannot source +5 V. In a <strong>common-anode</strong> display, all seven LED anodes share a single `+5V` connection. When the decoder pulls a segment cathode LOW, current flows from `+5V` through the LED and a <strong>330 &Omega; resistor</strong> into the chip: $I = (5\,\text{V} - 1.7\,\text{V}) / 330\,\Omega \approx 10\,\text{mA}$.</p>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Segment</th><th>Lit for decimal digits</th><th>Segment</th><th>Lit for decimal digits</th></tr></thead>
+    <tbody>
+      <tr><td class="m"><strong>a</strong></td><td class="m">0, 2, 3, 5, 6, 7, 8, 9</td><td class="m"><strong>e</strong></td><td class="m">0, 2, 6, 8</td></tr>
+      <tr><td class="m"><strong>b</strong></td><td class="m">0, 1, 2, 3, 4, 7, 8, 9</td><td class="m"><strong>f</strong></td><td class="m">0, 4, 5, 6, 8, 9</td></tr>
+      <tr><td class="m"><strong>c</strong></td><td class="m">0, 1, 3, 4, 5, 6, 7, 8, 9</td><td class="m"><strong>g</strong></td><td class="m">2, 3, 4, 5, 6, 8, 9</td></tr>
+      <tr><td class="m"><strong>d</strong></td><td class="m">0, 2, 3, 5, 6, 8, 9</td><td></td><td></td></tr>
+    </tbody></table></div>
+
+  <h3>74LS47 Pinout &amp; ELVIS II Wiring</h3>
+  <div class="fig"><div data-dip="ls47"></div></div>
+  <p class="fig-cap">Notice the non-sequential BCD input pins: A0 is pin 7, A1 is pin 1, A2 is pin 2, and A3 is pin 6. Always follow pin numbers rather than physical order.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Pin</th><th>Symbol</th><th>ELVIS II Connection</th><th>Role &amp; Function</th></tr></thead>
+    <tbody>
+      <tr><td class="n">16</td><td><span class="r pwr">VCC</span></td><td><span class="r pwr">+5V</span></td><td>IC power supply (+5 V).</td></tr>
+      <tr><td class="n">8</td><td><span class="r gnd">GND</span></td><td><span class="r gnd">GROUND</span></td><td>IC ground reference (0 V).</td></tr>
+      <tr><td class="n">7, 1, 2, 6</td><td><span class="r in">A0 A1 A2 A3</span></td><td><span class="r in">DIO 0, 1, 2, 3</span></td><td>4-bit BCD input (`A0` = LSB, `A3` = MSB).</td></tr>
+      <tr><td class="n">3</td><td><span class="r ctl"><o>LT</o></span></td><td><span class="r pwr">+5V</span></td><td>Lamp Test (active-low). At 0, lights all 7 segments. Hold at 1.</td></tr>
+      <tr><td class="n">4</td><td><span class="r ctl"><o>BI</o>/<o>RBO</o></span></td><td><span class="r pwr">+5V</span></td><td>Blanking Input (active-low). At 0, blanks display. Hold at 1.</td></tr>
+      <tr><td class="n">5</td><td><span class="r ctl"><o>RBI</o></span></td><td><span class="r pwr">+5V</span></td><td>Ripple Blanking Input (active-low). At 0, suppresses leading zero. Hold at 1.</td></tr>
+      <tr><td class="n">13,12,11,10,9,15,14</td><td><span class="r out"><o>a</o>–<o>g</o></span></td><td>330 &Omega; &rarr; Segments a–g</td><td>Active-low open-collector segment drivers.</td></tr>
+    </tbody></table></div>
+
+  <div class="card-note trap">
+    <span class="card-tag">Trap Shield • Control &amp; Display</span>
+    <span class="t">Two classic Lab 07 mistakes</span>
+    <p><strong>1. Leaving pins 3, 4, 5 floating:</strong> If `<o>BI</o>/<o>RBO</o>` (pin 4) floats low, the entire display stays blank; if `<o>LT</o>` (pin 3) floats low, all digits look like `8`. Tie pins 3, 4, and 5 directly to `+5V`.</p>
+    <p><strong>2. Common-cathode display:</strong> A common-cathode display has its common pin tied to `GROUND` and needs active-high outputs (`74LS48`). With a `74LS47`, it will never light.</p>
+  </div>
+
+  <div class="fig"><div data-fig="chain"></div></div>
+  <p class="fig-cap">Series resistor chain between the 74LS47 open-collector outputs and the common-anode 7-segment display.</p>
+
+  <h3>Interactive 74LS47 Decoder Simulator</h3>
+  <div data-widget="seg47"></div>
+
+  <h3>Observation Table (Handout Table 9.1)</h3>
+  <p>Logic levels measured at the `74LS47` output pins (`0` = segment ON, `1` = segment OFF):</p>
+  <div class="tbl drill"><table class="mono">
+    <thead><tr><th class="c">A3</th><th class="c">A2</th><th class="c">A1</th><th class="c">A0</th><th class="c"><o>a</o></th><th class="c"><o>b</o></th><th class="c"><o>c</o></th><th class="c"><o>d</o></th><th class="c"><o>e</o></th><th class="c"><o>f</o></th><th class="c"><o>g</o></th><th>Digit Shown</th></tr></thead>
+    <tbody>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="c m">0</td><td class="c m">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="ans">0</td></tr>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="c m">0</td><td class="c m">1</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="ans">1</td></tr>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="c m">1</td><td class="c m">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="ans">2</td></tr>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="c m">1</td><td class="c m">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="ans">3</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="c m">0</td><td class="c m">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="ans">4</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="c m">0</td><td class="c m">1</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="ans">5</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="c m">1</td><td class="c m">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="ans">6</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="c m">1</td><td class="c m">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="ans">7</td></tr>
+      <tr><td class="c m">1</td><td class="c m">0</td><td class="c m">0</td><td class="c m">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="ans">8</td></tr>
+      <tr><td class="c m">1</td><td class="c m">0</td><td class="c m">0</td><td class="c m">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="ans">9</td></tr>
+    </tbody></table></div>
+
+  <h3>Multisim Activity (CMS ID Last Digit)</h3>
+  <p>Place <code>74LS47N</code> (TTL group), a <code>SEVEN_SEG_COM_A</code> indicator, `+5V` VCC, `GROUND`, and seven interactive digital switches (`A0`–`A3` plus `<o>LT</o>`, `<o>BI</o>`, `<o>RBI</o>` tied to `1`). Set `A3 A2 A1 A0` to the 4-bit BCD of your CMS ID's last digit, run the simulation, and capture the screenshot.</p>
+
+  <h3>Lab 07 Viva &amp; Exam Rubric Q&amp;A</h3>
+  <details class="qa"><summary>1. Why are the 74LS47 outputs active-low, and what display type does it require?</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>The 74LS47 uses active-low, open-collector outputs that sink current to ground when asserted (logic 0), so it requires a <strong>common-anode</strong> 7-segment display tied to +5 V.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>Inside a common-anode display, all seven LED anodes connect to +5 V. Because the 74LS47 has open-collector NPN output transistors, it cannot source +5 V; instead, pulling a segment output to logic 0 (~0.2 V) completes the circuit to ground, allowing ~10 mA to flow through the 330 &Omega; current-limiting resistor and illuminate that segment.</p></div>
+    </div>
+  </details>
+  <details class="qa"><summary>2. Explain the exact functions of <o>LT</o>, <o>BI</o>/<o>RBO</o>, and <o>RBI</o> on pins 3, 4, and 5.</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p><o>LT</o> (Lamp Test) turns all segments ON at 0; <o>BI</o> (Blanking Input) turns all segments OFF at 0; <o>RBI</o> (Ripple Blanking Input) suppresses leading zeros at 0. All three must be held at 1 (+5 V) for normal decoding.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>All three control pins are active-low. Asserting <o>LT</o> = 0 (with <o>BI</o> = 1) overrides the BCD inputs and forces all 7 outputs LOW to verify no LED segments are burned out. Asserting <o>BI</o> = 0 unconditionally forces all outputs HIGH (blank display). Asserting <o>RBI</o> = 0 blanks the display <em>only</em> when the BCD input is <code>0000</code>, enabling multi-digit displays to hide meaningless leading zeros while chaining <o>RBO</o> to the next digit's <o>RBI</o>.</p></div>
+    </div>
+  </details>
+  <details class="qa"><summary>3. Why do we place a 330 &Omega; resistor on every segment line rather than one shared resistor on the common anode?</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>Each resistor limits segment current to ~10 mA ($I = (5 - 1.7)/330$) and ensures uniform brightness regardless of how many segments are lit simultaneously.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>If a single resistor were placed on the common anode, total current would divide among however many segments are active—making the digit `1` (2 segments) much brighter than the digit `8` (7 segments). Seven individual 330 &Omega; resistors regulate each LED branch independently at ~10 mA and protect both the LEDs and the 74LS47 open-collector transistors.</p></div>
+    </div>
+  </details>
+</section>
+
+<!-- =================== LAB 08 =================== -->
+<section id="lab08">
+  <h2><span class="labno">Lab 08</span>Multiplexer (74LS153)</h2>
+  <dl class="glance">
+    <div><dt>IC Part Number</dt><dd>74LS153 (Dual 4-to-1 Multiplexer)</dd></div>
+    <div><dt>Boolean Equation</dt><dd>$Y = \overline{A_1}\overline{A_0}D_0 + \overline{A_1}A_0D_1 + A_1\overline{A_0}D_2 + A_1A_0D_3$</dd></div>
+    <div><dt>Core Verification</dt><dd>Select code $A_1 A_0$ routes matching data input $D_i$ to output $1Y$</dd></div>
+  </dl>
+
+  <div class="card-note layman">
+    <span class="card-tag">Plain-English Intuition</span>
+    <span class="t">A digitally controlled rotary selector switch</span>
+    <p>A <strong>multiplexer (MUX)</strong> is a many-to-one data selector. Four data signals (`D0`–`D3`) wait at the inputs, and a 2-bit binary address (`A1 A0`) acts like a selector knob—connecting only the chosen input line to the single output `Y` while ignoring the other three.</p>
+  </div>
+
+  <h3>2-to-1 and 4-to-1 Multiplexer Logic</h3>
+  <p>For a 2-to-1 MUX ($Y = \overline{S}\cdot D_0 + S\cdot D_1$), $S = 0$ enables the top AND gate so $Y = D_0$, while $S = 1$ enables the bottom AND gate so $Y = D_1$. Scaling to $2^n$ data lines requires $n$ select lines (4-to-1 needs 2 select bits; 8-to-1 needs 3 select bits).</p>
+
+  <h4>Experiment 1 Wiring: 2-to-1 MUX (Pin 2 tied to GROUND)</h4>
+  <div class="fig"><div data-dip="ls153a"></div></div>
+  <p class="fig-cap">Tying select MSB A1 (pin 2) to GROUND restricts the binary address to 00 or 01, converting the 4-to-1 section into a 2-to-1 MUX controlled by A0 (pin 14).</p>
+
+  <h4>Lab Activity Wiring: Full 4-to-1 MUX</h4>
+  <div class="fig"><div data-dip="ls153b"></div></div>
+  <p class="fig-cap">All four data lines (D0–D3 on pins 6, 5, 4, 3) and both select lines (A1 on pin 2, A0 on pin 14) are driven by the Digital Writer.</p>
+
+  <div class="card-note trap">
+    <span class="card-tag">Trap Shield • Select Bit Order &amp; Enable</span>
+    <span class="t">Pin 2 is the MSB (high bit) and Pin 14 is the LSB (low bit)</span>
+    <p>In handout Table 8.2, the select columns are labeled `A, B` counting `00, 01, 10, 11`—meaning <strong>A is the Most Significant Bit (MSB)</strong>. On the `74LS153`, <strong>pin 2 (`A1` / `B`)</strong> is the MSB and <strong>pin 14 (`A0` / `A`)</strong> is the LSB. Wire your MSB switch to <strong>pin 2</strong> and LSB switch to <strong>pin 14</strong>, or `D1` and `D2` will swap! Also ensure pin 1 (`<o>1G</o>`) is tied to `GROUND`.</p>
+  </div>
+
+  <h3>Interactive 74LS153 Multiplexer Simulator</h3>
+  <div data-widget="mux"></div>
+
+  <h3>Observation Tables (Handout Tables 8.1 &amp; 8.2)</h3>
+  <div class="tbl drill"><table class="mono">
+    <caption>Table 8.1 — 2-to-1 MUX Mode (D0 = 1, D1 = 0, Pin 2 = GROUND)</caption>
+    <thead><tr><th class="c">Select S (Pin 14)</th><th>Selected Channel</th><th>LED 0</th><th class="c">Output Level</th></tr></thead>
+    <tbody>
+      <tr><td class="c m">0</td><td class="ans">D0 (= 1)</td><td class="ans">ON</td><td class="c m ans">1</td></tr>
+      <tr><td class="c m">1</td><td class="ans">D1 (= 0)</td><td class="ans">OFF</td><td class="c m ans">0</td></tr>
+    </tbody></table></div>
+
+  <div class="tbl drill"><table class="mono">
+    <caption>Table 8.2 — 4-to-1 MUX Mode (D0 = 1, D1 = 0, D2 = 0, D3 = 1)</caption>
+    <thead><tr><th class="c">MSB (Pin 2)</th><th class="c">LSB (Pin 14)</th><th>Selected Channel</th><th>LED 0</th><th class="c">Output Level</th></tr></thead>
+    <tbody>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="ans">D0 (= 1)</td><td class="ans">ON</td><td class="c m ans">1</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="ans">D1 (= 0)</td><td class="ans">OFF</td><td class="c m ans">0</td></tr>
+      <tr><td class="c m">1</td><td class="c m">0</td><td class="ans">D2 (= 0)</td><td class="ans">OFF</td><td class="c m ans">0</td></tr>
+      <tr><td class="c m">1</td><td class="c m">1</td><td class="ans">D3 (= 1)</td><td class="ans">ON</td><td class="c m ans">1</td></tr>
+    </tbody></table></div>
+
+  <h3>Lab 08 Viva &amp; Exam Rubric Q&amp;A</h3>
+  <details class="qa"><summary>1. What is a multiplexer, and how many select lines are needed for a 16-to-1 MUX?</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>A multiplexer (data selector) routes one of $2^n$ inputs to a single output using $n$ select lines. A 16-to-1 MUX requires <strong>4 select lines</strong> ($2^4 = 16$).</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>A multiplexer implements a sum-of-products steering network where each data input $D_i$ is ANDed with a unique minterm of the $n$ select variables, and all product terms are ORed into a single output $Y$. Because $n$ select bits encode $2^n$ distinct binary addresses ($0$ to $2^n - 1$), selecting among 16 channels requires $\log_2(16) = 4$ select lines. Applications include parallel-to-serial conversion, bus routing, and Boolean function generation.</p></div>
+    </div>
+  </details>
+  <details class="qa"><summary>2. How do we configure the 4-to-1 74LS153 chip to operate as a 2-to-1 multiplexer?</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>Tie the MSB select pin `A1` (pin 2) to <strong>GROUND (0)</strong>, use `A0` (pin 14) as the single select input `S`, and apply data to `1D0` and `1D1`.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>In the 4-to-1 equation $Y = \overline{A_1}\overline{A_0}D_0 + \overline{A_1}A_0D_1 + A_1\overline{A_0}D_2 + A_1A_0D_3$, forcing $A_1 = 0$ makes $\overline{A_1} = 1$ and $A_1 = 0$. The last two product terms vanish completely (locking out $D_2$ and $D_3$), reducing the equation to $Y = \overline{A_0}D_0 + A_0D_1$, which is the exact 2-to-1 MUX function.</p></div>
+    </div>
+  </details>
+</section>
+
+<!-- =================== LAB 09 =================== -->
+<section id="lab09">
+  <h2><span class="labno">Lab 09</span>De-Multiplexer (74LS155)</h2>
+  <dl class="glance">
+    <div><dt>IC Part Number</dt><dd>74LS155 (Dual 1-to-4 De-Multiplexer / Decoder)</dd></div>
+    <div><dt>Output Polarity</dt><dd><strong>Active-Low</strong> (<o>1Y0</o>–<o>1Y3</o> idle at 1; selected line drops to 0)</dd></div>
+    <div><dt>Core Verification</dt><dd>With $1C = 1$, selected LED turns <strong>OFF (0)</strong> while 3 unselected LEDs stay <strong>ON (1)</strong></dd></div>
+  </dl>
+
+  <div class="card-note layman">
+    <span class="card-tag">Plain-English Intuition</span>
+    <span class="t">A single-input postal sorting machine</span>
+    <p>A <strong>de-multiplexer (DEMUX)</strong> is the exact inverse of a multiplexer: one incoming data stream arrives on a single wire, and the select address (`B A`) steers that data to <strong>one of four output bins</strong> while keeping all other outputs at their idle state.</p>
+  </div>
+
+  <div class="card-note trap">
+    <span class="card-tag">Trap Shield • Active-Low Outputs &amp; Half-1 vs Half-2</span>
+    <span class="t">Why the selected ELVIS LED goes DARK instead of lighting up</span>
+    <p>All eight outputs of the `74LS155` are <strong>active-low</strong>—they idle at logic <strong>1 (+5 V)</strong>, and the selected output drops to logic <strong>0 (0 V)</strong> when activated. Because ELVIS II LEDs light up at logic 1, <strong>three LEDs stay ON and the selected LED turns OFF</strong>. Furthermore, Half 1 (`1C`, pin 1) takes <em>active-high</em> data and inverts it, whereas Half 2 (`<o>2C</o>`, pin 15) takes <em>active-low</em> data and passes it non-inverted.</p>
+  </div>
+
+  <h4>Experiment 1 Wiring: 1-to-2 DEMUX (Pin 3 `B` tied to GROUND)</h4>
+  <div class="fig"><div data-dip="ls155a"></div></div>
+
+  <h4>Lab Activity Wiring: Full 1-to-4 DEMUX</h4>
+  <div class="fig"><div data-dip="ls155b"></div></div>
+  <p class="fig-cap">B (pin 3) is the MSB and A (pin 13) is the LSB. Enable <o>1G</o> (pin 2) must be grounded.</p>
+
+  <h3>Interactive 74LS155 De-Multiplexer Simulator</h3>
+  <div data-widget="demux"></div>
+
+  <h3>Observation Tables (Handout Tables 7.1 &amp; 7.2)</h3>
+  <div class="tbl drill"><table class="mono">
+    <caption>Table 7.1 — 1-to-2 DEMUX (1C = 1, B = GROUND)</caption>
+    <thead><tr><th class="c">Select S (Pin 13)</th><th class="c">Data 1C</th><th>Handout Ideal</th><th>Real 74LS155: <o>Y0</o> LED</th><th>Real 74LS155: <o>Y1</o> LED</th></tr></thead>
+    <tbody>
+      <tr><td class="c m">0</td><td class="c m">1</td><td>Y0 selected</td><td class="ans">OFF (level 0)</td><td class="ans">ON (level 1)</td></tr>
+      <tr><td class="c m">1</td><td class="c m">1</td><td>Y1 selected</td><td class="ans">ON (level 1)</td><td class="ans">OFF (level 0)</td></tr>
+    </tbody></table></div>
+
+  <div class="tbl drill"><table class="mono">
+    <caption>Table 7.2 — 1-to-4 DEMUX on Real 74LS155 (1C = 1, <o>1G</o> = 0)</caption>
+    <thead><tr><th class="c">B (MSB, Pin 3)</th><th class="c">A (LSB, Pin 13)</th><th><o>Y0</o> (LED 0)</th><th><o>Y1</o> (LED 1)</th><th><o>Y2</o> (LED 2)</th><th><o>Y3</o> (LED 3)</th></tr></thead>
+    <tbody>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="ans">OFF (0)</td><td class="ans">ON (1)</td><td class="ans">ON (1)</td><td class="ans">ON (1)</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="ans">ON (1)</td><td class="ans">OFF (0)</td><td class="ans">ON (1)</td><td class="ans">ON (1)</td></tr>
+      <tr><td class="c m">1</td><td class="c m">0</td><td class="ans">ON (1)</td><td class="ans">ON (1)</td><td class="ans">OFF (0)</td><td class="ans">ON (1)</td></tr>
+      <tr><td class="c m">1</td><td class="c m">1</td><td class="ans">ON (1)</td><td class="ans">ON (1)</td><td class="ans">ON (1)</td><td class="ans">OFF (0)</td></tr>
+    </tbody></table></div>
+
+  <h3>Lab 09 Viva &amp; Exam Rubric Q&amp;A</h3>
+  <details class="qa"><summary>1. How can a 1-to-4 de-multiplexer function as a 2-to-4 line decoder?</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>By holding the data input (`1C`) permanently at its active logic level (`1`), the two select lines (`B, A`) decode the binary address onto one unique active-low output line.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>A 1-to-4 DEMUX steers data $D$ to output $Y_i = m_i \cdot D$ (or $\overline{m_i \cdot D}$ for active-low outputs), where $m_i$ is the minterm selected by address bits $B, A$. When $D$ is tied permanently to logic 1 (and enable $\overline{1G} = 0$), the equation simplifies to $\overline{Y_i} = \overline{m_i}$—meaning the circuit purely decodes the 2-bit address into one active-low output line, identical to a 2-to-4 decoder.</p></div>
+    </div>
+  </details>
+  <details class="qa"><summary>2. Compare Half 1 and Half 2 inside the 74LS155 dual de-multiplexer.</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>Both halves share address inputs `A` and `B` and have active-low enables and outputs, but Half 1's data input (`1C`) is <strong>active-high (inverting)</strong> while Half 2's (`<o>2C</o>`) is <strong>active-low (non-inverting)</strong>.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>In Half 1, setting data `1C = 1` and enable `<o>1G</o> = 0` drives the selected output `<o>1Yi</o>` to `0` (inverting the data polarity). In Half 2, setting data `<o>2C</o> = 0` and enable `<o>2G</o> = 0` drives `<o>2Yi</o>` to `0` (passing the active-low data without inversion). Tying `1C` and `<o>2C</o>` together allows the two halves to be cascaded into a single 3-to-8 decoder using the shared data pin as the 3rd address bit.</p></div>
+    </div>
+  </details>
+</section>
+
+<!-- =================== LAB 10 =================== -->
+<section id="lab10">
+  <h2><span class="labno">Lab 10</span>S-R Latch (74LS00 NAND &amp; 74LS02 NOR)</h2>
+  <dl class="glance">
+    <div><dt>IC Part Numbers</dt><dd>74LS00 (Quad NAND) &amp; 74LS02 (Quad NOR)</dd></div>
+    <div><dt>Circuit Class</dt><dd>Sequential Bi-Stable Multivibrator (1-Bit Memory)</dd></div>
+    <div><dt>Core Verification</dt><dd>Cross-coupled feedback retains $Q$ after Set/Reset returns to rest state</dd></div>
+  </dl>
+
+  <div class="card-note layman">
+    <span class="card-tag">Plain-English Intuition</span>
+    <span class="t">Two gates propping each other up to remember 1 bit</span>
+    <p>Unlike Labs 07–09, a <strong>latch</strong> has <strong>feedback</strong>: each gate's output loops back into the other gate's input. Once a pulse flips $Q$ to `1`, that `1` feeds the second gate and forces $\overline{Q}$ to `0`, which in turn loops back to keep $Q$ locked at `1` even after your finger leaves the button.</p>
+  </div>
+
+  <div class="card-note mem">
+    <span class="card-tag">Memory Hook • Pinout &amp; Active-Level Contrast</span>
+    <span class="t">74LS00 (Outputs 3 &amp; 6, Active-Low) vs. 74LS02 (Outputs 1 &amp; 4, Active-High)</span>
+    <p><strong>1. Pinout trap:</strong> On `74LS00` (NAND), gate outputs are pins <strong>3 and 6</strong>. On `74LS02` (NOR), gate outputs are pins <strong>1 and 4</strong>!<br>
+    <strong>2. Active level:</strong> NOR sets/resets on <strong>1</strong> and holds on <strong>00</strong>. NAND sets/resets on <strong>0</strong> and holds on <strong>11</strong>.</p>
+  </div>
+
+  <h3>Side-by-Side ELVIS II Wiring Table</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Signal / Connection</th><th>NAND Latch (74LS00 — Active-Low)</th><th>NOR Latch (74LS02 — Active-High)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S Input</strong></td><td class="m"><span class="r in">DIO 2</span> &rarr; Pin 1 (<o>S</o>)</td><td class="m"><span class="r in">DIO 0</span> &rarr; Pin 6 (S)</td></tr>
+      <tr><td><strong>R Input</strong></td><td class="m"><span class="r in">DIO 3</span> &rarr; Pin 4 (<o>R</o>)</td><td class="m"><span class="r in">DIO 1</span> &rarr; Pin 2 (R)</td></tr>
+      <tr><td><strong>Q Output</strong></td><td class="m">Pin 3 &rarr; <span class="r out">LED 2</span></td><td class="m">Pin 1 &rarr; <span class="r out">LED 0</span></td></tr>
+      <tr><td><strong><o>Q</o> Output</strong></td><td class="m">Pin 6 &rarr; <span class="r out">LED 3</span></td><td class="m">Pin 4 &rarr; <span class="r out">LED 1</span></td></tr>
+      <tr><td><strong>Feedback Jumpers</strong></td><td class="m"><span class="r link">Pin 3 &rarr; Pin 5</span> &amp; <span class="r link">Pin 6 &rarr; Pin 2</span></td><td class="m"><span class="r link">Pin 1 &rarr; Pin 5</span> &amp; <span class="r link">Pin 4 &rarr; Pin 3</span></td></tr>
+      <tr><td><strong>Power Rails</strong></td><td class="m">Pin 14 <span class="r pwr">+5V</span>, Pin 7 <span class="r gnd">GROUND</span></td><td class="m">Pin 14 <span class="r pwr">+5V</span>, Pin 7 <span class="r gnd">GROUND</span></td></tr>
+    </tbody></table></div>
+
+  <h4>74LS00 NAND Latch Pinout</h4>
+  <div class="fig"><div data-dip="ls00"></div></div>
+
+  <h4>74LS02 NOR Latch Pinout</h4>
+  <div class="fig"><div data-dip="ls02"></div></div>
+
+  <div class="card-note trap">
+    <span class="card-tag">Trap Shield • Forbidden State &amp; Power-Up</span>
+    <span class="t">Why S = R = 1 (NOR) and <o>S</o> = <o>R</o> = 0 (NAND) are forbidden</span>
+    <p>Asserting both inputs simultaneously forces both outputs to the same level (`0,0` in NOR; `1,1` in NAND), violating $Q \neq \overline{Q}$. Worse, if both inputs return to the hold state at the exact same instant, a <strong>race condition</strong> occurs—whichever gate switches nanoseconds faster wins, leaving the final bit unpredictable. Always initialize the latch with Set or Reset right after power-up before testing Hold.</p>
+  </div>
+
+  <h3>Interactive Dual S-R Latch Simulator (NOR &amp; NAND)</h3>
+  <div data-widget="latch"></div>
+
+  <h3>Observation Tables (Handout Tables 11.1 &amp; 11.2)</h3>
+  <div class="tbl drill"><table class="mono">
+    <caption>Table 11.1 — Active-Low NAND Latch (74LS00)</caption>
+    <thead><tr><th class="c"><o>S</o> (Pin 1)</th><th class="c"><o>R</o> (Pin 4)</th><th class="c">Q (LED 2)</th><th class="c"><o>Q</o> (LED 3)</th><th>Operating State</th></tr></thead>
+    <tbody>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="c m ans">1</td><td class="c m ans">1</td><td class="ans">Invalid / Forbidden ($Q = \overline{Q}$)</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="ans">Set ($Q \leftarrow 1$)</td></tr>
+      <tr><td class="c m">1</td><td class="c m">0</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="ans">Reset ($Q \leftarrow 0$)</td></tr>
+      <tr><td class="c m">1</td><td class="c m">1</td><td class="c m ans">hold</td><td class="c m ans">hold</td><td class="ans">Memory Hold (retains last state)</td></tr>
+    </tbody></table></div>
+
+  <div class="tbl drill"><table class="mono">
+    <caption>Table 11.2 — Active-High NOR Latch (74LS02)</caption>
+    <thead><tr><th class="c">S (Pin 6)</th><th class="c">R (Pin 2)</th><th class="c">Q (LED 0)</th><th class="c"><o>Q</o> (LED 1)</th><th>Operating State</th></tr></thead>
+    <tbody>
+      <tr><td class="c m">0</td><td class="c m">0</td><td class="c m ans">hold</td><td class="c m ans">hold</td><td class="ans">Memory Hold (retains last state)</td></tr>
+      <tr><td class="c m">0</td><td class="c m">1</td><td class="c m ans">0</td><td class="c m ans">1</td><td class="ans">Reset ($Q \leftarrow 0$)</td></tr>
+      <tr><td class="c m">1</td><td class="c m">0</td><td class="c m ans">1</td><td class="c m ans">0</td><td class="ans">Set ($Q \leftarrow 1$)</td></tr>
+      <tr><td class="c m">1</td><td class="c m">1</td><td class="c m ans">0</td><td class="c m ans">0</td><td class="ans">Invalid / Forbidden ($Q = \overline{Q}$)</td></tr>
+    </tbody></table></div>
+
+  <h3>Lab 10 Viva &amp; Exam Rubric Q&amp;A</h3>
+  <details class="qa"><summary>1. What makes an S-R latch a sequential circuit rather than a combinational circuit?</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>A sequential circuit's output depends on both <strong>present inputs and past state (history)</strong>, achieved in an S-R latch through cross-coupled feedback.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>In combinational circuits (Labs 07–09), outputs are pure Boolean functions of current inputs. In an S-R latch, each gate's output feeds back into the other gate's input, creating a bi-stable loop. When both inputs return to the resting state (`0,0` for NOR; `1,1` for NAND), the feedback loop sustains whichever logic state was previously latched—giving the circuit 1 bit of memory.</p></div>
+    </div>
+  </details>
+  <details class="qa"><summary>2. Explain step-by-step why S = R = 1 is forbidden in a NOR S-R latch.</summary>
+    <div class="a">
+      <div class="rubric-box short"><span class="r-badge">1–2 Marks • Define / State</span><p>S = R = 1 forces both $Q$ and $\overline{Q}$ to 0 (violating complementarity), and releasing both inputs simultaneously causes an unpredictable race condition.</p></div>
+      <div class="rubric-box deep"><span class="r-badge">3–4 Marks • Explain / Derive</span><p>Because a NOR gate outputs 0 whenever any input is 1, applying $S = 1$ and $R = 1$ simultaneously forces both $Q = \text{NOR}(R, \overline{Q}) = 0$ and $\overline{Q} = \text{NOR}(S, Q) = 0$. First, this breaks the logical definition that outputs must be complements ($Q \neq \overline{Q}$). Second, if both inputs transition back to `0` at the same time, both gates momentarily try to switch to `1`; whichever gate has a slightly shorter propagation delay wins, leaving the latch in a non-deterministic state.</p></div>
+    </div>
+  </details>
+</section>
+
+<!-- =================== SIMULATOR (WRITTEN EXAM & VIVA) =================== -->
+<section id="simulator">
+  <h2><span class="labno">07</span>Written Exam &amp; Bench Viva Simulator</h2>
+  <p class="lead">Test your mastery under exam conditions before walking into the lab. Part A grades 12 high-yield MCQs with instant explanations; Part B presents 6 realistic bench troubleshooting and viva scenarios with self-graded rubric breakdowns.</p>
+
+  <div class="sim-header">
+    <div>
+      <strong>Part A: 12-Question Diagnostic MCQ Quiz</strong>
+      <div class="small">Click an option to lock in your answer and reveal the explanation.</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="score-pill" id="mcqScore">Score: 0 / 12</span>
+      <button class="btn" id="resetQuizBtn" type="button">Reset Quiz</button>
+    </div>
+  </div>
+
+  <div id="mcqContainer"></div>
+
+  <h3 style="margin-top:2.6rem">Part B: 6 Bench Troubleshooting &amp; Viva Drills</h3>
+  <p class="small">Read each bench scenario, formulate your diagnosis out loud, then reveal the model rubric answer.</p>
+  <div id="vivaContainer"></div>
+</section>
+
+<!-- =================== CHEAT SHEET =================== -->
+<section id="cheat">
+  <h2><span class="labno">08</span>One-Page Bench &amp; Exam Cheat Sheet</h2>
+  <p class="lead">Cover this section with <strong>Blur All Answers</strong> and recite every pin connection out loud.</p>
+
+  <div class="cheat">
+    <div class="card">
+      <h4>Universal Build Sequence</h4>
+      <div class="recipe">
+        1. Board power OFF<br>
+        2. IC across centre trench, notch left<br>
+        3. VCC &rarr; +5V, GND &rarr; GROUND<br>
+        4. Control/enable pins tied to fixed levels<br>
+        5. Inputs &rarr; DIO pins, Outputs &rarr; LEDs<br>
+        6. Finger-trace every wire against pinout<br>
+        7. Workstation ON &rarr; USB READY &rarr; Board ON<br>
+        8. Digital Writer: DIO 0:7, Manual, Run, Write
+      </div>
+    </div>
+    <div class="card">
+      <h4>Lab 07: 74LS47 (BCD &rarr; 7-Seg)</h4>
+      <div class="recipe">
+        16: +5V &nbsp;|&nbsp; 8: GROUND<br>
+        3 (<o>LT</o>), 4 (<o>BI</o>), 5 (<o>RBI</o>) &rarr; +5V<br>
+        7 (A0)&rarr;DIO0, 1 (A1)&rarr;DIO1, 2 (A2)&rarr;DIO2, 6 (A3)&rarr;DIO3<br>
+        13:a, 12:b, 11:c, 10:d, 9:e, 15:f, 14:g<br>
+        Each output &rarr; 330 &Omega; &rarr; common-anode display<br>
+        Display common anode &rarr; +5V (0 = segment LIT)
+      </div>
+    </div>
+    <div class="card">
+      <h4>Lab 08: 74LS153 (4-to-1 MUX)</h4>
+      <div class="recipe">
+        16: +5V &nbsp;|&nbsp; 8: GROUND &nbsp;|&nbsp; 1 (<o>1G</o>): GROUND<br>
+        <strong>2-to-1:</strong> 2, 3, 4 &rarr; GROUND; 6(D0)&rarr;DIO0, 5(D1)&rarr;DIO1, 14(S)&rarr;DIO2, 7(Y)&rarr;LED0<br>
+        <strong>4-to-1:</strong> 6,5,4,3 (D0–D3) &rarr; DIO 0,1,2,3<br>
+        2 (A1 MSB) &rarr; DIO4 &nbsp;|&nbsp; 14 (A0 LSB) &rarr; DIO5<br>
+        7 (1Y) &rarr; LED 0
+      </div>
+    </div>
+    <div class="card">
+      <h4>Lab 09: 74LS155 (1-to-4 DEMUX)</h4>
+      <div class="recipe">
+        16: +5V &nbsp;|&nbsp; 8: GROUND &nbsp;|&nbsp; 2 (<o>1G</o>): GROUND<br>
+        1 (1C Data) &rarr; DIO 0<br>
+        13 (A LSB) &rarr; DIO 1 &nbsp;|&nbsp; 3 (B MSB) &rarr; DIO 2<br>
+        (For 1-to-2 mode: tie pin 3 B &rarr; GROUND)<br>
+        7, 6, 5, 4 (<o>Y0</o>–<o>Y3</o>) &rarr; LED 0, 1, 2, 3<br>
+        Active-low outputs: selected LED goes DARK
+      </div>
+    </div>
+    <div class="card">
+      <h4>Lab 10A: 74LS00 (NAND Latch)</h4>
+      <div class="recipe">
+        14: +5V &nbsp;|&nbsp; 7: GROUND<br>
+        1 (<o>S</o>) &rarr; DIO 2 &nbsp;|&nbsp; 4 (<o>R</o>) &rarr; DIO 3<br>
+        3 (Q) &rarr; LED 2 &nbsp;|&nbsp; 6 (<o>Q</o>) &rarr; LED 3<br>
+        Jumpers: 3 &rarr; 5 and 6 &rarr; 2<br>
+        Active-low: 01=Set, 10=Reset, 11=Hold, 00=Invalid
+      </div>
+    </div>
+    <div class="card">
+      <h4>Lab 10B: 74LS02 (NOR Latch)</h4>
+      <div class="recipe">
+        14: +5V &nbsp;|&nbsp; 7: GROUND<br>
+        6 (S) &rarr; DIO 0 &nbsp;|&nbsp; 2 (R) &rarr; DIO 1<br>
+        1 (Q) &rarr; LED 0 &nbsp;|&nbsp; 4 (<o>Q</o>) &rarr; LED 1<br>
+        Jumpers: 1 &rarr; 5 and 4 &rarr; 3<br>
+        Active-high: 10=Set, 01=Reset, 00=Hold, 11=Invalid
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== EXAM DAY =================== -->
+<section id="exam">
+  <h2><span class="labno">09</span>Exam Day Execution Checklist</h2>
+  <h3>Before Entering the Lab</h3>
+  <ul class="ck" data-ck="exam-before">
+    <li><label><input type="checkbox"><span>Review the One-Page Cheat Sheet once and test yourself with Blur All Answers.</span></label></li>
+    <li><label><input type="checkbox"><span>Memorize the last digit of your CMS ID and its 4-bit BCD equivalent (for Lab 07 Multisim).</span></label></li>
+    <li><label><input type="checkbox"><span>Bring pen, student ID card, and permitted lab handouts.</span></label></li>
+  </ul>
+
+  <h3>At the ELVIS II Bench</h3>
+  <ul class="ck" data-ck="exam-bench">
+    <li><label><input type="checkbox"><span>Read the assigned task carefully; confirm IC number and orientation notch.</span></label></li>
+    <li><label><input type="checkbox"><span>Verify prototyping board power is OFF before inserting ICs or wires.</span></label></li>
+    <li><label><input type="checkbox"><span>Wire power first (`VCC` &rarr; `+5V`, `GND` &rarr; `GROUND`) and control/enable pins second.</span></label></li>
+    <li><label><input type="checkbox"><span>Wire DIO inputs and LED/display outputs, then finger-trace every single pin.</span></label></li>
+    <li><label><input type="checkbox"><span>Power on workstation (wait for USB READY), then prototyping board (check supply LEDs).</span></label></li>
+    <li><label><input type="checkbox"><span>In Digital Writer: select `DIO 0:7`, Manual, click Run, and click <strong>Write</strong> after every change.</span></label></li>
+    <li><label><input type="checkbox"><span>Record every row of the observation table and power off the board when finished.</span></label></li>
+  </ul>
+
+  <div class="card-note say">
+    <span class="card-tag">Examiner Viva Soundbites</span>
+    <span class="t">Model one-sentence answers when the examiner asks "Why?"</span>
+    <p><strong>Why does a 0 light the 7-segment display?</strong> "The 74LS47 has open-collector active-low outputs that sink current to ground from the +5 V common-anode display."</p>
+    <p><strong>Why is pin 1 of the 74LS153 tied to ground?</strong> "Because <o>1G</o> is an active-low strobe/enable; tying it to ground enables the multiplexer's output stage."</p>
+    <p><strong>Why does the selected LED turn OFF on the 74LS155?</strong> "Because the 74LS155 outputs are active-low, pulling the selected line to 0 V while unselected lines idle at +5 V."</p>
+    <p><strong>How does the S-R latch store a bit?</strong> "Cross-coupled feedback locks the two gates in complementary states even after the inputs return to rest."</p>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+'use strict';
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var NS = 'http://www.w3.org/2000/svg';
+
+function S(tag, attrs, parent) {
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function Hh(tag, attrs, html) {
+  var e = document.createElement(tag);
+  for (var k in (attrs || {})) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function svgText(parent, x, y, str, cls, anchor, style) {
+  var t = S('text', { x: x, y: y, 'class': cls, 'text-anchor': anchor || 'start' }, parent);
+  if (style) t.setAttribute('style', style);
+  String(str).split('~').forEach(function (seg, i) {
+    if (seg === '') return;
+    var ts = S('tspan', {}, t); ts.textContent = seg;
+    if (i % 2 === 1) ts.setAttribute('class', 'ol-s');
+  });
+  return t;
+}
+function store(k, v) { try { if (v === undefined) return localStorage.getItem('dldg3:' + k); localStorage.setItem('dldg3:' + k, v); } catch (e) {} return null; }
+
+/* ===================== Wire Legend Helper ===================== */
+function legendHTML() {
+  var items = [['pwr', '+5V'], ['gnd', 'GROUND'], ['in', 'input from DIO'], ['out', 'output to LED / display'], ['ctl', 'control pin (fixed)'], ['link', 'feedback jumper']];
+  return '<div class="legend-row">' + items.map(function (i) { return '<span><i class="sw-line" style="--c:var(--' + i[0] + ')"></i>' + i[1] + '</span>'; }).join('') + '</div>';
+}
+
+/* ===================== Procedural DIP Pinout Engine ===================== */
+var DIPS = {
+  ls47: { name: '74LS47', sub: ['BCD to', '7-segment'], n: 16, pins: {
+    1: { n: 'A1', r: 'in', d: ['DIO 1', 'BCD bit 1'] },
+    2: { n: 'A2', r: 'in', d: ['DIO 2', 'BCD bit 2'] },
+    3: { n: '~LT~', r: 'ctl', d: ['+5V', 'lamp test off'] },
+    4: { n: '~BI~/~RBO~', r: 'ctl', d: ['+5V', 'blanking off'] },
+    5: { n: '~RBI~', r: 'ctl', d: ['+5V', 'ripple blank off'] },
+    6: { n: 'A3', r: 'in', d: ['DIO 3', 'BCD bit 3, MSB'] },
+    7: { n: 'A0', r: 'in', d: ['DIO 0', 'BCD bit 0, LSB'] },
+    8: { n: 'GND', r: 'gnd', d: ['GROUND'] },
+    9: { n: '~e~', r: 'out', d: ['330 Ω in series', 'to segment e'] },
+    10: { n: '~d~', r: 'out', d: ['330 Ω in series', 'to segment d'] },
+    11: { n: '~c~', r: 'out', d: ['330 Ω in series', 'to segment c'] },
+    12: { n: '~b~', r: 'out', d: ['330 Ω in series', 'to segment b'] },
+    13: { n: '~a~', r: 'out', d: ['330 Ω in series', 'to segment a'] },
+    14: { n: '~g~', r: 'out', d: ['330 Ω in series', 'to segment g'] },
+    15: { n: '~f~', r: 'out', d: ['330 Ω in series', 'to segment f'] },
+    16: { n: 'VCC', r: 'pwr', d: ['+5V'] } } },
+  ls153a: { name: '74LS153', sub: ['2-to-1 use', 'Experiment 1'], n: 16, pins: {
+    1: { n: '~1G~', r: 'ctl', d: ['GROUND', 'enable on'] },
+    2: { n: 'A1', r: 'ctl', d: ['GROUND', 'only D0, D1 reachable'] },
+    3: { n: '1D3', r: 'ctl', d: ['GROUND', 'unused input'] },
+    4: { n: '1D2', r: 'ctl', d: ['GROUND', 'unused input'] },
+    5: { n: '1D1', r: 'in', d: ['DIO 1', 'data D1'] },
+    6: { n: '1D0', r: 'in', d: ['DIO 0', 'data D0'] },
+    7: { n: '1Y', r: 'out', d: ['LED 0', 'output Y'] },
+    8: { n: 'GND', r: 'gnd', d: ['GROUND'] },
+    9: { n: '2Y', r: 'nc' }, 10: { n: '2D0', r: 'nc' }, 11: { n: '2D1', r: 'nc' }, 12: { n: '2D2', r: 'nc' }, 13: { n: '2D3', r: 'nc' },
+    14: { n: 'A0', r: 'in', d: ['DIO 2', 'select S'] },
+    15: { n: '~2G~', r: 'nc' },
+    16: { n: 'VCC', r: 'pwr', d: ['+5V'] } } },
+  ls153b: { name: '74LS153', sub: ['4-to-1 use', 'Lab activity'], n: 16, pins: {
+    1: { n: '~1G~', r: 'ctl', d: ['GROUND', 'enable on'] },
+    2: { n: 'A1', r: 'in', d: ['DIO 4', 'select, MSB'] },
+    3: { n: '1D3', r: 'in', d: ['DIO 3', 'data D3'] },
+    4: { n: '1D2', r: 'in', d: ['DIO 2', 'data D2'] },
+    5: { n: '1D1', r: 'in', d: ['DIO 1', 'data D1'] },
+    6: { n: '1D0', r: 'in', d: ['DIO 0', 'data D0'] },
+    7: { n: '1Y', r: 'out', d: ['LED 0', 'output Y'] },
+    8: { n: 'GND', r: 'gnd', d: ['GROUND'] },
+    9: { n: '2Y', r: 'nc' }, 10: { n: '2D0', r: 'nc' }, 11: { n: '2D1', r: 'nc' }, 12: { n: '2D2', r: 'nc' }, 13: { n: '2D3', r: 'nc' },
+    14: { n: 'A0', r: 'in', d: ['DIO 5', 'select, LSB'] },
+    15: { n: '~2G~', r: 'nc' },
+    16: { n: 'VCC', r: 'pwr', d: ['+5V'] } } },
+  ls155a: { name: '74LS155', sub: ['1-to-2 use', 'Experiment 1'], n: 16, pins: {
+    1: { n: '1C', r: 'in', d: ['DIO 0', 'data D'] },
+    2: { n: '~1G~', r: 'ctl', d: ['GROUND', 'enable on'] },
+    3: { n: 'B', r: 'ctl', d: ['GROUND', 'only Y0, Y1 reachable'] },
+    4: { n: '~1Y3~', r: 'nc' }, 5: { n: '~1Y2~', r: 'nc' },
+    6: { n: '~1Y1~', r: 'out', d: ['LED 1', 'output Y1'] },
+    7: { n: '~1Y0~', r: 'out', d: ['LED 0', 'output Y0'] },
+    8: { n: 'GND', r: 'gnd', d: ['GROUND'] },
+    9: { n: '~2Y0~', r: 'nc' }, 10: { n: '~2Y1~', r: 'nc' }, 11: { n: '~2Y2~', r: 'nc' }, 12: { n: '~2Y3~', r: 'nc' },
+    13: { n: 'A', r: 'in', d: ['DIO 1', 'select S'] },
+    14: { n: '~2G~', r: 'nc' }, 15: { n: '~2C~', r: 'nc' },
+    16: { n: 'VCC', r: 'pwr', d: ['+5V'] } } },
+  ls155b: { name: '74LS155', sub: ['1-to-4 use', 'Lab activity'], n: 16, pins: {
+    1: { n: '1C', r: 'in', d: ['DIO 0', 'data D'] },
+    2: { n: '~1G~', r: 'ctl', d: ['GROUND', 'enable on'] },
+    3: { n: 'B', r: 'in', d: ['DIO 2', 'select, MSB'] },
+    4: { n: '~1Y3~', r: 'out', d: ['LED 3', 'output Y3'] },
+    5: { n: '~1Y2~', r: 'out', d: ['LED 2', 'output Y2'] },
+    6: { n: '~1Y1~', r: 'out', d: ['LED 1', 'output Y1'] },
+    7: { n: '~1Y0~', r: 'out', d: ['LED 0', 'output Y0'] },
+    8: { n: 'GND', r: 'gnd', d: ['GROUND'] },
+    9: { n: '~2Y0~', r: 'nc' }, 10: { n: '~2Y1~', r: 'nc' }, 11: { n: '~2Y2~', r: 'nc' }, 12: { n: '~2Y3~', r: 'nc' },
+    13: { n: 'A', r: 'in', d: ['DIO 1', 'select, LSB'] },
+    14: { n: '~2G~', r: 'nc' }, 15: { n: '~2C~', r: 'nc' },
+    16: { n: 'VCC', r: 'pwr', d: ['+5V'] } } },
+  ls02: { name: '74LS02', sub: ['quad NOR', 'S-R latch'], n: 14, pins: {
+    1: { n: '1Y', r: 'out', d: ['LED 0 (Q)', 'and jumper to pin 5'] },
+    2: { n: '1A', r: 'in', d: ['DIO 1', 'R input'] },
+    3: { n: '1B', r: 'link', d: ['jumper from', 'pin 4 (~Q~)'] },
+    4: { n: '2Y', r: 'out', d: ['LED 1 (~Q~)', 'and jumper to pin 3'] },
+    5: { n: '2A', r: 'link', d: ['jumper from', 'pin 1 (Q)'] },
+    6: { n: '2B', r: 'in', d: ['DIO 0', 'S input'] },
+    7: { n: 'GND', r: 'gnd', d: ['GROUND'] },
+    8: { n: '3A', r: 'nc' }, 9: { n: '3B', r: 'nc' }, 10: { n: '3Y', r: 'nc' }, 11: { n: '4A', r: 'nc' }, 12: { n: '4B', r: 'nc' }, 13: { n: '4Y', r: 'nc' },
+    14: { n: 'VCC', r: 'pwr', d: ['+5V'] } } },
+  ls00: { name: '74LS00', sub: ['quad NAND', 'S-R latch'], n: 14, pins: {
+    1: { n: '1A', r: 'in', d: ['DIO 2', 'S (active low)'] },
+    2: { n: '1B', r: 'link', d: ['jumper from', 'pin 6 (~Q~)'] },
+    3: { n: '1Y', r: 'out', d: ['LED 2 (Q)', 'and jumper to pin 5'] },
+    4: { n: '2A', r: 'in', d: ['DIO 3', 'R (active low)'] },
+    5: { n: '2B', r: 'link', d: ['jumper from', 'pin 3 (Q)'] },
+    6: { n: '2Y', r: 'out', d: ['LED 3 (~Q~)', 'and jumper to pin 2'] },
+    7: { n: 'GND', r: 'gnd', d: ['GROUND'] },
+    8: { n: '3Y', r: 'nc' }, 9: { n: '3A', r: 'nc' }, 10: { n: '3B', r: 'nc' }, 11: { n: '4Y', r: 'nc' }, 12: { n: '4A', r: 'nc' }, 13: { n: '4B', r: 'nc' },
+    14: { n: 'VCC', r: 'pwr', d: ['+5V'] } } }
+};
+
+function renderDip(host, cfg) {
+  var n = cfg.n, half = n / 2, p = 40, y0 = 40, bodyH = half * p + 20, W = 250, wLen = 76, tW = 152;
+  var x0 = 10 + tW + wLen + 12, x1 = x0 + W, cx = x0 + W / 2;
+  var width = x1 + 12 + wLen + tW + 10, height = y0 + bodyH + 16;
+  var svg = S('svg', { viewBox: '0 0 ' + width + ' ' + height, role: 'img', 'aria-label': cfg.name + ' pin connections to the NI ELVIS II board' }, host);
+  S('rect', { x: x0, y: y0, width: W, height: bodyH, rx: 6, 'class': 'svg-chipbody' }, svg);
+  S('path', { d: 'M' + (cx - 14) + ',' + y0 + ' a14,14 0 0 0 28,0', fill: 'var(--surface)', stroke: 'var(--border)', 'stroke-width': 1.5 }, svg);
+  svgText(svg, cx, y0 + bodyH / 2 - 2, cfg.name, 'svg-chiptxt', 'middle', 'font-size:18px;font-weight:700');
+  cfg.sub.forEach(function (line, i) { svgText(svg, cx, y0 + bodyH / 2 + 18 + i * 14, line, 'svg-chiptxt', 'middle', 'font-size:11px;opacity:.85'); });
+  function rowY(i) { return y0 + 10 + p * i + p / 2; }
+  for (var i = 0; i < half; i++) {
+    [['L', i + 1], ['R', n - i]].forEach(function (pair) {
+      var side = pair[0], k = pair[1], pin = cfg.pins[k] || { n: '?', r: 'nc' }, y = rowY(i);
+      var g = S('g', { 'class': 'role-' + pin.r }, svg);
+      var legX = side === 'L' ? x0 - 12 : x1, outer = side === 'L' ? x0 - 12 : x1 + 12;
+      S('rect', { x: legX, y: y - 4, width: 12, height: 8, 'class': 'leg', rx: 1 }, g);
+      svgText(g, side === 'L' ? x0 - 16 : x1 + 16, y - 7, k, 'svg-pinnum', side === 'L' ? 'end' : 'start');
+      svgText(g, side === 'L' ? x0 + 10 : x1 - 10, y + 4.5, pin.n, 'svg-pinname', side === 'L' ? 'start' : 'end');
+      if (pin.r === 'nc' || !pin.d) {
+        var sx = side === 'L' ? outer - 24 : outer + 24;
+        S('line', { x1: outer, y1: y, x2: sx, y2: y, 'class': 'wire' }, g);
+        svgText(g, side === 'L' ? sx - 6 : sx + 6, y + 4, 'unused', 'svg-tag2', side === 'L' ? 'end' : 'start');
+        return;
+      }
+      var tx = side === 'L' ? outer - wLen : outer + wLen;
+      S('line', { x1: outer, y1: y, x2: tx, y2: y, 'class': 'wire' }, g);
+      var bx = side === 'L' ? tx - tW : tx, bh = pin.d.length > 1 ? 34 : 26;
+      S('rect', { x: bx, y: y - bh / 2, width: tW, height: bh, rx: 4, 'class': 't-box rb' }, g);
+      if (pin.d.length > 1) {
+        svgText(g, bx + 8, y - 3, pin.d[0], 'svg-tag', 'start');
+        svgText(g, bx + 8, y + 12, pin.d[1], 'svg-tag2', 'start');
+      } else svgText(g, bx + 8, y + 4.5, pin.d[0], 'svg-tag', 'start');
+    });
+  }
+}
+
+/* ===================== 7-Segment & Schematics ===================== */
+function hex(x, y, L, o) {
+  var pts = o === 'h'
+    ? [[x + 6, y], [x + L - 6, y], [x + L, y + 6], [x + L - 6, y + 12], [x + 6, y + 12], [x, y + 6]]
+    : [[x + 6, y], [x + 12, y + 6], [x + 12, y + L - 6], [x + 6, y + L], [x, y + L - 6], [x, y + 6]];
+  return pts.map(function (q) { return q.join(','); }).join(' ');
+}
+var SEGGEO = { a: hex(20, 6, 50, 'h'), g: hex(20, 69, 50, 'h'), d: hex(20, 132, 50, 'h'), f: hex(6, 18, 50, 'v'), b: hex(72, 18, 50, 'v'), e: hex(6, 82, 50, 'v'), c: hex(72, 82, 50, 'v') };
+var SEGLBL = { a: [45, 12], g: [45, 75], d: [45, 138], f: [12, 43], b: [78, 43], e: [12, 107], c: [78, 107] };
+function drawDisplay(parent, lit, labels) {
+  var map = {};
+  'abcdefg'.split('').forEach(function (k) {
+    var p = S('polygon', { points: SEGGEO[k], 'class': 'seg' + (lit && lit.indexOf(k) >= 0 ? ' on' : '') }, parent);
+    map[k] = p;
+    if (labels) svgText(parent, SEGLBL[k][0], SEGLBL[k][1], k, 'svg-mono seg-label', 'middle', 'font-size:9px;font-weight:700');
+  });
+  return map;
+}
+function renderSegFig(host) {
+  var svg = S('svg', { viewBox: '0 0 330 202', role: 'img', 'aria-label': 'Segment names a to g, and digit 6 lit' }, host);
+  var g1 = S('g', { transform: 'translate(20,14)' }, svg); drawDisplay(g1, '', true);
+  var g2 = S('g', { transform: 'translate(190,14)' }, svg); drawDisplay(g2, 'acdefg', false);
+  svgText(svg, 65, 184, 'segment names', 'svg-text-2', 'middle');
+  svgText(svg, 235, 184, 'digit 6 = a, c, d, e, f, g', 'svg-text-2', 'middle');
+}
+function renderChain(host) {
+  var svg = S('svg', { viewBox: '0 0 730 380', role: 'img', 'aria-label': 'Each 74LS47 output goes through a 330 ohm resistor to one display segment; common anode to +5V' }, host);
+  var segs = [['a', 13, 7], ['b', 12, 6], ['c', 11, 4], ['d', 10, 2], ['e', 9, 1], ['f', 15, 9], ['g', 14, 10]];
+  S('rect', { x: 10, y: 50, width: 180, height: 300, rx: 6, 'class': 'svg-chipbody' }, svg);
+  svgText(svg, 100, 72, '74LS47 outputs', 'svg-chiptxt', 'middle', 'font-size:13px;font-weight:700');
+  S('rect', { x: 480, y: 50, width: 240, height: 300, rx: 6, fill: 'var(--surface-2)', stroke: 'var(--border)', 'stroke-width': 1.5 }, svg);
+  svgText(svg, 600, 72, '7-segment display (common anode)', 'svg-ttl', 'middle', 'font-size:13px');
+  segs.forEach(function (s, i) {
+    var y = 102 + i * 35;
+    var g = S('g', { 'class': 'role-out' }, svg);
+    svgText(g, 178, y + 4.5, '~' + s[0] + '~  pin ' + s[1], 'svg-pinname', 'end');
+    S('line', { x1: 190, y1: y, x2: 300, y2: y, 'class': 'wire' }, g);
+    var z = 'M300,' + y + ' L308,' + y + ' L312,' + (y - 8) + ' L320,' + (y + 8) + ' L328,' + (y - 8) + ' L336,' + (y + 8) + ' L344,' + (y - 8) + ' L348,' + y + ' L356,' + y;
+    S('path', { d: z, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+    svgText(svg, 328, y - 13, '330 Ω', 'svg-tag2', 'middle');
+    S('line', { x1: 356, y1: y, x2: 480, y2: y, 'class': 'wire' }, g);
+    svgText(svg, 494, y + 4.5, 'segment ' + s[0] + '  (typical pin ' + s[2] + ')', 'svg-mono', 'start');
+  });
+  var g3 = S('g', { 'class': 'role-pwr' }, svg);
+  S('line', { x1: 600, y1: 50, x2: 600, y2: 26, 'class': 'wire' }, g3);
+  S('rect', { x: 480, y: 2, width: 240, height: 26, rx: 4, 'class': 't-box rb' }, g3);
+  svgText(g3, 600, 19, '+5V  (display common anode)', 'svg-tag', 'middle', 'font-size:11.5px');
+  svgText(svg, 600, 340, 'common anode: typical pins 3 and 8', 'svg-text-2', 'middle');
+}
+function renderFlow(host) {
+  var svg = S('svg', { viewBox: '0 0 810 150', role: 'img', 'aria-label': 'Signal flow from Digital Writer to ELVIS II DIO to chip to LED' }, host);
+  var boxes = [['NI ELVISmx on PC', 'Digital Writer = switches'], ['ELVIS II board', 'DIO lines: 0 V or 5 V'], ['Chip on breadboard', 'powered by +5V, GROUND'], ['LED pins on board', 'lit when pin is 1 (5 V)']];
+  var arrows = [['USB', 'gnd'], ['jumper', 'in'], ['jumper', 'out']];
+  boxes.forEach(function (b, i) {
+    var x = 6 + i * 216;
+    S('rect', { x: x, y: 40, width: 150, height: 74, rx: 6, fill: i === 2 ? 'var(--chip)' : 'var(--surface-2)', stroke: 'var(--border)', 'stroke-width': 1.5 }, svg);
+    var c = i === 2 ? 'svg-chiptxt' : 'svg-text';
+    svgText(svg, x + 75, 72, b[0], c, 'middle', 'font-size:' + (i === 2 ? 12 : 13) + 'px;font-weight:700');
+    svgText(svg, x + 75, 92, b[1], c, 'middle', 'font-size:10px;opacity:.85');
+  });
+  arrows.forEach(function (a, i) {
+    var x = 6 + i * 216 + 150, g = S('g', { 'class': 'role-' + a[1] }, svg);
+    S('line', { x1: x + 4, y1: 77, x2: x + 52, y2: 77, 'class': 'wire' }, g);
+    S('polygon', { points: (x + 62) + ',77 ' + (x + 50) + ',70 ' + (x + 50) + ',84', fill: 'var(--c)' }, g);
+    svgText(svg, x + 33, 66, a[0], 'svg-text-2', 'middle', 'font-size:11px');
+  });
+  svgText(svg, 405, 22, 'Flip a switch on screen, click Write, chip reacts, LED shows result', 'svg-ttl', 'middle');
+  svgText(svg, 405, 140, 'Wire the chip with board power OFF. Every chip needs +5V and GROUND first.', 'svg-text-2', 'middle');
+}
+function renderBreadboard(host) {
+  var svg = S('svg', { 'class': 'bbfig', viewBox: '0 0 640 272', role: 'img', 'aria-label': 'Breadboard anatomy' }, host);
+  S('rect', { x: 4, y: 4, width: 632, height: 264, rx: 8, fill: 'var(--surface-2)', stroke: 'var(--border)', 'stroke-width': 1.5 }, svg);
+  var cols = 24, x0 = 60, dx = 22;
+  [['+5V rail', 'pwr', 24], ['GROUND rail', 'gnd', 40]].forEach(function (r) {
+    S('line', { x1: x0 - 8, y1: r[2], x2: x0 + (cols - 1) * dx + 8, y2: r[2], stroke: 'var(--' + r[1] + ')', 'stroke-width': 2.2, opacity: .65 }, svg);
+    for (var i = 0; i < cols; i++) if (i % 6 !== 5) S('circle', { cx: x0 + i * dx, cy: r[2], r: 3.4, fill: 'var(--ink-2)' }, svg);
+  });
+  svgText(svg, 10, 28, '+5V', 'svg-mono', 'start', 'font-size:11px'); svgText(svg, 10, 44, 'GND', 'svg-mono', 'start', 'font-size:11px');
+  var yTop = 92, yBot = 172, dy = 15;
+  for (var c = 0; c < cols; c++) {
+    for (var r = 0; r < 5; r++) {
+      S('circle', { cx: x0 + c * dx, cy: yTop + r * dy, r: 3.4, fill: 'var(--ink-2)' }, svg);
+      S('circle', { cx: x0 + c * dx, cy: yBot + r * dy, r: 3.4, fill: 'var(--ink-2)' }, svg);
+    }
+  }
+  S('rect', { x: x0 - 12, y: 150, width: (cols - 1) * dx + 24, height: 12, fill: 'var(--bg)', stroke: 'var(--line)' }, svg);
+  svgText(svg, x0 + 16 * dx, 160, 'trench: top & bottom halves isolated', 'svg-text-2', 'start', 'font-size:10.5px');
+  var hc = 4;
+  S('rect', { x: x0 + hc * dx - 8, y: yTop - 8, width: 16, height: 4 * dy + 16, rx: 8, fill: 'var(--in)', opacity: .24 }, svg);
+  svgText(svg, x0 + hc * dx, 80, 'one strip: 5 holes joined', 'svg-text', 'middle', 'font-size:11px');
+  var cs = 8, ce = 15;
+  S('rect', { x: x0 + cs * dx - 9, y: 128, width: (ce - cs) * dx + 18, height: 56, rx: 4, fill: 'var(--chip)', stroke: 'var(--border)' }, svg);
+  S('path', { d: 'M' + (x0 + cs * dx - 9) + ',150 a6,6 0 0 1 0,12', fill: 'var(--bg)', stroke: 'var(--border)' }, svg);
+  svgText(svg, x0 + (cs + ce) / 2 * dx, 160, 'IC (notch left)', 'svg-chiptxt', 'middle', 'font-size:11px');
+  svgText(svg, x0 + cs * dx - 16, 180, 'pin 1', 'svg-mono', 'end', 'font-size:10.5px');
+  S('line', { x1: x0 + 17 * dx, y1: 24, x2: x0 + 17 * dx, y2: yTop, stroke: 'var(--pwr)', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, svg);
+  svgText(svg, x0 + 17 * dx + 8, 70, '+5V to VCC strip', 'svg-text-2', 'start', 'font-size:10.5px');
+  S('line', { x1: x0 + 2 * dx, y1: 40, x2: x0 + 2 * dx, y2: yBot + 4 * dy, stroke: 'var(--gnd)', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, svg);
+  svgText(svg, x0 + 2 * dx + 8, 245, 'GROUND to GND strip', 'svg-text-2', 'start', 'font-size:10.5px');
+  svgText(svg, 320, 263, 'Rule: plug jumpers into the remaining 4 holes of the same vertical strip as the IC leg.', 'svg-text', 'middle', 'font-size:11px');
+}
+
+/* ===================== Interactive Hardware Practice Widgets ===================== */
+function mkSwitch(name, dio, onChange, init) {
+  var b = Hh('button', { 'class': 'sw', type: 'button', 'aria-pressed': 'false' });
+  b.innerHTML = '<span class="nm">' + name + '</span><span class="track"><span class="knob">0</span></span><span class="dio">' + (dio || '') + '</span>';
+  var v = 0;
+  function set(x) { v = x ? 1 : 0; b.setAttribute('aria-pressed', v ? 'true' : 'false'); b.querySelector('.knob').textContent = v; b.setAttribute('aria-label', b.querySelector('.nm').textContent + ' = ' + v); }
+  b.addEventListener('click', function () { if (b.disabled) return; set(!v); if (onChange) onChange(); });
+  set(init || 0);
+  return { el: b, get: function () { return v; }, set: set };
+}
+function shell(host, title, sub) {
+  host.classList.add('widget');
+  host.innerHTML = '<header><b>' + title + '</b><span>' + sub + '</span></header><div class="wbody"></div>';
+  return $('.wbody', host);
+}
+function lvl(v) { return v === null || v === undefined ? '<span class="lvl q">?</span>' : '<span class="lvl ' + (v ? 'h' : 'l') + '">' + v + '</span>'; }
+function addBtn(parent, label, fn) { var b = Hh('button', { 'class': 'btn', type: 'button' }, label); b.addEventListener('click', fn); parent.appendChild(b); return b; }
+
+/* Widget 1: BCD to 7-Segment (74LS47) */
+var SEGS = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+function decode47(s) {
+  var v = s.A3 * 8 + s.A2 * 4 + s.A1 * 2 + s.A0;
+  if (!s.BI) return { v: v, mode: 'blank', lit: '' };
+  if (!s.LT) return { v: v, mode: 'lamp', lit: 'abcdefg' };
+  if (v === 0 && !s.RBI) return { v: v, mode: 'ripple', lit: '' };
+  if (v > 9) return { v: v, mode: 'invalid', lit: '' };
+  return { v: v, mode: 'normal', lit: SEGS[v] };
+}
+function widget47(host) {
+  var body = shell(host, 'Live 74LS47 Decoder Simulator', 'Toggle Digital Writer switches (DIO 0–3) and active-low control pins');
+  var c1 = Hh('div', { 'class': 'wcol' }); c1.innerHTML = '<h5>BCD inputs (DIO 0 to 3)</h5>';
+  var row = Hh('div', { 'class': 'swrow' }); c1.appendChild(row);
+  var sw = {}, ctl = {};
+  [['A3', 3], ['A2', 2], ['A1', 1], ['A0', 0]].forEach(function (a) { sw[a[0]] = mkSwitch(a[0], 'DIO ' + a[1], upd); row.appendChild(sw[a[0]].el); });
+  var h2 = Hh('h5', {}, 'Control pins (hold at 1 / +5V for normal use)'); h2.style.marginTop = '1.1rem'; c1.appendChild(h2);
+  var row2 = Hh('div', { 'class': 'swrow' }); c1.appendChild(row2);
+  [['LT', '<o>LT</o>', 'pin 3'], ['BI', '<o>BI</o>', 'pin 4'], ['RBI', '<o>RBI</o>', 'pin 5']].forEach(function (a) { ctl[a[0]] = mkSwitch(a[1], a[2], upd, 1); row2.appendChild(ctl[a[0]].el); });
+  var h3 = Hh('h5', {}, 'Quick-jump to BCD digit'); h3.style.marginTop = '1.1rem'; c1.appendChild(h3);
+  var br = Hh('div', { 'class': 'btnrow' }); br.style.marginTop = '0'; c1.appendChild(br);
+  for (var d = 0; d <= 9; d++) (function (d) { addBtn(br, String(d), function () { sw.A3.set(d & 8); sw.A2.set(d & 4); sw.A1.set(d & 2); sw.A0.set(d & 1); ['LT', 'BI', 'RBI'].forEach(function (k) { ctl[k].set(1); }); upd(); }); })(d);
+  body.appendChild(c1);
+  var c2 = Hh('div', { 'class': 'wcol' }); c2.innerHTML = '<h5>Common-Anode Display</h5>';
+  var svg = S('svg', { 'class': 'segdisp', viewBox: '0 0 90 150', role: 'img', 'aria-label': '7-segment display' }); c2.appendChild(svg);
+  var segmap = drawDisplay(svg, '', false);
+  body.appendChild(c2);
+  var c3 = Hh('div', { 'class': 'wcol' }); c3.innerHTML = '<h5>74LS47 Outputs (0 = segment LIT)</h5>';
+  var grid = Hh('div', { 'class': 'outgrid' }); c3.appendChild(grid);
+  var read = Hh('div', { 'class': 'readout' }); c3.appendChild(read);
+  var msg = Hh('div', { 'class': 'msg' }); c3.appendChild(msg);
+  body.appendChild(c3);
+  function upd() {
+    var s = { A3: sw.A3.get(), A2: sw.A2.get(), A1: sw.A1.get(), A0: sw.A0.get(), LT: ctl.LT.get(), BI: ctl.BI.get(), RBI: ctl.RBI.get() };
+    var r = decode47(s);
+    'abcdefg'.split('').forEach(function (k) { segmap[k].setAttribute('class', 'seg' + (r.lit.indexOf(k) >= 0 ? ' on' : '')); });
+    var out = '';
+    'abcdefg'.split('').forEach(function (k) { out += '<span class="hd"><o>' + k + '</o></span>'; });
+    'abcdefg'.split('').forEach(function (k) { out += r.mode === 'invalid' ? '<span><span class="lvl q">?</span></span>' : '<span>' + lvl(r.lit.indexOf(k) >= 0 ? 0 : 1) + '</span>'; });
+    'abcdefg'.split('').forEach(function (k) { out += '<span><i class="lamp' + (r.lit.indexOf(k) >= 0 ? ' on' : '') + '"></i></span>'; });
+    grid.innerHTML = out;
+    var bin = '' + s.A3 + s.A2 + s.A1 + s.A0;
+    read.innerHTML = 'A3 A2 A1 A0 = <b>' + bin + '</b> (Decimal ' + r.v + ')';
+    var t, bad = false;
+    if (r.mode === 'normal') t = 'BCD ' + bin + ' = ' + r.v + '. Segments pulled LOW (lit): ' + r.lit.split('').join(', ') + '.';
+    else if (r.mode === 'lamp') t = 'LT = 0 (Lamp Test): all seven segments forced LOW (ON) regardless of BCD input.';
+    else if (r.mode === 'blank') t = 'BI = 0 (Blanking): all segments forced HIGH (OFF) regardless of BCD input.';
+    else if (r.mode === 'ripple') t = 'RBI = 0 with input 0000: leading zero suppressed (ripple blanking).';
+    else { t = bin + ' (' + r.v + ') is invalid BCD (10–15). Hardware displays a non-standard symbol.'; bad = true; }
+    msg.className = 'msg' + (bad ? ' bad' : '');
+    msg.textContent = t;
+  }
+  upd();
+}
+
+/* Widget 2: Multiplexer (74LS153) */
+function widgetMux(host) {
+  var body = shell(host, 'Live 74LS153 Multiplexer Simulator', 'Half 1: Data on DIO 0–3, Select A1/A0 on DIO 4–5');
+  var c1 = Hh('div', { 'class': 'wcol' }); c1.innerHTML = '<h5>Data inputs</h5>';
+  var r1 = Hh('div', { 'class': 'swrow' }); c1.appendChild(r1);
+  var D = [];
+  [1, 0, 0, 1].forEach(function (init, i) { D[i] = mkSwitch('D' + i, 'DIO ' + i, upd, init); r1.appendChild(D[i].el); });
+  var h2 = Hh('h5', {}, 'Select & Active-Low Enable'); h2.style.marginTop = '1.1rem'; c1.appendChild(h2);
+  var r2 = Hh('div', { 'class': 'swrow' }); c1.appendChild(r2);
+  var A1 = mkSwitch('A1', 'DIO 4', upd), A0 = mkSwitch('A0', 'DIO 5', upd), G = mkSwitch('<o>1G</o>', 'pin 1', upd);
+  r2.appendChild(A1.el); r2.appendChild(A0.el); r2.appendChild(G.el);
+  var lab = Hh('label', { 'class': 'chk' }); lab.innerHTML = '<input type="checkbox"> Tie A1 (pin 2) to GROUND (Experiment 1: 2-to-1 MUX)'; c1.appendChild(lab);
+  var chk = $('input', lab);
+  var bb = Hh('div', { 'class': 'btnrow' }); c1.appendChild(bb);
+  addBtn(bb, 'Handout data (1,0,0,1)', function () { [1, 0, 0, 1].forEach(function (v, i) { D[i].set(v); }); upd(); });
+  addBtn(bb, 'Step select code', function () { var s = (A1.get() * 2 + A0.get() + 1) % 4; if (chk.checked) s = s % 2; A1.set(s >> 1); A0.set(s & 1); upd(); });
+  body.appendChild(c1);
+  var c2 = Hh('div', { 'class': 'wcol' }); c2.innerHTML = '<h5>Internal Routing</h5>';
+  var svg = S('svg', { 'class': 'lsvg', viewBox: '0 -14 360 232', role: 'img', 'aria-label': 'Multiplexer internal routing' }); c2.appendChild(svg);
+  var ys = [30, 75, 120, 165], lines = [], labels = [];
+  for (var i = 0; i < 4; i++) {
+    lines[i] = S('line', { x1: 66, y1: ys[i], x2: 150, y2: ys[i], 'class': 'lw' }, svg);
+    labels[i] = svgText(svg, 6, ys[i] + 4.5, 'D' + i + ' = 0', 'svg-mono', 'start');
+  }
+  S('rect', { x: 150, y: 10, width: 80, height: 180, rx: 5, 'class': 'svg-chipbody' }, svg);
+  svgText(svg, 190, 96, '4:1', 'svg-chiptxt', 'middle', 'font-size:18px;font-weight:700');
+  svgText(svg, 190, 114, 'MUX', 'svg-chiptxt', 'middle', 'font-size:11px');
+  var outW = S('line', { x1: 230, y1: 100, x2: 300, y2: 100, 'class': 'lw' }, svg);
+  var led = S('circle', { cx: 318, cy: 100, r: 12, 'class': 'ledc' }, svg);
+  svgText(svg, 318, 132, '1Y', 'svg-mono', 'middle');
+  var selTxt = svgText(svg, 190, 208, '', 'svg-text-2', 'middle', 'font-size:11px');
+  var enTxt = svgText(svg, 190, 0, '', 'svg-text-2', 'middle', 'font-size:11px');
+  body.appendChild(c2);
+  var c3 = Hh('div', { 'class': 'wcol' });
+  var msg = Hh('div', { 'class': 'msg' }); c3.appendChild(msg);
+  var tb = Hh('div', { 'class': 'tbl minitbl' }); c3.appendChild(tb);
+  body.appendChild(c3);
+  function upd() {
+    var two = chk.checked; if (two) A1.set(0); A1.el.disabled = two; A1.el.classList.toggle('fixed', two);
+    var sel = A1.get() * 2 + A0.get(), en = G.get() === 0;
+    var d = D.map(function (s) { return s.get(); });
+    var y = en ? d[sel] : 0;
+    for (var i = 0; i < 4; i++) {
+      var on = i === sel && en;
+      lines[i].setAttribute('class', 'lw' + (d[i] ? ' hi' : ''));
+      lines[i].setAttribute('stroke-width', on ? 7 : 2.4);
+      lines[i].style.opacity = (two && i > 1) ? .25 : (on ? 1 : .55);
+      labels[i].textContent = 'D' + i + ' = ' + d[i];
+    }
+    outW.setAttribute('class', 'lw' + (y ? ' hi' : ''));
+    led.setAttribute('class', 'ledc' + (y ? ' on' : ''));
+    selTxt.textContent = 'Select A1 A0 = ' + A1.get() + ' ' + A0.get() + ' -> routes D' + sel;
+    enTxt.textContent = en ? 'Enable active (pin 1 = 0)' : 'Disabled (pin 1 = 1)';
+    if (en) { msg.className = 'msg'; msg.textContent = 'Address ' + A1.get() + A0.get() + ' steers D' + sel + ' = ' + d[sel] + ' to output 1Y (LED ' + (y ? 'ON' : 'OFF') + ').'; }
+    else { msg.className = 'msg bad'; msg.textContent = 'Enable pin 1 (<1G>) is HIGH (1), disabling the MUX and forcing 1Y = 0.'; }
+    var h = '<table><thead><tr><th class="c">A1</th><th class="c">A0</th><th>Channel</th><th class="c">1Y</th></tr></thead><tbody>';
+    for (var k = 0; k < 4; k++) h += '<tr' + (k === sel ? ' class="hl"' : '') + '><td class="c m">' + (k >> 1) + '</td><td class="c m">' + (k & 1) + '</td><td class="m">D' + k + '</td><td class="c m">' + (en ? d[k] : 0) + '</td></tr>';
+    tb.innerHTML = h + '</tbody></table>';
+  }
+  chk.addEventListener('change', upd);
+  upd();
+}
+
+/* Widget 3: De-multiplexer (74LS155) */
+function widgetDemux(host) {
+  var body = shell(host, 'Live 74LS155 De-Multiplexer Simulator', 'Compare Half 1 (inverting) vs Half 2 (non-inverting) active-low outputs');
+  var c1 = Hh('div', { 'class': 'wcol' });
+  var tabs = Hh('div', { 'class': 'tabs', role: 'tablist' });
+  var sec = 1, tabEls = [];
+  [[1, 'Half 1 (pin 1C, active-high)'], [2, 'Half 2 (pin <o>2C</o>, active-low)']].forEach(function (t) {
+    var b = Hh('button', { 'class': 'tab', type: 'button', role: 'tab', 'aria-selected': t[0] === 1 ? 'true' : 'false' }, t[1]);
+    b.addEventListener('click', function () {
+      sec = t[0];
+      tabEls.forEach(function (e, i) { e.setAttribute('aria-selected', i + 1 === sec ? 'true' : 'false'); });
+      dataSw.el.querySelector('.nm').innerHTML = sec === 1 ? '1C' : '<o>2C</o>';
+      dataSw.el.querySelector('.dio').textContent = sec === 1 ? 'DIO 0, pin 1' : 'DIO 0, pin 15';
+      upd();
+    });
+    tabs.appendChild(b); tabEls.push(b);
+  });
+  c1.appendChild(tabs);
+  c1.insertAdjacentHTML('beforeend', '<h5>Inputs</h5>');
+  var r1 = Hh('div', { 'class': 'swrow' }); c1.appendChild(r1);
+  var dataSw = mkSwitch('1C', 'DIO 0, pin 1', upd, 1), B = mkSwitch('B', 'DIO 2', upd), A = mkSwitch('A', 'DIO 1', upd), G = mkSwitch('<o>G</o>', 'enable', upd);
+  r1.appendChild(dataSw.el); r1.appendChild(B.el); r1.appendChild(A.el); r1.appendChild(G.el);
+  var lab = Hh('label', { 'class': 'chk' }); lab.innerHTML = '<input type="checkbox"> Tie B (pin 3) to GROUND (Experiment 1: 1-to-2 DEMUX)'; c1.appendChild(lab);
+  var chk = $('input', lab);
+  body.appendChild(c1);
+  var c2 = Hh('div', { 'class': 'wcol' }); c2.innerHTML = '<h5>Active-Low Outputs on ELVIS LEDs (lit at 1)</h5>';
+  var grid = Hh('div', { 'class': 'outgrid' }); grid.style.gridTemplateColumns = 'repeat(4,auto)'; c2.appendChild(grid);
+  var msg = Hh('div', { 'class': 'msg' }); c2.appendChild(msg);
+  var msg2 = Hh('div', { 'class': 'msg unk' }); c2.appendChild(msg2);
+  body.appendChild(c2);
+  function upd() {
+    if (chk.checked) B.set(0); B.el.disabled = chk.checked; B.el.classList.toggle('fixed', chk.checked);
+    var sel = B.get() * 2 + A.get(), en = G.get() === 0, dv = dataSw.get();
+    var active = sec === 1 ? (dv === 1) : (dv === 0);
+    var go = en && active;
+    var y = [1, 1, 1, 1]; if (go) y[sel] = 0;
+    var out = '';
+    for (var i = 0; i < 4; i++) out += '<span class="hd"><o>Y' + i + '</o></span>';
+    for (i = 0; i < 4; i++) out += '<span>' + lvl(y[i]) + '</span>';
+    for (i = 0; i < 4; i++) out += '<span><i class="lamp' + (y[i] ? ' on' : '') + '"></i></span>';
+    grid.innerHTML = out;
+    if (!en) { msg.className = 'msg bad'; msg.textContent = 'Enable pin is HIGH (1), disabling this section; all outputs idle at 1 (all LEDs ON).'; }
+    else if (go) { msg.className = 'msg'; msg.textContent = 'Address B A = ' + B.get() + A.get() + ' selects Y' + sel + ', pulling it LOW to 0 (LED OFF) while the other 3 stay HIGH at 1 (LEDs ON).'; }
+    else { msg.className = 'msg unk'; msg.textContent = 'Data pin is at its inactive level (' + (sec === 1 ? '1C = 0' : '2C = 1') + '), so no output is asserted (all stay 1).'; }
+    msg2.textContent = 'Polarity note: ' + (sec === 1 ? 'Half 1 inverts active-high data 1C onto active-low outputs.' : 'Half 2 passes active-low data <2C> non-inverted onto active-low outputs.');
+  }
+  chk.addEventListener('change', upd);
+  upd();
+}
+
+/* Widget 4: Dual S-R Latch (NOR & NAND) */
+function nextLatch(kind, st, s, r) {
+  var as = kind === 'nor' ? s === 1 : s === 0, ar = kind === 'nor' ? r === 1 : r === 0;
+  if (as && !ar) return { q: 1, qn: 0, mode: 'set' };
+  if (!as && ar) return { q: 0, qn: 1, mode: 'reset' };
+  if (as && ar) return kind === 'nor' ? { q: 0, qn: 0, mode: 'invalid' } : { q: 1, qn: 1, mode: 'invalid' };
+  if (st.mode === 'invalid') { var q = Math.random() < 0.5 ? 1 : 0; return { q: q, qn: 1 - q, mode: 'race' }; }
+  if (st.q === null) return { q: null, qn: null, mode: 'unknown' };
+  return { q: st.q, qn: st.qn, mode: 'hold' };
+}
+function latchPanel(kind) {
+  var nor = kind === 'nor';
+  var el = Hh('div', { 'class': 'wcol' });
+  el.style.flex = '1 1 380px';
+  el.innerHTML = '<h5>' + (nor ? 'NOR Latch (74LS02) — Active-High' : 'NAND Latch (74LS00) — Active-Low') + '</h5>';
+  var row = Hh('div', { 'class': 'swrow' }); el.appendChild(row);
+  var sS = mkSwitch(nor ? 'S' : '<o>S</o>', nor ? 'DIO 0' : 'DIO 2', onSw, nor ? 0 : 1);
+  var sR = mkSwitch(nor ? 'R' : '<o>R</o>', nor ? 'DIO 1' : 'DIO 3', onSw, nor ? 0 : 1);
+  row.appendChild(sS.el); row.appendChild(sR.el);
+  var bb = Hh('div', { 'class': 'btnrow' }); el.appendChild(bb);
+  var inactive = nor ? 0 : 1;
+  addBtn(bb, 'Release both together', function () { sS.set(inactive); sR.set(inactive); onSw(); });
+  addBtn(bb, 'Simulate power-up', function () { sS.set(inactive); sR.set(inactive); st = { q: null, qn: null, mode: 'unknown' }; hist = []; draw(); });
+  var svg = S('svg', { 'class': 'lsvg', viewBox: '0 0 400 190', role: 'img', 'aria-label': (nor ? 'NOR' : 'NAND') + ' latch diagram' }); el.appendChild(svg);
+  var shape = nor ? 'M0,0 C12,0 26,6 36,20 C26,34 12,40 0,40 C7,28 7,12 0,0 Z' : 'M0,0 H18 A18,20 0 0 1 18,40 H0 Z';
+  [[130, 20], [130, 110]].forEach(function (p) {
+    S('path', { d: shape, transform: 'translate(' + p[0] + ',' + p[1] + ')', 'class': 'gate' }, svg);
+    S('circle', { cx: p[0] + 40, cy: p[1] + 20, r: 4, 'class': 'gate' }, svg);
+    svgText(svg, p[0] + 16, p[1] + 24, nor ? 'NOR' : 'NAND', 'svg-text-2', 'middle', 'font-size:9px;font-weight:700');
+  });
+  var topName = nor ? 'R' : '~S~', botName = nor ? 'S' : '~R~';
+  var W = {};
+  W.top = S('path', { d: 'M34,30 H133', 'class': 'lw' }, svg);
+  W.bot = S('path', { d: 'M34,140 H133', 'class': 'lw' }, svg);
+  W.fq = S('path', { d: 'M200,40 V85 H100 V120 H133', 'class': 'lw' }, svg);
+  W.fqn = S('path', { d: 'M190,130 V100 H112 V50 H133', 'class': 'lw' }, svg);
+  W.oq = S('path', { d: 'M174,40 H312', 'class': 'lw' }, svg);
+  W.oqn = S('path', { d: 'M174,130 H312', 'class': 'lw' }, svg);
+  W.j1 = S('circle', { cx: 200, cy: 40, r: 4.5, 'class': 'junc' }, svg);
+  W.j2 = S('circle', { cx: 190, cy: 130, r: 4.5, 'class': 'junc' }, svg);
+  svgText(svg, 4, 34, topName, 'svg-mono', 'start', 'font-size:14px;font-weight:700');
+  svgText(svg, 4, 144, botName, 'svg-mono', 'start', 'font-size:14px;font-weight:700');
+  W.lq = S('circle', { cx: 332, cy: 40, r: 11, 'class': 'ledc' }, svg);
+  W.lqn = S('circle', { cx: 332, cy: 130, r: 11, 'class': 'ledc' }, svg);
+  svgText(svg, 352, 44, 'Q', 'svg-mono', 'start', 'font-size:14px;font-weight:700');
+  svgText(svg, 352, 134, '~Q~', 'svg-mono', 'start', 'font-size:14px;font-weight:700');
+  W.tq = svgText(svg, 332, 62, '', 'svg-text-2', 'middle', 'font-size:10px');
+  W.tqn = svgText(svg, 332, 152, '', 'svg-text-2', 'middle', 'font-size:10px');
+  var msg = Hh('div', { 'class': 'msg unk' }); el.appendChild(msg);
+  var tb = Hh('div', { 'class': 'tbl minitbl' }); el.appendChild(tb);
+  var ul = Hh('ul', { 'class': 'hist' }); el.appendChild(ul);
+  var st = { q: null, qn: null, mode: 'unknown' }, hist = [];
+  function setL(p, v) { p.setAttribute('class', 'lw' + (v === 1 ? ' hi' : '')); }
+  function onSw() {
+    st = nextLatch(kind, st, sS.get(), sR.get());
+    hist.unshift('S=' + sS.get() + ' R=' + sR.get() + ' -> ' + st.mode.toUpperCase() + (st.q === null ? '' : ' (Q=' + st.q + ', Q̅=' + st.qn + ')'));
+    hist = hist.slice(0, 5);
+    draw();
+  }
+  function draw() {
+    var s = sS.get(), r = sR.get();
+    setL(W.top, nor ? r : s); setL(W.bot, nor ? s : r);
+    setL(W.fq, st.q); setL(W.oq, st.q); setL(W.fqn, st.qn); setL(W.oqn, st.qn);
+    W.j1.setAttribute('class', 'junc' + (st.q === 1 ? ' hi' : '')); W.j2.setAttribute('class', 'junc' + (st.qn === 1 ? ' hi' : ''));
+    W.lq.setAttribute('class', 'ledc' + (st.q === 1 ? ' on' : '')); W.lqn.setAttribute('class', 'ledc' + (st.qn === 1 ? ' on' : ''));
+    W.tq.textContent = st.q === null ? '?' : 'level ' + st.q; W.tqn.textContent = st.qn === null ? '?' : 'level ' + st.qn;
+    var m = st.mode, t, c = 'msg';
+    if (m === 'set') t = 'SET: Q = 1 and Q̅ = 0.';
+    else if (m === 'reset') t = 'RESET: Q = 0 and Q̅ = 1.';
+    else if (m === 'hold') t = 'HOLD: inputs inactive; cross-coupled feedback retains Q = ' + st.q + '.';
+    else if (m === 'invalid') { c += ' bad'; t = nor ? 'FORBIDDEN (1,1): forces Q = 0 and Q̅ = 0 simultaneously.' : 'FORBIDDEN (0,0): forces Q = 1 and Q̅ = 1 simultaneously.'; }
+    else if (m === 'race') { c += ' bad'; t = 'RACE CONDITION: both inputs released together; faster gate won (Q = ' + st.q + ').'; }
+    else { c += ' unk'; t = 'Power-up state is indeterminate. Pulse Set or Reset first before testing Hold.'; }
+    msg.className = c; msg.textContent = t;
+    var rows = nor ? [[0, 0, 'hold', 'hold'], [0, 1, 0, 1], [1, 0, 1, 0], [1, 1, 0, 0]] : [[0, 0, 1, 1], [0, 1, 1, 0], [1, 0, 0, 1], [1, 1, 'hold', 'hold']];
+    var h = '<table><thead><tr><th class="c">' + (nor ? 'S' : '<o>S</o>') + '</th><th class="c">' + (nor ? 'R' : '<o>R</o>') + '</th><th class="c">Q</th><th class="c"><o>Q</o></th></tr></thead><tbody>';
+    rows.forEach(function (x) { h += '<tr' + (x[0] === s && x[1] === r ? ' class="hl"' : '') + '><td class="c m">' + x[0] + '</td><td class="c m">' + x[1] + '</td><td class="c m">' + x[2] + '</td><td class="c m">' + x[3] + '</td></tr>'; });
+    tb.innerHTML = h + '</tbody></table>';
+    ul.innerHTML = hist.length ? hist.map(function (x) { return '<li>' + x + '</li>'; }).join('') : '<li>Transition log (last 5 events)...</li>';
+  }
+  draw();
+  return el;
+}
+function widgetLatch(host) {
+  var body = shell(host, 'Live Cross-Coupled S-R Latch Simulators', 'Pulse Set or Reset, return to Hold, or test simultaneous release');
+  body.appendChild(latchPanel('nor'));
+  body.appendChild(latchPanel('nand'));
+}
+
+/* ===================== Section 9: Scored Written Exam & Viva Simulator ===================== */
+var MCQS = [
+  { q: 'On the NI ELVIS II Digital Writer, you click a bit button from 0 to 1, but the LED on your breadboard does not change. What is the most common reason?',
+    opts: ['You forgot to click Write after toggling the bit button', '74LS chips require +15 V supply instead of +5 V', 'Digital Writer only drives LEDs, not DIO pins', 'You must power-cycle the workstation after every bit change'],
+    ans: 0, exp: 'In Manual mode, clicking a bit button only stages the logic state in software; nothing changes on the physical DIO line until you click Write.' },
+  { q: 'On the 74LS47 BCD-to-7-segment decoder, which pins are the LSB (A0) and MSB (A3) respectively?',
+    opts: ['Pin 1 (A0) and Pin 4 (A3)', 'Pin 7 (A0) and Pin 6 (A3)', 'Pin 6 (A0) and Pin 7 (A3)', 'Pin 13 (A0) and Pin 9 (A3)'],
+    ans: 1, exp: '74LS47 BCD inputs are non-sequential: A0 (LSB) = pin 7, A1 = pin 1, A2 = pin 2, and A3 (MSB) = pin 6.' },
+  { q: 'What happens on a common-anode 7-segment display driven by a 74LS47 when BCD input A3 A2 A1 A0 = 0101 (5) is applied?',
+    opts: ['Outputs a, f, g, c, d go LOW (0), lighting those 5 segments', 'Outputs a, f, g, c, d go HIGH (1), lighting those 5 segments', 'Only segments b and e go LOW (0)', 'The display goes completely blank'],
+    ans: 0, exp: '74LS47 outputs are active-low open-collector drivers: pulling a, f, g, c, d to 0 V sinks current from the +5 V common anode to display the digit 5.' },
+  { q: 'During Lab 07, pulling pin 3 (<LT>) to 0 V while <BI>/<RBO> = 1 causes the 7-segment display to:',
+    opts: ['Blank out completely', 'Show the digit 0', 'Illuminate all 7 segments (displaying 8) regardless of BCD inputs', 'Invert all active segments'],
+    ans: 2, exp: '<LT> (pin 3) is the active-low Lamp Test input; pulling it LOW forces all segment outputs LOW to verify that every LED segment works.' },
+  { q: 'On the 74LS153 dual 4-to-1 multiplexer, which pin is the Most Significant Select bit (MSB) and which pin is the active-low enable?',
+    opts: ['Pin 14 is MSB; Pin 1 is active-high enable', 'Pin 2 is MSB; Pin 1 (<1G>) is active-low enable', 'Pin 1 is MSB; Pin 8 is active-low enable', 'Pin 6 is MSB; Pin 2 is active-low enable'],
+    ans: 1, exp: 'On the 74LS153, pin 2 (A1) is the MSB select bit, pin 14 (A0) is the LSB select bit, and pin 1 (<1G>) is the active-low strobe/enable tied to GROUND.' },
+  { q: 'In Lab 08 (4-to-1 MUX), data inputs are set to D0=1, D1=0, D2=0, D3=1. If Pin 2 (MSB) = 1 and Pin 14 (LSB) = 0, what is output 1Y?',
+    opts: ['1 (selects D0)', '0 (selects D1)', '0 (selects D2)', '1 (selects D3)'],
+    ans: 2, exp: 'Binary select A1 A0 = 10 (decimal 2) routes data input D2 = 0 to output 1Y.' },
+  { q: 'How many select lines are required to build a 32-to-1 multiplexer?',
+    opts: ['3 select lines', '4 select lines', '5 select lines', '6 select lines'],
+    ans: 2, exp: 'Since 2^5 = 32, five select lines are required to uniquely address 32 data channels.' },
+  { q: 'In Lab 09 (74LS155 Half 1), you set data 1C = 1, enable <1G> = 0, and address B=0, A=1. What will you see on LED 0–LED 3?',
+    opts: ['Only LED 1 is ON; LEDs 0, 2, 3 are OFF', 'Only LED 1 is OFF (0); LEDs 0, 2, 3 are ON (1)', 'All four LEDs are OFF', 'Only LED 2 is OFF (0)'],
+    ans: 1, exp: '74LS155 outputs are active-low. Address B A = 01 selects <1Y1>, pulling it to 0 (LED 1 OFF) while unselected outputs idle at 1 (LEDs 0, 2, 3 ON).' },
+  { q: 'What is the key functional difference between Half 1 and Half 2 inside the 74LS155 IC?',
+    opts: ['Half 1 is a MUX and Half 2 is a DEMUX', 'Half 1 has an active-high data input (1C, inverting) while Half 2 has an active-low data input (<2C>, non-inverting)', 'Half 2 has active-high outputs', 'Half 1 has 8 outputs and Half 2 has 2 outputs'],
+    ans: 1, exp: 'Both halves share A/B select lines and have active-low outputs, but 1C is active-high (inverted at output) while <2C> is active-low (passed straight through).' },
+  { q: 'Which pins are the gate outputs on a 74LS02 quad 2-input NOR IC?',
+    opts: ['Pins 3, 6, 8, 11', 'Pins 1, 4, 10, 13', 'Pins 2, 5, 9, 12', 'Pins 7 and 14'],
+    ans: 1, exp: 'Unlike the 74LS00 NAND (outputs on 3, 6, 8, 11), the 74LS02 NOR has outputs on the first pin of each gate: pins 1, 4, 10, and 13.' },
+  { q: 'In an active-low NAND S-R latch (74LS00), which input combination (<S>, <R>) places the latch into its memory HOLD state?',
+    opts: ['<S> = 0, <R> = 0', '<S> = 0, <R> = 1', '<S> = 1, <R> = 0', '<S> = 1, <R> = 1'],
+    ans: 3, exp: 'Because a NAND latch is active-low, pulling either input to 0 sets or resets it, whereas holding both <S> = 1 and <R> = 1 preserves the stored state.' },
+  { q: 'Why does releasing S=1, R=1 simultaneously to S=0, R=0 in a NOR latch produce an unpredictable output?',
+    opts: ['The chip overheats and resets to 0', 'A race condition occurs where whichever gate switches nanoseconds faster determines the final latched bit', 'NOR gates cannot operate without a clock signal', 'VCC drops below 2.0 V'],
+    ans: 1, exp: 'From the forbidden (1,1) state where Q = Q̅ = 0, releasing both inputs simultaneously causes both gates to race toward 1; slight propagation-delay differences decide the winner.' }
+];
+
+var VIVAS = [
+  { ctx: 'Lab 07 • Bench Fault Diagnosis',
+    q: 'You wire the 74LS47 on the ELVIS II, set BCD = 0001 (1), and notice the 7-segment display lights up all 7 segments (showing "8") no matter what switches you flip in Digital Writer. What wire is misplaced?',
+    s: 'Pin 3 (<LT>, Lamp Test) is tied to GROUND (0) instead of +5V (1), forcing all seven segment outputs LOW.',
+    d: 'On the 74LS47, pin 3 (<LT>) is an active-low Lamp Test override. When held at 0 V, it bypasses the BCD decoding matrix and pulls all seven open-collector outputs (<a–g>) to logic 0 regardless of pins 7, 1, 2, and 6. Moving pin 3 to the +5V rail restores normal BCD decoding.' },
+  { ctx: 'Lab 08 • Pin-Order Troubleshooting',
+    q: 'During Lab 08 (4-to-1 MUX with D0=1, D1=0, D2=0, D3=1), your bench partner sees LED 0 light up on select codes 00 and 11, which looks right—but when testing D0=0, D1=1, D2=0, D3=0, the LED lights on "10" instead of "01". Why?',
+    s: 'The select wires on Pin 2 (A1, MSB) and Pin 14 (A0, LSB) are swapped.',
+    d: 'Because D0=1 and D3=1 are symmetric (00 and 11 are palindromes), swapping MSB and LSB still lights the LED on 00 and 11. However, for asymmetric data (D1=1, D2=0), having the LSB switch wired to pin 2 (MSB) turns binary 01 into binary 10, selecting D2 instead of D1. Swapping pins 2 and 14 fixes the mapping.' },
+  { ctx: 'Lab 09 • Polarity & Viva Defense',
+    q: 'An examiner points to your 74LS155 breadboard where 1C=1, <1G>=0, B=1, A=0, and asks: "Why are LED 0, LED 1, and LED 3 glowing while LED 2 is completely off? Did you wire it backwards?" How do you respond?',
+    s: 'No—the 74LS155 has active-low outputs. Address B A = 10 selects <1Y2>, pulling it to 0 V (LED 2 OFF) while unselected outputs idle at +5 V (LEDs ON).',
+    d: 'Unlike an ideal active-high textbook DEMUX, the 74LS155 uses active-low open/totem-pole outputs that rest at logic 1 (+5 V). With active-high data 1C = 1 and address B A = 10 (decimal 2), the selected output <1Y2> asserts LOW (0 V), extinguishing LED 2 while leaving <1Y0>, <1Y1>, and <1Y3> HIGH.' },
+  { ctx: 'Lab 10 • Cross-Coupled Latch Fault',
+    q: 'You build the NOR S-R latch using a 74LS02, but when you toggle S and R, the LEDs flicker dimly or stay stuck at 0 without latching. You check VCC (pin 14) and GND (pin 7) and both are fine. What is the #1 wiring error on a 74LS02?',
+    s: 'You wired the 74LS02 using the 74LS00 pinout—treating pins 3 and 6 as outputs instead of pins 1 and 4.',
+    d: 'On standard 74LS00 (NAND) and 74LS08 (AND) chips, pins 1–2 are inputs and pin 3 is the output. On the 74LS02 (NOR), the internal gate layout is reversed: pin 1 is output 1Y (inputs 2, 3) and pin 4 is output 2Y (inputs 5, 6). Using the 74LS00 pinout shorts gate outputs together and leaves inputs floating.' },
+  { ctx: 'ELVIS II • Power & Safety Protocol',
+    q: 'Right after flipping the ELVIS II prototyping board power switch ON, the +5V and ±15V indicator LEDs on the board immediately turn OFF. What happened and what is your exact recovery sequence?',
+    s: 'A direct short circuit between +5V and GROUND tripped the internal current limiter. Power OFF, remove the shorted jumper, and power cycle to reset.',
+    d: 'The NI ELVIS II includes automatic over-current protection on its power rails. When a wire bridges +5V directly to GROUND (or an IC is inserted backwards), the supply shuts down and its indicator LEDs go dark. You must switch the prototyping board OFF, inspect and clear the short, and switch it back ON to reset the protection circuit.' },
+  { ctx: 'Lab 07 • Multisim Verification',
+    q: 'In Multisim, you wire a 74LS47N to a SEVEN_SEG_COM_A display with VCC = 5 V, but nothing lights up when you click Run. What did you forget to connect on the display or decoder?',
+    s: 'Either the common-anode pin of the display is not connected to +5 V, or pins 3, 4, and 5 (<LT>, <BI>, <RBI>) are left unconnected/grounded.',
+    d: 'In Multisim, a common-anode display (SEVEN_SEG_COM_A) requires an explicit +5 V VCC connection on its top common pin to forward-bias the segment LEDs. Additionally, leaving <BI>/<RBO> (pin 4) unconnected or at 0 holds the 74LS47 in blanking mode.' }
+];
+
+function initSimulator() {
+  var mcqHost = $('#mcqContainer'), scoreEl = $('#mcqScore'), resetBtn = $('#resetQuizBtn');
+  var answered = {}, correctCount = 0;
+
+  function updateScore() {
+    scoreEl.textContent = 'Score: ' + correctCount + ' / ' + MCQS.length;
+  }
+
+  function renderMcqs() {
+    mcqHost.innerHTML = '';
+    answered = {}; correctCount = 0; updateScore();
+    MCQS.forEach(function (item, qi) {
+      var card = Hh('div', { 'class': 'mcq-card' });
+      card.innerHTML = '<p class="mcq-q"><span class="qnum">Q' + (qi + 1) + '</span>' + item.q + '</p>';
+      var optsDiv = Hh('div', { 'class': 'mcq-opts' });
+      var expDiv = Hh('div', { 'class': 'mcq-exp' }, '<strong>Explanation:</strong> ' + item.exp);
+      var letters = ['A', 'B', 'C', 'D'];
+      item.opts.forEach(function (optText, oi) {
+        var btn = Hh('button', { 'class': 'mcq-opt', type: 'button' }, '<strong>' + letters[oi] + '.</strong> <span>' + optText + '</span>');
+        btn.addEventListener('click', function () {
+          if (answered[qi]) return;
+          answered[qi] = true;
+          var allBtns = $$('.mcq-opt', optsDiv);
+          allBtns.forEach(function (b, idx) {
+            b.disabled = true;
+            if (idx === item.ans) b.classList.add('correct');
+          });
+          if (oi === item.ans) {
+            correctCount++;
+          } else {
+            btn.classList.add('wrong');
+          }
+          expDiv.classList.add('show');
+          updateScore();
+        });
+        optsDiv.appendChild(btn);
+      });
+      card.appendChild(optsDiv);
+      card.appendChild(expDiv);
+      mcqHost.appendChild(card);
+    });
+  }
+  resetBtn.addEventListener('click', renderMcqs);
+  renderMcqs();
+
+  var vivaHost = $('#vivaContainer');
+  VIVAS.forEach(function (v, vi) {
+    var card = Hh('div', { 'class': 'viva-drill' });
+    card.innerHTML = '<div class="viva-ctx">' + v.ctx + ' • Drill ' + (vi + 1) + '</div><p class="viva-prompt">' + v.q + '</p>';
+    var btn = Hh('button', { 'class': 'btn', type: 'button' }, 'Reveal Model Rubric Answer');
+    var ans = Hh('div', { 'class': 'viva-ans' });
+    ans.innerHTML =
+      '<div class="rubric-box short"><span class="r-badge">2 Marks • Rapid Bench Diagnosis</span><p>' + v.s + '</p></div>' +
+      '<div class="rubric-box deep"><span class="r-badge">3 Marks • Root-Cause Explanation</span><p>' + v.d + '</p></div>';
+    btn.addEventListener('click', function () {
+      var open = ans.classList.toggle('open');
+      btn.textContent = open ? 'Hide Rubric Answer' : 'Reveal Model Rubric Answer';
+    });
+    card.appendChild(btn);
+    card.appendChild(ans);
+    vivaHost.appendChild(card);
+  });
+}
+
+/* ===================== Drill Tables, Global Recall, Themes, Scrollspy ===================== */
+function initDrill() {
+  $$('.drill').forEach(function (box) {
+    var bar = Hh('div', { 'class': 'drillbar' });
+    var btn = Hh('button', { 'class': 'btn', type: 'button' }, 'Cover table answers');
+    var hint = Hh('span', {}, 'Click any blurred cell to peek.');
+    bar.appendChild(btn); bar.appendChild(hint);
+    box.parentNode.insertBefore(bar, box);
+    var on = false;
+    function setOn(v) {
+      on = v;
+      box.classList.toggle('drill-on', on);
+      btn.textContent = on ? 'Show table answers' : 'Cover table answers';
+      $$('.ans', box).forEach(function (c) {
+        c.classList.remove('show');
+        if (on) { c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); }
+        else { c.removeAttribute('tabindex'); c.removeAttribute('role'); }
+      });
+    }
+    btn.addEventListener('click', function () { setOn(!on); });
+    $$('.ans', box).forEach(function (c) {
+      function tog() {
+        if (on || document.body.classList.contains('global-recall')) c.classList.toggle('show');
+      }
+      c.addEventListener('click', tog);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    });
+  });
+}
+
+function initGlobalRecall() {
+  var btn = $('#globalRecallBtn'), mBtn = $('#mRecallBtn'), pill = $('#recallState');
+  var active = false;
+  function setRecall(v) {
+    active = v;
+    document.body.classList.toggle('global-recall', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    if (mBtn) {
+      mBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      mBtn.textContent = active ? 'Recall: ON' : 'Recall: OFF';
+    }
+    pill.textContent = active ? 'ON' : 'OFF';
+    $$('.ans').forEach(function (c) { c.classList.remove('show'); });
+  }
+  btn.addEventListener('click', function () { setRecall(!active); });
+  if (mBtn) mBtn.addEventListener('click', function () { setRecall(!active); });
+}
+
+function initChecks() {
+  $$('ul.ck').forEach(function (ul) {
+    var key = ul.getAttribute('data-ck') || 'ck';
+    var saved = {}; try { saved = JSON.parse(store(key) || '{}') || {}; } catch (e) {}
+    $$('input[type=checkbox]', ul).forEach(function (cb, i) {
+      cb.checked = !!saved[i];
+      cb.addEventListener('change', function () { saved[i] = cb.checked; store(key, JSON.stringify(saved)); });
+    });
+  });
+}
+
+function initTheme() {
+  var root = document.documentElement;
+  var themes = ['blueprint', 'mint', 'lavender', 'parchment', 'oscilloscope', 'obsidian'];
+  var saved = store('theme');
+  if (themes.indexOf(saved) >= 0) root.setAttribute('data-theme', saved);
+
+  function applyTheme(name) {
+    root.setAttribute('data-theme', name);
+    store('theme', name);
+    $$('[data-set-theme]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-theme') === name ? 'true' : 'false');
+    });
+  }
+  $$('[data-set-theme]').forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.getAttribute('data-set-theme')); });
+  });
+  var mTh = $('#mThemeBtn');
+  if (mTh) {
+    mTh.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') || 'blueprint';
+      var next = themes[(themes.indexOf(cur) + 1) % themes.length];
+      applyTheme(next);
+    });
+  }
+  applyTheme(root.getAttribute('data-theme') || 'blueprint');
+
+  var pb = $('#printBtn');
+  if (pb) pb.addEventListener('click', function () {
+    $$('details').forEach(function (d) { d.open = true; });
+    window.print();
+  });
+}
+
+function initSpyAndProgress() {
+  var sideLinks = $$('.side nav a[href^="#"]'), mobLinks = $$('.mobile-bar a[href^="#"]');
+  var sideMap = {}, mobMap = {};
+  sideLinks.forEach(function (a) { sideMap[a.getAttribute('href').slice(1)] = a; });
+  mobLinks.forEach(function (a) { mobMap[a.getAttribute('href').slice(1)] = a; });
+  var secs = $$('main section[id]'), bar = $('#progressBar'), ticking = false;
+
+  function update() {
+    ticking = false;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+    if (bar) bar.style.width = pct.toFixed(1) + '%';
+
+    var cur = secs[0], line = window.innerHeight * 0.28;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s; });
+    sideLinks.forEach(function (l) { l.classList.remove('on'); });
+    mobLinks.forEach(function (l) { l.classList.remove('on'); });
+    if (cur) {
+      if (sideMap[cur.id]) sideMap[cur.id].classList.add('on');
+      if (mobMap[cur.id]) {
+        mobMap[cur.id].classList.add('on');
+        mobMap[cur.id].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+/* ===================== Boot ===================== */
+document.addEventListener('DOMContentLoaded', function () {
+  $$('[data-dip]').forEach(function (h) { renderDip(h, DIPS[h.getAttribute('data-dip')]); h.insertAdjacentHTML('beforeend', legendHTML()); });
+  $$('[data-fig="segdisp"]').forEach(renderSegFig);
+  $$('[data-fig="chain"]').forEach(function (h) { renderChain(h); h.insertAdjacentHTML('beforeend', legendHTML()); });
+  $$('[data-fig="flow"]').forEach(renderFlow);
+  $$('[data-fig="breadboard"]').forEach(renderBreadboard);
+  $$('[data-widget="seg47"]').forEach(widget47);
+  $$('[data-widget="mux"]').forEach(widgetMux);
+  $$('[data-widget="demux"]').forEach(widgetDemux);
+  $$('[data-widget="latch"]').forEach(widgetLatch);
+  initSimulator();
+  initDrill();
+  initGlobalRecall();
+  initChecks();
+  initTheme();
+  initSpyAndProgress();
+});
+})();
+</script>
+</body>
+</html>
