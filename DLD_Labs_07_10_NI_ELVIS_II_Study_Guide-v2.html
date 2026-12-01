@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blueprint">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLD Lab Exam Master Guide (Labs 07–10) — NI ELVIS II Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2fa;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #111827;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-2: #047857;
+      --accent-2-soft: #d1fae5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --grid-color: rgba(29, 78, 216, 0.24);
+      --shadow: 4px 4px 0px #111827;
+      --shadow-sm: 2px 2px 0px #111827;
+    }
+
+    [data-theme="slate"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
+      --accent-2: #34d399;
+      --accent-2-soft: #064e3b;
+      --warn: #fbbf24;
+      --warn-soft: #78350f;
+      --danger: #f87171;
+      --danger-soft: #7f1d1d;
+      --grid-color: rgba(56, 189, 248, 0.22);
+      --shadow: 4px 4px 0px #020617;
+      --shadow-sm: 2px 2px 0px #020617;
+    }
+
+    [data-theme="phosphor"] {
+      --bg: #090d0a;
+      --surface: #111a14;
+      --surface-alt: #18261d;
+      --text: #e2f8e9;
+      --text-muted: #86efac;
+      --border: #22c55e;
+      --accent: #4ade80;
+      --accent-soft: #14532d;
+      --accent-2: #2dd4bf;
+      --accent-2-soft: #134e4a;
+      --warn: #facc15;
+      --warn-soft: #713f12;
+      --danger: #fb7185;
+      --danger-soft: #881337;
+      --grid-color: rgba(34, 197, 94, 0.24);
+      --shadow: 4px 4px 0px #15803d;
+      --shadow-sm: 2px 2px 0px #15803d;
+    }
+
+    [data-theme="notebook"] {
+      --bg: #fdfbf7;
+      --surface: #fffdf9;
+      --surface-alt: #f5efe4;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #292524;
+      --accent: #c2410c;
+      --accent-soft: #ffedd5;
+      --accent-2: #15803d;
+      --accent-2-soft: #dcfce7;
+      --warn: #a16207;
+      --warn-soft: #fef9c3;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --grid-color: rgba(194, 65, 12, 0.22);
+      --shadow: 4px 4px 0px #292524;
+      --shadow-sm: 2px 2px 0px #292524;
+    }
+
+    [data-theme="contrast"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f3f4f6;
+      --text: #000000;
+      --text-muted: #1f2937;
+      --border: #000000;
+      --accent: #0000ee;
+      --accent-soft: #e0e7ff;
+      --accent-2: #006622;
+      --accent-2-soft: #dcfce7;
+      --warn: #92400e;
+      --warn-soft: #fef3c7;
+      --danger: #991b1b;
+      --danger-soft: #fee2e2;
+      --grid-color: rgba(0, 0, 0, 0.22);
+      --shadow: 5px 5px 0px #000000;
+      --shadow-sm: 3px 3px 0px #000000;
+    }
+
+    [data-theme="sakura"] {
+      --bg: #fdf4f7;
+      --surface: #ffffff;
+      --surface-alt: #fce7f3;
+      --text: #1f1627;
+      --text-muted: #5b4b66;
+      --border: #2e1065;
+      --accent: #9d174d;
+      --accent-soft: #fce7f3;
+      --accent-2: #4338ca;
+      --accent-2-soft: #e0e7ff;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --grid-color: rgba(157, 23, 77, 0.22);
+      --shadow: 4px 4px 0px #2e1065;
+      --shadow-sm: 2px 2px 0px #2e1065;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-attachment: fixed;
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    select, .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.42rem 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn:hover, select:hover {
+      transform: translate(-1px, -1px);
+      background: var(--surface-alt);
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      filter: brightness(1.08);
+    }
+
+    .btn-active-blur {
+      background: var(--warn);
+      color: #fff;
+    }
+
+    .mobile-nav {
+      display: none;
+      overflow-x: auto;
+      white-space: nowrap;
+      background: var(--surface-alt);
+      border-bottom: 2px solid var(--border);
+      padding: 0.5rem 0.85rem;
+      gap: 0.45rem;
+      position: sticky;
+      top: 52px;
+      z-index: 850;
+    }
+
+    .mobile-nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .mobile-nav a.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 278px 1fr;
+      gap: 1.75rem;
+      padding: 1.5rem 1.25rem 4rem;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 4.3rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 1.1rem;
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .nav-list a:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+
+    .nav-list a.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      background: rgba(127, 127, 127, 0.16);
+    }
+
+    .nav-list a.active .nav-num {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 1.65rem;
+      scroll-margin-top: 4.6rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.65rem;
+    }
+
+    h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1.35rem 0 0.55rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      border: 1px solid rgba(127, 127, 127, 0.35);
+      font-weight: 600;
+    }
+
+    .grid-4w {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .box-4w {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .box-4w-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .box-what { border-left: 6px solid var(--accent); }
+    .box-why  { border-left: 6px solid var(--accent-2); }
+    .box-how  { border-left: 6px solid #7c3aed; }
+    .box-trap { border-left: 6px solid var(--danger); background: var(--danger-soft); }
+
+    .callout {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+      background: var(--warn-soft);
+    }
+
+    .callout-info {
+      background: var(--accent-soft);
+    }
+
+    .callout-success {
+      background: var(--accent-2-soft);
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+    }
+
+    .callout strong.callout-head {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-list {
+      list-style: none;
+      counter-reset: step-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 0.75rem 0 1.15rem;
+    }
+
+    .step-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.45rem;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+      padding-right: 0.85rem;
+    }
+
+    .step-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0.65rem;
+      top: 0.62rem;
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.9rem 0 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 2px solid var(--border);
+      border-right: 1px solid rgba(127, 127, 127, 0.3);
+    }
+
+    td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid rgba(127, 127, 127, 0.3);
+      border-right: 1px solid rgba(127, 127, 127, 0.25);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(127, 127, 127, 0.04);
+    }
+
+    .pin-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+    }
+
+    .pin-vcc { background: #fee2e2; color: #991b1b; }
+    .pin-gnd { background: #e5e7eb; color: #111827; }
+    .pin-in  { background: #dbeafe; color: #1e40af; }
+    .pin-out { background: #d1fae5; color: #065f46; }
+    .pin-ctrl{ background: #fef3c7; color: #92400e; }
+
+    .diagram-box {
+      background: #ffffff;
+      color: #111827;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #374151;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    .sim-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      margin: 1.15rem 0;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .sim-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0.5rem 0;
+      align-items: center;
+    }
+
+    .bit-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.45rem 0.7rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .bit-btn.on {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .bit-btn.low-active {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .led-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+    }
+
+    .led-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #6b7280;
+      border: 1.5px solid #111827;
+    }
+
+    .led-pill.lit .led-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    body.recall-mode .recall {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.2s;
+      background: rgba(127, 127, 127, 0.15);
+      border-radius: 4px;
+    }
+
+    body.recall-mode .recall.revealed,
+    body.recall-mode .recall:hover {
+      filter: none;
+    }
+
+    .quiz-item {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    .quiz-opt.correct {
+      background: #16a34a !important;
+      color: #fff !important;
+    }
+
+    .quiz-opt.wrong {
+      background: #dc2626 !important;
+      color: #fff !important;
+    }
+
+    .quiz-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: var(--surface);
+      border-left: 5px solid var(--accent);
+      font-size: 0.86rem;
+    }
+
+    .quiz-exp.show {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-nav {
+        display: flex;
+      }
+    }
+
+    @media print {
+      .topbar, .mobile-nav, .sidebar, #progress-bar, .btn {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .layout {
+        display: block;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        margin-bottom: 1.25rem;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./study-timer.css">
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Top Controls -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CSC-202 DLD</span>
+      <span>Lab Exam Master Guide (Labs 07–10 • NI ELVIS II)</span>
+    </div>
+    <div class="controls">
+      <button id="blur-toggle" class="btn" title="Blur answers to test yourself">👁️ Active Recall: OFF</button>
+      <select id="theme-select" aria-label="Color Theme">
+        <option value="blueprint">Theme: Blueprint Paper</option>
+        <option value="slate">Theme: Lab Slate Dark</option>
+        <option value="phosphor">Theme: Oscilloscope CRT</option>
+        <option value="notebook">Theme: Warm Graph Pad</option>
+        <option value="contrast">Theme: High-Contrast Exam</option>
+        <option value="sakura">Theme: Sakura Logic</option>
+      </select>
+      <button onclick="window.print()" class="btn btn-primary">🖨️ Print / PDF</button>
+    </div>
+  </header>
+
+  <!-- Mobile Sticky Strip -->
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#elvis-mastery">00. NI ELVIS II Setup</a>
+    <a href="#lab-07">01. Lab 07: 74LS47</a>
+    <a href="#lab-08">02. Lab 08: 74LS153 MUX</a>
+    <a href="#lab-09">03. Lab 09: 74LS155 DEMUX</a>
+    <a href="#lab-10">04. Lab 10: S-R Latch</a>
+    <a href="#debug-matrix">05. 60-Sec Debug &amp; Pins</a>
+    <a href="#viva-quiz">06. Viva &amp; Exam Quiz</a>
+  </nav>
+
+  <div class="layout">
+    <!-- Desktop Sticky Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Lab Exam Navigation</div>
+      <ul class="nav-list" id="sidebar-nav">
+        <li><a href="#elvis-mastery"><span class="nav-num">00</span> NI ELVIS II &amp; Breadboard</a></li>
+        <li><a href="#lab-07"><span class="nav-num">07</span> BCD → 7-Seg (74LS47)</a></li>
+        <li><a href="#lab-08"><span class="nav-num">08</span> Multiplexer (74LS153)</a></li>
+        <li><a href="#lab-09"><span class="nav-num">09</span> De-Multiplexer (74LS155)</a></li>
+        <li><a href="#lab-10"><span class="nav-num">10</span> S-R Latch (74LS02 / 00)</a></li>
+        <li><a href="#debug-matrix"><span class="nav-num">FIX</span> 60-Sec Debug &amp; Pinout</a></li>
+        <li><a href="#viva-quiz"><span class="nav-num">MCQ</span> 16-Q Lab Viva Simulator</a></li>
+      </ul>
+
+      <div style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1.5px dashed var(--border); font-size: 0.78rem; color: var(--text-muted);">
+        <strong>Golden Bench Order:</strong><br>
+        1. Power toggle <strong>OFF</strong> while wiring.<br>
+        2. Wire <code>+5V</code> &amp; <code>GND</code> first.<br>
+        3. Tie Active-Low Enables.<br>
+        4. Press <strong>Run</strong> on Writer &amp; Reader.<br>
+        5. Never mix <code>74LS02</code> &amp; <code>74LS00</code> pins!
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- HERO -->
+      <section class="card hero-card">
+        <div class="eyebrow">Sukkur IBA University • Digital Logic Design (Fall 2026) • Lab Exam Prep</div>
+        <h1>Complete Hardware, Wiring &amp; NI ELVIS II Study Guide (Labs 07–10)</h1>
+        <p>Everything you need to build, wire, debug, and explain <strong>Lab 07 (74LS47 BCD-to-7-Segment Decoder)</strong>, <strong>Lab 08 (74LS153 Multiplexer)</strong>, <strong>Lab 09 (74LS155 De-Multiplexer)</strong>, and <strong>Lab 10 (74LS02 NOR &amp; 74LS00 NAND S-R Latches)</strong> on the <strong>NI ELVIS II</strong> workstation and <strong>NI ELVISmx</strong> software.</p>
+        <div class="switch-row" style="margin-top: 0.75rem;">
+          <span class="pin-pill pin-vcc">VCC = +5V (Pin 14 or 16)</span>
+          <span class="pin-pill pin-gnd">GND = 0V (Pin 7 or 8)</span>
+          <span class="pin-pill pin-in">Inputs = Digital Writer (DIO 0..7)</span>
+          <span class="pin-pill pin-out">Outputs = Digital Reader (DIO 8..15) + LEDs</span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 00: NI ELVIS II & SOFTWARE PLAYBOOK               -->
+      <!-- ========================================================= -->
+      <section class="card" id="elvis-mastery">
+        <h2><span>⚡</span> 00. NI ELVIS II Hardware, Breadboard Rules &amp; NI ELVISmx Playbook</h2>
+        <p>Your lab manuals mention both KL-33001 and NI ELVIS II. On your exam bench, you use the <strong>NI ELVIS II Prototyping Board</strong> controlled by the <strong>NI ELVISmx Instrument Launcher</strong> PC software.</p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 315" width="100%" style="max-width: 800px; height: auto;" role="img" aria-label="NI ELVIS II Prototyping Board and Breadboard Connectivity Map">
+            <rect x="6" y="6" width="808" height="303" rx="12" fill="#f8fafc" stroke="#111827" stroke-width="2.5"/>
+            <text x="410" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#111827">NI ELVIS II Prototyping Board &amp; Breadboard Connectivity Architecture</text>
+
+            <!-- Left Column: Power & DIO -->
+            <rect x="22" y="48" width="215" height="96" rx="8" fill="#fee2e2" stroke="#111827" stroke-width="2"/>
+            <text x="129" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" fill="#991b1b">DC POWER SUPPLIES (Left Strip)</text>
+            <circle cx="44" cy="92" r="7" fill="#dc2626" stroke="#111827" stroke-width="1.5"/>
+            <text x="60" y="96" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" fill="#111827">+5V  → IC Pin 16 (or 14)</text>
+            <circle cx="44" cy="118" r="7" fill="#111827"/>
+            <text x="60" y="122" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" fill="#111827">GROUND → IC Pin 8 (or 7)</text>
+            <text x="129" y="138" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="#991b1b">NEVER use +15V / -15V / SUPPLY+</text>
+
+            <rect x="22" y="158" width="215" height="132" rx="8" fill="#dbeafe" stroke="#111827" stroke-width="2"/>
+            <text x="129" y="179" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" fill="#1e40af">DIGITAL I/O (DIO 0..7)</text>
+            <text x="129" y="197" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#1e3a8a">Driven by Digital Writer SFP</text>
+            <text x="34" y="219" font-family="JetBrains Mono, monospace" font-size="11" fill="#111827">DIO 0..3 → Data / BCD Inputs</text>
+            <text x="34" y="238" font-family="JetBrains Mono, monospace" font-size="11" fill="#111827">DIO 4..5 → Select Lines (A, B)</text>
+            <text x="34" y="257" font-family="JetBrains Mono, monospace" font-size="11" fill="#111827">1 = +5V (HIGH) | 0 = 0V (LOW)</text>
+            <text x="129" y="279" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1e40af">Must click [Run] in SFP!</text>
+
+            <!-- Center Breadboard & DIP IC -->
+            <rect x="272" y="48" width="276" height="242" rx="10" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+            <text x="410" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#111827">BREADBOARD INTERNAL STRIPS</text>
+            <!-- Red and Blue Horizontal Bus Rails -->
+            <line x1="290" y1="84" x2="530" y2="84" stroke="#dc2626" stroke-width="3"/>
+            <text x="534" y="88" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#dc2626">+5V</text>
+            <line x1="290" y1="95" x2="530" y2="95" stroke="#2563eb" stroke-width="3"/>
+            <text x="534" y="99" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#2563eb">GND</text>
+            <text x="410" y="110" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" fill="#4b5563">Top &amp; bottom rails run HORIZONTALLY</text>
+
+            <!-- Vertical 5-hole columns illustration -->
+            <line x1="358" y1="118" x2="358" y2="152" stroke="#16a34a" stroke-width="3"/>
+            <line x1="378" y1="118" x2="378" y2="152" stroke="#16a34a" stroke-width="3"/>
+            <line x1="398" y1="118" x2="398" y2="152" stroke="#16a34a" stroke-width="3"/>
+            <line x1="422" y1="118" x2="422" y2="152" stroke="#16a34a" stroke-width="3"/>
+            <line x1="442" y1="118" x2="442" y2="152" stroke="#16a34a" stroke-width="3"/>
+            <line x1="462" y1="118" x2="462" y2="152" stroke="#16a34a" stroke-width="3"/>
+
+            <!-- Center Ravine -->
+            <rect x="290" y="168" width="240" height="14" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+            <text x="410" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#374151">CENTER ISOLATION TRENCH</text>
+
+            <!-- DIP IC Straddling Trench -->
+            <rect x="342" y="138" width="136" height="74" rx="6" fill="#1f2937" stroke="#111827" stroke-width="2"/>
+            <path d="M 342 165 A 10 10 0 0 1 342 185" fill="#9ca3af"/>
+            <circle cx="358" cy="199" r="4" fill="#facc15"/>
+            <text x="410" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#ffffff">74LSxx DIP IC</text>
+            <text x="410" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#93c5fd">Straddles Trench</text>
+
+            <line x1="358" y1="212" x2="358" y2="244" stroke="#16a34a" stroke-width="3"/>
+            <line x1="378" y1="212" x2="378" y2="244" stroke="#16a34a" stroke-width="3"/>
+            <line x1="398" y1="212" x2="398" y2="244" stroke="#16a34a" stroke-width="3"/>
+            <line x1="422" y1="212" x2="422" y2="244" stroke="#16a34a" stroke-width="3"/>
+            <line x1="442" y1="212" x2="442" y2="244" stroke="#16a34a" stroke-width="3"/>
+            <line x1="462" y1="212" x2="462" y2="244" stroke="#16a34a" stroke-width="3"/>
+
+            <text x="410" y="261" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="#111827">Green lines = 5-hole vertical connected columns</text>
+            <text x="410" y="278" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#4b5563">Notch LEFT → Pin 1 bottom-left, counter-clockwise</text>
+
+            <!-- Right Column: Outputs -->
+            <rect x="582" y="48" width="215" height="110" rx="8" fill="#d1fae5" stroke="#111827" stroke-width="2"/>
+            <text x="689" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" fill="#065f46">DIGITAL I/O (DIO 8..15)</text>
+            <text x="689" y="87" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#064e3b">Read by Digital Reader SFP</text>
+            <text x="594" y="110" font-family="JetBrains Mono, monospace" font-size="11" fill="#111827">IC Outputs (Y0..Y3 / Q, Q')</text>
+            <text x="594" y="129" font-family="JetBrains Mono, monospace" font-size="11" fill="#111827">→ Wire to DIO 8, 9, 10, 11</text>
+            <text x="689" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#065f46">Must click [Run] in SFP!</text>
+
+            <rect x="582" y="172" width="215" height="118" rx="8" fill="#fef3c7" stroke="#111827" stroke-width="2"/>
+            <text x="689" y="193" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11.5" fill="#92400e">USER LEDs (LED 0..7)</text>
+            <text x="689" y="211" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#78350f">Built-in buffered board LEDs</text>
+            <text x="594" y="234" font-family="JetBrains Mono, monospace" font-size="11" fill="#111827">1 (HIGH, +5V) = LED ON</text>
+            <text x="594" y="253" font-family="JetBrains Mono, monospace" font-size="11" fill="#111827">0 (LOW,  0V)  = LED OFF</text>
+            <text x="689" y="275" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">No external resistor needed</text>
+
+            <!-- Connecting Arrows -->
+            <line x1="237" y1="88" x2="288" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="237" y1="215" x2="340" y2="195" stroke="#1d4ed8" stroke-width="2.5"/>
+            <line x1="480" y1="158" x2="580" y2="112" stroke="#047857" stroke-width="2.5"/>
+            <line x1="480" y1="186" x2="580" y2="225" stroke="#b45309" stroke-width="2.5"/>
+          </svg>
+          <div class="diagram-caption">Figure 0.1 — Complete NI ELVIS II Signal Flow &amp; Breadboard Connectivity (5-hole vertical strips vs. horizontal power rails)</div>
+        </div>
+
+        <h3>Exact Step-by-Step NI ELVIS II Exam Startup &amp; Software Workflow</h3>
+        <ol class="step-list">
+          <li><strong>Keep <code>PROTOTYPING BOARD POWER</code> OFF While Wiring:</strong> Locate the toggle switch on the upper-left corner of the NI ELVIS II workstation. Keep it <strong>OFF</strong> while inserting ICs and wires so an accidental slip cannot short <code>+5V</code> to <code>GROUND</code>.</li>
+          <li><strong>Seat the DIP IC Across the Center Trench:</strong> Place the chip straddling the middle gap of the breadboard with its U-shaped notch facing <strong>left</strong>. Count pins counter-clockwise: bottom-left is <strong>Pin 1</strong>, bottom-right is <strong>Pin 7</strong> (14-pin) or <strong>Pin 8</strong> (16-pin, <code>GND</code>), top-right is <strong>Pin 14</strong> or <strong>Pin 16</strong> (<code>+5V</code>). Never plug both legs of a resistor or jumper into the same 5-hole vertical column!</li>
+          <li><strong>Wire Power Rails First:</strong> Connect a red jumper from NI ELVIS II <code>DC POWER SUPPLIES → +5V</code> to the top red horizontal rail, and a black jumper from <code>GROUND</code> to the blue horizontal rail. <em>Never touch +15V, -15V, or Variable SUPPLY+—voltages above 5.25V permanently fry 74LS chips!</em></li>
+          <li><strong>Launch <code>Digital Writer</code> (Your Virtual Switches):</strong> Open <strong>NI ELVISmx Instrument Launcher → Digital Writer</strong>. Set <code>Lines to Write: DIO &lt;0..7&gt;</code>, select <code>Manual Pattern</code>, and click the green <strong>Run</strong> button. Clicking bit switches on screen drives real <code>+5V</code> (<code>1</code>) or <code>0V</code> (<code>0</code>) onto physical pins <code>DIO 0</code> through <code>DIO 7</code>.</li>
+          <li><strong>Launch <code>Digital Reader</code> &amp; Wire Board <code>LEDs</code> (Your Virtual Probes):</strong> Open <strong>Digital Reader</strong>, set <code>Lines to Read: DIO &lt;8..15&gt;</code> (always use a <em>separate</em> 8-line bank from Digital Writer!), and press <strong>Run</strong>. For instant visual feedback during viva, also wire IC outputs to the board's built-in <code>USER-CONFIGURABLE LEDs (LED 0..7)</code>.</li>
+          <li><strong>Power-On Smoke &amp; Rail Check:</strong> Flip <code>PROTOTYPING BOARD POWER</code> to <strong>ON</strong> and confirm the green <code>+5V</code> LED on the board lights up brightly. If it stays dim or off, flip power OFF immediately—you have a <code>+5V</code>-to-<code>GND</code> short!</li>
+        </ol>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LAB 07: BCD-TO-7-SEGMENT DECODER (74LS47)                 -->
+      <!-- ========================================================= -->
+      <section class="card" id="lab-07">
+        <div class="eyebrow">Lab #07 • Combinational Display Driver</div>
+        <h2><span>🔢</span> 01. BCD-to-7-Segment Decoder (<code>74LS47</code> IC)</h2>
+
+        <div class="grid-4w">
+          <div class="box-4w box-what">
+            <div class="box-4w-title">📘 What It Means</div>
+            A <strong>BCD-to-7-Segment Decoder</strong> takes a 4-bit Binary-Coded Decimal input (<code>D C B A</code>, representing decimal <code>0000</code> = 0 through <code>1001</code> = 9) and drives the exact combination of 7 LED bars (<code>a, b, c, d, e, f, g</code>) needed to display that digit.
+          </div>
+          <div class="box-4w box-why">
+            <div class="box-4w-title">🎯 Why We Do It</div>
+            Digital hardware computes in binary, which humans cannot read rapidly. The <code>74LS47</code> translates 4-bit binary numbers into human-readable decimal digits for calculators, digital meters, elevators, and lab timers.
+          </div>
+          <div class="box-4w box-how">
+            <div class="box-4w-title">🔧 How It Works</div>
+            <code>74LS47</code> has <strong>active-low, open-collector outputs</strong> designed specifically to drive a <strong>Common-Anode (CA)</strong> 7-segment display. When an output pin goes <strong>LOW (<code>0</code>)</strong>, current flows from <code>+5V (CA)</code> through a <code>330Ω</code> resistor into the IC pin, lighting that LED segment!
+          </div>
+          <div class="box-4w box-trap">
+            <div class="box-4w-title">🚨 #1 Exam Trap</div>
+            <strong>Inverted Logic &amp; Scrambled BCD Pins!</strong> On a Common-Anode display, <code>74LS47</code> output = <code>0</code> means the 7-segment bar is <strong>LIT (ON)</strong>, whereas on a standard NI ELVIS II User LED, <code>0</code> is <strong>OFF</strong>! Also: BCD pins are scrambled (<code>Pin 7=A, Pin 1=B, Pin 2=C, Pin 6=D</code>), NOT <code>1, 2, 3, 4</code>!
+          </div>
+        </div>
+
+        <!-- SVG Pinout & Segment Map -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 330" width="100%" style="max-width: 800px; height: auto;" role="img" aria-label="74LS47 Pinout and 7-Segment Display Diagram">
+            <rect x="6" y="6" width="808" height="318" rx="12" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+            <text x="235" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#111827">74LS47 DIP-16 Pinout (Top View)</text>
+            <text x="625" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#111827">Common-Anode 7-Segment Map</text>
+
+            <!-- IC Body -->
+            <rect x="175" y="48" width="120" height="252" rx="8" fill="#1f2937" stroke="#111827" stroke-width="2.5"/>
+            <path d="M 220 48 A 15 15 0 0 0 250 48" fill="#9ca3af"/>
+            <circle cx="192" cy="66" r="5" fill="#facc15"/>
+            <text x="235" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="15" fill="#ffffff">74LS47</text>
+            <text x="235" y="195" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#93c5fd">BCD → 7-SEG</text>
+
+            <!-- Left Pins 1..8 -->
+            <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">
+              <rect x="148" y="62" width="27" height="18" fill="#dbeafe" stroke="#111827"/><text x="161" y="75" text-anchor="middle">1</text>
+              <text x="140" y="75" text-anchor="end" fill="#1e40af">B (2¹) ← DIO 1</text>
+
+              <rect x="148" y="92" width="27" height="18" fill="#dbeafe" stroke="#111827"/><text x="161" y="105" text-anchor="middle">2</text>
+              <text x="140" y="105" text-anchor="end" fill="#1e40af">C (2²) ← DIO 2</text>
+
+              <rect x="148" y="122" width="27" height="18" fill="#fef3c7" stroke="#111827"/><text x="161" y="135" text-anchor="middle">3</text>
+              <text x="140" y="135" text-anchor="end" fill="#92400e">LT' → +5V</text>
+
+              <rect x="148" y="152" width="27" height="18" fill="#fef3c7" stroke="#111827"/><text x="161" y="165" text-anchor="middle">4</text>
+              <text x="140" y="165" text-anchor="end" fill="#92400e">BI'/RBO' → +5V</text>
+
+              <rect x="148" y="182" width="27" height="18" fill="#fef3c7" stroke="#111827"/><text x="161" y="195" text-anchor="middle">5</text>
+              <text x="140" y="195" text-anchor="end" fill="#92400e">RBI' → +5V</text>
+
+              <rect x="148" y="212" width="27" height="18" fill="#dbeafe" stroke="#111827"/><text x="161" y="225" text-anchor="middle">6</text>
+              <text x="140" y="225" text-anchor="end" fill="#1e40af">D (MSB) ← DIO 3</text>
+
+              <rect x="148" y="242" width="27" height="18" fill="#dbeafe" stroke="#111827"/><text x="161" y="255" text-anchor="middle">7</text>
+              <text x="140" y="255" text-anchor="end" fill="#1e40af">A (LSB) ← DIO 0</text>
+
+              <rect x="148" y="272" width="27" height="18" fill="#e5e7eb" stroke="#111827"/><text x="161" y="285" text-anchor="middle">8</text>
+              <text x="140" y="285" text-anchor="end" fill="#111827">GND → GROUND</text>
+            </g>
+
+            <!-- Right Pins 16..9 -->
+            <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">
+              <rect x="295" y="62" width="27" height="18" fill="#fee2e2" stroke="#111827"/><text x="308" y="75" text-anchor="middle">16</text>
+              <text x="330" y="75" text-anchor="start" fill="#991b1b">VCC → +5V</text>
+
+              <rect x="295" y="92" width="27" height="18" fill="#d1fae5" stroke="#111827"/><text x="308" y="105" text-anchor="middle">15</text>
+              <text x="330" y="105" text-anchor="start" fill="#065f46">f' → Seg f (330Ω)</text>
+
+              <rect x="295" y="122" width="27" height="18" fill="#d1fae5" stroke="#111827"/><text x="308" y="135" text-anchor="middle">14</text>
+              <text x="330" y="135" text-anchor="start" fill="#065f46">g' → Seg g (330Ω)</text>
+
+              <rect x="295" y="152" width="27" height="18" fill="#d1fae5" stroke="#111827"/><text x="308" y="165" text-anchor="middle">13</text>
+              <text x="330" y="165" text-anchor="start" fill="#065f46">a' → Seg a (330Ω)</text>
+
+              <rect x="295" y="182" width="27" height="18" fill="#d1fae5" stroke="#111827"/><text x="308" y="195" text-anchor="middle">12</text>
+              <text x="330" y="195" text-anchor="start" fill="#065f46">b' → Seg b (330Ω)</text>
+
+              <rect x="295" y="212" width="27" height="18" fill="#d1fae5" stroke="#111827"/><text x="308" y="225" text-anchor="middle">11</text>
+              <text x="330" y="225" text-anchor="start" fill="#065f46">c' → Seg c (330Ω)</text>
+
+              <rect x="295" y="242" width="27" height="18" fill="#d1fae5" stroke="#111827"/><text x="308" y="255" text-anchor="middle">10</text>
+              <text x="330" y="255" text-anchor="start" fill="#065f46">d' → Seg d (330Ω)</text>
+
+              <rect x="295" y="272" width="27" height="18" fill="#d1fae5" stroke="#111827"/><text x="308" y="285" text-anchor="middle">9</text>
+              <text x="330" y="285" text-anchor="start" fill="#065f46">e' → Seg e (330Ω)</text>
+            </g>
+
+            <!-- Divider -->
+            <line x1="485" y1="25" x2="485" y2="305" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+
+            <!-- 7-Segment Geometry Diagram -->
+            <rect x="545" y="48" width="160" height="215" rx="14" fill="#111827" stroke="#374151" stroke-width="2.5"/>
+            <polygon points="585,68 665,68 655,80 595,80" fill="#ef4444"/>
+            <text x="625" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#fff">a</text>
+            <polygon points="580,73 592,83 592,143 580,151" fill="#ef4444"/>
+            <text x="586" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#fff">f</text>
+            <polygon points="670,73 658,83 658,143 670,151" fill="#ef4444"/>
+            <text x="664" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#fff">b</text>
+            <polygon points="586,154 596,147 654,147 664,154 654,161 596,161" fill="#ef4444"/>
+            <text x="625" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#fff">g</text>
+            <polygon points="580,157 592,165 592,225 580,235" fill="#ef4444"/>
+            <text x="586" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#fff">e</text>
+            <polygon points="670,157 658,165 658,225 670,235" fill="#ef4444"/>
+            <text x="664" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#fff">c</text>
+            <polygon points="585,240 665,240 655,228 595,228" fill="#ef4444"/>
+            <text x="625" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#fff">d</text>
+
+            <text x="625" y="282" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#991b1b">Common Anode (COM) → +5V</text>
+            <text x="625" y="299" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#374151">Each cathode needs 330Ω to 74LS47</text>
+          </svg>
+          <div class="diagram-caption">Figure 1.1 — 74LS47 Pinout &amp; Common-Anode Display Geometry (Note scrambled BCD input pins: A=7, B=1, C=2, D=6)</div>
+        </div>
+
+        <h3>Exact NI ELVIS II Wiring Guide &amp; Procedure for <code>74LS47</code></h3>
+        <ol class="step-list">
+          <li><strong>Power &amp; Control Tie-Offs:</strong> Place <code>74LS47</code> across the center trench. Wire <code>Pin 16 → +5V</code>, <code>Pin 8 → GROUND</code>, and tie all three active-low control pins (<code>Pin 3 LT'</code>, <code>Pin 4 BI'/RBO'</code>, <code>Pin 5 RBI'</code>) to <code>+5V</code>.</li>
+          <li><strong>Wire Scrambled BCD Inputs from Digital Writer:</strong> Connect <code>DIO 0 → Pin 7 (A, LSB)</code>, <code>DIO 1 → Pin 1 (B)</code>, <code>DIO 2 → Pin 2 (C)</code>, and <code>DIO 3 → Pin 6 (D, MSB)</code>.</li>
+          <li><strong>Wire Common-Anode 7-Segment Display (or Digital Reader):</strong> Connect the 7-segment display's <code>Common Anode (COM)</code> pin to <code>+5V</code>. Connect <code>74LS47</code> outputs <code>a(13), b(12), c(11), d(10), e(9), f(15), g(14)</code> through seven <code>330Ω</code> current-limiting resistors (bridging across separate breadboard columns!) to display cathodes <code>a..g</code>. <em>(If testing without a physical 7-segment module, wire pins <code>13,12,11,10,9,15,14</code> to <code>DIO 8..14</code> in Digital Reader and verify that <code>0</code> appears on the segments that should light up!)</em></li>
+          <li><strong>Demonstrate to Examiner:</strong> Step <code>(D,C,B,A)</code> from <code>0000</code> (0) to <code>1001</code> (9) in Digital Writer (including the last digit of your CMS ID!). Briefly touch <code>Pin 3 (LT')</code> to <code>GROUND</code> to show Lamp Test lighting all 7 segments.</li>
+        </ol>
+
+        <div class="callout callout-info">
+          <strong class="callout-head">💡 Important Note on Digits 6 &amp; 9 (Physical 74LS47 Datasheet vs. Lab Manual Table 9.1):</strong>
+          On the real physical <code>74LS47</code> chip, digit <code>6</code> leaves segment <code>a</code> OFF (<code>a=1</code>, tail-less 6) and digit <code>9</code> leaves segment <code>d</code> OFF (<code>d=1</code>, tail-less 9), whereas your Lab 07 handout Table 9.1 lists <code>a=0</code> for <code>6</code> and <code>d=0</code> for <code>9</code> (which is the <code>74LS247</code> pattern). Both are noted in the table below so you are 100% prepared for both hardware observation and written tables!
+        </div>
+
+        <!-- Interactive 74LS47 Simulator -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <span class="sim-title">🧪 Interactive Lab 07 Tester: 74LS47 + Common-Anode Display</span>
+            <span class="mono" id="sim47-readout">BCD = 0000 (Decimal 0)</span>
+          </div>
+          <div class="sim-grid">
+            <div>
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:0.35rem;">NI ELVISmx Digital Writer Inputs (Click to toggle):</div>
+              <div class="switch-row">
+                <button class="bit-btn" id="b47-D" onclick="toggle47('D')">D (Pin 6): 0</button>
+                <button class="bit-btn" id="b47-C" onclick="toggle47('C')">C (Pin 2): 0</button>
+                <button class="bit-btn" id="b47-B" onclick="toggle47('B')">B (Pin 1): 0</button>
+                <button class="bit-btn" id="b47-A" onclick="toggle47('A')">A (Pin 7): 0</button>
+              </div>
+              <div style="font-size:0.82rem; font-weight:700; margin:0.6rem 0 0.35rem;">Active-Low Control Pins (Keep HIGH = 1 for normal decode):</div>
+              <div class="switch-row">
+                <button class="bit-btn on" id="b47-LT" onclick="toggle47('LT')">LT' (Pin 3): 1</button>
+                <button class="bit-btn on" id="b47-BI" onclick="toggle47('BI')">BI' (Pin 4): 1</button>
+                <button class="bit-btn on" id="b47-RBI" onclick="toggle47('RBI')">RBI' (Pin 5): 1</button>
+              </div>
+              <div id="sim47-pins" style="margin-top:0.65rem; font-family:'JetBrains Mono', monospace; font-size:0.78rem;"></div>
+            </div>
+            <div style="display:flex; justify-content:center;">
+              <svg id="svg-7seg" viewBox="0 0 150 210" width="135" height="190">
+                <rect x="5" y="5" width="140" height="200" rx="14" fill="#111827" stroke="#374151" stroke-width="3"/>
+                <polygon id="seg-a" points="35,24 115,24 105,36 45,36" fill="#ef4444"/>
+                <polygon id="seg-f" points="30,29 42,39 42,97 30,105" fill="#ef4444"/>
+                <polygon id="seg-b" points="120,29 108,39 108,97 120,105" fill="#ef4444"/>
+                <polygon id="seg-g" points="36,108 46,101 104,101 114,108 104,115 46,115" fill="#334155"/>
+                <polygon id="seg-e" points="30,111 42,119 42,177 30,187" fill="#ef4444"/>
+                <polygon id="seg-c" points="120,111 108,119 108,177 120,187" fill="#ef4444"/>
+                <polygon id="seg-d" points="35,192 115,192 105,180 45,180" fill="#ef4444"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <h3>Solved Observation Table 9.1 (74LS47 Active-Low Outputs)</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Remember: <code>0</code> = Pin pulls LOW (7-segment bar is <strong>LIT / ON</strong>); <code>1</code> = Pin is HIGH/Open (7-segment bar is <strong>DARK / OFF</strong>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Digit</th>
+                <th>D (6)</th>
+                <th>C (2)</th>
+                <th>B (1)</th>
+                <th>A (7)</th>
+                <th>a (13)</th>
+                <th>b (12)</th>
+                <th>c (11)</th>
+                <th>d (10)</th>
+                <th>e (9)</th>
+                <th>f (15)</th>
+                <th>g (14)</th>
+                <th>Lit Segments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">a,b,c,d,e,f</td></tr>
+              <tr><td><strong>1</strong></td><td>0</td><td>0</td><td>0</td><td>1</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">1</td><td class="recall">1</td><td class="recall">1</td><td class="recall">b,c</td></tr>
+              <tr><td><strong>2</strong></td><td>0</td><td>0</td><td>1</td><td>0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">0</td><td class="recall">a,b,d,e,g</td></tr>
+              <tr><td><strong>3</strong></td><td>0</td><td>0</td><td>1</td><td>1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">1</td><td class="recall">0</td><td class="recall">a,b,c,d,g</td></tr>
+              <tr><td><strong>4</strong></td><td>0</td><td>1</td><td>0</td><td>0</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">b,c,f,g</td></tr>
+              <tr><td><strong>5</strong></td><td>0</td><td>1</td><td>0</td><td>1</td><td class="recall">0</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">a,c,d,f,g</td></tr>
+              <tr><td><strong>6</strong></td><td>0</td><td>1</td><td>1</td><td>0</td><td class="recall">1 (IC) / 0 (Man)</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">c,d,e,f,g (+a in manual)</td></tr>
+              <tr><td><strong>7</strong></td><td>0</td><td>1</td><td>1</td><td>1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1</td><td class="recall">1</td><td class="recall">1</td><td class="recall">1</td><td class="recall">a,b,c</td></tr>
+              <tr><td><strong>8</strong></td><td>1</td><td>0</td><td>0</td><td>0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">All (a–g)</td></tr>
+              <tr><td><strong>9</strong></td><td>1</td><td>0</td><td>0</td><td>1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">0</td><td class="recall">1 (IC) / 0 (Man)</td><td class="recall">1</td><td class="recall">0</td><td class="recall">0</td><td class="recall">a,b,c,f,g (+d in manual)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LAB 08: MULTIPLEXER (74LS153)                             -->
+      <!-- ========================================================= -->
+      <section class="card" id="lab-08">
+        <div class="eyebrow">Lab #08 • Combinational Data Selector</div>
+        <h2><span>🔀</span> 02. Multiplexer / Data Selector (<code>74LS153</code> IC)</h2>
+
+        <div class="grid-4w">
+          <div class="box-4w box-what">
+            <div class="box-4w-title">📘 What It Means</div>
+            A <strong>Multiplexer (MUX)</strong> acts like a digitally controlled rotary switch: it takes 2<sup>n</sup> data inputs (4 inputs: <code>1C0, 1C1, 1C2, 1C3</code>) and connects <strong>one selected input</strong> to a single output (<code>1Y</code>) according to the 2-bit address <code>(B, A)</code>.
+          </div>
+          <div class="box-4w box-why">
+            <div class="box-4w-title">🎯 Why We Do It</div>
+            Saves wires and hardware! Instead of running 4 separate data buses across a motherboard or communication link, a MUX time-shares a single wire (parallel-to-serial conversion) and can implement any 3-variable Boolean truth table directly.
+          </div>
+          <div class="box-4w box-how">
+            <div class="box-4w-title">🔧 How It Works</div>
+            Boolean equation for MUX 1:<br>
+            <code>1Y = G1' · (B'A'·1C0 + B'A·1C1 + BA'·1C2 + BA·1C3)</code><br>
+            Output <code>1Y</code> is <strong>non-inverted (active-high)</strong>: whatever bit is on the selected <code>1Ci</code> appears unchanged on <code>1Y</code>.
+          </div>
+          <div class="box-4w box-trap">
+            <div class="box-4w-title">🚨 #1 Exam Trap</div>
+            <strong>Forgetting Enable <code>1G'</code> (Pin 1) &amp; MSB/LSB Order!</strong> Pin 1 (<code>1G'</code>) MUST be tied to <code>GROUND (0)</code>—if left at <code>1</code>, <code>1Y</code> stays stuck at <code>0</code> forever! Also: <strong>Pin 14 = A (LSB)</strong> and <strong>Pin 2 = B (MSB)</strong>!
+          </div>
+        </div>
+
+        <!-- SVG Pinout for 74LS153 -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 300" width="100%" style="max-width: 800px; height: auto;" role="img" aria-label="74LS153 Dual 4-to-1 Multiplexer Pinout">
+            <rect x="6" y="6" width="808" height="288" rx="12" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+            <text x="410" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#111827">74LS153 Dual 4-to-1 Multiplexer — NI ELVIS II Wiring Map</text>
+
+            <rect x="330" y="48" width="160" height="232" rx="8" fill="#1f2937" stroke="#111827" stroke-width="2.5"/>
+            <path d="M 395 48 A 15 15 0 0 0 425 48" fill="#9ca3af"/>
+            <circle cx="348" cy="66" r="5" fill="#facc15"/>
+            <text x="410" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="15" fill="#ffffff">74LS153</text>
+            <text x="410" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#93c5fd">DUAL 4:1 MUX</text>
+
+            <!-- Left Pins 1..8 -->
+            <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">
+              <rect x="302" y="60" width="28" height="17" fill="#fef3c7" stroke="#111827"/><text x="316" y="73" text-anchor="middle">1</text>
+              <text x="294" y="73" text-anchor="end" fill="#92400e">1G' (Strobe 1) → GROUND</text>
+
+              <rect x="302" y="87" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="316" y="100" text-anchor="middle">2</text>
+              <text x="294" y="100" text-anchor="end" fill="#1e40af">B (Select MSB) ← DIO 5</text>
+
+              <rect x="302" y="114" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="316" y="127" text-anchor="middle">3</text>
+              <text x="294" y="127" text-anchor="end" fill="#1e40af">1C3 (Data 3) ← DIO 3</text>
+
+              <rect x="302" y="141" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="316" y="154" text-anchor="middle">4</text>
+              <text x="294" y="154" text-anchor="end" fill="#1e40af">1C2 (Data 2) ← DIO 2</text>
+
+              <rect x="302" y="168" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="316" y="181" text-anchor="middle">5</text>
+              <text x="294" y="181" text-anchor="end" fill="#1e40af">1C1 (Data 1) ← DIO 1</text>
+
+              <rect x="302" y="195" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="316" y="208" text-anchor="middle">6</text>
+              <text x="294" y="208" text-anchor="end" fill="#1e40af">1C0 (Data 0) ← DIO 0</text>
+
+              <rect x="302" y="222" width="28" height="17" fill="#d1fae5" stroke="#111827"/><text x="316" y="235" text-anchor="middle">7</text>
+              <text x="294" y="235" text-anchor="end" fill="#065f46">1Y (Output 1) → DIO 8 &amp; LED 0</text>
+
+              <rect x="302" y="249" width="28" height="17" fill="#e5e7eb" stroke="#111827"/><text x="316" y="262" text-anchor="middle">8</text>
+              <text x="294" y="262" text-anchor="end" fill="#111827">GND → GROUND</text>
+            </g>
+
+            <!-- Right Pins 16..9 -->
+            <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">
+              <rect x="490" y="60" width="28" height="17" fill="#fee2e2" stroke="#111827"/><text x="504" y="73" text-anchor="middle">16</text>
+              <text x="526" y="73" text-anchor="start" fill="#991b1b">VCC → +5V</text>
+
+              <rect x="490" y="87" width="28" height="17" fill="#fef3c7" stroke="#111827"/><text x="504" y="100" text-anchor="middle">15</text>
+              <text x="526" y="100" text-anchor="start" fill="#92400e">2G' (Strobe 2) → GROUND (if used)</text>
+
+              <rect x="490" y="114" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="504" y="127" text-anchor="middle">14</text>
+              <text x="526" y="127" text-anchor="start" fill="#1e40af">A (Select LSB) ← DIO 4</text>
+
+              <rect x="490" y="141" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="154" text-anchor="middle">13</text>
+              <text x="526" y="154" text-anchor="start" fill="#4b5563">2C3 (MUX 2 Data 3)</text>
+
+              <rect x="490" y="168" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="181" text-anchor="middle">12</text>
+              <text x="526" y="181" text-anchor="start" fill="#4b5563">2C2 (MUX 2 Data 2)</text>
+
+              <rect x="490" y="195" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="208" text-anchor="middle">11</text>
+              <text x="526" y="208" text-anchor="start" fill="#4b5563">2C1 (MUX 2 Data 1)</text>
+
+              <rect x="490" y="222" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="235" text-anchor="middle">10</text>
+              <text x="526" y="235" text-anchor="start" fill="#4b5563">2C0 (MUX 2 Data 0)</text>
+
+              <rect x="490" y="249" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="262" text-anchor="middle">9</text>
+              <text x="526" y="262" text-anchor="start" fill="#4b5563">2Y (MUX 2 Output)</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 2.1 — 74LS153 Pinout &amp; NI ELVIS II Connections (Notice 1C0 is Pin 6 going UP to 1C3 at Pin 3!)</div>
+        </div>
+
+        <h3>How to Wire &amp; Verify Lab 08 on NI ELVIS II (Both 2-to-1 and 4-to-1 MUX)</h3>
+        <ol class="step-list">
+          <li><strong>Power &amp; Enable:</strong> Connect <code>Pin 16 → +5V</code>, <code>Pin 8 → GROUND</code>, and <code>Pin 1 (1G') → GROUND</code>.</li>
+          <li><strong>Connect Data Inputs:</strong> Wire <code>DIO 0 → Pin 6 (1C0)</code>, <code>DIO 1 → Pin 5 (1C1)</code>, <code>DIO 2 → Pin 4 (1C2)</code>, and <code>DIO 3 → Pin 3 (1C3)</code>.</li>
+          <li><strong>Connect Select Inputs:</strong> Wire <code>DIO 4 → Pin 14 (A, LSB)</code> and <code>DIO 5 → Pin 2 (B, MSB)</code>. <em>(For Lab Example 2-to-1 MUX: simply tie <code>Pin 2 (B) → GROUND</code>, use <code>Pin 14 (A)</code> as <code>S</code>, and toggle <code>1C0</code> &amp; <code>1C1</code>!)</em></li>
+          <li><strong>Connect Output:</strong> Wire <code>Pin 7 (1Y)</code> to <code>DIO 8</code> (Digital Reader) AND <code>LED 0</code> on the NI ELVIS II board.</li>
+          <li><strong>Prove It Works in Front of the Examiner:</strong> Set a distinct pattern on <code>1C0..1C3</code> (such as <code>1, 0, 0, 1</code> from Table 8.2), step <code>(B, A)</code> through <code>00, 01, 10, 11</code> in Digital Writer, and toggle the currently selected <code>DIO</code> input <code>0 ↔ 1</code> to show <code>1Y</code> mirrors <em>only</em> that selected input!</li>
+        </ol>
+
+        <!-- Interactive 74LS153 Simulator -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <span class="sim-title">🧪 Interactive Lab 08 Tester: 74LS153 4-to-1 MUX</span>
+            <span class="mono" id="sim153-status">Selected: 1C0 (B=0, A=0) → 1Y = 1</span>
+          </div>
+          <div class="switch-row">
+            <button class="bit-btn low-active" id="m153-G" onclick="toggle153('G')">1G' (Pin 1): 0 (EN)</button>
+            <button class="bit-btn" id="m153-B" onclick="toggle153('B')">B MSB (Pin 2): 0</button>
+            <button class="bit-btn" id="m153-A" onclick="toggle153('A')">A LSB (Pin 14): 0</button>
+          </div>
+          <div class="switch-row">
+            <button class="bit-btn on" id="m153-C0" onclick="toggle153('C0')">1C0 (Pin 6): 1</button>
+            <button class="bit-btn" id="m153-C1" onclick="toggle153('C1')">1C1 (Pin 5): 0</button>
+            <button class="bit-btn" id="m153-C2" onclick="toggle153('C2')">1C2 (Pin 4): 0</button>
+            <button class="bit-btn on" id="m153-C3" onclick="toggle153('C3')">1C3 (Pin 3): 1</button>
+            <span class="led-pill lit" id="m153-out"><span class="led-dot"></span> 1Y (Pin 7 / LED 0): 1</span>
+          </div>
+        </div>
+
+        <h3>Solved Observation Table 8.2 (74LS153 4-to-1 MUX)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Enable <code>1G'</code> (Pin 1)</th>
+                <th>Select <code>B</code> (MSB, Pin 2)</th>
+                <th>Select <code>A</code> (LSB, Pin 14)</th>
+                <th>Routed Channel</th>
+                <th>If Data = <code>1</code> → <code>1Y</code> / LED</th>
+                <th>If Data = <code>0</code> → <code>1Y</code> / LED</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>1</code> (Disabled)</td><td>X</td><td>X</td><td>None (Inhibited)</td><td class="recall"><code>0</code> / OFF</td><td class="recall"><code>0</code> / OFF</td></tr>
+              <tr><td><code>0</code> (Enabled)</td><td><code>0</code></td><td><code>0</code></td><td><code>1C0</code> (Pin 6)</td><td class="recall"><code>1</code> / ON</td><td class="recall"><code>0</code> / OFF</td></tr>
+              <tr><td><code>0</code> (Enabled)</td><td><code>0</code></td><td><code>1</code></td><td><code>1C1</code> (Pin 5)</td><td class="recall"><code>1</code> / ON</td><td class="recall"><code>0</code> / OFF</td></tr>
+              <tr><td><code>0</code> (Enabled)</td><td><code>1</code></td><td><code>0</code></td><td><code>1C2</code> (Pin 4)</td><td class="recall"><code>1</code> / ON</td><td class="recall"><code>0</code> / OFF</td></tr>
+              <tr><td><code>0</code> (Enabled)</td><td><code>1</code></td><td><code>1</code></td><td><code>1C3</code> (Pin 3)</td><td class="recall"><code>1</code> / ON</td><td class="recall"><code>0</code> / OFF</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LAB 09: DE-MULTIPLEXER (74LS155)                          -->
+      <!-- ========================================================= -->
+      <section class="card" id="lab-09">
+        <div class="eyebrow">Lab #09 • Combinational Data Distributor</div>
+        <h2><span>📡</span> 03. De-Multiplexer / Decoder (<code>74LS155</code> IC)</h2>
+
+        <div class="grid-4w">
+          <div class="box-4w box-what">
+            <div class="box-4w-title">📘 What It Means</div>
+            A <strong>De-Multiplexer (DEMUX)</strong> is the exact opposite of a MUX: it takes a <strong>single input data line</strong> and routes it to <strong>one of 2<sup>n</sup> output lines</strong> (<code>1Y0'–1Y3'</code>) chosen by the 2-bit address <code>(B, A)</code>.
+          </div>
+          <div class="box-4w box-why">
+            <div class="box-4w-title">🎯 Why We Do It</div>
+            Used in serial-to-parallel data distribution, CPU memory chip-select decoding (activating 1 RAM bank out of 4), and routing a single communication stream to multiple target peripherals.
+          </div>
+          <div class="box-4w box-how">
+            <div class="box-4w-title">🔧 How It Works</div>
+            <code>74LS155</code> contains <strong>two 1-to-4 DEMUX sections</strong> with <strong>ACTIVE-LOW outputs</strong>:<br>
+            • <strong>Section 1:</strong> Data <code>1C</code> (Pin 1) is <strong>active-HIGH</strong> (non-inverted); Enable <code>1G'</code> (Pin 2) is active-LOW.<br>
+            • <strong>Section 2:</strong> Data <code>2C'</code> (Pin 15) is <strong>active-LOW</strong> (inverted); Enable <code>2G'</code> (Pin 14) is active-LOW.
+          </div>
+          <div class="box-4w box-trap">
+            <div class="box-4w-title">🚨 #1 Exam Trap</div>
+            <strong>Outputs Are Inverted (Active-LOW)!</strong> In Section 1, when <code>1G'=0</code> and Data <code>1C=1</code>, all 3 <em>unselected</em> outputs sit at <strong><code>1</code> (LED ON)</strong>, while the <em>selected</em> output drops to <strong><code>0</code> (LED OFF)</strong>! That's why Table 7.2 in your manual shows <code>OFF</code> for the selected line!
+          </div>
+        </div>
+
+        <!-- SVG Pinout for 74LS155 -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 305" width="100%" style="max-width: 800px; height: auto;" role="img" aria-label="74LS155 Dual 1-to-4 Demultiplexer Pinout">
+            <rect x="6" y="6" width="808" height="293" rx="12" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+            <text x="410" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#111827">74LS155 Dual 1-to-4 De-Multiplexer — NI ELVIS II Wiring Map</text>
+
+            <rect x="330" y="48" width="160" height="236" rx="8" fill="#1f2937" stroke="#111827" stroke-width="2.5"/>
+            <path d="M 395 48 A 15 15 0 0 0 425 48" fill="#9ca3af"/>
+            <circle cx="348" cy="66" r="5" fill="#facc15"/>
+            <text x="410" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="15" fill="#ffffff">74LS155</text>
+            <text x="410" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#93c5fd">DUAL 1:4 DEMUX</text>
+
+            <!-- Left Pins 1..8 (Section 1: Non-inverted Data 1C) -->
+            <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">
+              <rect x="302" y="60" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="316" y="73" text-anchor="middle">1</text>
+              <text x="294" y="73" text-anchor="end" fill="#1e40af">1C (Data A, High) ← DIO 0</text>
+
+              <rect x="302" y="87" width="28" height="17" fill="#fef3c7" stroke="#111827"/><text x="316" y="100" text-anchor="middle">2</text>
+              <text x="294" y="100" text-anchor="end" fill="#92400e">1G' (Enable A) → GROUND</text>
+
+              <rect x="302" y="114" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="316" y="127" text-anchor="middle">3</text>
+              <text x="294" y="127" text-anchor="end" fill="#1e40af">B (Select MSB) ← DIO 2</text>
+
+              <rect x="302" y="141" width="28" height="17" fill="#d1fae5" stroke="#111827"/><text x="316" y="154" text-anchor="middle">4</text>
+              <text x="294" y="154" text-anchor="end" fill="#065f46">1Y3' → DIO 11 / LED 3</text>
+
+              <rect x="302" y="168" width="28" height="17" fill="#d1fae5" stroke="#111827"/><text x="316" y="181" text-anchor="middle">5</text>
+              <text x="294" y="181" text-anchor="end" fill="#065f46">1Y2' → DIO 10 / LED 2</text>
+
+              <rect x="302" y="195" width="28" height="17" fill="#d1fae5" stroke="#111827"/><text x="316" y="208" text-anchor="middle">6</text>
+              <text x="294" y="208" text-anchor="end" fill="#065f46">1Y1' → DIO 9 / LED 1</text>
+
+              <rect x="302" y="222" width="28" height="17" fill="#d1fae5" stroke="#111827"/><text x="316" y="235" text-anchor="middle">7</text>
+              <text x="294" y="235" text-anchor="end" fill="#065f46">1Y0' → DIO 8 / LED 0</text>
+
+              <rect x="302" y="249" width="28" height="17" fill="#e5e7eb" stroke="#111827"/><text x="316" y="262" text-anchor="middle">8</text>
+              <text x="294" y="262" text-anchor="end" fill="#111827">GND → GROUND</text>
+            </g>
+
+            <!-- Right Pins 16..9 (Section 2: Inverted Data 2C') -->
+            <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">
+              <rect x="490" y="60" width="28" height="17" fill="#fee2e2" stroke="#111827"/><text x="504" y="73" text-anchor="middle">16</text>
+              <text x="526" y="73" text-anchor="start" fill="#991b1b">VCC → +5V</text>
+
+              <rect x="490" y="87" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="100" text-anchor="middle">15</text>
+              <text x="526" y="100" text-anchor="start" fill="#4b5563">2C' (Data B, Active-LOW)</text>
+
+              <rect x="490" y="114" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="127" text-anchor="middle">14</text>
+              <text x="526" y="127" text-anchor="start" fill="#4b5563">2G' (Enable B, Active-LOW)</text>
+
+              <rect x="490" y="141" width="28" height="17" fill="#dbeafe" stroke="#111827"/><text x="504" y="154" text-anchor="middle">13</text>
+              <text x="526" y="154" text-anchor="start" fill="#1e40af">A (Select LSB) ← DIO 1</text>
+
+              <rect x="490" y="168" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="181" text-anchor="middle">12</text>
+              <text x="526" y="181" text-anchor="start" fill="#4b5563">2Y3' (Sec 2 Out 3)</text>
+
+              <rect x="490" y="195" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="208" text-anchor="middle">11</text>
+              <text x="526" y="208" text-anchor="start" fill="#4b5563">2Y2' (Sec 2 Out 2)</text>
+
+              <rect x="490" y="222" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="235" text-anchor="middle">10</text>
+              <text x="526" y="235" text-anchor="start" fill="#4b5563">2Y1' (Sec 2 Out 1)</text>
+
+              <rect x="490" y="249" width="28" height="17" fill="#f3f4f6" stroke="#111827"/><text x="504" y="262" text-anchor="middle">9</text>
+              <text x="526" y="262" text-anchor="start" fill="#4b5563">2Y0' (Sec 2 Out 0)</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 3.1 — 74LS155 Pinout (Use Section 1 on Left Pins 1–7 for Clean Non-Inverted Data Input 1C)</div>
+        </div>
+
+        <h3>How to Wire &amp; Verify Lab 09 on NI ELVIS II (1-to-2 &amp; 1-to-4 DEMUX)</h3>
+        <ol class="step-list">
+          <li><strong>Power &amp; Enable Section 1:</strong> Connect <code>Pin 16 → +5V</code>, <code>Pin 8 → GROUND</code>, and <code>Pin 2 (1G') → GROUND</code>.</li>
+          <li><strong>Wire Data &amp; Select Lines:</strong> Connect <code>DIO 0 → Pin 1 (1C, Data)</code>, <code>DIO 1 → Pin 13 (A, LSB)</code>, and <code>DIO 2 → Pin 3 (B, MSB)</code>. <em>(For Lab 09 Example 1-to-2 DEMUX: simply tie <code>Pin 3 (B) → GROUND</code>, use <code>Pin 13 (A)</code> as <code>S</code>, and observe <code>1Y0'</code> &amp; <code>1Y1'</code>!)</em></li>
+          <li><strong>Wire Active-Low Outputs:</strong> Connect <code>Pin 7 (1Y0') → DIO 8 &amp; LED 0</code>, <code>Pin 6 (1Y1') → DIO 9 &amp; LED 1</code>, <code>Pin 5 (1Y2') → DIO 10 &amp; LED 2</code>, and <code>Pin 4 (1Y3') → DIO 11 &amp; LED 3</code>.</li>
+          <li><strong>Demonstrate to Examiner:</strong> Set <code>Data 1C = 1</code> in Digital Writer. Step <code>(B, A)</code> through <code>00, 01, 10, 11</code>—watch the single <strong>OFF (<code>0</code>)</strong> LED walk from <code>LED 0 → LED 1 → LED 2 → LED 3</code>!</li>
+        </ol>
+
+        <div class="callout callout-info">
+          <strong class="callout-head">💡 Pro Viva Answer: Why does 74LS155 have <code>1C</code> (non-inverted) AND <code>2C'</code> (inverted)?</strong>
+          If you tie <code>Pin 1 (1C)</code> and <code>Pin 15 (2C')</code> together and feed them a 3rd address bit <code>C</code> (MSB), while tying <code>1G'</code> and <code>2G'</code> to <code>GND</code>, the <code>74LS155</code> instantly becomes a <strong>3-to-8 Line Decoder</strong>! When <code>C=0</code>, Section 2 (<code>2C'</code> active-low) decodes outputs <code>0–3</code>; when <code>C=1</code>, Section 1 (<code>1C</code> active-high) decodes outputs <code>4–7</code>!
+        </div>
+
+        <!-- Interactive 74LS155 Simulator -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <span class="sim-title">🧪 Interactive Lab 09 Tester: 74LS155 Section 1 (1-to-4 DEMUX)</span>
+            <span class="mono" id="sim155-status">Enabled (1G'=0), 1C=1, BA=00 → 1Y0' = 0 (OFF)</span>
+          </div>
+          <div class="switch-row">
+            <button class="bit-btn low-active" id="d155-G" onclick="toggle155('G')">1G' (Pin 2): 0 (EN)</button>
+            <button class="bit-btn on" id="d155-D" onclick="toggle155('D')">Data 1C (Pin 1): 1</button>
+            <button class="bit-btn" id="d155-B" onclick="toggle155('B')">B MSB (Pin 3): 0</button>
+            <button class="bit-btn" id="d155-A" onclick="toggle155('A')">A LSB (Pin 13): 0</button>
+          </div>
+          <div class="switch-row" style="margin-top:0.65rem;">
+            <span class="led-pill" id="d155-Y0"><span class="led-dot"></span> 1Y0' (Pin 7): 0 (SEL)</span>
+            <span class="led-pill lit" id="d155-Y1"><span class="led-dot"></span> 1Y1' (Pin 6): 1</span>
+            <span class="led-pill lit" id="d155-Y2"><span class="led-dot"></span> 1Y2' (Pin 5): 1</span>
+            <span class="led-pill lit" id="d155-Y3"><span class="led-dot"></span> 1Y3' (Pin 4): 1</span>
+          </div>
+        </div>
+
+        <h3>Solved Observation Table 7.2 (74LS155 Section 1: <code>1G' = 0</code>, Data <code>1C = 1</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Enable <code>1G'</code> (Pin 2)</th>
+                <th>Select <code>B</code> (Pin 3)</th>
+                <th>Select <code>A</code> (Pin 13)</th>
+                <th>Data <code>1C</code> (Pin 1)</th>
+                <th><code>1Y0'</code> (Pin 7)</th>
+                <th><code>1Y1'</code> (Pin 6)</th>
+                <th><code>1Y2'</code> (Pin 5)</th>
+                <th><code>1Y3'</code> (Pin 4)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>1</code></td><td class="recall"><strong><code>0</code> (LED OFF)</strong></td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td></tr>
+              <tr><td><code>0</code></td><td><code>0</code></td><td><code>1</code></td><td><code>1</code></td><td class="recall"><code>1</code> (ON)</td><td class="recall"><strong><code>0</code> (LED OFF)</strong></td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td></tr>
+              <tr><td><code>0</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td><td class="recall"><strong><code>0</code> (LED OFF)</strong></td><td class="recall"><code>1</code> (ON)</td></tr>
+              <tr><td><code>0</code></td><td><code>1</code></td><td><code>1</code></td><td><code>1</code></td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td><td class="recall"><strong><code>0</code> (LED OFF)</strong></td></tr>
+              <tr><td><code>0</code></td><td>X</td><td>X</td><td><code>0</code></td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td><td class="recall"><code>1</code> (ON)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LAB 10: S-R LATCH (74LS02 NOR & 74LS00 NAND)              -->
+      <!-- ========================================================= -->
+      <section class="card" id="lab-10">
+        <div class="eyebrow">Lab #10 • Sequential Memory Element (Bi-Stable Multivibrator)</div>
+        <h2><span>🔒</span> 04. S-R Latch (<code>74LS02</code> NOR &amp; <code>74LS00</code> NAND)</h2>
+
+        <div class="grid-4w">
+          <div class="box-4w box-what">
+            <div class="box-4w-title">📘 What It Means</div>
+            An <strong>S-R (Set-Reset) Latch</strong> is a <strong>bi-stable multivibrator</strong> built from two cross-coupled NOR or NAND gates. Because the outputs feed back into the opposite gate inputs, it remembers <strong>1 bit of state (<code>Q</code> and <code>Q'</code>)</strong> even after the input returns to its resting level.
+          </div>
+          <div class="box-4w box-why">
+            <div class="box-4w-title">🎯 Why We Do It</div>
+            Combinational circuits (Labs 07–09) forget inputs immediately when switches change. Latches introduce <strong>digital memory</strong>—the foundation of flip-flops, CPU registers, Static RAM (SRAM) cells, and mechanical switch debouncers.
+          </div>
+          <div class="box-4w box-how">
+            <div class="box-4w-title">🔧 How Both Versions Differ</div>
+            • <strong><code>74LS02</code> (NOR Latch) = Active-HIGH:</strong> Resting state is <code>S=0, R=0</code> (HOLD). <code>S=1</code> sets <code>Q=1</code>; <code>R=1</code> resets <code>Q=0</code>; <code>S=R=1</code> is INVALID.<br>
+            • <strong><code>74LS00</code> (NAND Latch) = Active-LOW:</strong> Resting state is <code>S'=1, R'=1</code> (HOLD). <code>S'=0</code> sets <code>Q=1</code>; <code>R'=0</code> resets <code>Q=0</code>; <code>S'=R'=0</code> is INVALID.
+          </div>
+          <div class="box-4w box-trap">
+            <div class="box-4w-title">🚨 CRITICAL PINOUT TRAP!</div>
+            <strong><code>74LS02</code> (NOR) has REVERSED pins compared to <code>74LS00</code> (NAND)!</strong><br>
+            On <code>74LS02</code>, <strong>Pin 1 and Pin 4 are OUTPUTS</strong> (<code>2,3</code> and <code>5,6</code> are inputs)! On <code>74LS00</code>, <strong>Pin 3 and Pin 6 are OUTPUTS</strong> (<code>1,2</code> and <code>4,5</code> are inputs)!
+          </div>
+        </div>
+
+        <!-- Side-by-Side Pinout & Cross-Coupling SVG -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 315" width="100%" style="max-width: 800px; height: auto;" role="img" aria-label="74LS02 NOR vs 74LS00 NAND S-R Latch Pinout and Cross-Coupling">
+            <rect x="6" y="6" width="808" height="303" rx="12" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+
+            <!-- Left Half: 74LS02 NOR -->
+            <text x="205" y="28" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14.5" fill="#991b1b">A) 74LS02 (NOR) — Active-HIGH Latch</text>
+            <rect x="155" y="44" width="100" height="190" rx="8" fill="#1f2937" stroke="#111827" stroke-width="2"/>
+            <text x="205" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13" fill="#fff">74LS02</text>
+            <text x="205" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fca5a5">QUAD NOR</text>
+
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+              <rect x="130" y="56" width="25" height="17" fill="#d1fae5" stroke="#111827"/><text x="142" y="69" text-anchor="middle">1</text>
+              <text x="122" y="69" text-anchor="end" fill="#065f46">Q (Out 1) → DIO 8</text>
+
+              <rect x="130" y="81" width="25" height="17" fill="#dbeafe" stroke="#111827"/><text x="142" y="94" text-anchor="middle">2</text>
+              <text x="122" y="94" text-anchor="end" fill="#1e40af">R (Reset) ← DIO 1</text>
+
+              <rect x="130" y="106" width="25" height="17" fill="#fef3c7" stroke="#111827"/><text x="142" y="119" text-anchor="middle">3</text>
+              <text x="122" y="119" text-anchor="end" fill="#92400e">Feedback ← Pin 4</text>
+
+              <rect x="130" y="131" width="25" height="17" fill="#d1fae5" stroke="#111827"/><text x="142" y="144" text-anchor="middle">4</text>
+              <text x="122" y="144" text-anchor="end" fill="#065f46">Q' (Out 2) → DIO 9</text>
+
+              <rect x="130" y="156" width="25" height="17" fill="#fef3c7" stroke="#111827"/><text x="142" y="169" text-anchor="middle">5</text>
+              <text x="122" y="169" text-anchor="end" fill="#92400e">Feedback ← Pin 1</text>
+
+              <rect x="130" y="181" width="25" height="17" fill="#dbeafe" stroke="#111827"/><text x="142" y="194" text-anchor="middle">6</text>
+              <text x="122" y="194" text-anchor="end" fill="#1e40af">S (Set) ← DIO 0</text>
+
+              <rect x="130" y="206" width="25" height="17" fill="#e5e7eb" stroke="#111827"/><text x="142" y="219" text-anchor="middle">7</text>
+              <text x="122" y="219" text-anchor="end" fill="#111827">GND → GROUND</text>
+
+              <rect x="255" y="56" width="25" height="17" fill="#fee2e2" stroke="#111827"/><text x="267" y="69" text-anchor="middle">14</text>
+              <text x="287" y="69" text-anchor="start" fill="#991b1b">VCC → +5V</text>
+            </g>
+
+            <rect x="24" y="246" width="362" height="48" rx="8" fill="#fef2f2" stroke="#991b1b" stroke-width="1.5"/>
+            <text x="205" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#991b1b">74LS02 Jumper Wires: Pin 1 ↔ Pin 5  AND  Pin 4 ↔ Pin 3</text>
+            <text x="205" y="283" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#111827">Note: R goes to Top NOR (Pin 2 → Q); S goes to Bottom NOR (Pin 6 → Q')</text>
+
+            <!-- Center Divider -->
+            <line x1="410" y1="18" x2="410" y2="296" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+
+            <!-- Right Half: 74LS00 NAND -->
+            <text x="615" y="28" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="14.5" fill="#1e40af">B) 74LS00 (NAND) — Active-LOW Latch</text>
+            <rect x="565" y="44" width="100" height="190" rx="8" fill="#1f2937" stroke="#111827" stroke-width="2"/>
+            <text x="615" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="13" fill="#fff">74LS00</text>
+            <text x="615" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#93c5fd">QUAD NAND</text>
+
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+              <rect x="540" y="56" width="25" height="17" fill="#dbeafe" stroke="#111827"/><text x="552" y="69" text-anchor="middle">1</text>
+              <text x="532" y="69" text-anchor="end" fill="#1e40af">S' (Set_L) ← DIO 0</text>
+
+              <rect x="540" y="81" width="25" height="17" fill="#fef3c7" stroke="#111827"/><text x="552" y="94" text-anchor="middle">2</text>
+              <text x="532" y="94" text-anchor="end" fill="#92400e">Feedback ← Pin 6</text>
+
+              <rect x="540" y="106" width="25" height="17" fill="#d1fae5" stroke="#111827"/><text x="552" y="119" text-anchor="middle">3</text>
+              <text x="532" y="119" text-anchor="end" fill="#065f46">Q (Out 1) → DIO 8</text>
+
+              <rect x="540" y="131" width="25" height="17" fill="#dbeafe" stroke="#111827"/><text x="552" y="144" text-anchor="middle">4</text>
+              <text x="532" y="144" text-anchor="end" fill="#1e40af">R' (Reset_L) ← DIO 1</text>
+
+              <rect x="540" y="156" width="25" height="17" fill="#fef3c7" stroke="#111827"/><text x="552" y="169" text-anchor="middle">5</text>
+              <text x="532" y="169" text-anchor="end" fill="#92400e">Feedback ← Pin 3</text>
+
+              <rect x="540" y="181" width="25" height="17" fill="#d1fae5" stroke="#111827"/><text x="552" y="194" text-anchor="middle">6</text>
+              <text x="532" y="194" text-anchor="end" fill="#065f46">Q' (Out 2) → DIO 9</text>
+
+              <rect x="540" y="206" width="25" height="17" fill="#e5e7eb" stroke="#111827"/><text x="552" y="219" text-anchor="middle">7</text>
+              <text x="532" y="219" text-anchor="end" fill="#111827">GND → GROUND</text>
+
+              <rect x="665" y="56" width="25" height="17" fill="#fee2e2" stroke="#111827"/><text x="677" y="69" text-anchor="middle">14</text>
+              <text x="697" y="69" text-anchor="start" fill="#991b1b">VCC → +5V</text>
+            </g>
+
+            <rect x="434" y="246" width="362" height="48" rx="8" fill="#eff6ff" stroke="#1e40af" stroke-width="1.5"/>
+            <text x="615" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#1e40af">74LS00 Jumper Wires: Pin 3 ↔ Pin 5  AND  Pin 6 ↔ Pin 2</text>
+            <text x="615" y="283" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#111827">Note: S' goes to Top NAND (Pin 1 → Q); R' goes to Bottom NAND (Pin 4 → Q')</text>
+          </svg>
+          <div class="diagram-caption">Figure 4.1 — Exact Cross-Coupling &amp; Pin Numbers for 74LS02 (NOR) vs. 74LS00 (NAND) S-R Latches</div>
+        </div>
+
+        <h3>How to Wire &amp; Verify Lab 10 on NI ELVIS II</h3>
+        <ol class="step-list">
+          <li><strong>For <code>74LS02</code> (NOR Active-HIGH Latch):</strong> Connect <code>Pin 14 → +5V</code>, <code>Pin 7 → GROUND</code>. Add two short feedback jumpers: <code>Pin 1 ↔ Pin 5</code> and <code>Pin 4 ↔ Pin 3</code>. Connect <code>DIO 0 → Pin 6 (S)</code>, <code>DIO 1 → Pin 2 (R)</code>, <code>Pin 1 (Q) → DIO 8 &amp; LED 0</code>, and <code>Pin 4 (Q') → DIO 9 &amp; LED 1</code>. Test in order: <code>(S=1,R=0) → (0,0 HOLD) → (0,1 RESET) → (0,0 HOLD)</code>.</li>
+          <li><strong>For <code>74LS00</code> (NAND Active-LOW Latch):</strong> Connect <code>Pin 14 → +5V</code>, <code>Pin 7 → GROUND</code>. Add two short feedback jumpers: <code>Pin 3 ↔ Pin 5</code> and <code>Pin 6 ↔ Pin 2</code>. Connect <code>DIO 0 → Pin 1 (S')</code>, <code>DIO 1 → Pin 4 (R')</code>, <code>Pin 3 (Q) → DIO 8 &amp; LED 0</code>, and <code>Pin 6 (Q') → DIO 9 &amp; LED 1</code>. Start with both switches at <strong><code>1</code></strong> (resting state), then pulse <code>S'=0</code> to SET and <code>R'=0</code> to RESET!</li>
+        </ol>
+
+        <!-- Interactive S-R Latch Simulator -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <span class="sim-title">🧪 Interactive Lab 10 Tester: Step-by-Step S-R Latch State Machine</span>
+            <select id="latch-type" onchange="resetLatch()">
+              <option value="NOR">74LS02 NOR Latch (Active-HIGH)</option>
+              <option value="NAND">74LS00 NAND Latch (Active-LOW)</option>
+            </select>
+          </div>
+          <p style="font-size:0.83rem; margin-bottom:0.5rem;">Try pulsing <strong>SET</strong>, then returning to <strong>HOLD</strong>—watch <code>Q</code> remember its stored bit!</p>
+          <div class="switch-row">
+            <button class="bit-btn" id="sr-S" onclick="toggleSR('S')">S (Pin 6): 0</button>
+            <button class="bit-btn" id="sr-R" onclick="toggleSR('R')">R (Pin 2): 0</button>
+            <button class="btn" onclick="simulateRace()" title="Enter Invalid state and release both inputs simultaneously">⚡ Test Race Condition</button>
+            <span class="led-pill lit" id="sr-Q"><span class="led-dot"></span> Q (Pin 1 / LED 0): 1</span>
+            <span class="led-pill" id="sr-Qn"><span class="led-dot"></span> Q' (Pin 4 / LED 1): 0</span>
+          </div>
+          <div id="sr-state-banner" style="margin-top:0.65rem; font-family:'JetBrains Mono', monospace; font-size:0.82rem; font-weight:700;">State: HOLD (Memory Retained — S=0, R=0)</div>
+        </div>
+
+        <h3>Side-by-Side Solved Truth Tables (Table 11.1 NAND &amp; Table 11.2 NOR)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th colspan="4">74LS02 NOR Latch (Active-HIGH)</th>
+                <th colspan="4">74LS00 NAND Latch (Active-LOW)</th>
+              </tr>
+              <tr>
+                <th>S (Pin 6)</th>
+                <th>R (Pin 2)</th>
+                <th>Q (Pin 1)</th>
+                <th>Q' (Pin 4)</th>
+                <th>S' (Pin 1)</th>
+                <th>R' (Pin 4)</th>
+                <th>Q (Pin 3)</th>
+                <th>Q' (Pin 6)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>0</code></td><td><code>0</code></td>
+                <td class="recall"><strong>HOLD</strong> (No Change)</td><td class="recall"><strong>HOLD</strong></td>
+                <td><code>1</code></td><td><code>1</code></td>
+                <td class="recall"><strong>HOLD</strong> (No Change)</td><td class="recall"><strong>HOLD</strong></td>
+              </tr>
+              <tr>
+                <td><code>1</code></td><td><code>0</code></td>
+                <td class="recall"><code>1</code> (SET)</td><td class="recall"><code>0</code></td>
+                <td><code>0</code></td><td><code>1</code></td>
+                <td class="recall"><code>1</code> (SET)</td><td class="recall"><code>0</code></td>
+              </tr>
+              <tr>
+                <td><code>0</code></td><td><code>1</code></td>
+                <td class="recall"><code>0</code> (RESET)</td><td class="recall"><code>1</code></td>
+                <td><code>1</code></td><td><code>0</code></td>
+                <td class="recall"><code>0</code> (RESET)</td><td class="recall"><code>1</code></td>
+              </tr>
+              <tr>
+                <td><code>1</code></td><td><code>1</code></td>
+                <td class="recall"><code>0</code> (INVALID / Race)</td><td class="recall"><code>0</code> (INVALID)</td>
+                <td><code>0</code></td><td><code>0</code></td>
+                <td class="recall"><code>1</code> (INVALID / Race)</td><td class="recall"><code>1</code> (INVALID)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 05: 60-SECOND EXAM DEBUG & PINOUT CHEAT-SHEET     -->
+      <!-- ========================================================= -->
+      <section class="card" id="debug-matrix">
+        <h2><span>🛠️</span> 05. 60-Second Exam Bench Debug &amp; Pinout Cheat-Sheet</h2>
+
+        <h3>Emergency Hardware &amp; NI ELVISmx Troubleshooting Guide</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symptom on Exam Bench</th>
+                <th>Most Likely Root Cause</th>
+                <th>Instant 10-Second Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clicking bits in <code>Digital Writer</code> changes nothing on board</td>
+                <td>Forgot to click the green <strong>Run</strong> button on the Digital Writer SFP, or USB cable is loose.</td>
+                <td>Click <strong>Run</strong> on both Digital Writer &amp; Digital Reader; confirm green <code>+5V</code> LED is lit on NI ELVIS II.</td>
+              </tr>
+              <tr>
+                <td><code>74LS153</code> output <code>1Y (Pin 7)</code> stays stuck at <code>0</code></td>
+                <td>Active-low enable <code>Pin 1 (1G')</code> was left unconnected (TTL floats HIGH = disabled).</td>
+                <td>Add a jumper wire from <code>Pin 1 → GROUND</code>.</td>
+              </tr>
+              <tr>
+                <td><code>74LS47</code> shows all 7 segments lit (<code>8</code>) or all blank</td>
+                <td><code>Pin 3 (LT')</code> is shorted to GND (all lit) or <code>Pin 4 (BI')</code> is shorted to GND (all blank).</td>
+                <td>Tie <code>Pins 3, 4, and 5</code> firmly to the <code>+5V</code> rail.</td>
+              </tr>
+              <tr>
+                <td><code>74LS02</code> NOR latch gets hot or outputs stay stuck</td>
+                <td>Wired using <code>74LS00</code> pinout (driving inputs into output <code>Pin 1</code> or <code>Pin 4</code>).</td>
+                <td>Turn power OFF; move outputs to <code>Pins 1 &amp; 4</code>, inputs to <code>Pins 2 &amp; 6</code>, feedback <code>1↔5</code> &amp; <code>4↔3</code>.</td>
+              </tr>
+              <tr>
+                <td><code>Digital Reader</code> shows random flickering bits</td>
+                <td>Read lines are floating or set to the same <code>DIO &lt;0..7&gt;</code> bank as Digital Writer.</td>
+                <td>Set Digital Writer to <code>DIO &lt;0..7&gt;</code> and Digital Reader to <code>DIO &lt;8..15&gt;</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>All 5 ICs Rapid Pinout &amp; Viva Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lab &amp; IC</th>
+                <th>Pins</th>
+                <th>Power &amp; GND</th>
+                <th>Mandatory Tie-Off Pins</th>
+                <th>Output Polarity</th>
+                <th>Top Viva Question</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lab 07</strong><br><code>74LS47</code></td>
+                <td>16</td>
+                <td><code>16 = +5V</code><br><code>8 = GND</code></td>
+                <td><code>Pins 3, 4, 5 → +5V</code><br>(LT', BI', RBI')</td>
+                <td><strong>Active-LOW</strong><br>(0 = 7-seg bar ON)</td>
+                <td>Why 330Ω resistors &amp; Common Anode? <em>(Open-collector sinks current from +5V CA; limits LED current to ~10mA)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Lab 08</strong><br><code>74LS153</code></td>
+                <td>16</td>
+                <td><code>16 = +5V</code><br><code>8 = GND</code></td>
+                <td><code>Pin 1 (1G') → GND</code><br>(<code>Pin 15 (2G') → GND</code>)</td>
+                <td><strong>Active-HIGH</strong><br>(Non-inverted)</td>
+                <td>Which select pin is MSB vs LSB? <em>(Pin 2 = B is MSB; Pin 14 = A is LSB)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Lab 09</strong><br><code>74LS155</code></td>
+                <td>16</td>
+                <td><code>16 = +5V</code><br><code>8 = GND</code></td>
+                <td><code>Pin 2 (1G') → GND</code><br>(<code>Pin 14 (2G') → GND</code>)</td>
+                <td><strong>Active-LOW</strong><br>(Selected = 0 / OFF)</td>
+                <td>Difference between 1C &amp; 2C'? <em>(1C is active-HIGH data; 2C' is active-LOW data; tying them makes a 3-to-8 decoder)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Lab 10A</strong><br><code>74LS02</code></td>
+                <td>14</td>
+                <td><code>14 = +5V</code><br><code>7 = GND</code></td>
+                <td>Cross-couple:<br><code>1↔5</code> and <code>4↔3</code></td>
+                <td><strong>Active-HIGH</strong><br>(Rest at S=0, R=0)</td>
+                <td>What happens if S=R=1 then both drop to 0 simultaneously? <em>(Race condition / unpredictable metastable state)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Lab 10B</strong><br><code>74LS00</code></td>
+                <td>14</td>
+                <td><code>14 = +5V</code><br><code>7 = GND</code></td>
+                <td>Cross-couple:<br><code>3↔5</code> and <code>6↔2</code></td>
+                <td><strong>Active-LOW</strong><br>(Rest at S'=1, R'=1)</td>
+                <td>Why is a latch sequential rather than combinational? <em>(Output depends on both current inputs AND stored previous state)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 06: 16-QUESTION LAB VIVA & EXAM SIMULATOR         -->
+      <!-- ========================================================= -->
+      <section class="card" id="viva-quiz">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.5rem;">
+          <h2 style="margin-bottom:0;"><span>🎯</span> 06. Interactive 16-Question Lab Exam &amp; Viva Simulator</h2>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span class="pin-pill pin-out" id="quiz-score">Score: 0 / 16</span>
+            <button class="btn" onclick="resetQuiz()">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <p>Click an option to grade immediately. Every question targets an actual Sukkur IBA DLD Lab Exam / Viva trap.</p>
+        <div id="quiz-container"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // 1. Theme Persistence
+    const themeSelect = document.getElementById('theme-select');
+    const savedTheme = localStorage.getItem('dld_elvis_theme') || 'blueprint';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeSelect.value = savedTheme;
+    themeSelect.addEventListener('change', (e) => {
+      document.documentElement.setAttribute('data-theme', e.target.value);
+      localStorage.setItem('dld_elvis_theme', e.target.value);
+    });
+
+    // 2. Active Recall Blur Toggle
+    const blurBtn = document.getElementById('blur-toggle');
+    blurBtn.addEventListener('click', () => {
+      document.body.classList.toggle('recall-mode');
+      const on = document.body.classList.contains('recall-mode');
+      blurBtn.textContent = on ? '👁️ Active Recall: ON (Click cells)' : '👁️ Active Recall: OFF';
+      blurBtn.classList.toggle('btn-active-blur', on);
+      document.querySelectorAll('.recall').forEach(el => el.classList.remove('revealed'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('recall')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // 3. Scroll Progress & Active Nav Highlighting
+    const progressBar = document.getElementById('progress-bar');
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('#sidebar-nav a, #mobile-nav a');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+
+      let current = '';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 130) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // 4. Interactive 74LS47 Simulator (includes LT', BI', and RBI')
+    const state47 = { D: 0, C: 0, B: 0, A: 0, LT: 1, BI: 1, RBI: 1 };
+    const table47 = [
+      [0,0,0,0,0,0,1], // 0
+      [1,0,0,1,1,1,1], // 1
+      [0,0,1,0,0,1,0], // 2
+      [0,0,0,0,1,1,0], // 3
+      [1,0,0,1,1,0,0], // 4
+      [0,1,0,0,1,0,0], // 5
+      [1,1,0,0,0,0,0], // 6 (Physical 74LS47 datasheet)
+      [0,0,0,1,1,1,1], // 7
+      [0,0,0,0,0,0,0], // 8
+      [0,0,0,1,1,0,0], // 9 (Physical 74LS47 datasheet)
+      [1,1,1,0,0,1,0], // 10
+      [1,1,0,0,1,1,0], // 11
+      [1,0,1,1,1,0,0], // 12
+      [0,1,1,0,1,0,0], // 13
+      [1,1,1,0,0,0,0], // 14
+      [1,1,1,1,1,1,1]  // 15
+    ];
+
+    function toggle47(key) {
+      state47[key] = state47[key] ? 0 : 1;
+      const btn = document.getElementById('b47-' + key);
+      const pinMap = { D: 'Pin 6', C: 'Pin 2', B: 'Pin 1', A: 'Pin 7', LT: 'Pin 3', BI: 'Pin 4', RBI: 'Pin 5' };
+      const label = (key === 'LT' || key === 'BI' || key === 'RBI') ? key + "'" : key;
+      btn.textContent = `${label} (${pinMap[key]}): ${state47[key]}`;
+      btn.classList.toggle('on', state47[key] === 1);
+      render47();
+    }
+
+    function render47() {
+      const val = (state47.D << 3) | (state47.C << 2) | (state47.B << 1) | state47.A;
+      let segs;
+      let modeText = `BCD = ${state47.D}${state47.C}${state47.B}${state47.A} (Decimal ${val})`;
+      if (state47.BI === 0) {
+        segs = [1,1,1,1,1,1,1];
+        modeText += " — BLANKED (BI'=0)";
+      } else if (state47.LT === 0) {
+        segs = [0,0,0,0,0,0,0];
+        modeText += " — LAMP TEST (LT'=0)";
+      } else if (state47.RBI === 0 && val === 0) {
+        segs = [1,1,1,1,1,1,1];
+        modeText += " — ZERO BLANKED (RBI'=0 & BCD=0)";
+      } else {
+        segs = table47[val];
+        if (val > 9) modeText += ' (Invalid BCD > 9)';
+      }
+      document.getElementById('sim47-readout').textContent = modeText;
+      const names = ['a','b','c','d','e','f','g'];
+      const pins  = [13, 12, 11, 10, 9, 15, 14];
+      names.forEach((n, idx) => {
+        const el = document.getElementById('seg-' + n);
+        el.setAttribute('fill', segs[idx] === 0 ? '#ef4444' : '#334155');
+      });
+      document.getElementById('sim47-pins').innerHTML =
+        `74LS47 Output Pins (0 = Segment LIT): ` +
+        names.map((n, i) => `<strong>${n}(${pins[i]})=${segs[i]}</strong>`).join(' · ');
+    }
+    render47();
+
+    // 5. Interactive 74LS153 Simulator
+    const state153 = { G: 0, B: 0, A: 0, C0: 1, C1: 0, C2: 0, C3: 1 };
+    function toggle153(k) {
+      state153[k] = state153[k] ? 0 : 1;
+      const b = document.getElementById('m153-' + k);
+      if (k === 'G') {
+        b.textContent = `1G' (Pin 1): ${state153.G} (${state153.G === 0 ? 'EN' : 'DIS'})`;
+        b.classList.toggle('low-active', state153.G === 0);
+      } else {
+        const map = { B: 'B MSB (Pin 2)', A: 'A LSB (Pin 14)', C0: '1C0 (Pin 6)', C1: '1C1 (Pin 5)', C2: '1C2 (Pin 4)', C3: '1C3 (Pin 3)' };
+        b.textContent = `${map[k]}: ${state153[k]}`;
+        b.classList.toggle('on', state153[k] === 1);
+      }
+      const sel = (state153.B << 1) | state153.A;
+      const ch = ['C0','C1','C2','C3'][sel];
+      const out = state153.G === 0 ? state153[ch] : 0;
+      const pill = document.getElementById('m153-out');
+      pill.innerHTML = `<span class="led-dot"></span> 1Y (Pin 7 / LED 0): ${out}`;
+      pill.classList.toggle('lit', out === 1);
+      document.getElementById('sim153-status').textContent =
+        state153.G === 1
+          ? `Disabled (1G'=1) → 1Y forced 0`
+          : `Selected: 1${ch} (B=${state153.B}, A=${state153.A}) → 1Y = ${out}`;
+    }
+
+    // 6. Interactive 74LS155 Simulator (with dynamic header status!)
+    const state155 = { G: 0, D: 1, B: 0, A: 0 };
+    function toggle155(k) {
+      state155[k] = state155[k] ? 0 : 1;
+      const b = document.getElementById('d155-' + k);
+      if (k === 'G') {
+        b.textContent = `1G' (Pin 2): ${state155.G} (${state155.G === 0 ? 'EN' : 'DIS'})`;
+        b.classList.toggle('low-active', state155.G === 0);
+      } else {
+        const map = { D: 'Data 1C (Pin 1)', B: 'B MSB (Pin 3)', A: 'A LSB (Pin 13)' };
+        b.textContent = `${map[k]}: ${state155[k]}`;
+        b.classList.toggle('on', state155[k] === 1);
+      }
+      const sel = (state155.B << 1) | state155.A;
+      const pins = [7, 6, 5, 4];
+      for (let i = 0; i < 4; i++) {
+        const active = (state155.G === 0 && state155.D === 1 && i === sel);
+        const val = active ? 0 : 1;
+        const el = document.getElementById('d155-Y' + i);
+        el.innerHTML = `<span class="led-dot"></span> 1Y${i}' (Pin ${pins[i]}): ${val}${i === sel ? ' (SEL)' : ''}`;
+        el.classList.toggle('lit', val === 1);
+      }
+      const statusEl = document.getElementById('sim155-status');
+      if (state155.G === 1) {
+        statusEl.textContent = "Disabled (1G'=1) → All outputs HIGH (1)";
+      } else if (state155.D === 0) {
+        statusEl.textContent = `Enabled, Data 1C=0 → All outputs HIGH (1)`;
+      } else {
+        statusEl.textContent = `Enabled (1G'=0), 1C=1, BA=${state155.B}${state155.A} → 1Y${sel}' = 0 (OFF)`;
+      }
+    }
+
+    // 7. Interactive S-R Latch Simulator (with Race Condition Tester)
+    const srState = { S: 0, R: 0, Q: 1, Qn: 0, race: false };
+    function resetLatch() {
+      srState.race = false;
+      const type = document.getElementById('latch-type').value;
+      if (type === 'NOR') {
+        srState.S = 0; srState.R = 0; srState.Q = 1; srState.Qn = 0;
+      } else {
+        srState.S = 1; srState.R = 1; srState.Q = 1; srState.Qn = 0;
+      }
+      renderSR();
+    }
+    function simulateRace() {
+      const type = document.getElementById('latch-type').value;
+      const randQ = Math.random() < 0.5 ? 1 : 0;
+      srState.Q = randQ;
+      srState.Qn = randQ ? 0 : 1;
+      srState.race = true;
+      if (type === 'NOR') { srState.S = 0; srState.R = 0; }
+      else { srState.S = 1; srState.R = 1; }
+      renderSR();
+    }
+    function toggleSR(k) {
+      srState.race = false;
+      srState[k] = srState[k] ? 0 : 1;
+      const type = document.getElementById('latch-type').value;
+      if (type === 'NOR') {
+        if (srState.S === 1 && srState.R === 0) { srState.Q = 1; srState.Qn = 0; }
+        else if (srState.S === 0 && srState.R === 1) { srState.Q = 0; srState.Qn = 1; }
+        else if (srState.S === 1 && srState.R === 1) { srState.Q = 0; srState.Qn = 0; }
+      } else {
+        if (srState.S === 0 && srState.R === 1) { srState.Q = 1; srState.Qn = 0; }
+        else if (srState.S === 1 && srState.R === 0) { srState.Q = 0; srState.Qn = 1; }
+        else if (srState.S === 0 && srState.R === 0) { srState.Q = 1; srState.Qn = 1; }
+      }
+      renderSR();
+    }
+    function renderSR() {
+      const type = document.getElementById('latch-type').value;
+      const sLabel = type === 'NOR' ? 'S (Pin 6)' : "S' (Pin 1)";
+      const rLabel = type === 'NOR' ? 'R (Pin 2)' : "R' (Pin 4)";
+      const bS = document.getElementById('sr-S');
+      const bR = document.getElementById('sr-R');
+      bS.textContent = `${sLabel}: ${srState.S}`;
+      bR.textContent = `${rLabel}: ${srState.R}`;
+      bS.classList.toggle('on', srState.S === 1);
+      bR.classList.toggle('on', srState.R === 1);
+
+      const qPin = type === 'NOR' ? 'Pin 1' : 'Pin 3';
+      const qnPin = type === 'NOR' ? 'Pin 4' : 'Pin 6';
+      const pQ = document.getElementById('sr-Q');
+      const pQn = document.getElementById('sr-Qn');
+      pQ.innerHTML = `<span class="led-dot"></span> Q (${qPin} / LED 0): ${srState.Q}`;
+      pQn.innerHTML = `<span class="led-dot"></span> Q' (${qnPin} / LED 1): ${srState.Qn}`;
+      pQ.classList.toggle('lit', srState.Q === 1);
+      pQn.classList.toggle('lit', srState.Qn === 1);
+
+      let banner = '';
+      if (srState.race) {
+        banner = `⚡ RACE OUTCOME: Settled unpredictably to Q=${srState.Q}, Q'=${srState.Qn} after simultaneous release!`;
+      } else if (type === 'NOR') {
+        if (srState.S === 0 && srState.R === 0) banner = 'State: HOLD (Memory Retained — S=0, R=0)';
+        else if (srState.S === 1 && srState.R === 0) banner = 'State: SET (Q forced to 1)';
+        else if (srState.S === 0 && srState.R === 1) banner = 'State: RESET (Q forced to 0)';
+        else banner = 'State: INVALID / FORBIDDEN (Q = Q\' = 0; Race if both return to 0!)';
+      } else {
+        if (srState.S === 1 && srState.R === 1) banner = 'State: HOLD (Memory Retained — S\'=1, R\'=1)';
+        else if (srState.S === 0 && srState.R === 1) banner = 'State: SET (Q forced to 1)';
+        else if (srState.S === 1 && srState.R === 0) banner = 'State: RESET (Q forced to 0)';
+        else banner = 'State: INVALID / FORBIDDEN (Q = Q\' = 1; Race if both return to 1!)';
+      }
+      document.getElementById('sr-state-banner').textContent = banner;
+    }
+
+    // 8. 16-Question Lab Exam & Viva Simulator with Score Counter & Reset
+    const questions = [
+      {
+        q: "1. On NI ELVIS II, you wire your 74LS153 inputs to DIO 0..5 and click bits in Digital Writer, yet nothing changes on the breadboard. What is the most common reason?",
+        opts: [
+          "You forgot to click the green Run button on the Digital Writer SFP",
+          "DIO 0..5 only output analog sine waves",
+          "You must connect Digital Writer to +15V first",
+          "74LS153 requires AC voltage on Pin 16"
+        ],
+        ans: 0,
+        exp: "In NI ELVISmx, clicking bit switches on the Digital Writer Soft Front Panel does NOT drive the physical DIO pins until you press the Run arrow!"
+      },
+      {
+        q: "2. Why must you NOT use the same DIO bank (e.g., DIO <0..7>) for both Digital Writer and Digital Reader simultaneously?",
+        opts: [
+          "It turns off the +5V power rail",
+          "Digital Writer drives those lines as outputs while Digital Reader tries to read them, causing bus contention/conflicts",
+          "DIO <8..15> has higher voltage than DIO <0..7>",
+          "74LS chips only work with DIO <16..23>"
+        ],
+        ans: 1,
+        exp: "Always assign inputs to one 8-line bank (DIO <0..7>) and outputs to a separate bank (DIO <8..15>)."
+      },
+      {
+        q: "3. Which DC power rail on the NI ELVIS II prototyping board must be connected to Pin 16 (or Pin 14) of all 74LS TTL ICs?",
+        opts: [
+          "Variable SUPPLY+ turned all the way up (+12V)",
+          "+15V fixed supply",
+          "+5V fixed supply (with GROUND to Pin 8 or 7)",
+          "-15V fixed supply"
+        ],
+        ans: 2,
+        exp: "74LS TTL ICs strictly operate at +4.75V to +5.25V. Anything above 5.5V–7V can permanently damage the chip."
+      },
+      {
+        q: "4. On the 74LS47 BCD-to-7-Segment Decoder, which pins correspond to BCD inputs A (LSB), B, C, and D (MSB)?",
+        opts: [
+          "Pins 1, 2, 3, 4 in order",
+          "Pin 7 = A (LSB), Pin 1 = B, Pin 2 = C, Pin 6 = D (MSB)",
+          "Pin 6 = A (LSB), Pin 2 = B, Pin 1 = C, Pin 7 = D (MSB)",
+          "Pins 9, 10, 11, 12"
+        ],
+        ans: 1,
+        exp: "74LS47 has scrambled BCD input pins: Pin 7 is A (LSB, 2⁰), Pin 1 is B (2¹), Pin 2 is C (2²), and Pin 6 is D (MSB, 2³)."
+      },
+      {
+        q: "5. What happens on a Common-Anode 7-segment display driven by 74LS47 when Pin 3 (LT' — Lamp Test) is connected to GROUND (0)?",
+        opts: [
+          "All 7 segments turn OFF (blank)",
+          "All 7 segments light ON regardless of BCD inputs",
+          "Only segment 'g' lights up",
+          "The display shows digit 0"
+        ],
+        ans: 1,
+        exp: "LT' (Pin 3) is active-low Lamp Test: pulling it LOW forces all segment outputs a–g LOW, lighting all 7 segments to verify none are burned out."
+      },
+      {
+        q: "6. Why does 74LS47 require a Common-Anode 7-segment display with 330Ω resistors?",
+        opts: [
+          "74LS47 has active-low open-collector outputs that sink current from +5V (Common Anode) to ground; 330Ω limits current to ~10mA",
+          "74LS47 outputs +12V on each segment pin",
+          "Common-Cathode displays cannot show digits 6 and 9",
+          "330Ω resistors double the clock frequency"
+        ],
+        ans: 0,
+        exp: "With +5V at the common anode and ~1.7V drop across the LED, (5V - 1.7V) / 330Ω = 10 mA safe forward current."
+      },
+      {
+        q: "7. You wire a 74LS153 4-to-1 MUX, toggle select lines B and A, and change data inputs 1C0..1C3, yet output 1Y (Pin 7) stays stuck at 0. What did you miss?",
+        opts: [
+          "Pin 1 (1G' active-low enable) was left floating/HIGH instead of tied to GROUND",
+          "Pin 16 needs +15V",
+          "1Y is an active-low output",
+          "You need a clock signal on Pin 15"
+        ],
+        ans: 0,
+        exp: "On 74LS153, Pin 1 (1G') is an active-low strobe/enable. If it is HIGH or floating (TTL floats HIGH), 1Y is forced to 0."
+      },
+      {
+        q: "8. On the 74LS153 MUX, if Select B (Pin 2) = 1 and Select A (Pin 14) = 0, which data input is routed to 1Y (Pin 7)?",
+        opts: [
+          "1C0 (Pin 6)",
+          "1C1 (Pin 5)",
+          "1C2 (Pin 4)",
+          "1C3 (Pin 3)"
+        ],
+        ans: 2,
+        exp: "B is the MSB (weight 2) and A is the LSB (weight 1), so BA = 10₂ = 2, selecting 1C2 (Pin 4)."
+      },
+      {
+        q: "9. How can you implement a 2-to-1 Multiplexer using the 74LS153 4-to-1 MUX IC?",
+        opts: [
+          "Tie MSB Select B (Pin 2) to GROUND, use A (Pin 14) as the single select S, and use 1C0 & 1C1 as D0 & D1",
+          "Leave Pins 2 and 14 disconnected",
+          "Connect 1Y directly to +5V",
+          "Use 74LS155 instead because 74LS153 cannot do 2-to-1"
+        ],
+        ans: 0,
+        exp: "Holding B = 0 restricts selection to the lower two channels (BA = 00 → 1C0, BA = 01 → 1C1)."
+      },
+      {
+        q: "10. In Lab 09 (74LS155 Section 1 DEMUX), if 1G' = 0, Data 1C = 1, and Select (B, A) = (0, 1), what are the logic levels on outputs (1Y0', 1Y1', 1Y2', 1Y3')?",
+        opts: [
+          "(0, 1, 0, 0)",
+          "(1, 0, 1, 1) — selected line 1Y1' goes LOW (LED OFF)",
+          "(0, 0, 0, 0)",
+          "(1, 1, 1, 1)"
+        ],
+        ans: 1,
+        exp: "74LS155 has active-LOW outputs! When 1C = 1 and BA = 01, only 1Y1' (Pin 6) drops to 0 (LED OFF) while unselected outputs stay 1 (LED ON)."
+      },
+      {
+        q: "11. What is the key functional difference between Section 1 (Pin 1 = 1C) and Section 2 (Pin 15 = 2C') inside the 74LS155 IC?",
+        opts: [
+          "1C is non-inverted (active-HIGH data), whereas 2C' is inverted (active-LOW data)",
+          "Section 1 has 8 outputs and Section 2 has 2 outputs",
+          "Section 2 works without ground",
+          "There is no difference at all"
+        ],
+        ans: 0,
+        exp: "1C (Pin 1) is active-HIGH, while 2C' (Pin 15) has an internal inverter (active-LOW). Tying them together creates a 3-to-8 decoder!"
+      },
+      {
+        q: "12. Why must you NEVER wire a 74LS02 (Quad NOR) using the exact same pin numbers as a 74LS00 (Quad NAND)?",
+        opts: [
+          "74LS02 has 16 pins instead of 14",
+          "On 74LS02, Pins 1 and 4 are OUTPUTS (inputs are 2,3 and 5,6), whereas on 74LS00 Pins 3 and 6 are OUTPUTS",
+          "74LS02 requires negative voltage",
+          "74LS00 contains OR gates"
+        ],
+        ans: 1,
+        exp: "74LS02 reverses the gate pinout! Wiring an input switch to Pin 1 on a 74LS02 shorts two outputs together."
+      },
+      {
+        q: "13. On a 74LS02 NOR S-R Latch, what is the normal resting (HOLD / memory) input condition?",
+        opts: [
+          "S = 1, R = 1",
+          "S = 0, R = 0",
+          "S = 1, R = 0",
+          "S = 0, R = 1"
+        ],
+        ans: 1,
+        exp: "A NOR S-R latch is Active-HIGH: S=0, R=0 holds the previous state; S=1 sets Q=1; R=1 resets Q=0; S=R=1 is invalid."
+      },
+      {
+        q: "14. On a 74LS00 NAND S-R Latch, what happens when S' = 0 and R' = 1?",
+        opts: [
+          "Q resets to 0 and Q' = 1",
+          "Q sets to 1 and Q' = 0",
+          "Invalid state (Q = Q' = 1)",
+          "Hold previous state"
+        ],
+        ans: 1,
+        exp: "A NAND S-R latch is Active-LOW: pulsing S' = 0 (with R' = 1) forces the top NAND gate output Q = 1, which feeds back to make Q' = 0."
+      },
+      {
+        q: "15. Why is S = 1, R = 1 (for NOR) or S' = 0, R' = 0 (for NAND) called the INVALID / FORBIDDEN state?",
+        opts: [
+          "It blows the fuse inside NI ELVIS II",
+          "It forces Q and Q' to be equal (violating Q' = NOT Q) and causes an unpredictable race condition if both inputs return to hold simultaneously",
+          "It turns the latch into a multiplexer",
+          "It disables the +5V LED"
+        ],
+        ans: 1,
+        exp: "Both outputs become identical (0,0 in NOR; 1,1 in NAND), and releasing both inputs at the exact same instant causes a race condition where the final stored bit is unpredictable."
+      },
+      {
+        q: "16. What fundamental property distinguishes the S-R Latch (Lab 10) from the Decoder, MUX, and DEMUX (Labs 07–09)?",
+        opts: [
+          "The S-R Latch uses feedback to store state (sequential logic), whereas Labs 07–09 are memoryless combinational circuits",
+          "The S-R Latch does not need power or ground",
+          "Combinational circuits use feedback loops",
+          "The S-R Latch only works in Multisim"
+        ],
+        ans: 0,
+        exp: "Labs 07, 08, and 09 are combinational (outputs depend purely on current inputs), whereas Lab 10 introduces cross-coupled feedback to create 1-bit sequential memory."
+      }
+    ];
+
+    let score = 0;
+    const qContainer = document.getElementById('quiz-container');
+
+    function buildQuiz() {
+      score = 0;
+      document.getElementById('quiz-score').textContent = `Score: 0 / ${questions.length}`;
+      qContainer.innerHTML = '';
+      questions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-options">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="quiz-opt" onclick="gradeQuiz(${idx}, ${oIdx}, this)">${String.fromCharCode(65 + oIdx)}. ${opt}</button>
+            `).join('')}
+          </div>
+          <div class="quiz-exp" id="qexp-${idx}"><strong>Explanation:</strong> ${item.exp}</div>
+        `;
+        qContainer.appendChild(div);
+      });
+    }
+
+    function gradeQuiz(qIdx, oIdx, btnEl) {
+      const item = questions[qIdx];
+      const parent = btnEl.parentElement;
+      const buttons = parent.querySelectorAll('.quiz-opt');
+      if (oIdx === item.ans) {
+        score++;
+        document.getElementById('quiz-score').textContent = `Score: ${score} / ${questions.length}`;
+      }
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('correct');
+        else if (i === oIdx) b.classList.add('wrong');
+      });
+      document.getElementById('qexp-' + qIdx).classList.add('show');
+    }
+
+    function resetQuiz() {
+      buildQuiz();
+    }
+
+    buildQuiz();
+  </script>
+  <script src="./study-timer.js" defer></script>
+</body>
+</html>
