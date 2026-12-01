@@ -63,6 +63,18 @@ input[type=number]{width:5rem;font:500 1rem var(--fm);padding:.2rem;border:2px s
 #thm label{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;display:block}#thm input{position:absolute;opacity:0}
 #thm input:checked+span{outline:3px solid var(--ink);outline-offset:2px}#thm label span{display:block;width:100%;height:100%;border-radius:50%}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid hsl(260 80% 60%);outline-offset:2px}
+
+.deep{background:var(--cb);border:2px solid var(--ink);border-radius:12px;padding:.85rem 1rem;margin:.85rem 0}
+.deep h4{font:800 .98rem var(--fh);margin:0 0 .45rem;display:flex;align-items:center;gap:.4rem}
+.sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem;margin:.6rem 0}
+.sym>div{background:var(--cd);border:1.5px solid var(--ink);border-radius:10px;padding:.5rem .65rem;font-size:.86rem}
+.sym b{font-family:var(--fm);color:var(--c);display:block;margin-bottom:.15rem}
+.hood{border-left:5px solid var(--c);background:var(--cd);padding:.55rem .85rem;margin:.65rem 0;border-radius:0 10px 10px 0}
+.steps{margin:.4rem 0;padding-left:1.25rem}
+.steps li{margin:.35rem 0}
+details.walk{background:var(--cd);border:2px solid var(--ink);border-radius:10px;padding:.55rem .85rem;margin:.7rem 0}
+details.walk summary{font:700 .86rem var(--fm);cursor:pointer;color:var(--ink)}
+details.walk[open] summary{margin-bottom:.5rem;padding-bottom:.35rem;border-bottom:1.5px dashed var(--ink)}
 </style><link rel="stylesheet" href="./study-timer.css"></head><body>
 <div id="prog"></div>
 <div class="wrap"><nav id="nav"><div class="tl">DS Guide</div><button class="bt" id="blr">Blur Recall</button><button class="bt" id="dl">Download HTML</button><button class="bt" id="fn">Finals Only</button></nav>
@@ -82,6 +94,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid hsl(2
 <tr><td>High (Theory Finals)</td><td>01&ndash;11, 14&ndash;17</td><td>Trees, traversals, heaps, BST, AVL, hashing, elementary sorts, dry runs, quiz</td></tr>
 <tr><td>Lab only</td><td>12&ndash;13</td><td>Lab Week 08 coding and viva; not on the theory paper</td></tr></table></div>
 <p class="fb">Do Section 14A traces with a pencil first, then check the answers. Then 14B code from memory.</p></div>
+
+<div class="cd"><h3>Zero-Assumed-Knowledge Crash Course: What Do $O$, $\Omega$, and $\Theta$ Mean?</h3>
+<p>Before diving into algorithms, let&rsquo;s decode the three complexity symbols that show up on every exam so they never trip you up:</p>
+<div class="sym">
+<div><b>O (Big-O) = The Ceiling (&ldquo;At Most&rdquo;)</b>Gives the <em>upper limit</em> on how many steps an algorithm can take. Think of it as a speed limit ceiling: &ldquo;It will never take MORE than this many steps.&rdquo;</div>
+<div><b>&Omega; (Big-Omega) = The Floor (&ldquo;At Least&rdquo;)</b>Gives the <em>lower limit</em> on work required. Think of it as a floor: &ldquo;Even the smartest algorithm must do AT LEAST this much work.&rdquo;</div>
+<div><b>&Theta; (Big-Theta) = The Exact Rate</b>Used when the floor and ceiling match &mdash; the algorithm grows at this exact rate.</div>
+</div>
+<div class="hood"><b>Common Quiz Trap &mdash; Input Case vs. Math Bound:</b>
+<ul class="steps">
+<li><b>Best / Average / Worst Case</b> describes the <em>input data</em> you feed into the algorithm (e.g., an already-sorted list vs. a reverse-sorted list).</li>
+<li><b>O and &Omega;</b> are <em>math bounds</em> that can describe <em>any</em> case! For example: saying Bubble Sort&rsquo;s <b>Best Case is O(n)</b> means <em>&ldquo;on an already-sorted input, it takes at most linear time.&rdquo;</em> Saying Comparison Sorting has a <b>Worst-Case Lower Bound of &Omega;(n log n)</b> means <em>&ldquo;even the best comparison sort needs at least n log n steps on its worst input.&rdquo;</em></li>
+</ul></div></div>
 <div class="cd"><h3>Study checklist (saved on this device)</h3><div id="chk"></div></div></section>
 
 <section class="sec" id="s01" style="--h:175"><h2>01. Tree basics and terminology (L08)</h2>
@@ -102,7 +127,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid hsl(2
 <tr><td>Level</td><td>All nodes at the same depth (D, E, F are level 2)</td></tr>
 <tr><td>Skew tree</td><td>Every non-leaf has one child: left-skew, right-skew; height n&minus;1</td></tr></table></div>
 <div class="tr"><div class="hv" data-a="A,B,C,D,E,_,F">Depth counts down from the root, height counts up from the leaves</div></div>
-<p class="fb">Used in: file systems (<code>ls -R</code> is preorder), the HTML DOM, compiler ASTs (3+4*5 becomes a tree), database B-trees.</p></div></section>
+<p class="fb">Used in: file systems (<code>ls -R</code> is preorder), the HTML DOM, compiler ASTs (3+4*5 becomes a tree), database B-trees.</p></div>
+<div class="cd"><h3>Beginner&rsquo;s Visual Rule: Depth vs. Height (Never Mix Them Up!)</h3>
+<div class="sym">
+<div><b>Depth = Count Edges DOWN from Root</b>Start at the root (depth 0) and count how many steps down it takes to reach your node. Root is always 0.</div>
+<div><b>Height = Count Edges UP from Deepest Leaf</b>Start at the lowest leaf below your node (height 0) and count the longest path upward. Empty tree = &minus;1.</div>
+</div>
+<p class="fb"><b>Quick self-check on the example tree above:</b> Node <b>C</b> is 1 step below root A (so <code>depth(C) = 1</code>) and 1 step above leaf F (so <code>height(C) = 1</code>). Node <b>B</b> is also at depth 1 and height 1. Root <b>A</b> has depth 0 and height 2 (longest path A &rarr; B &rarr; D has 2 edges).</p></div>
+</section>
 
 <section class="sec" id="s02" style="--h:182"><h2>02. Binary trees and core recursive algorithms (L08 + Lab 09)</h2>
 <div class="cd">
@@ -151,7 +183,24 @@ class BinaryTree { Node root;
     if (Math.abs(l - r) &gt; 1) return -2;              // this node is unbalanced
     return 1 + Math.max(l, r); }                     // edge-count height
 }</pre>
-<p class="ex"><b>What breaks:</b> recomputing sums inside <code>findTilt</code> makes it O(n&sup2;). Skipping <code>setLength</code> leaks one path into the next. Overwriting <code>n.left</code> before saving it loses a subtree. Returning a plain boolean from <code>ht</code> forces repeated height scans. All are O(n) time and O(h) stack.</p></div></section>
+<p class="ex"><b>What breaks:</b> recomputing sums inside <code>findTilt</code> makes it O(n&sup2;). Skipping <code>setLength</code> leaks one path into the next. Overwriting <code>n.left</code> before saving it loses a subtree. Returning a plain boolean from <code>ht</code> forces repeated height scans. All are O(n) time and O(h) stack.</p></div>
+<div class="cd"><h3>How to Read Recursive Tree Code Without Getting Lost</h3>
+<p>Every recursive tree method in Lab 09 follows the exact same 3-step blueprint:</p>
+<ol class="steps">
+<li><b>Base Case (<code>if (n == null)</code>):</b> Decide what an empty spot returns (<code>true</code> for univalued, <code>0</code> for sum/count, <code>-1</code> for edge-count height).</li>
+<li><b>Trust the Children (<code>left</code> and <code>right</code> calls):</b> Pretend the recursive call already solved the left subtree and right subtree for you.</li>
+<li><b>Combine at Current Node:</b> Use the left and right answers to compute this node&rsquo;s answer (e.g., <code>1 + Math.max(l, r)</code> for height).</li>
+</ol>
+<details class="walk" open><summary>Step-by-Step Trace: How <code>isBalanced</code> Works in One Pass (O(n))</summary>
+<p>Instead of calling <code>height()</code> repeatedly at every node (which wastes time and costs O(n&sup2;)), <code>ht(n)</code> does two jobs at once: it returns the node&rsquo;s <b>actual height</b> if balanced, or the special alarm code <b>&minus;2</b> the moment any subtree tilts by more than 1.</p>
+<ul class="steps">
+<li>If <code>n == null</code> &rarr; return <code>-1</code> (empty height).</li>
+<li>Compute left height <code>l = ht(n.left)</code>. If <code>l == -2</code>, pass the alarm straight up immediately!</li>
+<li>Compute right height <code>r = ht(n.right)</code>. If <code>r == -2</code>, pass the alarm straight up!</li>
+<li>If <code>Math.abs(l - r) &gt; 1</code> &rarr; return <code>-2</code> (this node just broke balance).</li>
+<li>Otherwise return <code>1 + Math.max(l, r)</code> (normal height).</li>
+</ul></details></div>
+</section>
 
 <section class="sec" id="s03" style="--h:190"><h2>03. Traversals and expression trees (L08 + Lab 09)</h2>
 <div class="cd">
@@ -182,7 +231,15 @@ void level(Node r) { if (r == null) return;
     if (n.right != null) q.add(n.right); } }</pre>
 <p class="ex"><b>What breaks:</b> a stack instead of a queue gives preorder-like order, not levels. Forgetting the null checks before <code>q.add</code> crashes later.</p>
 <h3>Expression trees: 3+4*5</h3><div class="tr"><div class="hv" data-a="+,3,*,_,_,4,5">Leaves are operands, internal nodes are operators</div></div>
-<div class="tw"><table><tr><th>Order</th><th>Result</th><th>Use</th></tr><tr><td>Inorder</td><td>3 + 4 * 5 (parentheses where needed)</td><td>infix</td></tr><tr><td>Preorder</td><td>+ 3 * 4 5</td><td>prefix</td></tr><tr><td>Postorder</td><td>3 4 5 * +</td><td>postfix, evaluate with a stack</td></tr></table></div></div></section>
+<div class="tw"><table><tr><th>Order</th><th>Result</th><th>Use</th></tr><tr><td>Inorder</td><td>3 + 4 * 5 (parentheses where needed)</td><td>infix</td></tr><tr><td>Preorder</td><td>+ 3 * 4 5</td><td>prefix</td></tr><tr><td>Postorder</td><td>3 4 5 * +</td><td>postfix, evaluate with a stack</td></tr></table></div></div>
+<div class="cd"><h3>Step-by-Step Recipe: Rebuilding a Tree from Preorder + Inorder</h3>
+<p>This is a classic exam question. Remember two golden rules:</p>
+<ul class="steps">
+<li><b>Preorder (N &rarr; L &rarr; R) tells you WHO the root is:</b> The very first unvisited element in Preorder is always the root of the current subtree.</li>
+<li><b>Inorder (L &rarr; N &rarr; R) tells you WHICH nodes go Left vs. Right:</b> Find that root in the Inorder list. Everything to its left forms the left subtree; everything to its right forms the right subtree.</li>
+<li><b>Why Preorder + Postorder is NOT enough:</b> Without Inorder, if a node has only one child (like <code>A &rarr; B</code>), you cannot tell whether <code>B</code> is a left child or a right child!</li>
+</ul></div>
+</section>
 
 <section class="sec" id="s04" style="--h:198"><h2>04. Priority queues and binary heaps (L09)</h2>
 <div class="cd">
@@ -223,7 +280,21 @@ void level(Node r) { if (r == null) return;
     return top; }
   void swap(int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }
 }</pre>
-<p class="ex"><b>What breaks:</b> swapping with the smaller child in siftDown breaks heap order. Dropping <code>c + 1 &lt; n</code> reads a stale slot. Using <code>n * 2</code> before the length check overruns the array. Floyd buildHeap runs siftDown from index &lfloor;n/2&rfloor;&minus;1 down to 0 and costs O(n), because most nodes sit near the leaves.</p></div></section>
+<p class="ex"><b>What breaks:</b> swapping with the smaller child in siftDown breaks heap order. Dropping <code>c + 1 &lt; n</code> reads a stale slot. Using <code>n * 2</code> before the length check overruns the array. Floyd buildHeap runs siftDown from index &lfloor;n/2&rfloor;&minus;1 down to 0 and costs O(n), because most nodes sit near the leaves.</p></div>
+<div class="cd"><h3>Symbol-by-Symbol Decoder: Why Heap Index Math Works</h3>
+<p>Because a binary heap is a <b>complete binary tree</b> (filled level-by-level from left to right with zero gaps), each level doubles in size (1 node, then 2, then 4, then 8). Multiplying your index by 2 jumps down one whole level in the array:</p>
+<div class="sym">
+<div><b>parent(i) = &lfloor;(i &minus; 1) / 2&rfloor;</b>Subtract 1 and divide by 2 (dropping any decimal). Example: for index <code>4</code>, <code>(4&minus;1)/2 = 1</code>.</div>
+<div><b>left(i) = 2i + 1</b>Double the index and add 1. Example: for index <code>1</code>, left child is <code>2(1)+1 = 3</code>.</div>
+<div><b>right(i) = 2i + 2</b>Always sits immediately after the left child. Example: for index <code>1</code>, right child is <code>2(1)+2 = 4</code>.</div>
+<div><b>first leaf = &lfloor;n / 2&rfloor;</b>The second half of the array has zero children. With <code>n = 6</code> items, indices <code>3, 4, 5</code> are all leaves.</div>
+</div>
+<div class="hood"><b>How <code>siftUp</code> vs. <code>siftDown</code> Work:</b>
+<ul class="steps">
+<li><b><code>insert(val)</code> uses <code>siftUp</code>:</b> Place the new number at the very end of the array (<code>a[n]</code>) to keep the tree shape complete, then repeatedly swap it upward with its parent while <code>parent &lt; child</code>.</li>
+<li><b><code>extractMax()</code> uses <code>siftDown</code>:</b> Save <code>a[0]</code>, move the <em>last</em> element in the array into slot <code>0</code> (leaving a hole at the end so the tree stays complete), then repeatedly swap it downward with its <b>larger</b> child until it is bigger than both children.</li>
+</ul></div></div>
+</section>
 
 <section class="sec" id="s06" style="--h:212"><h2>06. Floyd buildHeap and in-place HeapSort (L09 + Lab 10 Task 8)</h2>
 <div class="cd">
@@ -361,7 +432,16 @@ int countNodes(Node r) {                             // complete tree only, node
     return n; }                                           // balanced: unchanged
   void add(int k) { root = insert(root, k); }             // always re-assign root: it may change
 }</pre>
-<p class="ex"><b>What breaks:</b> calling <code>fix(w)</code> before <code>fix(x)</code> leaves w with a stale height. Forgetting <code>root = insert(...)</code> loses a rotated root. Using edge-count height here would make a leaf 0 and shift every BF check. Keep one convention per program.</p></div></section>
+<p class="ex"><b>What breaks:</b> calling <code>fix(w)</code> before <code>fix(x)</code> leaves w with a stale height. Forgetting <code>root = insert(...)</code> loses a rotated root. Using edge-count height here would make a leaf 0 and shift every BF check. Keep one convention per program.</p></div>
+<div class="cd"><h3>5-Second Exam Trick: Identifying LL, RR, LR, and RL Rotations</h3>
+<p>After inserting a key, walk straight up toward the root and stop at the <b>very first node</b> whose Balance Factor (<code>BF = height(left) &minus; height(right)</code>) hits <b>+2</b> or <b>&minus;2</b>. Look at the two steps taken down toward the newly inserted key:</p>
+<div class="sym">
+<div><b>Straight Line Left (LL: BF = +2, child BF &ge; 0)</b>The tree leans straight to the left. Fix with <b>1 single right rotation</b> at the +2 node.</div>
+<div><b>Straight Line Right (RR: BF = &minus;2, child BF &le; 0)</b>The tree leans straight to the right. Fix with <b>1 single left rotation</b> at the &minus;2 node.</div>
+<div><b>Bent Knee Left-Right (LR: BF = +2, child BF &lt; 0)</b>Goes left, then bends right! Straighten the knee first (<code>rotateLeft</code> on child), then <code>rotateRight</code> on the +2 node.</div>
+<div><b>Bent Knee Right-Left (RL: BF = &minus;2, child BF &gt; 0)</b>Goes right, then bends left! Straighten the knee first (<code>rotateRight</code> on child), then <code>rotateLeft</code> on the &minus;2 node.</div>
+</div></div>
+</section>
 
 <section class="sec" id="s10" style="--h:250"><h2>10. Hashing and collision resolution</h2>
 <div class="cd">
@@ -391,7 +471,50 @@ boolean put(int k) {
 <div class="chips"><input type="number" id="hk" min="0" placeholder="key"> <button class="bt" id="hi">Insert</button> <button class="bt" id="hse">Search</button> <button class="bt" id="hd">Delete</button> <button class="bt" id="hp">Load Preset [12, 44, 13, 88, 23, 94, 11]</button> <button class="bt" id="hr">Clear</button></div>
 <div class="hs-grid" id="hsg"></div>
 <p id="hpl" class="fd"></p><p id="hml" class="fd"></p>
-<p class="ex"><b>Try it:</b> load the preset, delete 88 (slot 3 becomes DEL), then search 23. Its home slot is 1, so the probe passes slot 3 and finds it at slot 4.</p></div></section>
+<p class="ex"><b>Try it:</b> load the preset, delete 88 (slot 3 becomes DEL), then search 23. Its home slot is 1, so the probe passes slot 3 and finds it at slot 4.</p></div>
+<div class="cd"><h3>Beginner&rsquo;s Deep Dive 1: Why We Check Table Fullness (&alpha; = N / M) &amp; What Rehashing Does</h3>
+<p>Think of the <b>Load Factor (&alpha; = N / M)</b> as a crowdedness meter: <b>stored items (N) &divide; total array slots (M)</b>.</p>
+<div class="sym">
+<div><b>Why Check Fullness in Chaining?</b>If &alpha; gets too big (e.g., &alpha; = 5.0), each slot&rsquo;s linked list averages 5 items long, turning fast O(1) lookups into slow O(n) list scans. We resize when <b>&alpha; &ge; 0.75</b>.</div>
+<div><b>Why Check Fullness in Open Addressing?</b>Every item lives inside the array itself (N &le; M). As &alpha; approaches 1.0, empty slots vanish, causing huge traffic jams or infinite loops! We resize when <b>&alpha; &ge; 0.50</b> (or 0.70).</div>
+</div>
+<div class="hood"><b>What Happens During Dynamic Rehashing (And Why Direct Copying Fails):</b>
+<ol class="steps">
+<li>Allocate a brand-new array roughly <b>double the size</b>, picking a <b>prime number</b> (e.g., growing from <code>M = 7</code> to <code>M = 17</code>).</li>
+<li>Loop through every active item in the old table (skipping <code>EMPTY</code> and cleaning out old <code>DELETED</code> tombstones) and <b>re-insert it using the new modulo formula</b> (<code>k % M_new</code>).</li>
+<li><b>Why you CANNOT just copy <code>newTable[i] = oldTable[i]</code>:</b> Key <code>15</code> sits at index <code>15 % 7 = 1</code> in a size-7 table, but <code>search(15)</code> in a size-17 table looks at <code>15 % 17 = 15</code>! If you copied it to index <code>1</code>, search would never find it.</li>
+</ol></div></div>
+
+<div class="cd"><h3>Beginner&rsquo;s Deep Dive 2: Probing &amp; Double Hashing Formulas in Plain English</h3>
+<p>Imagine an Open-Addressing hash table as a <b>parking lot</b> with numbered spaces <code>0</code> through <code>M &minus; 1</code>. When your assigned spot is already occupied, <b>probing</b> is simply your detour rule for stepping forward until you find an empty space.</p>
+<div class="hood"><b>Wait &mdash; If Colliding Keys Move to Different Spots, Won&rsquo;t Retrieval Be Random?</b>
+<p><b>No!</b> Because <code>search(k)</code> follows the <b>exact same stepping rule</b> as <code>insert(k)</code>. It reproduces the detour step by step, and only stops early if it hits a completely <code>EMPTY</code> slot (which proves the key could never have stepped past it).</p></div>
+<p><b>The Master Probing Formula Translated into Plain English:</b></p>
+<pre>Slot to Check = ( Home_Spot + Attempt_Number &times; Jump_Size ) mod Table_Size</pre>
+<div class="sym">
+<div><b>Home_Spot = h<sub>1</sub>(k)</b>Your first-choice spot (usually <code>k % M</code>).</div>
+<div><b>Attempt_Number = i</b>Your retry counter: <code>i = 0</code> checks your home spot, <code>i = 1</code> is your 1st retry, <code>i = 2</code> is your 2nd retry.</div>
+<div><b>Jump_Size</b>How many spaces forward you leap per retry. This is the <em>only</em> difference between Linear, Quadratic, and Double Hashing!</div>
+<div><b>mod M</b>Wraps you back around to index <code>0</code> if your jump steps past the end of the array.</div>
+</div>
+
+<h4>How Double Hashing Works &amp; How We Design h<sub>2</sub>(k)</h4>
+<p>In <b>Linear Probing</b>, every key takes 1-space baby steps (<code>Home + i &times; 1</code>), creating long traffic jams (<b>Primary Clustering</b>). In <b>Quadratic Probing</b> (<code>Home + i&sup2;</code>), two keys with the same home spot still follow the exact same <code>+1, +4, +9</code> path (<b>Secondary Clustering</b>). <b>Double Hashing</b> fixes both by giving every key its own <b>personal stride length</b> via a second hash function <code>h<sub>2</sub>(k)</code>:</p>
+<pre>Double Hashing:  Index = ( h<sub>1</sub>(k) + i &times; h<sub>2</sub>(k) ) mod M</pre>
+<div class="deep"><h4>How to Decide h<sub>2</sub>(k) &mdash; The Standard Formula &amp; Two Golden Rules</h4>
+<p>We use the standard pattern <b><code>h<sub>2</sub>(k) = R &minus; (k mod R)</code></b>, where <b><code>R</code></b> is a prime number smaller than table size <code>M</code> (for example, <code>R = 7</code> when <code>M = 11</code>).</p>
+<ol class="steps">
+<li><b>Golden Rule 1 &mdash; h<sub>2</sub>(k) must NEVER equal 0:</b> Because <code>k mod 7</code> produces a remainder from <code>0</code> to <code>6</code>, subtracting it from <code>7</code> guarantees a step size between <b><code>1</code> and <code>7</code></b>. If someone forgot the <code>7 &minus;</code> and used <code>h<sub>2</sub>(k) = k mod 7</code>, then key <code>14</code> would have step size <code>14 mod 7 = 0</code> &mdash; meaning every retry (<code>i = 1, 2, 3...</code>) would stay stuck on the exact same full slot forever!</li>
+<li><b>Golden Rule 2 &mdash; h<sub>2</sub>(k) and M must share no common factors (Coprime):</b> Choosing prime numbers like <code>M = 11</code> and <code>R = 7</code> guarantees your jumps eventually visit every slot in the table instead of cycling endlessly through a tiny loop of slots.</li>
+</ol>
+<details class="walk" open><summary>Worked Step-by-Step Trace: Double Hashing with M = 11, h<sub>1</sub>(k) = k mod 11, h<sub>2</sub>(k) = 7 &minus; (k mod 7)</summary>
+<ul class="steps">
+<li><b>Insert 12:</b> <code>h<sub>1</sub>(12) = 12 mod 11 = 1</code>. Slot <code>1</code> is empty &rarr; parks at <b>index 1</b>.</li>
+<li><b>Insert 23:</b> <code>h<sub>1</sub>(23) = 23 mod 11 = 1</code>. <b>Collision!</b> Slot <code>1</code> is taken by <code>12</code>.</li>
+<li><b>Calculate custom stride:</b> <code>h<sub>2</sub>(23) = 7 &minus; (23 mod 7) = 7 &minus; 2 = 5</code> (since <code>23 = 7&times;3 + 2</code>).</li>
+<li><b>Take 1st jump (i = 1):</b> <code>(1 + 1 &times; 5) mod 11 = 6</code>. Slot <code>6</code> is empty &rarr; <code>23</code> parks at <b>index 6</b>!</li>
+</ul></details></div></div>
+</section>
 
 <section class="sec" id="s11" style="--h:265"><h2>11. Sorting foundations and elementary sorts</h2>
 <div class="cd">
@@ -414,9 +537,49 @@ boolean put(int k) {
 <div class="tw"><table><tr><th>Input</th><th>Bubble (flag)</th><th>Selection</th><th>Insertion</th></tr>
 <tr><td>[9,7,5,3,1]</td><td>10 cmp, 10 swaps</td><td>10 cmp, 2 swaps</td><td>10 cmp, 10 shifts</td></tr>
 <tr><td>[1,2,3,5,4]</td><td>7 cmp, 1 swap</td><td>10 cmp, 1 swap</td><td>5 cmp, 1 shift</td></tr></table></div>
-<p class="fb">Counts use: 1 comparison per element test, 1 swap per exchange, and selection swaps only when minIdx differs from i. Bubble on [1,2,3,5,4]: pass 1 = 4 cmp, pass 2 = 3 cmp with no swap, then it exits.</p></div></section>
+<p class="fb">Counts use: 1 comparison per element test, 1 swap per exchange, and selection swaps only when minIdx differs from i. Bubble on [1,2,3,5,4]: pass 1 = 4 cmp, pass 2 = 3 cmp with no swap, then it exits.</p></div>
+<div class="cd"><h3>Under the Hood: How Code Creates Stability, Online Behavior &amp; Adaptivity</h3>
+<p>Examiners love asking <em>why</em> one sorting algorithm has a property while another does not. Here is how the actual code creates each property:</p>
+<div class="sym">
+<div><b>1. Online Sorting (Handling Live Streams)</b>An <b>online</b> algorithm sorts data arriving one item at a time without seeing future items. <b>Insertion Sort</b> is online because it keeps everything seen so far sorted on the left and slots each new arrival right in. <b>Selection Sort</b> is <em>not</em> online because it must scan the entire dataset first just to find the single smallest value for index <code>0</code>.</div>
+<div><b>2. Stability (The Strict <code>&gt;</code> Trick)</b><b>Stable</b> means equal values keep their original relative order. Bubble Sort (<code>a[j] &gt; a[j+1]</code>) and Insertion Sort (<code>a[j] &gt; key</code>) use <b>strictly greater than (<code>&gt;</code>)</b>, so duplicates never swap past each other! (If you accidentally wrote <code>&gt;=</code>, equal keys would flip order and break stability.) Selection Sort is <b>unstable</b> because long swaps jump over duplicates: <code>[5<sub>A</sub>, 5<sub>B</sub>, 2] &rarr; [2, 5<sub>B</sub>, 5<sub>A</sub>]</code>.</div>
+<div><b>3. Adaptivity (Skipping Unneeded Work)</b>An <b>adaptive</b> sort runs faster when the input is already partially sorted. Insertion Sort exits its inner <code>while</code> loop as soon as <code>a[j] &le; key</code> (taking O(n + I) time), and Bubble Sort exits early when <code>swapped == false</code>. Selection Sort always scans every pair, so it is <b>non-adaptive</b>.</div>
+</div></div>
 
-<section class="sec" id="s12" style="--h:255"><h2>12. Divide and conquer: MergeSort, QuickSort and hybrids (L12/L13) <span class="l">Not in Theory Finals</span></h2></section>
+<div class="cd"><h3>Complete Pass-by-Pass Hand Traces of All 3 Simple Sorts</h3>
+<details class="walk" open><summary>Trace A: Optimized Bubble Sort on [5, 1, 4, 2, 8] (Adjacent Swaps + Early Exit)</summary>
+<ul class="steps">
+<li><b>Pass 1 (bubbles 8 to index 4):</b> Compare (5,1)&rarr;swap <code>[1,5,4,2,8]</code>; (5,4)&rarr;swap <code>[1,4,5,2,8]</code>; (5,2)&rarr;swap <code>[1,4,2,5,8]</code>; (5,8)&rarr;ok. <b>Result:</b> <code>[1, 4, 2, 5 | 8]</code>, <code>swapped = true</code>.</li>
+<li><b>Pass 2 (bubbles 5 to index 3):</b> (1,4)&rarr;ok; (4,2)&rarr;swap <code>[1,2,4,5,8]</code>; (4,5)&rarr;ok. <b>Result:</b> <code>[1, 2, 4 | 5, 8]</code>, <code>swapped = true</code>.</li>
+<li><b>Pass 3 (early exit check):</b> (1,2)&rarr;ok; (2,4)&rarr;ok. Zero swaps happened! <code>swapped == false</code> &rarr; <b><code>break</code> early!</b></li>
+</ul></details>
+<details class="walk" open><summary>Trace B: Selection Sort on [29, 10, 14, 37, 13] (At Most n &minus; 1 Swaps)</summary>
+<ul class="steps">
+<li><b>Pass 1 (i = 0):</b> Scan <code>[29, 10, 14, 37, 13]</code> &rarr; smallest is <code>10</code> at <code>minIdx = 1</code>. Swap slot 0 &amp; 1 &rarr; <code>[10 | 29, 14, 37, 13]</code>.</li>
+<li><b>Pass 2 (i = 1):</b> Scan <code>[29, 14, 37, 13]</code> &rarr; smallest is <code>13</code> at <code>minIdx = 4</code>. Swap slot 1 &amp; 4 &rarr; <code>[10, 13 | 14, 37, 29]</code>.</li>
+<li><b>Pass 3 (i = 2):</b> Scan <code>[14, 37, 29]</code> &rarr; smallest is <code>14</code> at <code>minIdx = 2</code>. Already in place (no swap) &rarr; <code>[10, 13, 14 | 37, 29]</code>.</li>
+<li><b>Pass 4 (i = 3):</b> Scan <code>[37, 29]</code> &rarr; smallest is <code>29</code> at <code>minIdx = 4</code>. Swap slot 3 &amp; 4 &rarr; <code>[10, 13, 14, 29 | 37]</code>. Done in only <b>3 swaps</b>!</li>
+</ul></details>
+<details class="walk" open><summary>Trace C: Insertion Sort on [12, 11, 13, 5, 6] (Card Shifting: Shifts = Inversions)</summary>
+<ul class="steps">
+<li><b>Iter 1 (i = 1, key = 11):</b> 12 &gt; 11 &rarr; shift 12 right, drop 11 at index 0 &rarr; <code>[11, 12 | 13, 5, 6]</code> (1 shift).</li>
+<li><b>Iter 2 (i = 2, key = 13):</b> 12 &le; 13 &rarr; stop immediately, 0 shifts &rarr; <code>[11, 12, 13 | 5, 6]</code>.</li>
+<li><b>Iter 3 (i = 3, key = 5):</b> 13, 12, 11 all shift right, drop 5 at index 0 &rarr; <code>[5, 11, 12, 13 | 6]</code> (3 shifts).</li>
+<li><b>Iter 4 (i = 4, key = 6):</b> 13, 12, 11 shift right; stop at 5 &le; 6; drop 6 at index 1 &rarr; <code>[5, 6, 11, 12, 13]</code> (3 shifts). Total = <b>7 shifts = 7 inversions</b>!</li>
+</ul></details></div>
+</section>
+
+<section class="sec" id="s12" style="--h:255"><h2>12. Divide and conquer: MergeSort, QuickSort and hybrids (L12/L13) <span class="l">Not in Theory Finals</span></h2>
+<div class="cd"><h3>QuickSort in Plain English: The Benchmark Person (Pivot) Method</h3>
+<p>Instead of slowly comparing neighbors, imagine lining up people by height using a <b>benchmark person (called a pivot)</b>:</p>
+<ol class="steps">
+<li><b>Pick a Pivot:</b> Choose one element as your dividing line (for example, the last item).</li>
+<li><b>Partition (The Core Move):</b> Rearrange the array so every number <b>smaller than the pivot</b> moves to its left, and every number <b>larger than the pivot</b> moves to its right. Once partitioned, the pivot is standing in its <b>permanent final sorted index</b>!</li>
+<li><b>Repeat on Both Sides:</b> Recursively apply the exact same process to the left group and right group until each group has 0 or 1 item left.</li>
+</ol>
+<div class="hood"><b>Worked Mini-Trace on <code>[7, 2, 9, 4, 5]</code> with Pivot = <code>5</code>:</b>
+<p>Numbers smaller than <code>5</code> (<code>2, 4</code>) move left; numbers larger than <code>5</code> (<code>7, 9</code>) move right &rarr; <code>[2, 4, <b>5</b>, 7, 9]</code>. Pivot <code>5</code> is permanently locked at <b>index 2</b>! Average time is <b>O(n log n)</b>, though picking the smallest/largest item repeatedly on an already-sorted array degrades to <b>O(n&sup2;)</b> unless you use a random or median-of-three pivot.</p></div></div>
+</section>
 <section class="sec" id="s13" style="--h:268"><h2>13. Non-comparison sorts and Lab Week 08 patterns (L13 + Lab 08 Tasks 4&ndash;9) <span class="l">Not in Theory Finals</span></h2></section>
 
 <section class="sec" id="s14" style="--h:200"><h2>14. Paper-exam dry runs, short-code bank and lab viva prep</h2>
@@ -877,7 +1040,7 @@ addEventListener('scroll',spy,{passive:true});spy();
 // blur recall + download
 $('#blr').onclick=function(){document.body.classList.toggle('br')};
 document.addEventListener('click',function(e){if(document.body.classList.contains('br')){var t=e.target.closest('td,.fx,.ex,.gd i,.fd');if(t)t.classList.toggle('rv')}});
-$('#dl').onclick=function(){var b=new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Data_Structures_Complete_Theory_and_Lab_Guide.html';a.click()};
+$('#dl').onclick=function(){var b=new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Data_Structures_Complete_Theory_and_Lab_Guide-v2.html';a.click()};
 // finals-only toggle: hides Lab-only sections s12/s13 and their nav links
 var FO=ld('finals')=='1';function applyFinals(){['s12','s13'].forEach(function(id){document.getElementById(id).hidden=FO;$('#nav a[href="#'+id+'"]').hidden=FO});$('#fn').classList.toggle('on',FO)}
 $('#fn').onclick=function(){FO=!FO;sv('finals',FO?'1':'0');applyFinals();spy()};applyFinals();
@@ -949,7 +1112,26 @@ $$('#tm .bt').forEach(function(b){b.onclick=function(){tm=b.dataset.m;ts=0;$$('#
 G.push(['L08','Depth','Edges from the root to a node; root = 0.'],['L08','Degree','Number of children of a node.'],['L08','Internal node','A node with at least one child.'],['L08','Preorder','Root, left, right; first item is the root.'],['L08','Inorder','Left, root, right; sorted for a BST.'],['L08','Postorder','Left, right, root; last item is the root.'],['L08','Level order','Breadth first with a queue, one level at a time.'],['L08','Full binary tree','Every node has 0 or 2 children.'],['L08','Perfect tree','All leaves on one level; 2^(h+1)-1 nodes.'],['L08','Tree edges','n - 1 edges in any tree of n nodes.'],['L09','Priority queue','ADT that always removes the highest-priority item first.'],['L09','Complete tree shape','Array-friendly heap shape: no gaps in level order.'],['L09','siftUp','After insert, swap with parent while larger than it (max-heap).'],['L09','extractMax','Move last to root, shrink, siftDown; O(log n).'],['L09','First leaf index','floor(n/2) with 0-based indexing.'],['L09','HeapSort','buildHeap, then repeatedly swap root to the end; O(n log n), in place, unstable.'],['L10','BST search','Compare and go left or right, discarding a subtree; O(h).'],['L10','Skewed BST','Chain from sorted inserts; height n-1.'],['L10','Duplicate policy','Lab 10 rejects duplicates; Lecture 10 sends them right.'],['L10','In-order successor','Minimum of the right subtree.'],['L11','Left-left case','Insert in left of left child; rotateRight.'],['L11','Right-right case','Insert in right of right child; rotateLeft.'],['L11','RL rotation','rotateRight at the right child, then rotateLeft at the node.'],['L11','AVL height (node count)','null = 0, leaf = 1; h = 1 + max(children).'],['L11','AVL minimum nodes','N(h) = N(h-1) + N(h-2) + 1.'],['L12','Bubble sort','Swap adjacent out-of-order pairs; isSwapped flag exits early.'],['L12','Selection sort','Pick the minimum each pass; at most n-1 swaps.'],['L12','Insertion sort','Shift larger items right and insert; O(n + inversions).'],['L14','Hash function','Maps a key to a slot, usually k mod M.'],['L14','Separate chaining','Each slot holds a list of colliding keys.'],['L14','Linear probing','Try h, h+1, h+2 mod M.'],['L14','Double hashing','Step size from a second hash h2; avoids primary clustering.'],['L14','EMPTY vs DELETED','EMPTY ends a probe; DELETED does not.'],['L14','Rehashing','Grow to about 2M (prime) and re-insert every key.'],['L14','Polynomial rolling hash','h = h*p + c (Horner); position-sensitive.'],['Labs','isBalanced (Lab 09)','Bottom-up check with edge-count height, O(n).'],['Labs','countNodes (Lab 10)','Node-count recursion: 1 + left + right.'],['Labs','AVL fix(n)','Recompute n.h from the children after a change.']);
 Q.push(['Trees','Preorder A B D E C F, inorder D B E A F C. Postorder is','D E B F C A|D B E F C A|E D B C F A|D E B C F A',0,'A is the root; B has kids D and E; C has left kid F.'],['Trees','Edge-count height of a single node','0|1|-1|2',0,'Leaf = 0, empty = -1.'],['Trees','Full binary tree with 7 internal nodes has leaves','8|7|6|14',0,'L = I + 1.'],['Trees','Max nodes in a binary tree of edge height h','2^(h+1) - 1|2^h|2h + 1|h squared',0,'Perfect tree.'],['Heaps','Max-heap 10 5 3 4 1, insert 8. Array is','10 5 8 4 1 3|10 8 3 4 1 5|8 10 3 5 1 4|10 5 3 4 1 8',0,'8 sits at index 5, swaps with parent 3 at index 2, then stops under 10.'],['Heaps','Max-heap 10 5 8 4 1 3, extractMax. Array is','8 5 3 4 1|5 4 3 1 8|8 5 3 1 4|5 8 3 4 1',0,'3 goes to root, swaps with the larger child 8.'],['Heaps','buildHeap on 4 10 3 5 1 (max) gives','10 5 3 4 1|10 4 3 5 1|10 5 4 3 1|5 10 3 4 1',0,'siftDown(1) no change; siftDown(0) swaps with 10 then 5.'],['Heaps','HeapSort on heap 10 5 3 4 1: after first swap and siftDown','5 4 3 1 10|1 5 3 4 10|5 1 3 4 10|4 5 3 1 10',0,'Swap 10 to the end, then 1 sinks past 5 and 4.'],['Heaps','n = 11, 0-based. Last internal node index','4|5|3|10',0,'floor(11/2) - 1 = 4.'],['Heaps','0-based parent of index 6','2|3|1|4',0,'(6-1)/2 = 2.'],['BST','Insert 50,30,70,20,40,60,80,35; delete 30 by predecessor. Root left child','20|35|40|70',0,'max(left of 30) = 20.'],['BST','Same tree, delete 30 by successor. Root left child','35|20|40|60',0,'min(right of 30) = 35.'],['BST','Preorder of BST from inserting 8,3,10,1,6,14','8 3 1 6 10 14|8 3 10 1 6 14|1 3 6 8 10 14|8 10 14 3 6 1',0,'Tree is 8(3(1,6),10(_,14)).'],['BST','Lab 10 insert of a key that already exists','rejects it|goes right|goes left|replaces the root',0,'Lecture 10 theory instead routes duplicates right.'],['AVL','Insert 10,20,30. BF of node 10 before rotation (node-count)','-2|2|-1|0',0,'Left height 0, right height 2.'],['AVL','Tree 20(5(4,10),30); insert 8. Case and new subtree root','LR, root 10|LL, root 5|RL, root 10|LR, root 5',0,'BF(20)=+2, BF(5)=-1: rotateLeft(5) then rotateRight(20).'],['AVL','Tree 10(5(4,8),20(_,30)); insert 25. Case','RL at node 20|RR at node 30|LR at node 10|LR at node 20',0,'BF(20)=-2, BF(30)=+1.'],['AVL','New subtree root after that fix','25|20|30|10',0,'rotateRight(30) then rotateLeft(20) lifts 25.'],['AVL','Leaf height in the AVL lab','1|0|-1|2',0,'Node-count convention.'],['AVL','Minimum nodes in an AVL tree of node-count height 4','7|8|15|5',0,'N: 1, 2, 4, 7.'],['AVL','Rebalance work for one insertion is at most','one single or double rotation|log n rotations|n rotations|two double rotations',0,'Insertion restores the height; deletion may cascade.'],['Hashing','M=11, linear probing, insert 12,44,13,88,23. Slot of 23','4|1|3|5',0,'1, 2, 3 are taken, so 4.'],['Hashing','Same table: slot of 88','3|0|2|1',0,'0, 1, 2 full.'],['Hashing','Chaining, tail insert 44, 88, 11: chain at slot 0','44, 88, 11|11, 88, 44|44, 11|88, 44',0,'All hash to 0 and append in order.'],['Hashing','Double hashing h2 = 7 - (k mod 7); 23 collides at 1. Next probe','6|2|5|3',0,'h2(23) = 5, so 1 + 5 = 6.'],['Hashing','Slot 3 is DELETED; search 23 (home 1) ends at','index 4, found|index 3, absent|index 2, absent|index 1, found',0,'Skip the tombstone and continue.'],['Hashing','Slot 3 wrongly set EMPTY; search 23 would','stop and say absent|still find it|loop forever|trigger rehash',0,'EMPTY ends the probe chain.'],['Hashing','Load factor with 9 keys in M = 11','0.82|0.5|1.2|9',0,'9/11.'],['Hashing','Character-sum hash of stop and pots','collide at 454|differ|are both 0|overflow',0,'Same letters, same sum; polynomial hash separates them.'],['Simple Sorts','Inversions in 9 7 5 3 1','10|4|5|9',0,'n(n-1)/2 for reversed order.'],['Simple Sorts','Selection sort swaps on 9 7 5 3 1 (skip equal indices)','2|4|10|0',0,'Passes 0 and 1 swap; 2 and 3 do not.'],['Simple Sorts','Insertion sort shifts on 1 2 3 5 4','1|0|4|10',0,'Only 5 moves.'],['Simple Sorts','Flagged bubble on 1 2 3 5 4: passes executed','2|1|4|5',0,'Pass 1 swaps once; pass 2 sees no swap and exits.'],['Simple Sorts','Stable and adaptive','insertion sort|selection sort|heap sort|none of them',0,'Insertion keeps equal order and speeds up on sorted input.']);
 Q.push(['Merge/Quick','MergeSort worst-case running time','O(n log n)|O(n^2)|O(n)|O(log n)',0,'It always halves the array, so there are about log n levels, each merged in O(n).'],['Merge/Quick','QuickSort on sorted input with the first element as pivot','O(n^2)|O(n log n)|O(n)|O(n log^2 n)',0,'Each partition peels off one element, so there are n levels of O(n) work.'],['Merge/Quick','Is merge sort stable?','Yes, if ties take from the left run|No, never|Only for distinct keys|Only with a heap',0,'Taking the left element on equal keys keeps their input order.'],['Merge/Quick','Extra space for array-based MergeSort','O(n) auxiliary|O(1)|O(log n)|O(n^2)',0,'Merging needs a temporary buffer the size of the input.'],['Merge/Quick','Which pivot choice avoids the O(n^2) trap on sorted input?','random or median-of-three pivot|always the first element|always the largest element|the array length',0,'A random or median-of-three pivot makes bad splits unlikely: expected O(n log n).'],['Non-Comparison','Counting sort on n keys in range 0..k runs in','O(n + k)|O(n log n)|O(n^2)|O(k log n)',0,'One pass to count, one pass to place, plus k for the count array.'],['Non-Comparison','Which of these never compares two elements?','Counting sort|Merge sort|Heap sort|Quick sort',0,'It uses key values as array indices.'],['Non-Comparison','LSD radix sort on d-digit keys in base b runs in','O(d(n + b))|O(n^2)|O(n log n) always|O(b^d)',0,'Each of the d passes is a stable counting sort costing O(n + b).'],['Non-Comparison','Why must the per-digit sort in LSD radix sort be stable?','Earlier digit order must survive ties|It must not be stable|Stability only matters for negatives|It does not matter',0,'Each pass keeps the order set by earlier, less significant digits.'],['Non-Comparison','How many passes does LSD radix sort need for 4-digit decimal keys?','4|3|10|1',0,'One stable pass per digit place.']);
+
+G.push(
+  ['L12','Big-Omega (Omega)','Lower bound ("at least"): comparison sorting requires at least Omega(n log n) comparisons in the worst case.'],
+  ['L12','Big-O vs Best/Worst Case','Best/Worst describes the INPUT (sorted vs reverse); Big-O is an upper bound ("at most") that can describe any case.'],
+  ['L12','Strict > Stability Rule','Using > instead of >= in Bubble/Insertion Sort prevents equal elements from swapping past each other.'],
+  ['L12','Online Sorting','Can sort a live stream one arriving item at a time without seeing future items (Insertion Sort is online; Selection is not).'],
+  ['L14','h2(k) Design Rules','Use R - (k mod R) with prime R < M so step size h2(k) is never 0 and shares no factors with M.'],
+  ['L14','Why Direct Rehash Copy Fails','Positions depend on k mod M; changing M changes every key remainder, so keys must be re-inserted.'],
+  ['L13','QuickSort Pivot & Partition','Pick a pivot, place smaller elements left and larger right (locking the pivot in its final index), then recurse.']
+);
+Q.push(
+  ['Simple Sorts','Why is Insertion Sort an ONLINE sorting algorithm while Selection Sort is not?','Insertion Sort places each arriving item into the already-sorted left prefix without needing future items|Selection Sort uses less memory|Insertion Sort never swaps elements|Selection Sort requires recursion',0,'Insertion Sort maintains a sorted prefix on the left and inserts new stream arrivals immediately; Selection Sort must scan the whole dataset to find the minimum first.'],
+  ['Simple Sorts','If you accidentally change Insertion Sort from arr[j] > key to arr[j] >= key, what breaks?','Stability (equal keys flip order)|In-place O(1) space|Best-case O(n) on distinct keys|Online streaming',0,'Using >= shifts equal elements past each other, reversing their original order.'],
+  ['Simple Sorts','Comparison-based sorting has a worst-case lower bound of','Omega(n log n)|O(n)|Omega(n^2)|O(1)',0,'Distinguishing n! permutations with binary yes/no comparisons requires tree height at least log2(n!) = Theta(n log n).'],
+  ['Hashing','In Double Hashing with h2(k) = R - (k mod R), why do we subtract from R instead of using k mod R directly?','So h2(k) is never 0 (which would trap probes on the same slot forever)|To make hashes negative|To avoid using modulo|To allow alpha > 1',0,'If k is a multiple of R, k mod R = 0, giving a zero jump size and an infinite loop on a collision.'],
+  ['Hashing','When resizing a hash table from M = 7 to M = 17, why must we re-insert every key instead of copying old indices?','Because index = k mod M changes when M changes (e.g., 15 mod 7 = 1 vs 15 mod 17 = 15)|To keep old tombstones|Because arrays cannot be copied|To make the table unsorted',0,'Search computes k mod M_new, so keys must be placed at their new modulo positions.'],
+  ['Merge/Quick','After partitioning [7, 2, 9, 4, 5] around pivot 5, which index is 5 permanently locked into?','Index 2|Index 0|Index 4|Index 1',0,'Two elements (2, 4) are smaller than 5 and go to indices 0 and 1, locking 5 at index 2.']
+);
 gr();qr();
+
 </script>
 <script src="./study-timer.js" defer></script>
 </body></html>
