@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cisco Packet Tracer Lab Exam Study Guide — Labs 08, 09, 10 &amp; 11/12</title>
+
+  <!-- Google Fonts Only: Bricolage Grotesque, Figtree, JetBrains Mono, STIX Two Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. THEME TOKENS & GRAPH-PAPER CANVAS (6 THEMES, DEFAULT: AQUA LIGHT)
+       ========================================================================== */
+    :root,
+    [data-theme="aqua"] {
+      --bg: #eef7fa;
+      --grid-line: rgba(14, 116, 144, 0.13);
+      --grid-major: rgba(14, 116, 144, 0.24);
+      --surface: #ffffff;
+      --surface-alt: #f3fbfd;
+      --ink: #0c2330;
+      --ink-muted: #3d5a6c;
+      --border: #0e3b4e;
+      --shadow: #0e3b4e;
+      --code-bg: #0c1f2b;
+      --code-ink: #e2f4fb;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    [data-theme="notebook"] {
+      --bg: #f8fafc;
+      --grid-line: rgba(59, 130, 246, 0.12);
+      --grid-major: rgba(37, 99, 235, 0.22);
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #1e293b;
+      --shadow: #1e293b;
+      --code-bg: #0f172a;
+      --code-ink: #f1f5f9;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    [data-theme="parchment"] {
+      --bg: #f7f3e8;
+      --grid-line: rgba(120, 96, 64, 0.13);
+      --grid-major: rgba(120, 96, 64, 0.23);
+      --surface: #fffdf7;
+      --surface-alt: #f4eee0;
+      --ink: #241d15;
+      --ink-muted: #5a4d3d;
+      --border: #2c2319;
+      --shadow: #2c2319;
+      --code-bg: #1e1914;
+      --code-ink: #f5efe2;
+      --nav-bg: rgba(255, 253, 247, 0.95);
+    }
+
+    [data-theme="bubblegum"] {
+      --bg: #f7f0fa;
+      --grid-line: rgba(147, 51, 234, 0.12);
+      --grid-major: rgba(126, 34, 206, 0.22);
+      --surface: #ffffff;
+      --surface-alt: #faf5ff;
+      --ink: #231133;
+      --ink-muted: #593b75;
+      --border: #31144a;
+      --shadow: #31144a;
+      --code-bg: #1b0d29;
+      --code-ink: #f3e8ff;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    [data-theme="midnight"] {
+      --bg: #0b1220;
+      --grid-line: rgba(125, 211, 252, 0.08);
+      --grid-major: rgba(125, 211, 252, 0.16);
+      --surface: #121c2e;
+      --surface-alt: #18253c;
+      --ink: #e6f0ff;
+      --ink-muted: #9eb3d1;
+      --border: #60a5fa;
+      --shadow: #040812;
+      --code-bg: #070d18;
+      --code-ink: #dbeafe;
+      --nav-bg: rgba(18, 28, 46, 0.95);
+    }
+
+    [data-theme="lagoon"] {
+      --bg: #081c21;
+      --grid-line: rgba(45, 212, 191, 0.09);
+      --grid-major: rgba(45, 212, 191, 0.18);
+      --surface: #0e2930;
+      --surface-alt: #14363f;
+      --ink: #e2faf7;
+      --ink-muted: #96c7c2;
+      --border: #2dd4bf;
+      --shadow: #030e12;
+      --code-bg: #061418;
+      --code-ink: #ccfbf1;
+      --nav-bg: rgba(14, 41, 48, 0.95);
+    }
+
+    /* ==========================================================================
+       2. RESET, SAFE-AREA INSETS & BASE TYPOGRAPHY (17.5px READABILITY)
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 17.5px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Figtree", system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--bg);
+      /* Graph paper grid pattern */
+      background-image:
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      background-position: -1px -1px;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      line-height: 1.2;
+      margin-top: 0;
+      color: var(--ink);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 0.9rem;
+    }
+
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    code.inline {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84em;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* ==========================================================================
+       3. TOP SCROLL PROGRESS BAR
+       ========================================================================== */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(0, 0, 0, 0.08);
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, hsl(198, 82%, 44%), hsl(172, 78%, 40%), hsl(232, 75%, 56%));
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       4. APP SHELL & RESPONSIVE STICKY SIDEBAR (TOP STRIP ON PHONES)
+       ========================================================================== */
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        grid-template-columns: 265px minmax(0, 1fr);
+        padding: 28px 24px;
+        gap: 28px;
+        align-items: start;
+      }
+    }
+
+    /* Sticky Navigation: Horizontal strip on phones, Left sidebar on desktop */
+    .toc-nav {
+      position: sticky;
+      top: 8px;
+      z-index: 90;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--shadow);
+      padding: 8px 10px;
+    }
+
+    @media (min-width: 960px) {
+      .toc-nav {
+        top: 22px;
+        padding: 16px 14px;
+      }
+    }
+
+    .toc-title {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .toc-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 2px solid var(--border);
+      }
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .toc-list {
+        flex-direction: column;
+        gap: 7px;
+        overflow-x: visible;
+      }
+    }
+
+    .toc-link {
+      --sec-accent: hsl(var(--h, 200), 78%, 40%);
+      --sec-tint: hsla(var(--h, 200), 82%, 48%, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    @media (min-width: 960px) {
+      .toc-link {
+        white-space: normal;
+        padding: 9px 11px;
+        font-size: 0.88rem;
+      }
+    }
+
+    .toc-link:hover {
+      background: var(--sec-tint);
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .toc-link.active {
+      background: var(--sec-accent);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 var(--shadow);
+      transform: translate(-1px, -1px);
+    }
+
+    .toc-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .toc-link.active .toc-num {
+      background: #ffffff;
+      color: #0c2330;
+    }
+
+    /* ==========================================================================
+       5. CARDS, PER-SECTION --h HUE ACCENTS & HEADERS
+       ========================================================================== */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .card {
+      --sec-accent: hsl(var(--h, 200), 76%, 40%);
+      --sec-badge-bg: hsla(var(--h, 200), 82%, 50%, 0.16);
+      --sec-badge-ink: hsl(var(--h, 200), 82%, 30%);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 var(--shadow);
+      padding: 20px 18px;
+      scroll-margin-top: 76px;
+    }
+
+    [data-theme="midnight"] .card,
+    [data-theme="lagoon"] .card {
+      --sec-accent: hsl(var(--h, 200), 82%, 58%);
+      --sec-badge-bg: hsla(var(--h, 200), 82%, 56%, 0.2);
+      --sec-badge-ink: hsl(var(--h, 200), 90%, 78%);
+    }
+
+    @media (min-width: 700px) {
+      .card {
+        padding: 26px 28px;
+      }
+    }
+
+    .hero-card {
+      --h: 196;
+      border-top: 8px solid var(--sec-accent);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--sec-badge-bg);
+      color: var(--sec-badge-ink);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hero-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+    }
+
+    /* Section Header */
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .sec-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--sec-accent);
+      color: #ffffff;
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .sec-header h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      font-weight: 800;
+      margin: 0;
+      flex: 1 1 auto;
+    }
+
+    .sec-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--sec-badge-bg);
+      color: var(--sec-badge-ink);
+      border: 1.5px solid var(--border);
+    }
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-top: 22px;
+      margin-bottom: 10px;
+    }
+
+    h3::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--sec-accent);
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. PLAIN-ENGLISH PURPOSE & WORKFLOW BOXES
+       ========================================================================== */
+    .purpose-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      margin: 12px 0 18px;
+    }
+
+    .purpose-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--sec-accent);
+      margin-bottom: 8px;
+    }
+
+    .purpose-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .purpose-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .purpose-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
+    }
+
+    .purpose-item-label {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sec-accent);
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       7. CALLOUTS, FORMULA BOXES (STIX TWO TEXT) & STEP CARDS
+       ========================================================================== */
+    .callout {
+      background: var(--sec-badge-bg);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--sec-accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout-title {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sec-badge-ink);
+      margin-bottom: 4px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 680px) {
+      .formula-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .formula-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .formula-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--sec-accent);
+      margin-bottom: 4px;
+    }
+
+    .formula-math {
+      font-family: "STIX Two Text", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 4px 0;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 720px) {
+      .step-grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .step-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .step-pill {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--sec-accent);
+      color: #ffffff;
+      border: 1.5px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    /* ==========================================================================
+       8. SCROLL-WRAPPED TABLES & COMMAND SYNTAX BADGES
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0 16px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 11px 13px;
+      background: var(--sec-badge-bg);
+      color: var(--sec-badge-ink);
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 11px 13px;
+      border-bottom: 1.5px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cmd-syntax {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--sec-badge-ink);
+      background: var(--sec-badge-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .cmd-mode {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       9. CLI CODE BLOCKS WITH ONE-CLICK COPY
+       ========================================================================== */
+    .cli-block {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 12px 0 16px;
+      background: var(--code-bg);
+    }
+
+    .cli-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      background: rgba(255, 255, 255, 0.07);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .cli-device {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--code-ink);
+    }
+
+    .cli-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sec-accent);
+      border: 1px solid #ffffff;
+    }
+
+    .copy-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #0c2330;
+      border: 1.5px solid #0c2330;
+      cursor: pointer;
+      min-height: 32px;
+      transition: transform 0.1s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .cli-pre {
+      margin: 0;
+      padding: 13px 15px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--code-ink);
+      overflow-x: auto;
+    }
+
+    .cli-comment {
+      color: #7dd3fc;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       10. TOPOLOGY SVG DIAGRAMS
+       ========================================================================== */
+    .topo-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+
+    .topo-caption {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .topo-svg {
+      display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       11. INTERACTIVE ROUTER SELECTOR & CHECKLIST
+       ========================================================================== */
+    .router-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .router-tab {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .router-tab.active {
+      background: var(--sec-accent);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-bottom: 9px;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--sec-accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-item.done span {
+      text-decoration: line-through;
+      opacity: 0.68;
+    }
+
+    /* ==========================================================================
+       12. FLOATING BOTTOM-RIGHT THEME DOTS
+       ========================================================================== */
+    .theme-dock {
+      position: fixed;
+      right: calc(14px + env(safe-area-inset-right, 0px));
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+
+    .theme-dock-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 2px;
+      display: none;
+    }
+
+    @media (min-width: 560px) {
+      .theme-dock-label {
+        display: inline;
+      }
+    }
+
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .theme-dot:hover {
+      transform: scale(1.14);
+    }
+
+    .theme-dot.active {
+      outline: 2.5px solid var(--ink);
+      outline-offset: 2px;
+      transform: scale(1.12);
+    }
+
+    .dot-aqua      { background: linear-gradient(135deg, #d8f3fa 50%, #0ea5e9 50%); }
+    .dot-notebook  { background: linear-gradient(135deg, #ffffff 50%, #2563eb 50%); }
+    .dot-parchment { background: linear-gradient(135deg, #f7f3e8 50%, #b45309 50%); }
+    .dot-bubblegum { background: linear-gradient(135deg, #f7f0fa 50%, #a855f7 50%); }
+    .dot-midnight  { background: linear-gradient(135deg, #0b1220 50%, #60a5fa 50%); }
+    .dot-lagoon    { background: linear-gradient(135deg, #081c21 50%, #2dd4bf 50%); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Sidebar Navigation (Top strip on phones) -->
+    <nav class="toc-nav" aria-label="Study Guide Sections">
+      <div class="toc-title">
+        <span>EXAM GUIDE</span>
+        <span>ALL LABS</span>
+      </div>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#sec-1" style="--h: 198;"><span class="toc-num">01</span><span>CLI &amp; Hardware</span></a></li>
+        <li><a class="toc-link" href="#sec-2" style="--h: 182;"><span class="toc-num">02</span><span>Lab 08: DNS</span></a></li>
+        <li><a class="toc-link" href="#sec-3" style="--h: 212;"><span class="toc-num">03</span><span>Lab 09: Static Route</span></a></li>
+        <li><a class="toc-link" href="#sec-4" style="--h: 232;"><span class="toc-num">04</span><span>Lab 10: RIP Dynamic</span></a></li>
+        <li><a class="toc-link" href="#sec-5" style="--h: 190;"><span class="toc-num">05</span><span>Web Server (HTTP)</span></a></li>
+        <li><a class="toc-link" href="#sec-6" style="--h: 170;"><span class="toc-num">06</span><span>Email Server</span></a></li>
+        <li><a class="toc-link" href="#sec-7" style="--h: 252;"><span class="toc-num">07</span><span>Exam Checklist</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Study Content -->
+    <main class="main-col">
+
+      <!-- HERO OVERVIEW CARD -->
+      <header class="card hero-card">
+        <span class="hero-kicker">Computer Networks Lab Exam — Complete Reference</span>
+        <h1>Cisco Packet Tracer Study Guide</h1>
+        <p style="margin-bottom: 0;">
+          Plain-English walkthroughs of <strong>what you are building and why</strong> in every lab, step-by-step topologies, copy-ready Cisco IOS scripts, and an explanation of <strong>how every command works</strong>.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill">DNS Server (Lab 08)</span>
+          <span class="hero-pill">Static Routing (Lab 09)</span>
+          <span class="hero-pill">RIP Dynamic (Lab 10)</span>
+          <span class="hero-pill">Web Server HTTP (Lab 10/11)</span>
+          <span class="hero-pill">Email Server SMTP/POP3 (Lab 11/12)</span>
+        </div>
+      </header>
+
+      <!-- ====================================================================
+           SECTION 01: PACKET TRACER HARDWARE, CLI & SUBNETTING FORMULAS
+           ==================================================================== -->
+      <section class="card study-section" id="sec-1" style="--h: 198;">
+        <div class="sec-header">
+          <span class="sec-num">01</span>
+          <h2>Packet Tracer Setup, IOS CLI &amp; Subnet Math</h2>
+          <span class="sec-tag">FOUNDATIONS</span>
+        </div>
+
+        <div class="purpose-box">
+          <div class="purpose-header">What We Are Doing &amp; Its Purpose (In Plain Words)</div>
+          <p style="margin-bottom: 8px;">
+            Think of a router as a <strong>post office sitting between different neighborhoods (subnets)</strong>. Before any of your labs (DNS, Static Routing, RIP, or Email) can work, we must build the physical links and bring the router ports to life. By default, Cisco routers keep every port turned <strong>OFF</strong> for safety and have no IP addresses assigned.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Our Purpose Here:</strong> Plug the missing serial card into the Cisco 2911 router, connect switches and routers with the proper cables, give each router port an IP address (which becomes the <strong>Default Gateway</strong> "exit door" for PCs on that side), and turn the ports <strong>ON</strong> (<code class="inline">no shutdown</code>).
+          </p>
+          <div class="purpose-grid">
+            <div class="purpose-item">
+              <span class="purpose-item-label">Step-by-Step What Happens</span>
+              1. Power off 2911 router &rarr; insert <code class="inline">HWIC-2T</code> card &rarr; power on.<br />
+              2. Wire PCs &rarr; Switch &rarr; Router LAN port (<code class="inline">Gig0/0</code>) using Copper Straight-Through cables.<br />
+              3. Wire Router &rarr; Router using Serial DCE cables (<code class="inline">Se0/0/0</code> or <code class="inline">Se0/2/0</code>).
+            </div>
+            <div class="purpose-item">
+              <span class="purpose-item-label">Why It Matters in the Exam</span>
+              If even one router interface stays red (<em>administratively down</em>) or has a mismatched subnet mask, PCs cannot even reach their own Default Gateway—causing 100% packet loss across every lab.
+            </div>
+          </div>
+        </div>
+
+        <h3>1. Adding Serial Ports to Cisco 2911 Routers (Crucial!)</h3>
+        <p>
+          By default, the <strong>Cisco 2911</strong> router only has GigabitEthernet ports (<code class="inline">Gig0/0</code>, <code class="inline">Gig0/1</code>, <code class="inline">Gig0/2</code>) and <strong>no Serial ports</strong>. To connect routers with red Serial DCE cables:
+        </p>
+        <ol>
+          <li>Click the <strong>2911 Router</strong> &rarr; go to the <strong>Physical</strong> tab.</li>
+          <li>Click the green power switch on the router chassis to turn it <strong>OFF</strong> (Packet Tracer blocks module insertion while powered on).</li>
+          <li>Under <em>Modules</em> on the left, select <strong><code class="inline">HWIC-2T</code></strong> (2-port Serial WAN card) and drag it into an empty right-hand slot.</li>
+          <li>Flip the power switch back <strong>ON</strong> and wait ~15 seconds for IOS to boot.</li>
+        </ol>
+
+        <h3>2. Cable Selection Cheat Sheet</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Connection Pair</th>
+                <th>Cable Type in Packet Tracer</th>
+                <th>Typical Ports Used</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PC / Server &harr; Switch</td>
+                <td><strong>Copper Straight-Through</strong> (solid black)</td>
+                <td><code class="inline">FastEthernet0</code> &harr; <code class="inline">Fa0/1 – Fa0/24</code></td>
+              </tr>
+              <tr>
+                <td>Switch &harr; Router</td>
+                <td><strong>Copper Straight-Through</strong> (solid black)</td>
+                <td><code class="inline">Gig0/1</code> or <code class="inline">Fa0/1</code> &harr; <code class="inline">Gig0/0</code></td>
+              </tr>
+              <tr>
+                <td>Router &harr; Router (WAN)</td>
+                <td><strong>Serial DCE</strong> (red lightning bolt with clock)</td>
+                <td><code class="inline">Se0/0/0</code> or <code class="inline">Se0/2/0</code> &harr; <code class="inline">Se0/0/0</code></td>
+              </tr>
+              <tr>
+                <td>Router &harr; PC (Direct Console/LAN)</td>
+                <td><strong>Copper Cross-Over</strong> (dashed black)</td>
+                <td><code class="inline">Gig0/0</code> &harr; <code class="inline">FastEthernet0</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Cisco IOS CLI Modes &amp; Fast Shortcuts</h3>
+        <div class="cli-block">
+          <div class="cli-header">
+            <span class="cli-device"><span class="cli-dot"></span> IOS CLI Essential Navigation &amp; Interface Setup</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy CLI</button>
+          </div>
+          <pre class="cli-pre"><span class="cli-comment">! 1. User EXEC Mode (Router&gt;) -&gt; Privileged EXEC Mode (Router#) -&gt; Global Config</span>
+Router&gt; enable
+Router# configure terminal
+Router(config)# hostname R1
+
+<span class="cli-comment">! 2. Configure LAN Interface (Router to Switch)</span>
+R1(config)# interface gigabitEthernet 0/0
+R1(config-if)# ip address 172.16.10.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+<span class="cli-comment">! 3. Configure WAN Serial Interface (Router to Router)</span>
+R1(config)# interface serial 0/0/0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# clock rate 64000
+R1(config-if)# no shutdown
+R1(config-if)# end
+
+<span class="cli-comment">! 4. Fast Verification &amp; Save Config</span>
+R1# show ip interface brief
+R1# show ip route
+R1# write memory</pre>
+        </div>
+
+        <h3>4. Every Base IOS Command Explained (How It Works &amp; Purpose)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command &amp; Prompt</th>
+                <th>How It Works Internally</th>
+                <th>Purpose (Why We Use It)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">enable</span>
+                  <span class="cmd-mode">Prompt: Router&gt; &rarr; Router#</span>
+                </td>
+                <td>Switches the IOS shell from restricted, read-only <strong>User EXEC mode</strong> (<code class="inline">&gt;</code>) into full-administrator <strong>Privileged EXEC mode</strong> (<code class="inline">#</code>).</td>
+                <td>Unlocks <code class="inline">show</code> diagnostics, <code class="inline">write memory</code>, and access to configuration mode.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">configure terminal</span>
+                  <span class="cmd-mode">Prompt: Router# &rarr; Router(config)#</span>
+                </td>
+                <td>Opens <strong>Global Configuration mode</strong> (short: <code class="inline">conf t</code>). Every command typed here immediately edits the router's live <code class="inline">running-config</code> in RAM.</td>
+                <td>Required starting point before modifying interfaces, static routes, or RIP settings.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">hostname R1</span>
+                  <span class="cmd-mode">Prompt: Router(config)#</span>
+                </td>
+                <td>Replaces the default prompt label <code class="inline">Router</code> with <code class="inline">R1</code> (or <code class="inline">R2</code>, <code class="inline">R3</code>) in the active configuration.</td>
+                <td>Prevents you from accidentally typing R2's routes into R1 when multiple CLI windows are open.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">interface gigabitEthernet 0/0</span>
+                  <span class="cmd-mode">Prompt: (config) &rarr; (config-if)#</span>
+                </td>
+                <td>Enters <strong>Interface Configuration sub-mode</strong> for a specific physical port (<code class="inline">Gig0/0</code> for Ethernet LAN links, or <code class="inline">Serial0/0/0</code> / <code class="inline">Serial0/2/0</code> for WAN serial links).</td>
+                <td>Targets your next IP and <code class="inline">no shutdown</code> commands to that exact cable port only.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">ip address &lt;ip&gt; &lt;mask&gt;</span>
+                  <span class="cmd-mode">Prompt: Router(config-if)#</span>
+                </td>
+                <td>Assigns a 32-bit IPv4 address and subnet mask to the port. Once the port is up, IOS automatically inserts that network into the routing table as <strong>Connected (<code class="inline">C</code>)</strong> and the exact port IP (<code class="inline">/32</code>) as <strong>Local (<code class="inline">L</code>)</strong>.</td>
+                <td>Gives the router an address on that subnet so attached PCs can send off-network traffic to it as their <strong>Default Gateway</strong>.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">clock rate 64000</span>
+                  <span class="cmd-mode">Prompt: Router(config-if)# (DCE end)</span>
+                </td>
+                <td>Generates the bit-timing synchronization signal (64,000 bps) on the <strong>DCE</strong> side of a Serial cable (the port with the tiny clock icon in Packet Tracer).</td>
+                <td>Keeps the serial link's Layer 2 line protocol active; Packet Tracer usually sets this automatically when using Serial DCE cables, but typing it guarantees the link comes up.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">no shutdown</span>
+                  <span class="cmd-mode">Prompt: Router(config-if)#</span>
+                </td>
+                <td>Removes the factory-default <code class="inline">shutdown</code> flag on the port, powering on the transceiver so Layer 1 <em>Status</em> and Layer 2 <em>Protocol</em> both transition to <strong>up / up</strong> (green triangles).</td>
+                <td>Router interfaces start disabled by default; without <code class="inline">no shutdown</code>, no traffic can ever enter or leave that port.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">exit &nbsp;/&nbsp; end</span>
+                  <span class="cmd-mode">Prompt: Any config sub-mode</span>
+                </td>
+                <td><code class="inline">exit</code> moves up one prompt level (<code class="inline">(config-if)#</code> &rarr; <code class="inline">(config)#</code>); <code class="inline">end</code> (or <code class="inline">Ctrl+Z</code>) exits all config modes straight back to <code class="inline">Router#</code>.</td>
+                <td>Lets you move cleanly between interfaces or return to Privileged EXEC mode to run verification commands.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">show ip interface brief</span>
+                  <span class="cmd-mode">Prompt: Router#</span>
+                </td>
+                <td>Reads all router interfaces and prints a compact table showing Interface Name, IP Address, OK?, Method, Status (Layer 1), and Protocol (Layer 2).</td>
+                <td>Your fastest 3-second sanity check to confirm every IP has zero typos and every active port shows <strong>up / up</strong>.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">write memory</span>
+                  <span class="cmd-mode">Prompt: Router# (short: wr)</span>
+                </td>
+                <td>Copies volatile <code class="inline">running-config</code> (RAM) into non-volatile <code class="inline">startup-config</code> (NVRAM).</td>
+                <td>Protects your work so reloading or rebooting a router doesn't wipe your entire configuration.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5. Subnetting &amp; IP Addressing Formulas</h3>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-label">Usable Hosts per Subnet</div>
+            <div class="formula-math">H<sub>usable</sub> = 2<sup>(32 &minus; p)</sup> &minus; 2</div>
+            <div style="font-size: 0.88rem; color: var(--ink-muted);">For <code class="inline">/24</code> (<code class="inline">255.255.255.0</code>): 2<sup>8</sup> &minus; 2 = <strong>254 usable hosts</strong> (Network ID <code class="inline">.0</code> and Broadcast <code class="inline">.255</code> reserved).</div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Subnet Increment (Block Size)</div>
+            <div class="formula-math">&Delta; = 256 &minus; Mask<sub>octet</sub></div>
+            <div style="font-size: 0.88rem; color: var(--ink-muted);">Classful defaults used in Lab 10 RIP: Class A (<code class="inline">10.0.0.0/8</code>), Class B (<code class="inline">172.16.0.0/16</code>), Class C (<code class="inline">192.168.10.0/24</code>).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 02: LAB 08 — DOMAIN NAME SYSTEM (DNS)
+           ==================================================================== -->
+      <section class="card study-section" id="sec-2" style="--h: 182;">
+        <div class="sec-header">
+          <span class="sec-num">02</span>
+          <h2>Lab 08: Domain Name System (DNS)</h2>
+          <span class="sec-tag">LAB #08</span>
+        </div>
+
+        <div class="purpose-box">
+          <div class="purpose-header">What We Are Doing &amp; Its Purpose (In Plain Words)</div>
+          <p style="margin-bottom: 8px;">
+            In Lab 08, we build a single LAN (1 Server + 1 Switch + 3 PCs) and turn <strong>Server1 (<code class="inline">192.168.0.2</code>)</strong> into an <strong>automatic network phonebook (DNS Server)</strong>. Humans are great at remembering friendly names like <code class="inline">pc1</code> or <code class="inline">google.com</code>, but network cards and IP headers only understand 32-bit numbers like <code class="inline">192.168.0.3</code>.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Our Purpose Here:</strong> Store a lookup table of <strong>A Records</strong> inside Server1 mapping <code class="inline">pc1</code>, <code class="inline">pc2</code>, and <code class="inline">pc3</code> to their static IP addresses, and tell every PC to ask <code class="inline">192.168.0.2</code> whenever someone types a computer name instead of an IP address.
+          </p>
+          <div class="purpose-grid">
+            <div class="purpose-item">
+              <span class="purpose-item-label">Why We Turn DHCP Off First</span>
+              Lab 08 reuses the DHCP lab topology. If DHCP stays ON, PCs can lease different IPs that no longer match the fixed IPs saved inside our DNS table—breaking name resolution!
+            </div>
+            <div class="purpose-item">
+              <span class="purpose-item-label">Behind-the-Scenes Packet Flow</span>
+              When you type <code class="inline">ping pc1</code> on PC2:<br />
+              1. PC2 pauses the ping and sends a <strong>DNS Query (UDP Port 53)</strong> to <code class="inline">192.168.0.2</code> asking <em>"Who is pc1?"</em><br />
+              2. Server1 replies with <strong>A Record: <code class="inline">192.168.0.3</code></strong>.<br />
+              3. PC2 now sends the actual <strong>ICMP Ping</strong> to <code class="inline">192.168.0.3</code>!
+            </div>
+          </div>
+        </div>
+
+        <!-- Topology Diagram for Lab 08 -->
+        <div class="topo-box">
+          <svg class="topo-svg" viewBox="0 0 640 220" role="img" aria-label="Lab 08 DNS Topology">
+            <!-- Wires -->
+            <line x1="125" y1="62" x2="320" y2="62" stroke="#0e7490" stroke-width="3" />
+            <line x1="320" y1="62" x2="140" y2="165" stroke="#0e7490" stroke-width="3" />
+            <line x1="320" y1="62" x2="320" y2="165" stroke="#0e7490" stroke-width="3" />
+            <line x1="320" y1="62" x2="500" y2="165" stroke="#0e7490" stroke-width="3" />
+            <!-- Server1 -->
+            <rect x="45" y="34" width="84" height="56" rx="10" fill="#0891b2" stroke="#0c2330" stroke-width="2.5" />
+            <text x="87" y="58" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="700">Server1</text>
+            <text x="87" y="75" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono" font-size="10">192.168.0.2</text>
+            <!-- Switch0 -->
+            <rect x="268" y="40" width="104" height="44" rx="8" fill="#155e75" stroke="#0c2330" stroke-width="2.5" />
+            <text x="320" y="66" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="700">Switch0</text>
+            <!-- PC1 -->
+            <rect x="90" y="152" width="100" height="52" rx="9" fill="#ffffff" stroke="#0c2330" stroke-width="2.5" />
+            <text x="140" y="174" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="12" font-weight="700">PC1 (pc1)</text>
+            <text x="140" y="191" text-anchor="middle" fill="#0e7490" font-family="JetBrains Mono" font-size="10">192.168.0.3</text>
+            <!-- PC2 -->
+            <rect x="270" y="152" width="100" height="52" rx="9" fill="#ffffff" stroke="#0c2330" stroke-width="2.5" />
+            <text x="320" y="174" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="12" font-weight="700">PC2 (pc2)</text>
+            <text x="320" y="191" text-anchor="middle" fill="#0e7490" font-family="JetBrains Mono" font-size="10">192.168.0.4</text>
+            <!-- PC3 -->
+            <rect x="450" y="152" width="100" height="52" rx="9" fill="#ffffff" stroke="#0c2330" stroke-width="2.5" />
+            <text x="500" y="174" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="12" font-weight="700">PC3 (pc3)</text>
+            <text x="500" y="191" text-anchor="middle" fill="#0e7490" font-family="JetBrains Mono" font-size="10">192.168.0.5</text>
+          </svg>
+          <div class="topo-caption">Lab 08 Topology — Subnet 192.168.0.0/24 | Gateway: 192.168.0.1 | DNS Server: 192.168.0.2</div>
+        </div>
+
+        <h3>Step-by-Step Configuration</h3>
+        <div class="step-grid two-col">
+          <div class="step-card">
+            <span class="step-pill">STEP 1: SERVER1 SERVICES &amp; IP</span>
+            <ol style="margin-bottom: 0;">
+              <li>Open <strong>Server1 &rarr; Desktop &rarr; IP Configuration</strong>:<br />
+                IP: <code class="inline">192.168.0.2</code> | Mask: <code class="inline">255.255.255.0</code> | Gateway: <code class="inline">192.168.0.1</code></li>
+              <li>Go to <strong>Services &rarr; DHCP</strong> &rarr; set Service to <strong>Off</strong>.</li>
+              <li>Go to <strong>Services &rarr; DNS</strong> &rarr; set DNS Service to <strong>On</strong>.</li>
+              <li>Add three <strong>A Records</strong> (click <em>Add</em> after each):<br />
+                &bull; Name: <code class="inline">pc1</code> &rarr; Address: <code class="inline">192.168.0.3</code><br />
+                &bull; Name: <code class="inline">pc2</code> &rarr; Address: <code class="inline">192.168.0.4</code><br />
+                &bull; Name: <code class="inline">pc3</code> &rarr; Address: <code class="inline">192.168.0.5</code></li>
+            </ol>
+          </div>
+          <div class="step-card">
+            <span class="step-pill">STEP 2: STATIC IP &amp; DNS ON PC1–PC3</span>
+            <p style="margin-bottom: 6px;">On each PC (<strong>Desktop &rarr; IP Configuration &rarr; Static</strong>):</p>
+            <ul style="margin-bottom: 0;">
+              <li><strong>PC1:</strong> IP <code class="inline">192.168.0.3</code>, Mask <code class="inline">255.255.255.0</code></li>
+              <li><strong>PC2:</strong> IP <code class="inline">192.168.0.4</code>, Mask <code class="inline">255.255.255.0</code></li>
+              <li><strong>PC3:</strong> IP <code class="inline">192.168.0.5</code>, Mask <code class="inline">255.255.255.0</code></li>
+              <li><strong>All 3 PCs:</strong> Default Gateway = <code class="inline">192.168.0.1</code> and <strong>DNS Server = <code class="inline">192.168.0.2</code></strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Verification &amp; Expected Exam Output</h3>
+        <p>Open <strong>PC2 &rarr; Desktop &rarr; Command Prompt</strong> and run these commands to verify both IP settings and DNS name lookup:</p>
+        <div class="cli-block">
+          <div class="cli-header">
+            <span class="cli-device"><span class="cli-dot"></span> PC2 Command Prompt Verification</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre class="cli-pre">C:\&gt; ping pc1
+
+Pinging pc1 [192.168.0.3] with 32 bytes of data:
+Reply from 192.168.0.3: bytes=32 time&lt;1ms TTL=128
+
+C:\&gt; ping pc3
+
+Pinging pc3 [192.168.0.5] with 32 bytes of data:
+Reply from 192.168.0.5: bytes=32 time&lt;1ms TTL=128</pre>
+        </div>
+
+        <h3>Every Lab 08 Command &amp; Setting Explained (How It Works &amp; Purpose)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command / Setting</th>
+                <th>How It Works Internally</th>
+                <th>Purpose (Why We Use It)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">DHCP Service: Off</span>
+                  <span class="cmd-mode">Server1 &gt; Services &gt; DHCP</span>
+                </td>
+                <td>Stops the server from handing out dynamic IP leases over UDP Ports 67/68.</td>
+                <td>Prevents IP conflicts and ensures PC1, PC2, and PC3 keep the exact static IPs (<code class="inline">.3</code>, <code class="inline">.4</code>, <code class="inline">.5</code>) registered in DNS.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">DNS Service: On + A Record</span>
+                  <span class="cmd-mode">Server1 &gt; Services &gt; DNS</span>
+                </td>
+                <td>Activates the DNS listener on <strong>UDP/TCP Port 53</strong> and saves a Resource Record row linking <code class="inline">Name</code> (e.g., <code class="inline">pc1</code>) to <code class="inline">Address</code> (<code class="inline">192.168.0.3</code>).</td>
+                <td>Gives Server1 the hostname-to-IP database needed to answer lookup queries from client PCs.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">DNS Server: 192.168.0.2</span>
+                  <span class="cmd-mode">PC &gt; Desktop &gt; IP Configuration</span>
+                </td>
+                <td>Sets the destination IP address where the PC's DNS stub resolver sends every name lookup request.</td>
+                <td>If left at <code class="inline">0.0.0.0</code>, the PC never contacts Server1 and immediately fails with <em>"Ping request could not find host pc1."</em></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">ping pc1</span>
+                  <span class="cmd-mode">PC Command Prompt</span>
+                </td>
+                <td>First resolves <code class="inline">pc1</code> via DNS (showing <code class="inline">Pinging pc1 [192.168.0.3]</code>), then transmits 4 ICMP Echo Request packets and measures round-trip reply time.</td>
+                <td>Required Lab 08 deliverable screenshot—proves both DNS translation and IP reachability work together.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">nslookup pc1</span>
+                  <span class="cmd-mode">PC Command Prompt (Diagnostic)</span>
+                </td>
+                <td>Sends a direct DNS query to the configured DNS Server and prints the Server IP plus the resolved IPv4 Address without sending ICMP pings.</td>
+                <td>Isolates DNS testing from ping/firewall issues if you need to debug name resolution during the exam.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">ipconfig /all</span>
+                  <span class="cmd-mode">PC Command Prompt</span>
+                </td>
+                <td>Prints all TCP/IP parameters currently active on the PC's FastEthernet0 NIC: IPv4 Address, Subnet Mask, Default Gateway, and DNS Servers.</td>
+                <td>Fastest way to verify that every PC actually has <code class="inline">192.168.0.2</code> saved in its DNS Server field.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 03: LAB 09 — STATIC ROUTING
+           ==================================================================== -->
+      <section class="card study-section" id="sec-3" style="--h: 212;">
+        <div class="sec-header">
+          <span class="sec-num">03</span>
+          <h2>Lab 09: Static Routing (Multi-Router Topology)</h2>
+          <span class="sec-tag">LAB #09</span>
+        </div>
+
+        <div class="purpose-box">
+          <div class="purpose-header">What We Are Doing &amp; Its Purpose (In Plain Words)</div>
+          <p style="margin-bottom: 8px;">
+            In Lab 09, we connect two separate local networks—<strong>Left LAN (<code class="inline">172.16.10.0/24</code>)</strong> and <strong>Right LAN (<code class="inline">172.16.20.0/24</code>)</strong>—across three routers lined up in a chain (<strong>R1 — R2 — R3</strong>). When you first turn on a router, it only knows about the cables plugged directly into itself; it has <strong>zero knowledge</strong> of networks sitting behind other routers.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Our Purpose Here:</strong> Manually write signpost instructions (<strong>Static Routes</strong>) into R1, R2, and R3 so every router knows which neighbor router to hand packets to in order to reach every remote subnet—both going <em>forward</em> (PC0 &rarr; PC3) and coming <em>back</em> (PC3 &rarr; PC0).
+          </p>
+          <div class="purpose-grid">
+            <div class="purpose-item">
+              <span class="purpose-item-label">Anatomy of "ip route" (3 Parts)</span>
+              Look at <code class="inline">ip route 172.16.20.0 255.255.255.0 192.168.10.2</code>:<br />
+              &bull; <strong>Target Network ID (<code class="inline">172.16.20.0</code>):</strong> Where the packet wants to go (MUST end in <code class="inline">.0</code>, never a PC IP like <code class="inline">.12</code>!).<br />
+              &bull; <strong>Target Subnet Mask (<code class="inline">255.255.255.0</code>):</strong> How big that destination network is.<br />
+              &bull; <strong>Next-Hop IP (<code class="inline">192.168.10.2</code>):</strong> The IP of the <em>neighbor router's port</em> that will take the packet next.
+            </div>
+            <div class="purpose-item">
+              <span class="purpose-item-label">Why Return Routes Are Mandatory</span>
+              A <code class="inline">ping</code> requires both an Echo Request (PC0 &rarr; PC3) and an Echo Reply (PC3 &rarr; PC0). If you configure R1 and R2 forward routes but forget R3's route back to <code class="inline">172.16.10.0/24</code>, R3 drops the reply and <code class="inline">ping</code> times out!
+            </div>
+          </div>
+        </div>
+
+        <!-- Topology Diagram for Lab 09 -->
+        <div class="topo-box">
+          <svg class="topo-svg" viewBox="0 0 700 245" role="img" aria-label="Lab 09 Static Routing Topology">
+            <!-- Serial WAN links -->
+            <polyline points="205,95 275,70 350,45" fill="none" stroke="#dc2626" stroke-width="3.5" />
+            <polyline points="350,45 425,70 495,95" fill="none" stroke="#dc2626" stroke-width="3.5" />
+            <!-- LAN links -->
+            <line x1="205" y1="95" x2="145" y2="155" stroke="#1d4ed8" stroke-width="3" />
+            <line x1="145" y1="155" x2="70" y2="205" stroke="#1d4ed8" stroke-width="3" />
+            <line x1="145" y1="155" x2="225" y2="205" stroke="#1d4ed8" stroke-width="3" />
+
+            <line x1="495" y1="95" x2="555" y2="155" stroke="#1d4ed8" stroke-width="3" />
+            <line x1="555" y1="155" x2="475" y2="205" stroke="#1d4ed8" stroke-width="3" />
+            <line x1="555" y1="155" x2="630" y2="205" stroke="#1d4ed8" stroke-width="3" />
+
+            <!-- Routers -->
+            <rect x="312" y="24" width="76" height="42" rx="10" fill="#1d4ed8" stroke="#0c2330" stroke-width="2.5" />
+            <text x="350" y="49" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="700">R2 (2911)</text>
+
+            <rect x="167" y="74" width="76" height="42" rx="10" fill="#2563eb" stroke="#0c2330" stroke-width="2.5" />
+            <text x="205" y="99" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="700">R1 (2911)</text>
+
+            <rect x="457" y="74" width="76" height="42" rx="10" fill="#2563eb" stroke="#0c2330" stroke-width="2.5" />
+            <text x="495" y="99" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="12" font-weight="700">R3 (2911)</text>
+
+            <!-- WAN Labels -->
+            <text x="260" y="42" text-anchor="middle" fill="#b91c1c" font-family="JetBrains Mono" font-size="10" font-weight="700">192.168.10.2</text>
+            <text x="235" y="64" text-anchor="middle" fill="#b91c1c" font-family="JetBrains Mono" font-size="10" font-weight="700">.10.1</text>
+            <text x="440" y="42" text-anchor="middle" fill="#b91c1c" font-family="JetBrains Mono" font-size="10" font-weight="700">192.168.20.1</text>
+            <text x="465" y="64" text-anchor="middle" fill="#b91c1c" font-family="JetBrains Mono" font-size="10" font-weight="700">.20.2</text>
+
+            <!-- Switches -->
+            <rect x="115" y="140" width="60" height="30" rx="6" fill="#1e40af" stroke="#0c2330" stroke-width="2" />
+            <text x="145" y="159" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="700">S0</text>
+            <text x="118" y="124" text-anchor="middle" fill="#1e3a8a" font-family="JetBrains Mono" font-size="10" font-weight="700">172.16.10.1</text>
+
+            <rect x="525" y="140" width="60" height="30" rx="6" fill="#1e40af" stroke="#0c2330" stroke-width="2" />
+            <text x="555" y="159" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="700">S1</text>
+            <text x="582" y="124" text-anchor="middle" fill="#1e3a8a" font-family="JetBrains Mono" font-size="10" font-weight="700">172.16.20.1</text>
+
+            <!-- PCs -->
+            <rect x="20" y="190" width="100" height="44" rx="8" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="70" y="209" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="11" font-weight="700">PC0</text>
+            <text x="70" y="224" text-anchor="middle" fill="#1d4ed8" font-family="JetBrains Mono" font-size="9.5">172.16.10.11</text>
+
+            <rect x="175" y="190" width="100" height="44" rx="8" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="225" y="209" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="11" font-weight="700">PC1</text>
+            <text x="225" y="224" text-anchor="middle" fill="#1d4ed8" font-family="JetBrains Mono" font-size="9.5">172.16.10.12</text>
+
+            <rect x="425" y="190" width="100" height="44" rx="8" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="475" y="209" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="11" font-weight="700">PC2</text>
+            <text x="475" y="224" text-anchor="middle" fill="#1d4ed8" font-family="JetBrains Mono" font-size="9.5">172.16.20.11</text>
+
+            <rect x="580" y="190" width="100" height="44" rx="8" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="630" y="209" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="11" font-weight="700">PC3</text>
+            <text x="630" y="224" text-anchor="middle" fill="#1d4ed8" font-family="JetBrains Mono" font-size="9.5">172.16.20.12</text>
+          </svg>
+          <div class="topo-caption">Lab 09 Topology — Remember to add HWIC-2T serial cards to R1, R2, and R3 before wiring!</div>
+        </div>
+
+        <h3>Copy-Ready Static Routing Commands (R1, R2, R3)</h3>
+        <div class="cli-block">
+          <div class="cli-header">
+            <span class="cli-device"><span class="cli-dot"></span> Router R1 — Static Routes</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy R1</button>
+          </div>
+          <pre class="cli-pre">R1(config)# ip route 172.16.20.0 255.255.255.0 192.168.10.2
+R1(config)# ip route 192.168.20.0 255.255.255.0 192.168.10.2</pre>
+        </div>
+
+        <div class="cli-block">
+          <div class="cli-header">
+            <span class="cli-device"><span class="cli-dot"></span> Router R2 (Center) — Static Routes</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy R2</button>
+          </div>
+          <pre class="cli-pre">R2(config)# ip route 172.16.10.0 255.255.255.0 192.168.10.1
+R2(config)# ip route 172.16.20.0 255.255.255.0 192.168.20.2</pre>
+        </div>
+
+        <div class="cli-block">
+          <div class="cli-header">
+            <span class="cli-device"><span class="cli-dot"></span> Router R3 — Static Routes</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy R3</button>
+          </div>
+          <pre class="cli-pre">R3(config)# ip route 172.16.10.0 255.255.255.0 192.168.20.1
+R3(config)# ip route 192.168.10.0 255.255.255.0 192.168.20.1</pre>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">How to Read "show ip route" Output</span>
+          When you run <code class="inline">show ip route</code> on R3, look for lines starting with <strong><code class="inline">S</code></strong>:<br />
+          <code class="inline">S 172.16.10.0/24 [1/0] via 192.168.20.1</code><br />
+          Here, <strong><code class="inline">S</code></strong> = Static route, <strong><code class="inline">[1/0]</code></strong> = [Administrative Distance 1 / Metric 0], and <strong><code class="inline">192.168.20.1</code></strong> = Next-hop IP. Finally, test end-to-end connectivity from PC0 using <code class="inline">ping 172.16.20.12</code>!
+        </div>
+
+        <h3>Every Lab 09 Command Explained (How It Works &amp; Purpose)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command &amp; Prompt</th>
+                <th>How It Works Internally</th>
+                <th>Purpose (Why We Use It)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">ip route &lt;net-id&gt; &lt;mask&gt; &lt;next-hop&gt;</span>
+                  <span class="cmd-mode">Prompt: Router(config)#</span>
+                </td>
+                <td>Inserts a static entry into the IP routing table. When a packet arrives, the router applies <code class="inline">&lt;mask&gt;</code> to the packet's destination IP; if it equals <code class="inline">&lt;net-id&gt;</code>, the router forwards the frame out toward <code class="inline">&lt;next-hop&gt;</code>.</td>
+                <td>Teaches a router how to reach a remote subnet that is not directly plugged into its own interfaces.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">no ip route &lt;net-id&gt; &lt;mask&gt; &lt;next-hop&gt;</span>
+                  <span class="cmd-mode">Prompt: Router(config)#</span>
+                </td>
+                <td>Finds the matching static route statement in <code class="inline">running-config</code> and immediately deletes it from the active routing table.</td>
+                <td>Fixes a wrong Network ID or mistyped next-hop IP during the exam without needing to wipe the router.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">show ip route</span>
+                  <span class="cmd-mode">Prompt: Router&gt; or Router#</span>
+                </td>
+                <td>Displays the router's complete forwarding table with source codes: <code class="inline">C</code> (Directly Connected subnet), <code class="inline">L</code> (Local interface IP <code class="inline">/32</code>), and <code class="inline">S</code> (Static route with Administrative Distance <code class="inline">1</code>).</td>
+                <td>Required Lab 09 verification command—proves before/after states (no <code class="inline">S</code> routes initially, then <code class="inline">S</code> routes present after configuration).</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">ping 172.16.20.12</span>
+                  <span class="cmd-mode">PC0 Command Prompt</span>
+                </td>
+                <td>Sends 4 ICMP Echo packets across the full path: <code class="inline">PC0 &rarr; S0 &rarr; R1 &rarr; R2 &rarr; R3 &rarr; S1 &rarr; PC3</code>. (Note: Packet #1 often says <em>Request timed out</em> while routers resolve ARP MAC addresses; packets #2–4 succeed).</td>
+                <td>End-to-end exam proof that both forward routes (R1&rarr;R2&rarr;R3) and return routes (R3&rarr;R2&rarr;R1) work cleanly.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">tracert 172.16.20.12</span>
+                  <span class="cmd-mode">PC0 Command Prompt (Bonus Debug)</span>
+                </td>
+                <td>Sends probe packets with incrementing TTL values (<code class="inline">TTL=1, 2, 3, 4</code>) so each router along the path replies with its IP (<code class="inline">172.16.10.1</code> &rarr; <code class="inline">192.168.10.2</code> &rarr; <code class="inline">192.168.20.2</code> &rarr; <code class="inline">172.16.20.12</code>).</td>
+                <td>Pinpoints the exact router where a packet stops if a ping fails!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 04: LAB 10 — DYNAMIC ROUTING WITH RIP
+           ==================================================================== -->
+      <section class="card study-section" id="sec-4" style="--h: 232;">
+        <div class="sec-header">
+          <span class="sec-num">04</span>
+          <h2>Lab 10: Dynamic Routing with RIP</h2>
+          <span class="sec-tag">LAB #10</span>
+        </div>
+
+        <div class="purpose-box">
+          <div class="purpose-header">What We Are Doing &amp; Its Purpose (In Plain Words)</div>
+          <p style="margin-bottom: 8px;">
+            In Lab 09, we had to manually calculate and type every remote network on every router. In Lab 10, we let the routers do that work automatically using <strong>RIP (Routing Information Protocol)</strong>. When RIP is turned on, neighboring routers chat every <strong>30 seconds</strong> and swap lists of networks they can reach.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Our Purpose Here:</strong> Enable <code class="inline">router rip</code> on Router 1 and Router 2, tell each router <strong>ONLY its own directly connected networks</strong> (<code class="inline">10.0.0.0</code> + <code class="inline">15.0.0.0</code> on R1; <code class="inline">20.0.0.0</code> + <code class="inline">15.0.0.0</code> on R2), and watch Router 1 automatically learn <code class="inline">20.0.0.0</code> (marked with <strong><code class="inline">R</code></strong>) without us ever typing <code class="inline">20.0.0.0</code> on R1!
+          </p>
+          <div class="purpose-grid">
+            <div class="purpose-item">
+              <span class="purpose-item-label">#1 Exam Rule: Static vs. RIP Networks</span>
+              &bull; In <strong>Static Routing (<code class="inline">ip route</code>)</strong>: You type <em>REMOTE</em> networks that the router does NOT have.<br />
+              &bull; In <strong>RIP (<code class="inline">network</code>)</strong>: You type <em>DIRECTLY CONNECTED</em> networks that the router ALREADY has!
+            </div>
+            <div class="purpose-item">
+              <span class="purpose-item-label">How RIP Picks the Best Path</span>
+              RIP is a <strong>Distance-Vector</strong> protocol that counts <strong>Hops</strong> (how many routers a packet must cross). Fewer hops = better path. Any destination <strong>16 hops</strong> away is considered unreachable (<code class="inline">&infin;</code>) to stop infinite routing loops.
+            </div>
+          </div>
+        </div>
+
+        <!-- Topology Diagram for Lab 10 -->
+        <div class="topo-box">
+          <svg class="topo-svg" viewBox="0 0 640 220" role="img" aria-label="Lab 10 RIP Topology">
+            <!-- Serial WAN link -->
+            <line x1="215" y1="48" x2="425" y2="48" stroke="#dc2626" stroke-width="3.5" />
+            <!-- LAN links -->
+            <line x1="175" y1="70" x2="175" y2="120" stroke="#4338ca" stroke-width="3" />
+            <line x1="175" y1="146" x2="105" y2="178" stroke="#4338ca" stroke-width="3" />
+            <line x1="175" y1="146" x2="245" y2="178" stroke="#4338ca" stroke-width="3" />
+
+            <line x1="465" y1="70" x2="465" y2="120" stroke="#4338ca" stroke-width="3" />
+            <line x1="465" y1="146" x2="395" y2="178" stroke="#4338ca" stroke-width="3" />
+            <line x1="465" y1="146" x2="535" y2="178" stroke="#4338ca" stroke-width="3" />
+
+            <!-- Routers -->
+            <rect x="130" y="26" width="90" height="44" rx="10" fill="#4338ca" stroke="#0c2330" stroke-width="2.5" />
+            <text x="175" y="46" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">Router 1</text>
+            <text x="175" y="61" text-anchor="middle" fill="#e0e7ff" font-family="JetBrains Mono" font-size="9.5">Gig0/0: 10.0.0.20</text>
+
+            <rect x="420" y="26" width="90" height="44" rx="10" fill="#4338ca" stroke="#0c2330" stroke-width="2.5" />
+            <text x="465" y="46" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">Router 2</text>
+            <text x="465" y="61" text-anchor="middle" fill="#e0e7ff" font-family="JetBrains Mono" font-size="9.5">Gig0/0: 20.0.0.20</text>
+
+            <text x="320" y="38" text-anchor="middle" fill="#b91c1c" font-family="JetBrains Mono" font-size="10.5" font-weight="700">WAN: 15.0.0.0/8 (Se0/2/0)</text>
+
+            <!-- Switches -->
+            <rect x="142" y="120" width="66" height="26" rx="6" fill="#312e81" stroke="#0c2330" stroke-width="2" />
+            <text x="175" y="137" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10" font-weight="700">Switch0</text>
+
+            <rect x="432" y="120" width="66" height="26" rx="6" fill="#312e81" stroke="#0c2330" stroke-width="2" />
+            <text x="465" y="137" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10" font-weight="700">Switch1</text>
+
+            <!-- PCs -->
+            <rect x="65" y="175" width="80" height="36" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="105" y="197" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10.5" font-weight="700">PC0 (10.x)</text>
+
+            <rect x="205" y="175" width="80" height="36" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="245" y="197" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10.5" font-weight="700">PC1 (10.x)</text>
+
+            <rect x="355" y="175" width="80" height="36" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="395" y="197" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10.5" font-weight="700">PC2 (20.x)</text>
+
+            <rect x="495" y="175" width="80" height="36" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="535" y="197" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10.5" font-weight="700">PC3 (20.x)</text>
+          </svg>
+          <div class="topo-caption">Lab 10 Topology — Router 1 advertises 10.0.0.0 &amp; 15.0.0.0 | Router 2 advertises 20.0.0.0 &amp; 15.0.0.0</div>
+        </div>
+
+        <h3>Copy-Ready RIP Configuration (Router 1 &amp; Router 2)</h3>
+        <div class="step-grid two-col">
+          <div class="cli-block" style="margin: 0;">
+            <div class="cli-header">
+              <span class="cli-device"><span class="cli-dot"></span> Router 1 — RIP Config</span>
+              <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre class="cli-pre">Router# configure terminal
+Router(config)# router rip
+Router(config-router)# network 10.0.0.0
+Router(config-router)# network 15.0.0.0
+Router(config-router)# end
+Router# show ip protocols</pre>
+          </div>
+
+          <div class="cli-block" style="margin: 0;">
+            <div class="cli-header">
+              <span class="cli-device"><span class="cli-dot"></span> Router 2 — RIP Config</span>
+              <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre class="cli-pre">Router# configure terminal
+Router(config)# router rip
+Router(config-router)# network 20.0.0.0
+Router(config-router)# network 15.0.0.0
+Router(config-router)# end
+Router# show ip protocols</pre>
+          </div>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">Exam Pro-Tip: RIPv1 vs. RIPv2 with Subnets (172.16.x.x)</span>
+          In Lab 10, <code class="inline">10.0.0.0/8</code>, <code class="inline">15.0.0.0/8</code>, and <code class="inline">20.0.0.0/8</code> are major Class A networks, so default RIPv1 works immediately. However, if your exam uses subnetted networks like <code class="inline">172.16.10.0/24</code> and <code class="inline">172.16.20.0/24</code>, add two extra commands inside <code class="inline">router rip</code>:<br />
+          <code class="inline">version 2</code> and <code class="inline">no auto-summary</code> — otherwise RIPv1 summarizes both subnets into <code class="inline">172.16.0.0/16</code> and drops packets!
+        </div>
+
+        <h3>Every Lab 10 Command Explained (How It Works &amp; Purpose)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command &amp; Prompt</th>
+                <th>How It Works Internally</th>
+                <th>Purpose (Why We Use It)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">router rip</span>
+                  <span class="cmd-mode">Prompt: (config) &rarr; (config-router)#</span>
+                </td>
+                <td>Starts the Cisco IOS RIP routing daemon (UDP Port 520) and moves you into RIP protocol configuration mode.</td>
+                <td>Enables dynamic route discovery so the router can send and receive routing table updates.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">network &lt;classful-network-id&gt;</span>
+                  <span class="cmd-mode">Prompt: Router(config-router)#</span>
+                </td>
+                <td>Performs <strong>two actions</strong> at once: (1) activates RIP update packets on every local interface whose IP falls inside <code class="inline">&lt;classful-network-id&gt;</code>, and (2) packages that network into RIP advertisements sent to neighbors.</td>
+                <td>Tells RIP which directly connected interfaces participate in RIP and which local networks to advertise to neighbors.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">version 2</span>
+                  <span class="cmd-mode">Prompt: Router(config-router)#</span>
+                </td>
+                <td>Switches RIP from classful RIPv1 (broadcast <code class="inline">255.255.255.255</code>, no subnet mask sent) to classless RIPv2 (multicast <code class="inline">224.0.0.9</code>, sends exact subnet mask in every update).</td>
+                <td>Required whenever your exam uses subnetted networks like <code class="inline">172.16.10.0/24</code> and <code class="inline">172.16.20.0/24</code>.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">no auto-summary</span>
+                  <span class="cmd-mode">Prompt: Router(config-router)#</span>
+                </td>
+                <td>Stops RIPv2 from automatically collapsing <code class="inline">/24</code> subnets back into their parent Class A/B/C boundary (<code class="inline">/8</code>, <code class="inline">/16</code>) when crossing major network links.</td>
+                <td>Prevents discontiguous subnets (like <code class="inline">172.16.10.0/24</code> and <code class="inline">172.16.20.0/24</code> separated by <code class="inline">192.168.10.0</code>) from black-holing packets.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">no router rip</span>
+                  <span class="cmd-mode">Prompt: Router(config)#</span>
+                </td>
+                <td>Shuts down the RIP process and deletes all <code class="inline">R</code> routes and <code class="inline">network</code> statements cleanly.</td>
+                <td>Quick reset command if you accidentally entered wrong networks in RIP or want to switch back to Static Routing.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">show ip protocols</span>
+                  <span class="cmd-mode">Prompt: Router#</span>
+                </td>
+                <td>Prints active dynamic routing protocols, update/invalid/holddown/flush timers (<code class="inline">30s / 180s / 180s / 240s</code>), RIP send/receive version, advertised networks, and Administrative Distance (<code class="inline">120</code>).</td>
+                <td>Required Lab 10 verification screenshot proving RIP is active and advertising the exact networks configured.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">show ip route</span>
+                  <span class="cmd-mode">Prompt: Router#</span>
+                </td>
+                <td>Lists all known routes; dynamically learned RIP entries appear tagged with <strong><code class="inline">R</code></strong>, e.g., <code class="inline">R 20.0.0.0/8 [120/1] via 15.0.0.2</code> (AD = 120, Metric = 1 hop).</td>
+                <td>Confirms Router 1 actually learned the remote network from Router 2 over the serial link.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 05: WEB SERVER (HTTP + DNS)
+           ==================================================================== -->
+      <section class="card study-section" id="sec-5" style="--h: 190;">
+        <div class="sec-header">
+          <span class="sec-num">05</span>
+          <h2>Web Server Setup (HTTP + DNS Resolution)</h2>
+          <span class="sec-tag">LAB 10 / 11</span>
+        </div>
+
+        <div class="purpose-box">
+          <div class="purpose-header">What We Are Doing &amp; Its Purpose (In Plain Words)</div>
+          <p style="margin-bottom: 8px;">
+            In this lab, we host our own website inside the enterprise 3-router topology (<strong>R1 — R2 — R3</strong>). A <strong>Web Server (<code class="inline">172.16.10.100</code>)</strong> is simply a computer running an HTTP service that waits for browsers to ask for web pages (like <code class="inline">index.html</code>) and sends those HTML files back over the network.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Our Purpose Here:</strong> Customize <code class="inline">index.html</code> on the Web Server with your Name and CMS-ID, register a friendly website domain (<code class="inline">www.&lt;yourname&gt;.com</code> &rarr; <code class="inline">172.16.10.100</code>) on the <strong>DNS Server (<code class="inline">172.16.50.2</code>)</strong>, and open that website from a remote PC's Web Browser across the routers!
+          </p>
+          <div class="purpose-grid">
+            <div class="purpose-item">
+              <span class="purpose-item-label">4-Step Journey When You Type a URL</span>
+              1. <strong>DNS Lookup:</strong> PC2 (<code class="inline">172.16.20.11</code>) asks DNS Server (<code class="inline">172.16.50.2</code>) <em>"What is the IP of www.ahsan.com?"</em> &rarr; gets <code class="inline">172.16.10.100</code>.<br />
+              2. <strong>Cross-Router Path:</strong> Routers R3 &rarr; R2 &rarr; R1 forward packets from subnet <code class="inline">172.16.20.0/24</code> to <code class="inline">172.16.10.0/24</code>.<br />
+              3. <strong>HTTP Request (TCP Port 80):</strong> PC2's browser sends an <code class="inline">HTTP GET /index.html</code> request to <code class="inline">172.16.10.100</code>.<br />
+              4. <strong>HTTP Response:</strong> WebServer replies with <code class="inline">HTTP 200 OK</code> + your edited HTML page!
+            </div>
+            <div class="purpose-item">
+              <span class="purpose-item-label">Shared Enterprise Topology Note</span>
+              This Web Server lab and the Email Server lab (Section 06) use the <strong>exact same 5-subnet, 3-router topology</strong>! Once you configure the IPs and routes once, both the Web Server (<code class="inline">172.16.10.100</code>) and Email Server (<code class="inline">172.16.50.200</code>) work on the same network.
+            </div>
+          </div>
+        </div>
+
+        <!-- Topology Diagram for Web Server Lab -->
+        <div class="topo-box">
+          <svg class="topo-svg" viewBox="0 0 700 285" role="img" aria-label="Web Server and DNS Topology">
+            <!-- Top Server Branch -->
+            <line x1="350" y1="120" x2="350" y2="72" stroke="#0284c7" stroke-width="3" />
+            <line x1="350" y1="58" x2="220" y2="40" stroke="#0284c7" stroke-width="3" />
+            <line x1="350" y1="58" x2="480" y2="40" stroke="#0284c7" stroke-width="3" />
+
+            <!-- WAN Serial Links -->
+            <polyline points="205,170 275,145 350,120" fill="none" stroke="#dc2626" stroke-width="3.5" />
+            <polyline points="350,120 425,145 495,170" fill="none" stroke="#dc2626" stroke-width="3.5" />
+
+            <!-- Bottom LAN Links -->
+            <line x1="205" y1="170" x2="145" y2="218" stroke="#0369a1" stroke-width="3" />
+            <line x1="145" y1="218" x2="70" y2="252" stroke="#0369a1" stroke-width="3" />
+            <line x1="145" y1="218" x2="220" y2="252" stroke="#0369a1" stroke-width="3" />
+
+            <line x1="495" y1="170" x2="555" y2="218" stroke="#0369a1" stroke-width="3" />
+            <line x1="555" y1="218" x2="480" y2="252" stroke="#0369a1" stroke-width="3" />
+            <line x1="555" y1="218" x2="630" y2="252" stroke="#0369a1" stroke-width="3" />
+
+            <!-- Top Servers -->
+            <rect x="135" y="14" width="120" height="44" rx="9" fill="#64748b" stroke="#0c2330" stroke-width="2" />
+            <text x="195" y="33" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10.5" font-weight="700">eMail Server</text>
+            <text x="195" y="48" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono" font-size="9">172.16.50.200</text>
+
+            <rect x="315" y="44" width="70" height="26" rx="6" fill="#075985" stroke="#0c2330" stroke-width="2" />
+            <text x="350" y="61" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10" font-weight="700">Switch0</text>
+
+            <rect x="445" y="14" width="120" height="44" rx="9" fill="#0284c7" stroke="#0c2330" stroke-width="2.5" />
+            <text x="505" y="33" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="700">DNS Server</text>
+            <text x="505" y="48" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono" font-size="9.5">172.16.50.2</text>
+
+            <!-- Routers -->
+            <rect x="312" y="102" width="76" height="36" rx="9" fill="#0369a1" stroke="#0c2330" stroke-width="2.5" />
+            <text x="350" y="124" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">R2 (2911)</text>
+
+            <rect x="167" y="152" width="76" height="36" rx="9" fill="#0284c7" stroke="#0c2330" stroke-width="2.5" />
+            <text x="205" y="174" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">R1 (2911)</text>
+
+            <rect x="457" y="152" width="76" height="36" rx="9" fill="#0284c7" stroke="#0c2330" stroke-width="2.5" />
+            <text x="495" y="174" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">R3 (2911)</text>
+
+            <!-- Bottom Switches -->
+            <rect x="115" y="205" width="60" height="25" rx="6" fill="#0c4a6e" stroke="#0c2330" stroke-width="2" />
+            <text x="145" y="221" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10.5" font-weight="700">S0</text>
+
+            <rect x="525" y="205" width="60" height="25" rx="6" fill="#0c4a6e" stroke="#0c2330" stroke-width="2" />
+            <text x="555" y="221" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10.5" font-weight="700">S1</text>
+
+            <!-- Bottom Nodes -->
+            <rect x="20" y="242" width="98" height="38" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="69" y="259" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10.5" font-weight="700">PC0</text>
+            <text x="69" y="272" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="9">172.16.10.11</text>
+
+            <rect x="168" y="242" width="110" height="38" rx="7" fill="#0284c7" stroke="#0c2330" stroke-width="2.5" />
+            <text x="223" y="259" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10.5" font-weight="700">WebServer</text>
+            <text x="223" y="272" text-anchor="middle" fill="#e0f2fe" font-family="JetBrains Mono" font-size="9">172.16.10.100</text>
+
+            <rect x="430" y="242" width="98" height="38" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="479" y="259" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10.5" font-weight="700">PC2 (Test)</text>
+            <text x="479" y="272" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="9">172.16.20.11</text>
+
+            <rect x="582" y="242" width="98" height="38" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="631" y="259" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10.5" font-weight="700">PC3</text>
+            <text x="631" y="272" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="9">172.16.20.12</text>
+          </svg>
+          <div class="topo-caption">WebServer (172.16.10.100) in Left LAN + DNS Server (172.16.50.2) in Top LAN &rarr; Tested from PC2 Browser!</div>
+        </div>
+
+        <h3>Step-by-Step Web Server &amp; DNS Configuration</h3>
+        <div class="step-grid two-col">
+          <div class="step-card">
+            <span class="step-pill">STEP 1: CONFIGURE WEBSERVER (172.16.10.100)</span>
+            <ol style="margin-bottom: 0;">
+              <li>Open <strong>WebServer &rarr; Desktop &rarr; IP Configuration</strong>:<br />
+                IP: <code class="inline">172.16.10.100</code> | Mask: <code class="inline">255.255.255.0</code><br />
+                Gateway: <code class="inline">172.16.10.1</code> | DNS: <code class="inline">172.16.50.2</code></li>
+              <li>Go to <strong>Services &rarr; HTTP</strong>:<br />
+                &bull; Turn <strong>HTTP: On</strong> (and HTTPS: On).<br />
+                &bull; In the File Manager table, find <strong><code class="inline">index.html</code></strong> and click <strong>(edit)</strong>.<br />
+                &bull; Add your <strong>Full Name &amp; CMS-ID</strong> inside the HTML code and click <strong>Save</strong> (click <em>Yes</em> to overwrite).</li>
+            </ol>
+          </div>
+          <div class="step-card">
+            <span class="step-pill">STEP 2: DNS RECORD &amp; BROWSER TEST</span>
+            <ol style="margin-bottom: 0;">
+              <li>Open <strong>DNS Server (<code class="inline">172.16.50.2</code>) &rarr; Services &rarr; DNS</strong>:<br />
+                &bull; Turn <strong>DNS Service: On</strong>.<br />
+                &bull; Name: <code class="inline">www.&lt;yourname&gt;.com</code> (e.g. <code class="inline">www.ahsan.com</code>)<br />
+                &bull; Address: <code class="inline">172.16.10.100</code> &rarr; click <strong>Add</strong>.</li>
+              <li>Open any remote PC (e.g. <strong>PC2 &rarr; Desktop &rarr; Web Browser</strong>):<br />
+                &bull; Type <code class="inline">www.&lt;yourname&gt;.com</code> in the URL bar and click <strong>Go</strong>.<br />
+                &bull; Take a screenshot showing your customized webpage!</li>
+            </ol>
+          </div>
+        </div>
+
+        <h3>Sample Custom HTML for <code class="inline">index.html</code></h3>
+        <div class="cli-block">
+          <div class="cli-header">
+            <span class="cli-device"><span class="cli-dot"></span> WebServer &gt; Services &gt; HTTP &gt; index.html (edit)</span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy HTML</button>
+          </div>
+          <pre class="cli-pre">&lt;html&gt;
+  &lt;head&gt;&lt;title&gt;Computer Networks Lab Exam&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welcome to My Web Server&lt;/h1&gt;
+    &lt;p&gt;&lt;b&gt;Student Name:&lt;/b&gt; Your Full Name&lt;/p&gt;
+    &lt;p&gt;&lt;b&gt;CMS-ID:&lt;/b&gt; 021-21-0000&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+        </div>
+
+        <h3>Every Web Server Setting &amp; Command Explained (How It Works &amp; Purpose)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Setting / Command</th>
+                <th>How It Works Internally</th>
+                <th>Purpose (Why We Use It)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">HTTP Service: On (TCP Port 80)</span>
+                  <span class="cmd-mode">WebServer &gt; Services &gt; HTTP</span>
+                </td>
+                <td>Starts the HTTP web server daemon listening on <strong>TCP Port 80</strong> (and HTTPS on TCP Port 443) so it can accept incoming browser connections and serve stored files.</td>
+                <td>Without HTTP turned ON, browsers attempting to connect receive <em>"Server Reset Connection"</em> or timeout errors.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">index.html &rarr; (edit) &rarr; Save</span>
+                  <span class="cmd-mode">WebServer &gt; Services &gt; HTTP File Manager</span>
+                </td>
+                <td>Modifies the default root document (<code class="inline">/index.html</code>) that HTTP servers automatically return when a browser requests a domain without specifying a filename.</td>
+                <td>Proves to your examiner that the page loaded in the browser came from <em>your</em> configured WebServer with your Name and CMS-ID.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">A Record: www.&lt;yourname&gt;.com &rarr; 172.16.10.100</span>
+                  <span class="cmd-mode">DNS Server &gt; Services &gt; DNS</span>
+                </td>
+                <td>Maps the human-readable website URL (<code class="inline">www.&lt;yourname&gt;.com</code>) to the WebServer's IPv4 address (<code class="inline">172.16.10.100</code>).</td>
+                <td>Allows browsers on any PC to load the site by typing the URL instead of memorizing IP addresses.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">Web Browser &rarr; URL: www.&lt;yourname&gt;.com</span>
+                  <span class="cmd-mode">PC &gt; Desktop &gt; Web Browser</span>
+                </td>
+                <td>Resolves the hostname via DNS (<code class="inline">172.16.50.2</code>), opens a TCP connection to <code class="inline">172.16.10.100:80</code>, sends an <code class="inline">HTTP GET</code> request, and renders the returned HTML tags.</td>
+                <td>Required deliverable screenshot showing your Name and CMS-ID displayed in the browser window.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">ping www.&lt;yourname&gt;.com</span>
+                  <span class="cmd-mode">PC Command Prompt (Diagnostic)</span>
+                </td>
+                <td>Tests both DNS resolution (<code class="inline">www.&lt;yourname&gt;.com [172.16.10.100]</code>) and Layer 3 end-to-end routing between the PC and the WebServer.</td>
+                <td>If the browser fails to load the page, running this command immediately tells you whether the issue is DNS, Routing, or HTTP.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 06: LAB 11/12 — EMAIL SERVER (SMTP & POP3) + FULL TOPOLOGY
+           ==================================================================== -->
+      <section class="card study-section" id="sec-6" style="--h: 170;">
+        <div class="sec-header">
+          <span class="sec-num">06</span>
+          <h2>Email Server Setup (SMTP &amp; POP3 Capstone)</h2>
+          <span class="sec-tag">LAB 11 / 12</span>
+        </div>
+
+        <div class="purpose-box">
+          <div class="purpose-header">What We Are Doing &amp; Its Purpose (In Plain Words)</div>
+          <p style="margin-bottom: 8px;">
+            Using the <strong>exact same 5-subnet, 3-router topology</strong> from Section 05, this lab activates the <strong>eMail Server (<code class="inline">172.16.50.200</code>)</strong> in the top server subnet alongside the DNS Server (<code class="inline">172.16.50.2</code>) and lets users on different LANs (<code class="inline">st1@be6.com</code> on PC0, <code class="inline">st2@be6.com</code> on PC2) send and receive real emails.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Our Purpose Here:</strong> Understand how <strong>Routing</strong> (moving packets between subnets), <strong>DNS</strong> (translating <code class="inline">email.be6.com</code> into <code class="inline">172.16.50.200</code>), and <strong>SMTP/POP3</strong> (sending and picking up emails) work together as a full protocol stack.
+          </p>
+          <div class="purpose-grid">
+            <div class="purpose-item">
+              <span class="purpose-item-label">Exact Journey of an Email (st1 &rarr; st2)</span>
+              1. <strong>DNS Query:</strong> PC0 asks DNS Server (<code class="inline">172.16.50.2</code>) for <code class="inline">email.be6.com</code> &rarr; gets <code class="inline">172.16.50.200</code>.<br />
+              2. <strong>Layer 3 Routing:</strong> R1 forwards PC0's packets to R2, which delivers them to <code class="inline">172.16.50.200</code>.<br />
+              3. <strong>SMTP Send (Port 25):</strong> PC0 uploads the message to <code class="inline">st2</code>'s inbox on the eMail Server.<br />
+              4. <strong>POP3 Receive (Port 110):</strong> PC2 logs in as <code class="inline">st2</code>, clicks <em>Receive</em>, and downloads the message!
+            </div>
+            <div class="purpose-item">
+              <span class="purpose-item-label">Most Common Capstone Exam Trap</span>
+              Students often reuse Lab 09's static routes and forget the <strong>5th subnet (<code class="inline">172.16.50.0/24</code>)</strong>! Without a route to <code class="inline">172.16.50.0/24</code> on R1 and R3, PCs cannot reach either the DNS Server or the eMail Server.
+            </div>
+          </div>
+        </div>
+
+        <!-- Topology Diagram for Lab 11/12 -->
+        <div class="topo-box">
+          <svg class="topo-svg" viewBox="0 0 700 295" role="img" aria-label="Lab 11/12 Email and DNS Capstone Topology">
+            <!-- Top Server Branch -->
+            <line x1="350" y1="125" x2="350" y2="75" stroke="#0d9488" stroke-width="3" />
+            <line x1="350" y1="60" x2="220" y2="42" stroke="#0d9488" stroke-width="3" />
+            <line x1="350" y1="60" x2="480" y2="42" stroke="#0d9488" stroke-width="3" />
+
+            <!-- WAN Serial Links -->
+            <polyline points="205,175 275,150 350,125" fill="none" stroke="#dc2626" stroke-width="3.5" />
+            <polyline points="350,125 425,150 495,175" fill="none" stroke="#dc2626" stroke-width="3.5" />
+
+            <!-- Bottom LAN Links -->
+            <line x1="205" y1="175" x2="145" y2="225" stroke="#0f766e" stroke-width="3" />
+            <line x1="145" y1="225" x2="70" y2="262" stroke="#0f766e" stroke-width="3" />
+            <line x1="145" y1="225" x2="220" y2="262" stroke="#0f766e" stroke-width="3" />
+
+            <line x1="495" y1="175" x2="555" y2="225" stroke="#0f766e" stroke-width="3" />
+            <line x1="555" y1="225" x2="480" y2="262" stroke="#0f766e" stroke-width="3" />
+            <line x1="555" y1="225" x2="630" y2="262" stroke="#0f766e" stroke-width="3" />
+
+            <!-- Top Servers -->
+            <rect x="135" y="16" width="120" height="44" rx="9" fill="#0d9488" stroke="#0c2330" stroke-width="2.5" />
+            <text x="195" y="35" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="700">eMail Server</text>
+            <text x="195" y="50" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono" font-size="9.5">172.16.50.200</text>
+
+            <rect x="315" y="45" width="70" height="28" rx="6" fill="#115e59" stroke="#0c2330" stroke-width="2" />
+            <text x="350" y="63" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10" font-weight="700">Switch0</text>
+
+            <rect x="445" y="16" width="120" height="44" rx="9" fill="#0d9488" stroke="#0c2330" stroke-width="2.5" />
+            <text x="505" y="35" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="700">DNS Server</text>
+            <text x="505" y="50" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono" font-size="9.5">172.16.50.2</text>
+
+            <!-- Routers -->
+            <rect x="312" y="106" width="76" height="38" rx="9" fill="#0f766e" stroke="#0c2330" stroke-width="2.5" />
+            <text x="350" y="129" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">R2 (2911)</text>
+            <text x="415" y="96" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono" font-size="9.5" font-weight="700">172.16.50.1</text>
+
+            <rect x="167" y="156" width="76" height="38" rx="9" fill="#0d9488" stroke="#0c2330" stroke-width="2.5" />
+            <text x="205" y="179" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">R1 (2911)</text>
+
+            <rect x="457" y="156" width="76" height="38" rx="9" fill="#0d9488" stroke="#0c2330" stroke-width="2.5" />
+            <text x="495" y="179" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11.5" font-weight="700">R3 (2911)</text>
+
+            <!-- Bottom Switches -->
+            <rect x="115" y="212" width="60" height="26" rx="6" fill="#134e4a" stroke="#0c2330" stroke-width="2" />
+            <text x="145" y="229" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10.5" font-weight="700">S0</text>
+
+            <rect x="525" y="212" width="60" height="26" rx="6" fill="#134e4a" stroke="#0c2330" stroke-width="2" />
+            <text x="555" y="229" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="10.5" font-weight="700">S1</text>
+
+            <!-- Bottom Nodes -->
+            <rect x="20" y="250" width="98" height="38" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="69" y="267" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10" font-weight="700">PC0 (st1)</text>
+            <text x="69" y="280" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono" font-size="9">172.16.10.11</text>
+
+            <rect x="172" y="250" width="98" height="38" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="221" y="267" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10" font-weight="700">WebServer</text>
+            <text x="221" y="280" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono" font-size="9">172.16.10.100</text>
+
+            <rect x="430" y="250" width="98" height="38" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="479" y="267" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10" font-weight="700">PC2 (st2)</text>
+            <text x="479" y="280" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono" font-size="9">172.16.20.11</text>
+
+            <rect x="582" y="250" width="98" height="38" rx="7" fill="#ffffff" stroke="#0c2330" stroke-width="2" />
+            <text x="631" y="267" text-anchor="middle" fill="#0c2330" font-family="JetBrains Mono" font-size="10" font-weight="700">PC3 (st3)</text>
+            <text x="631" y="280" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono" font-size="9">172.16.20.12</text>
+          </svg>
+          <div class="topo-caption">Lab 11/12 Capstone — 5 Subnets Connected | All PCs &amp; Servers use DNS = 172.16.50.2</div>
+        </div>
+
+        <h3>Master IP Addressing Table (All 5 Subnets)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>IPv4 Address (/24)</th>
+                <th>Default Gateway</th>
+                <th>DNS Server</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>eMail Server</strong></td>
+                <td><code class="inline">172.16.50.200</code></td>
+                <td><code class="inline">172.16.50.1</code></td>
+                <td><code class="inline">172.16.50.2</code></td>
+              </tr>
+              <tr>
+                <td><strong>DNS Server</strong></td>
+                <td><code class="inline">172.16.50.2</code></td>
+                <td><code class="inline">172.16.50.1</code></td>
+                <td><code class="inline">172.16.50.2</code></td>
+              </tr>
+              <tr>
+                <td><strong>PC0 (User st1)</strong></td>
+                <td><code class="inline">172.16.10.11</code></td>
+                <td><code class="inline">172.16.10.1</code></td>
+                <td><code class="inline">172.16.50.2</code></td>
+              </tr>
+              <tr>
+                <td><strong>WebServer</strong></td>
+                <td><code class="inline">172.16.10.100</code></td>
+                <td><code class="inline">172.16.10.1</code></td>
+                <td><code class="inline">172.16.50.2</code></td>
+              </tr>
+              <tr>
+                <td><strong>PC2 (User st2)</strong></td>
+                <td><code class="inline">172.16.20.11</code></td>
+                <td><code class="inline">172.16.20.1</code></td>
+                <td><code class="inline">172.16.50.2</code></td>
+              </tr>
+              <tr>
+                <td><strong>PC3 (User st3)</strong></td>
+                <td><code class="inline">172.16.20.12</code></td>
+                <td><code class="inline">172.16.20.1</code></td>
+                <td><code class="inline">172.16.50.2</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Interactive Router Static Routes (Includes 172.16.50.0/24!)</h3>
+        <div class="router-tabs" role="tablist">
+          <button class="router-tab active" type="button" onclick="selectRouter('r1', this)">R1 Routes</button>
+          <button class="router-tab" type="button" onclick="selectRouter('r2', this)">R2 (Center) Routes</button>
+          <button class="router-tab" type="button" onclick="selectRouter('r3', this)">R3 Routes</button>
+        </div>
+        <div class="cli-block">
+          <div class="cli-header">
+            <span class="cli-device"><span class="cli-dot"></span> <span id="routerLabel">Router R1 — 3 Remote Subnets</span></span>
+            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy CLI</button>
+          </div>
+          <pre class="cli-pre" id="routerCli">R1(config)# ip route 172.16.50.0 255.255.255.0 192.168.10.2
+R1(config)# ip route 172.16.20.0 255.255.255.0 192.168.10.2
+R1(config)# ip route 192.168.20.0 255.255.255.0 192.168.10.2</pre>
+        </div>
+
+        <h3>Server &amp; Client Setup Steps</h3>
+        <div class="step-grid two-col">
+          <div class="step-card">
+            <span class="step-pill">1. EMAIL SERVER &amp; 2. DNS SERVER</span>
+            <ol style="margin-bottom: 0;">
+              <li>On <strong>eMail Server &rarr; Services &rarr; EMAIL</strong>:<br />
+                &bull; Turn <strong>SMTP: On</strong> and <strong>POP3: On</strong>.<br />
+                &bull; Enter Domain Name: <code class="inline">be6.com</code> and click <strong>Set</strong>.<br />
+                &bull; Add users: <code class="inline">st1</code> (pass <code class="inline">789</code>), <code class="inline">st2</code> (pass <code class="inline">456</code>), <code class="inline">st3</code> (pass <code class="inline">123</code>) via <code class="inline">+</code>.</li>
+              <li>On <strong>DNS Server &rarr; Services &rarr; DNS</strong>:<br />
+                &bull; Turn <strong>DNS Service: On</strong>.<br />
+                &bull; Add A Record: Name <code class="inline">email.be6.com</code> &rarr; Address <code class="inline">172.16.50.200</code> &rarr; click <strong>Add</strong>.</li>
+            </ol>
+          </div>
+          <div class="step-card">
+            <span class="step-pill">3. PC EMAIL CLIENT (PC0 = st1, PC2 = st2, PC3 = st3)</span>
+            <ul style="margin-bottom: 0;">
+              <li>Open <strong>PC0 &rarr; Desktop &rarr; Email</strong> and fill in:<br />
+                &bull; <strong>Your Name:</strong> <code class="inline">student1</code><br />
+                &bull; <strong>Email Address:</strong> <code class="inline">st1@be6.com</code><br />
+                &bull; <strong>Incoming Mail Server:</strong> <code class="inline">email.be6.com</code><br />
+                &bull; <strong>Outgoing Mail Server:</strong> <code class="inline">email.be6.com</code><br />
+                &bull; <strong>User Name:</strong> <code class="inline">st1</code> &nbsp;|&nbsp; <strong>Password:</strong> <code class="inline">789</code></li>
+              <li>Click <strong>Save</strong> &rarr; Click <strong>Compose</strong> &rarr; Send to <code class="inline">st2@be6.com</code>.</li>
+              <li>Open <strong>PC2 (st2) &rarr; Desktop &rarr; Email &rarr; Receive</strong> to verify delivery!</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Every Lab 11/12 Command, Setting &amp; Protocol Explained</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command / Setting</th>
+                <th>How It Works Internally</th>
+                <th>Purpose (Why We Use It)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">ip route 172.16.50.0 255.255.255.0 &lt;next-hop&gt;</span>
+                  <span class="cmd-mode">R1 (via 192.168.10.2) &amp; R3 (via 192.168.20.1)</span>
+                </td>
+                <td>Adds the top Server LAN (<code class="inline">172.16.50.0/24</code>) to R1 and R3's routing tables pointing toward R2.</td>
+                <td>Allows PCs in both lower branches to reach both the DNS Server (<code class="inline">.2</code>) and eMail Server (<code class="inline">.200</code>).</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">SMTP: On &nbsp;|&nbsp; POP3: On</span>
+                  <span class="cmd-mode">eMail Server &gt; Services &gt; EMAIL</span>
+                </td>
+                <td>Starts the <strong>SMTP listener (TCP Port 25)</strong> for accepting outgoing mail submissions and the <strong>POP3 listener (TCP Port 110)</strong> for authenticating users and downloading stored inbox messages.</td>
+                <td>Both protocols must be active so clients can push emails to the server and pull received emails down to their PC.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">Domain Name: be6.com &rarr; [Set]</span>
+                  <span class="cmd-mode">eMail Server &gt; Services &gt; EMAIL</span>
+                </td>
+                <td>Binds <code class="inline">be6.com</code> as the local mail domain hosted by this server and unlocks the user account database (<code class="inline">st1</code>, <code class="inline">st2</code>, <code class="inline">st3</code>).</td>
+                <td>If you type <code class="inline">be6.com</code> without clicking <strong>Set</strong>, the server refuses all mail with a <em>Domain not found / Relay denied</em> error.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">A Record: email.be6.com &rarr; 172.16.50.200</span>
+                  <span class="cmd-mode">DNS Server &gt; Services &gt; DNS</span>
+                </td>
+                <td>Registers a DNS host record translating <code class="inline">email.be6.com</code> into the eMail Server's IPv4 address.</td>
+                <td>Allows PC Email clients configured with <code class="inline">email.be6.com</code> (instead of a raw IP) to locate the mail server across the network.</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="cmd-syntax">PC DNS Server: 172.16.50.2</span>
+                  <span class="cmd-mode">Every PC &gt; Desktop &gt; IP Configuration</span>
+                </td>
+                <td>Directs all DNS queries from every PC across the routers to the central DNS Server in the top subnet.</td>
+                <td>Without this IP on each PC, the Email client cannot resolve <code class="inline">email.be6.com</code> when clicking <em>Send</em> or <em>Receive</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 07: RAPID TROUBLESHOOTING & EXAM CHECKLIST
+           ==================================================================== -->
+      <section class="card study-section" id="sec-7" style="--h: 252;">
+        <div class="sec-header">
+          <span class="sec-num">07</span>
+          <h2>Exam Triage &amp; Pre-Submission Checklist</h2>
+          <span class="sec-tag">EXAM DAY</span>
+        </div>
+
+        <h3>Fast Symptom-to-Fix Troubleshooting Table</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exam Symptom / Error</th>
+                <th>Root Cause</th>
+                <th>Immediate Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Red triangles on Router links</strong></td>
+                <td>Port is still in factory <code class="inline">shutdown</code> state.</td>
+                <td>Enter <code class="inline">interface &lt;port&gt;</code> &rarr; type <code class="inline">no shutdown</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>"Ping request could not find host pc1"</strong></td>
+                <td>PC's DNS Server IP is blank, or DNS Service is Off on the server.</td>
+                <td>Set PC DNS Server IP (<code class="inline">192.168.0.2</code> or <code class="inline">172.16.50.2</code>) and verify DNS Service = <strong>On</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>"Destination host unreachable"</strong></td>
+                <td>A router along the path has no route to the target subnet (or wrong Default Gateway on PC).</td>
+                <td>Run <code class="inline">show ip route</code> on each router; verify <code class="inline">S</code> or <code class="inline">R</code> exists for both forward and return subnets.</td>
+              </tr>
+              <tr>
+                <td><strong>Web Browser shows "Host Name Unresolved" or old page</strong></td>
+                <td>Missing <code class="inline">www.&lt;yourname&gt;.com</code> A-record in DNS, HTTP service is Off, or <code class="inline">index.html</code> wasn't saved.</td>
+                <td>Verify DNS A-record points to <code class="inline">172.16.10.100</code>, HTTP = <strong>On</strong>, and click <strong>Save</strong> after editing <code class="inline">index.html</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>First ping times out, next 3 succeed</strong></td>
+                <td>Normal ARP MAC address resolution on the first packet!</td>
+                <td>Run <code class="inline">ping</code> a second time so all 4/4 replies show <code class="inline">0% loss</code> for your screenshot.</td>
+              </tr>
+              <tr>
+                <td><strong>Email fails with "Unknown host email.be6.com"</strong></td>
+                <td>Missing A-record on DNS server or missing route to <code class="inline">172.16.50.0/24</code>.</td>
+                <td>Test <code class="inline">ping 172.16.50.2</code> first, then <code class="inline">ping email.be6.com</code> from PC0.</td>
+              </tr>
+              <tr>
+                <td><strong>RIP doesn't learn subnetted 172.16.x.x</strong></td>
+                <td>RIPv1 auto-summarizes at classful <code class="inline">/16</code> boundaries.</td>
+                <td>Add <code class="inline">version 2</code> and <code class="inline">no auto-summary</code> inside <code class="inline">router rip</code> on all routers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Interactive Pre-Submission Exam Checklist</h3>
+        <div id="examChecklist">
+          <label class="checklist-item">
+            <input type="checkbox" data-check="0" onchange="toggleCheck(this)" />
+            <span><strong>1. All Link Lights Green:</strong> Every active Switch, PC, Server, and Router port shows green triangles (<code class="inline">up/up</code> in <code class="inline">show ip interface brief</code>).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="1" onchange="toggleCheck(this)" />
+            <span><strong>2. Default Gateways &amp; DNS IPs Set:</strong> Every PC and Server has the exact Default Gateway for its own subnet AND the DNS Server IP filled in.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="2" onchange="toggleCheck(this)" />
+            <span><strong>3. Bidirectional Routing Verified:</strong> <code class="inline">show ip route</code> confirms every router knows every remote subnet (including <code class="inline">172.16.50.0/24</code> in Web/Email labs).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="3" onchange="toggleCheck(this)" />
+            <span><strong>4. Services Turned ON &amp; Saved:</strong> DNS Service = On (A-records added), WebServer HTTP = On (<code class="inline">index.html</code> saved with Name/CMS-ID), Email SMTP &amp; POP3 = On (domain <code class="inline">be6.com</code> clicked <strong>Set</strong>).</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="4" onchange="toggleCheck(this)" />
+            <span><strong>5. Screenshots &amp; Config Saved:</strong> Captured clean <code class="inline">ping</code>, <code class="inline">show ip route</code> / <code class="inline">show ip protocols</code>, Web Browser webpage, and received-email screenshots, plus ran <code class="inline">write memory</code> on routers.</span>
+          </label>
+        </div>
+        <button class="router-tab" type="button" onclick="resetChecklist()" style="margin-top: 6px;">Reset Checklist</button>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Bottom-Right Theme Switcher Dots -->
+  <div class="theme-dock" role="group" aria-label="Color Theme Switcher">
+    <span class="theme-dock-label">THEME</span>
+    <button class="theme-dot dot-aqua active" type="button" title="Aqua (Default Light)" aria-label="Aqua Theme" onclick="setTheme('aqua', this)"></button>
+    <button class="theme-dot dot-notebook" type="button" title="Notebook" aria-label="Notebook Theme" onclick="setTheme('notebook', this)"></button>
+    <button class="theme-dot dot-parchment" type="button" title="Parchment" aria-label="Parchment Theme" onclick="setTheme('parchment', this)"></button>
+    <button class="theme-dot dot-bubblegum" type="button" title="Bubblegum" aria-label="Bubblegum Theme" onclick="setTheme('bubblegum', this)"></button>
+    <button class="theme-dot dot-midnight" type="button" title="Midnight" aria-label="Midnight Theme" onclick="setTheme('midnight', this)"></button>
+    <button class="theme-dot dot-lagoon" type="button" title="Lagoon" aria-label="Lagoon Theme" onclick="setTheme('lagoon', this)"></button>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. THEME PERSISTENCE (DEFAULT: AQUA, NEVER AUTO-DARK)
+       ========================================================================== */
+    function setTheme(themeName, btnEl) {
+      document.documentElement.setAttribute("data-theme", themeName);
+      document.querySelectorAll(".theme-dot").forEach(function (dot) {
+        dot.classList.remove("active");
+      });
+      if (btnEl) {
+        btnEl.classList.add("active");
+      } else {
+        var matched = document.querySelector(".dot-" + themeName);
+        if (matched) matched.classList.add("active");
+      }
+      try {
+        localStorage.setItem("pt_study_theme", themeName);
+      } catch (e) {
+        /* Ignore storage errors in sandboxed iframes */
+      }
+    }
+
+    (function restoreSavedTheme() {
+      var saved = "aqua";
+      try {
+        var val = localStorage.getItem("pt_study_theme");
+        if (val) saved = val;
+      } catch (e) {
+        saved = "aqua";
+      }
+      setTheme(saved, null);
+    })();
+
+    /* ==========================================================================
+       2. SCROLL PROGRESS BAR & ACTIVE SIDEBAR SECTION HIGHLIGHTING
+       ========================================================================== */
+    var progressFill = document.getElementById("progressFill");
+    var sections = Array.from(document.querySelectorAll(".study-section"));
+    var navLinks = Array.from(document.querySelectorAll(".toc-link"));
+
+    function updateScrollUI() {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      if (progressFill) {
+        progressFill.style.width = pct + "%";
+      }
+
+      var currentId = sections.length ? sections[0].id : "";
+      var offset = 150;
+      for (var i = 0; i < sections.length; i++) {
+        var rect = sections[i].getBoundingClientRect();
+        if (rect.top <= offset) {
+          currentId = sections[i].id;
+        }
+      }
+
+      navLinks.forEach(function (link) {
+        var isMatch = link.getAttribute("href") === "#" + currentId;
+        link.classList.toggle("active", isMatch);
+        if (isMatch && window.innerWidth < 960) {
+          link.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+    }
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("resize", updateScrollUI, { passive: true });
+    window.addEventListener("load", updateScrollUI);
+
+    /* ==========================================================================
+       3. INTERACTIVE ROUTER SELECTOR FOR LAB 11/12 CAPSTONE
+       ========================================================================== */
+    var routerConfigs = {
+      r1: {
+        label: "Router R1 — 3 Remote Subnets",
+        cli: "R1(config)# ip route 172.16.50.0 255.255.255.0 192.168.10.2\n" +
+             "R1(config)# ip route 172.16.20.0 255.255.255.0 192.168.10.2\n" +
+             "R1(config)# ip route 192.168.20.0 255.255.255.0 192.168.10.2"
+      },
+      r2: {
+        label: "Router R2 (Center) — 2 Remote Subnets (50.0 is directly connected)",
+        cli: "R2(config)# ip route 172.16.10.0 255.255.255.0 192.168.10.1\n" +
+             "R2(config)# ip route 172.16.20.0 255.255.255.0 192.168.20.2"
+      },
+      r3: {
+        label: "Router R3 — 3 Remote Subnets",
+        cli: "R3(config)# ip route 172.16.50.0 255.255.255.0 192.168.20.1\n" +
+             "R3(config)# ip route 172.16.10.0 255.255.255.0 192.168.20.1\n" +
+             "R3(config)# ip route 192.168.10.0 255.255.255.0 192.168.20.1"
+      }
+    };
+
+    function selectRouter(key, tabBtn) {
+      var data = routerConfigs[key];
+      if (!data) return;
+      document.getElementById("routerLabel").textContent = data.label;
+      document.getElementById("routerCli").textContent = data.cli;
+      document.querySelectorAll(".router-tab").forEach(function (btn) {
+        if (btn.parentElement && btn.parentElement.classList.contains("router-tabs")) {
+          btn.classList.remove("active");
+        }
+      });
+      if (tabBtn) tabBtn.classList.add("active");
+    }
+
+    /* ==========================================================================
+       4. CLIPBOARD COPY HELPER (IFRAME-SAFE execCommand FALLBACK)
+       ========================================================================== */
+    function copyCode(btn) {
+      var block = btn.closest(".cli-block");
+      var pre = block ? block.querySelector(".cli-pre") : null;
+      if (!pre) return;
+      var text = pre.innerText || pre.textContent;
+
+      var textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        var orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(function () {
+          btn.textContent = orig;
+        }, 1400);
+      } catch (e) {
+        btn.textContent = "Select & Copy";
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /* ==========================================================================
+       5. PRE-SUBMISSION CHECKLIST PERSISTENCE
+       ========================================================================== */
+    function toggleCheck(checkbox) {
+      var label = checkbox.closest(".checklist-item");
+      if (label) {
+        label.classList.toggle("done", checkbox.checked);
+      }
+      saveChecklist();
+    }
+
+    function saveChecklist() {
+      var state = [];
+      document.querySelectorAll("#examChecklist input[type='checkbox']").forEach(function (cb) {
+        state.push(cb.checked);
+      });
+      try {
+        localStorage.setItem("pt_exam_checklist", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetChecklist() {
+      document.querySelectorAll("#examChecklist input[type='checkbox']").forEach(function (cb) {
+        cb.checked = false;
+        var label = cb.closest(".checklist-item");
+        if (label) label.classList.remove("done");
+      });
+      saveChecklist();
+    }
+
+    (function restoreChecklist() {
+      try {
+        var raw = localStorage.getItem("pt_exam_checklist");
+        if (!raw) return;
+        var state = JSON.parse(raw);
+        var boxes = document.querySelectorAll("#examChecklist input[type='checkbox']");
+        boxes.forEach(function (cb, idx) {
+          if (state[idx]) {
+            cb.checked = true;
+            var label = cb.closest(".checklist-item");
+            if (label) label.classList.add("done");
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
