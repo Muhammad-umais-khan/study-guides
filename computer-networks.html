@@ -760,7 +760,7 @@
       top: 4px;
       width: auto;
       z-index: 900;
-      padding: 8px 10px 6px;
+      padding: 6px 8px 4px;
     }
     .main-content {
       grid-column: 1;
@@ -790,9 +790,13 @@
       display: none;
     }
     .current-part {
-      margin: 3px 0 0;
-      padding: 3px 7px;
-      font-size: 0.6rem;
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      justify-content: center;
+      margin: 3px auto 0;
+      padding: 2px 6px;
+      font-size: 0.58rem;
       line-height: 1.2;
     }
     .mobile-actions {
@@ -802,9 +806,9 @@
       gap: 4px;
     }
     .icon-btn {
-      min-height: 40px;
-      padding: 4px 8px;
-      font-size: 0.74rem;
+      min-height: 38px;
+      padding: 3px 6px;
+      font-size: 0.7rem;
     }
     /* Collapsible search & theme drawer on mobile */
     .sidebar-controls {
@@ -821,18 +825,18 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      margin-top: 4px;
+      margin-top: 3px;
       padding-bottom: 0;
-      gap: 6px;
+      gap: 4px;
     }
     .nav-list::-webkit-scrollbar {
       display: none;
     }
     .nav-list a {
       white-space: nowrap;
-      font-size: 0.8rem;
-      min-height: 44px;
-      padding: 5px 10px;
+      font-size: 0.76rem;
+      min-height: 40px;
+      padding: 4px 8px;
       background: var(--surface-alt);
       border-color: rgba(0,0,0,0.12);
     }
