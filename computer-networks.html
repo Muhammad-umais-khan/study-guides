@@ -94,7 +94,7 @@
   html {
     scroll-behavior: smooth;
     font-size: 17px;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -107,7 +107,7 @@
       linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
     background-size: 24px 24px;
     line-height: 1.68;
-    overflow-x: hidden;
+    overflow-x: clip;
     padding-bottom: calc(74px + env(safe-area-inset-bottom, 16px));
   }
 
@@ -139,9 +139,10 @@
 
   /* Sidebar (Desktop) */
   .sidebar {
-    position: sticky;
+    position: fixed;
+    left: max(20px, calc(50vw - 670px));
     top: 20px;
-    align-self: start;
+    width: 280px;
     background: var(--surface);
     border: 2px solid var(--border);
     border-radius: var(--radius);
@@ -149,6 +150,10 @@
     padding: 18px;
     max-height: calc(100vh - 40px);
     overflow-y: auto;
+  }
+
+  .main-content {
+    grid-column: 2;
   }
 
   .mobile-top-bar {
@@ -199,6 +204,23 @@
     color: var(--ink-muted);
     margin: 0 0 14px;
   }
+
+  .current-part {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 12px;
+    padding: 5px 9px;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .current-part[data-part="mid"] { background: var(--accent-soft); }
+  .current-part[data-part="post-mid"] { background: var(--warn-soft); }
+  .current-part[data-part="final"] { background: var(--ok-soft); }
 
   .sidebar-controls {
     display: block;
@@ -734,8 +756,13 @@
     /* Ultra-compact sticky top header so reading space is maximized */
     .sidebar {
       position: sticky;
+      left: auto;
       top: 4px;
+      width: auto;
       z-index: 900;
+    }
+    .main-content {
+      grid-column: 1;
       max-height: none;
       padding: 9px 11px;
       border-radius: 10px;
@@ -858,7 +885,7 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
 @media(max-width:920px){.nav-part{display:none}}
 </style></head><body>
 <div id="progress-wrap"><div id="progress-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div><div class="app-shell">
-<aside class="sidebar" id="topNav"><div class="mobile-top-bar"><div><div class="brand-title">CN Final Master Guide</div><p class="brand-sub">Mid + Post-Mid + Labs, one guide.</p></div><div class="mobile-actions"><button class="icon-btn" id="toggleSearchBtn" aria-expanded="false" aria-controls="mobileDrawer">Search</button><button class="icon-btn" id="toggleThemeBtn" aria-expanded="false" aria-controls="mobileDrawer">Themes</button></div></div>
+<aside class="sidebar" id="topNav"><div class="mobile-top-bar"><div><div class="brand-title">CN Final Master Guide</div><p class="brand-sub">Mid + Post-Mid + Labs, one guide.</p><span class="current-part" id="currentPart" data-part="mid" role="status" aria-live="polite">Current: Part A &middot; Mid</span></div><div class="mobile-actions"><button class="icon-btn" id="toggleSearchBtn" aria-expanded="false" aria-controls="mobileDrawer">Search</button><button class="icon-btn" id="toggleThemeBtn" aria-expanded="false" aria-controls="mobileDrawer">Themes</button></div></div>
 <div class="sidebar-controls" id="mobileDrawer"><div class="theme-row"><button class="theme-btn active" data-set-theme="aqua">Aqua</button><button class="theme-btn" data-set-theme="notebook">Notebook</button><button class="theme-btn" data-set-theme="parchment">Parchment</button><button class="theme-btn" data-set-theme="lagoon">Lagoon</button><button class="theme-btn" data-set-theme="midnight">Midnight</button></div><div class="search-wrap"><input type="search" id="topicSearch" class="search-box" aria-label="Filter guide content" placeholder="Filter (VLSM, STP, DHCP, AD)..."><button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">&times;</button></div><p class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></p></div>
 <ul class="nav-list" id="navList" role="navigation" aria-label="Guide modules"><li><a href="#mod-0"><span class="nav-num">00</span>Syllabus Map</a></li><li class="nav-part">Part A &middot; Mid</li><li><a href="#mod-1"><span class="nav-num">01</span>Basics &amp; Topologies</a></li><li><a href="#mod-2"><span class="nav-num">02</span>OSI &amp; Addressing</a></li><li><a href="#mod-3"><span class="nav-num">03</span>IPv4 &amp; CIDR</a></li><li><a href="#mod-4"><span class="nav-num">04</span>FLSM &amp; VLSM</a></li><li><a href="#mod-5"><span class="nav-num">05</span>TCP &amp; UDP</a></li><li><a href="#mod-6"><span class="nav-num">06</span>Routing &amp; L2</a></li><li><a href="#mod-7"><span class="nav-num">07</span>Physical (Ch. 3)</a></li><li><a href="#mod-8"><span class="nav-num">08</span>Traps &amp; 46 Q&amp;A</a></li><li><a href="#mod-9"><span class="nav-num">09</span>Mid Labs 1&ndash;5</a></li><li class="nav-part">Part B &middot; Post-Mid</li><li><a href="#mod-10"><span class="nav-num">10</span>Media</a></li><li><a href="#mod-11"><span class="nav-num">11</span>Modulation &amp; Mux</a></li><li><a href="#mod-12"><span class="nav-num">12</span>Switching</a></li><li><a href="#mod-13"><span class="nav-num">13</span>Data Link &amp; ARP</a></li><li><a href="#mod-14"><span class="nav-num">14</span>STP</a></li><li><a href="#mod-15"><span class="nav-num">15</span>Routing Protocols</a></li><li><a href="#mod-16"><span class="nav-num">16</span>Labs 6&ndash;10</a></li><li><a href="#mod-17"><span class="nav-num">17</span>Practice Bank</a></li><li class="nav-part">Part C &middot; Final</li><li><a href="#mod-18"><span class="nav-num">18</span>Formulas &amp; Checklist</a></li></ul></aside>
 <main class="main-content"><header class="hero"><div class="pill-row"><span class="badge">Part A &middot; Mid</span><span class="badge warn">Part B &middot; Post-Mid</span><span class="badge ok">Part C &middot; Final Hub</span><span class="badge gold">Labs 1&ndash;10</span></div><h1>Computer Networks &mdash; Combined Final Study Guide</h1><p style="margin:0;color:var(--ink-muted)">Fall 2026 topics list, course outline and your three guides merged into one. Mid syllabus stays in Part A, post-mid sits in Part B, and Part C gives formulas and a tickable 7-day plan.</p><div class="hero-buttons" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="revealAllBtn">Reveal All Answers</button><button class="btn secondary" id="hideAllBtn">Blur All (Test Mode)</button></div></header><section class="section-card searchable" id="mod-0" style="--sh:200"><h2><span class="badge">Start Here</span> Syllabus Map: What Is Mid, What Is Post-Mid</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>This guide is split in two on purpose. <strong>Part A = Mid syllabus</strong> (everything up to the physical layer: basics, OSI/TCP-IP, IPv4, subnetting, TCP/UDP, signals). <strong>Part B = Post-Mid</strong> (media, modulation, multiplexing, switching, data link, STP, routing, and Labs 6&ndash;10). Part C is the final revision hub: formulas, a 7-day tickable checklist and cross-topic traps.</div><div class="table-wrap"><table><thead><tr><th>Topics-list #</th><th>Topic</th><th>Part</th><th>Module</th></tr></thead><tbody><tr><td>1, 3&ndash;8, 11, 12</td><td>Intro, serial/parallel, duplex modes, P2P/multipoint, topologies, LAN/WAN, switched &amp; heterogeneous networks, Internet, logical connections (01, section 1.5)</td><td><span class="badge">A &middot; Mid</span></td><td>01</td></tr><tr><td>13&ndash;16</td><td>OSI, TCP/IP, encapsulation, port-based mux/demux</td><td><span class="badge">A &middot; Mid</span></td><td>02, 05 (5.3)</td></tr><tr><td>17&ndash;21</td><td>IPv4, subnet mask, subnetting, VLSM, classful/classless, TCP, UDP</td><td><span class="badge">A &middot; Mid</span></td><td>03, 04, 05 (also 5.4 app protocols, 6.3 ICMP/NAT)</td></tr><tr><td>22&ndash;28, 30</td><td>Signals, periodic/aperiodic, phase, wavelength, domains, composite, bandwidth, levels, bit rate, impairments, jitter</td><td><span class="badge">A &middot; Mid</span></td><td>07</td></tr><tr><td>Labs 1&ndash;5</td><td>Ethernet cable, Packet Tracer, switch config, VLAN, VTP</td><td><span class="badge">A &middot; Mid</span></td><td>09</td></tr><tr><td>2</td><td>Guided and unguided media</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>10</td></tr><tr><td>29, 16 (FDM/TDM)</td><td>Modulation, demodulation, FDM, TDM</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>11</td></tr><tr><td>9, 10, 37, 38</td><td>Circuit, packet, datagram, virtual-circuit switching</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>12</td></tr><tr><td>39</td><td>Data link layer, node-to-node, MAC, link-layer address</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>13</td></tr><tr><td>31</td><td>Spanning Tree Protocol</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>14</td></tr><tr><td>32&ndash;36</td><td>Static/dynamic routing, DV/LS, AD, AS, Bellman-Ford/Dijkstra, RIP/EIGRP/OSPF</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>15</td></tr><tr><td>Labs 6&ndash;10</td><td>DHCP, DNS, static routing, web server, email server</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>16</td></tr></tbody></table></div><div class="callout "><strong>Note:</strong> your course outline schedules modulation and multiplexing before the mid week, but your own notes and uploaded guides treated them as later material, so they sit in Part B. Circuit/packet switching is introduced in Part A (Module 06) and finished in Module 12.</div></section><div class="part-banner" style="--pc:196"><span class="badge">Part A</span><strong>Mid Syllabus: Modules 01&ndash;09</strong></div><section class="section-card searchable" id="mod-1" style="--sh:196">
@@ -2667,6 +2694,7 @@ function toggleCard(card) {
   const bar = document.getElementById('progress-bar');
   const sections = Array.from(document.querySelectorAll('section[id^="mod-"]'));
   const navLinks = Array.from(document.querySelectorAll('#navList a'));
+  const currentPart = document.getElementById('currentPart');
 
   function syncActiveNav() {
     const scrollPos = window.scrollY + 140;
@@ -2689,6 +2717,17 @@ function toggleCard(card) {
         link.removeAttribute('aria-current');
       }
     });
+    const moduleNumber = Number(currentId.split('-')[1]);
+    const part = moduleNumber >= 18 ? 'final' : moduleNumber >= 10 ? 'post-mid' : 'mid';
+    const partLabels = {
+      mid: 'Current: Part A · Mid',
+      'post-mid': 'Current: Part B · Post-Mid',
+      final: 'Current: Part C · Final'
+    };
+    if (currentPart.dataset.part !== part) {
+      currentPart.dataset.part = part;
+      currentPart.textContent = partLabels[part];
+    }
   }
 
   window.addEventListener('scroll', () => {
