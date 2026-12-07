@@ -760,6 +760,7 @@
       top: 4px;
       width: auto;
       z-index: 900;
+      padding: 8px 10px 6px;
     }
     .main-content {
       grid-column: 1;
@@ -768,14 +769,32 @@
       border-radius: 10px;
     }
     .brand-title {
-      font-size: 1rem;
+      font-size: 0.82rem;
       margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mobile-top-bar > div:first-child {
+      min-width: 0;
     }
     .brand-sub {
       display: none;
     }
+    .current-part {
+      margin: 2px 0 0;
+      padding: 3px 7px;
+      font-size: 0.6rem;
+      line-height: 1.2;
+    }
     .mobile-actions {
       display: flex;
+      gap: 4px;
+    }
+    .icon-btn {
+      min-height: 40px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
     }
     /* Collapsible search & theme drawer on mobile */
     .sidebar-controls {
@@ -792,8 +811,8 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      margin-top: 8px;
-      padding-bottom: 2px;
+      margin-top: 4px;
+      padding-bottom: 0;
       gap: 6px;
     }
     .nav-list::-webkit-scrollbar {
