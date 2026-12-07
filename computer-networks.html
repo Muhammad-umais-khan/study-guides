@@ -1,12 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="aqua">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Computer Networks — Complete Viva Study Guide</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en" data-theme="aqua"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Computer Networks — Combined Final Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --h: 196;
@@ -831,76 +824,23 @@
       grid-template-columns: 1fr;
     }
   }
-</style>
-</head>
-<body>
-<div id="progress-wrap"><div id="progress-bar"></div></div>
 
-<div class="app-shell">
-  <!-- Sticky Navigation Header / Sidebar -->
-  <aside class="sidebar" id="topNav">
-    <div class="mobile-top-bar">
-      <div>
-        <div class="brand-title">CN Viva Master Guide</div>
-        <p class="brand-sub">Sir Fayaz's notes, handwritten lectures, Chapter 3 slides &amp; audit extras — in plain English.</p>
-      </div>
-      <div class="mobile-actions">
-        <button class="icon-btn" id="toggleSearchBtn" aria-expanded="false" aria-controls="mobileDrawer">Search</button>
-        <button class="icon-btn" id="toggleThemeBtn" aria-expanded="false" aria-controls="mobileDrawer">Themes</button>
-      </div>
-    </div>
-
-    <div class="sidebar-controls" id="mobileDrawer">
-      <div class="theme-row" aria-label="Theme Switcher">
-        <button class="theme-btn active" data-set-theme="aqua">Aqua</button>
-        <button class="theme-btn" data-set-theme="notebook">Notebook</button>
-        <button class="theme-btn" data-set-theme="parchment">Parchment</button>
-        <button class="theme-btn" data-set-theme="lagoon">Lagoon</button>
-        <button class="theme-btn" data-set-theme="midnight">Midnight</button>
-      </div>
-
-      <div class="search-wrap">
-        <input type="search" id="topicSearch" class="search-box" placeholder="Filter (VLSM, SYN, 127, Nyquist)...">
-        <button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">&times;</button>
-      </div>
-    </div>
-
-    <ul class="nav-list" id="navList">
-      <li><a href="#mod-1"><span class="nav-num">01</span>Basics &amp; Topologies</a></li>
-      <li><a href="#mod-2"><span class="nav-num">02</span>OSI &amp; Addressing</a></li>
-      <li><a href="#mod-3"><span class="nav-num">03</span>IPv4 &amp; CIDR</a></li>
-      <li><a href="#mod-4"><span class="nav-num">04</span>FLSM &amp; VLSM</a></li>
-      <li><a href="#mod-5"><span class="nav-num">05</span>TCP &amp; UDP</a></li>
-      <li><a href="#mod-6"><span class="nav-num">06</span>Routing &amp; L2</a></li>
-      <li><a href="#mod-7"><span class="nav-num">07</span>Physical (Ch. 3)</a></li>
-      <li><a href="#mod-8"><span class="nav-num">08</span>Traps &amp; 46 Q&amp;A</a></li>
-    </ul>
-  </aside>
-
-  <!-- Main Content -->
-  <main class="main-content">
-    <!-- Hero -->
-    <header class="hero">
-      <div class="pill-row">
-        <span class="badge">Class Notes + Badged Extras</span>
-        <span class="badge ok">Sir Fayaz's Exact Examples</span>
-        <span class="badge gold">Tap-to-Reveal Viva Cards</span>
-        <span class="badge warn">Conflicts Flagged</span>
-      </div>
-      <h1>Computer Networks — Complete Viva Study Guide</h1>
-      <p style="margin:0; color:var(--ink-muted);">
-        Built from every single page of <strong>Sir Fayaz's 26-page PDF</strong>, all <strong>14 handwritten lecture photos</strong>, all <strong>non-skipped Chapter 3 Physical Layer slides</strong>, and the <strong>supplementary guide topics</strong> (badged as <span class="badge gold" style="padding:1px 7px;">Guide / Extra</span>).
-      </p>
-      <div class="hero-buttons" style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
-        <button class="btn" id="revealAllBtn">Reveal All Answers</button>
-        <button class="btn secondary" id="hideAllBtn">Blur All (Test Mode)</button>
-      </div>
-    </header>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 1: FOUNDATIONS, DEVICES & TOPOLOGIES               -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-1">
+.nav-part{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin:10px 0 0;padding-left:4px;list-style:none}
+.section-card{border-top:8px solid hsl(var(--sh,196) 68% 46%)}
+.section-card h3{border-left-color:hsl(var(--sh,196) 68% 46%)}
+.svg-light{background:#fff;color:#0f172a}.svg-light svg{max-width:100%;height:auto}
+.lvl{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;border:1.5px solid var(--border);color:var(--ink);vertical-align:middle}
+.lvl.easy{background:var(--ok-soft)}.lvl.medium{background:var(--accent-2-soft)}.lvl.hard{background:var(--warn-soft)}
+details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--surface-alt);margin:8px 0;padding:10px 14px}details.qa-d summary{cursor:pointer;font-weight:700}
+.chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}.chk input:checked+span{text-decoration:line-through;opacity:.55}
+.part-banner{display:flex;gap:10px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px}
+@media(max-width:920px){.nav-part{display:none}}
+</style></head><body>
+<div id="progress-wrap"><div id="progress-bar"></div></div><div class="app-shell">
+<aside class="sidebar" id="topNav"><div class="mobile-top-bar"><div><div class="brand-title">CN Final Master Guide</div><p class="brand-sub">Mid + Post-Mid + Labs, one guide.</p></div><div class="mobile-actions"><button class="icon-btn" id="toggleSearchBtn" aria-expanded="false" aria-controls="mobileDrawer">Search</button><button class="icon-btn" id="toggleThemeBtn" aria-expanded="false" aria-controls="mobileDrawer">Themes</button></div></div>
+<div class="sidebar-controls" id="mobileDrawer"><div class="theme-row"><button class="theme-btn active" data-set-theme="aqua">Aqua</button><button class="theme-btn" data-set-theme="notebook">Notebook</button><button class="theme-btn" data-set-theme="parchment">Parchment</button><button class="theme-btn" data-set-theme="lagoon">Lagoon</button><button class="theme-btn" data-set-theme="midnight">Midnight</button></div><div class="search-wrap"><input type="search" id="topicSearch" class="search-box" placeholder="Filter (VLSM, STP, DHCP, AD)..."><button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">&times;</button></div></div>
+<ul class="nav-list" id="navList"><li><a href="#mod-0"><span class="nav-num">00</span>Syllabus Map</a></li><li class="nav-part">Part A &middot; Mid</li><li><a href="#mod-1"><span class="nav-num">01</span>Basics &amp; Topologies</a></li><li><a href="#mod-2"><span class="nav-num">02</span>OSI &amp; Addressing</a></li><li><a href="#mod-3"><span class="nav-num">03</span>IPv4 &amp; CIDR</a></li><li><a href="#mod-4"><span class="nav-num">04</span>FLSM &amp; VLSM</a></li><li><a href="#mod-5"><span class="nav-num">05</span>TCP &amp; UDP</a></li><li><a href="#mod-6"><span class="nav-num">06</span>Routing &amp; L2</a></li><li><a href="#mod-7"><span class="nav-num">07</span>Physical (Ch. 3)</a></li><li><a href="#mod-8"><span class="nav-num">08</span>Traps &amp; 46 Q&amp;A</a></li><li><a href="#mod-9"><span class="nav-num">09</span>Mid Labs 1&ndash;5</a></li><li class="nav-part">Part B &middot; Post-Mid</li><li><a href="#mod-10"><span class="nav-num">10</span>Media</a></li><li><a href="#mod-11"><span class="nav-num">11</span>Modulation &amp; Mux</a></li><li><a href="#mod-12"><span class="nav-num">12</span>Switching</a></li><li><a href="#mod-13"><span class="nav-num">13</span>Data Link &amp; ARP</a></li><li><a href="#mod-14"><span class="nav-num">14</span>STP</a></li><li><a href="#mod-15"><span class="nav-num">15</span>Routing Protocols</a></li><li><a href="#mod-16"><span class="nav-num">16</span>Labs 6&ndash;10</a></li><li><a href="#mod-17"><span class="nav-num">17</span>Practice Bank</a></li><li class="nav-part">Part C &middot; Final</li><li><a href="#mod-18"><span class="nav-num">18</span>Formulas &amp; Checklist</a></li></ul></aside>
+<main class="main-content"><header class="hero"><div class="pill-row"><span class="badge">Part A &middot; Mid</span><span class="badge warn">Part B &middot; Post-Mid</span><span class="badge ok">Part C &middot; Final Hub</span><span class="badge gold">Labs 1&ndash;10</span></div><h1>Computer Networks &mdash; Combined Final Study Guide</h1><p style="margin:0;color:var(--ink-muted)">Fall 2026 topics list, course outline and your three guides merged into one. Mid syllabus stays in Part A, post-mid sits in Part B, and Part C gives formulas and a tickable 7-day plan.</p><div class="hero-buttons" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="revealAllBtn">Reveal All Answers</button><button class="btn secondary" id="hideAllBtn">Blur All (Test Mode)</button></div></header><section class="section-card searchable" id="mod-0" style="--sh:200"><h2><span class="badge">Start Here</span> Syllabus Map: What Is Mid, What Is Post-Mid</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>This guide is split in two on purpose. <strong>Part A = Mid syllabus</strong> (everything up to the physical layer: basics, OSI/TCP-IP, IPv4, subnetting, TCP/UDP, signals). <strong>Part B = Post-Mid</strong> (media, modulation, multiplexing, switching, data link, STP, routing, and Labs 6&ndash;10). Part C is the final revision hub: formulas, a 7-day tickable checklist and cross-topic traps.</div><div class="table-wrap"><table><thead><tr><th>Topics-list #</th><th>Topic</th><th>Part</th><th>Module</th></tr></thead><tbody><tr><td>1, 3&ndash;8, 11, 12</td><td>Intro, serial/parallel, duplex modes, P2P/multipoint, topologies, LAN/WAN, switched &amp; heterogeneous networks, Internet, logical connections (01, section 1.5)</td><td><span class="badge">A &middot; Mid</span></td><td>01</td></tr><tr><td>13&ndash;16</td><td>OSI, TCP/IP, encapsulation, port-based mux/demux</td><td><span class="badge">A &middot; Mid</span></td><td>02, 05 (5.3)</td></tr><tr><td>17&ndash;21</td><td>IPv4, subnet mask, subnetting, VLSM, classful/classless, TCP, UDP</td><td><span class="badge">A &middot; Mid</span></td><td>03, 04, 05 (also 5.4 app protocols, 6.3 ICMP/NAT)</td></tr><tr><td>22&ndash;28, 30</td><td>Signals, periodic/aperiodic, phase, wavelength, domains, composite, bandwidth, levels, bit rate, impairments, jitter</td><td><span class="badge">A &middot; Mid</span></td><td>07</td></tr><tr><td>Labs 1&ndash;5</td><td>Ethernet cable, Packet Tracer, switch config, VLAN, VTP</td><td><span class="badge">A &middot; Mid</span></td><td>09</td></tr><tr><td>2</td><td>Guided and unguided media</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>10</td></tr><tr><td>29, 16 (FDM/TDM)</td><td>Modulation, demodulation, FDM, TDM</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>11</td></tr><tr><td>9, 10, 37, 38</td><td>Circuit, packet, datagram, virtual-circuit switching</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>12</td></tr><tr><td>39</td><td>Data link layer, node-to-node, MAC, link-layer address</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>13</td></tr><tr><td>31</td><td>Spanning Tree Protocol</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>14</td></tr><tr><td>32&ndash;36</td><td>Static/dynamic routing, DV/LS, AD, AS, Bellman-Ford/Dijkstra, RIP/EIGRP/OSPF</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>15</td></tr><tr><td>Labs 6&ndash;10</td><td>DHCP, DNS, static routing, web server, email server</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>16</td></tr></tbody></table></div><div class="callout "><strong>Note:</strong> your course outline schedules modulation and multiplexing before the mid week, but your own notes and uploaded guides treated them as later material, so they sit in Part B. Circuit/packet switching is introduced in Part A (Module 06) and finished in Module 12.</div></section><div class="part-banner" style="--pc:196"><span class="badge">Part A</span><strong>Mid Syllabus: Modules 01&ndash;09</strong></div><section class="section-card searchable" id="mod-1" style="--sh:196">
       <h2><span class="badge">Module 01</span> Networking Foundations, Devices &amp; Topologies</h2>
 
       <div class="simple-box">
@@ -1185,12 +1125,7 @@
         </div>
         <span class="reveal-hint">Tap card to reveal / hide answer</span>
       </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 2: OSI MODEL, ENCAPSULATION & ADDRESSING           -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-2">
+    <h3>1.5 More Topics From Your Topics List</h3><div class="table-wrap"><table><thead><tr><th>Topic</th><th>Plain-English meaning</th></tr></thead><tbody><tr><td><strong>Serial vs parallel</strong></td><td>Serial sends bits one after another on one wire (long distance, cheap: Ethernet, USB). Parallel sends several bits at once on many wires (fast but only short distance because wires interfere).</td></tr><tr><td><strong>Switched network</strong></td><td>Many end systems joined through switches so that any two can talk without a direct wire between every pair. Switching methods are in Module 12.</td></tr><tr><td><strong>Heterogeneous network</strong></td><td>A network built from different technologies (Ethernet LAN, Wi-Fi, serial WAN, fibre) joined by routers, so one packet may cross several link types.</td></tr><tr><td><strong>Internet</strong></td><td>Capital-I Internet: the global public network of networks run on TCP/IP. An <em>intranet</em> is a private one inside an organisation.</td></tr><tr><td><strong>Logical connection</strong></td><td>An imagined direct link between the <em>same layer</em> on two machines (e.g. transport talking to transport) even though data really travels down, across and up the stack.</td></tr><tr><td><strong>Network performance</strong></td><td>Judged by bandwidth, throughput (real rate), latency (propagation + transmission + queuing + processing) and jitter.</td></tr></tbody></table></div></section><section class="section-card searchable" id="mod-2" style="--sh:215">
       <h2><span class="badge">Module 02</span> OSI Model, Encapsulation &amp; Addressing</h2>
 
       <div class="simple-box">
@@ -1324,12 +1259,7 @@
         </div>
         <span class="reveal-hint">Tap card to reveal / hide answer</span>
       </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 3: IPv4 CLASSES & CIDR                             -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-3">
+    </section><section class="section-card searchable" id="mod-3" style="--sh:270">
       <h2><span class="badge">Module 03</span> IPv4 Classes (Classful Addressing) &amp; CIDR</h2>
 
       <div class="simple-box">
@@ -1456,12 +1386,7 @@
       </div>
 
       <p><strong>Subnet Mask &amp; CIDR Note:</strong> A subnet mask uses binary <code>1</code>s to lock the <strong>Network ID</strong> bits and binary <code>0</code>s for the <strong>Host ID</strong> bits (e.g., <code>255.0.0.0</code> = <code>11111111.00000000.00000000.00000000</code>). Prefix notation like <code>/24</code> simply counts the number of <code>1</code>s. <strong>CIDR (Classless Inter-Domain Routing)</strong> replaced rigid classful addressing because fixed Class A/B/C blocks wasted millions of IPs.</p>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 4: SUBNETTING MASTERY (FLSM & VLSM)                -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-4">
+    </section><section class="section-card searchable" id="mod-4" style="--sh:150">
       <h2><span class="badge">Module 04</span> Subnetting Mastery: FLSM &amp; VLSM</h2>
 
       <div class="simple-box">
@@ -1496,7 +1421,7 @@
 
       <!-- WORKED PROBLEM 1: FLSM CLASS B -->
       <div class="worked-box">
-        <div class="worked-title">Worked Problem 1 (FLSM — Class B): <code>172.16.0.0/16</code> for 5 Branches</div>
+        <div class="worked-title"><span class="lvl medium">Medium</span> Worked Problem 1 (FLSM — Class B): <code>172.16.0.0/16</code> for 5 Branches</div>
         <p><strong>Given:</strong> Network <code>172.16.0.0</code> (Class B default mask <code>255.255.0.0</code>). Five branches: <strong>Karachi (400 hosts), Islamabad (129), Hyderabad (50), Quetta (199), Peshawar (200)</strong>.</p>
         <p><strong>Step 1 — Customized Subnet Mask:</strong> We need 5 subnets. Check powers of 2: <code>2<sup>2</sup> = 4</code> (too small), <code>2<sup>3</sup> = 8 &ge; 5</code> (works!). So borrow <code>n = 3</code> bits from the 3rd octet:<br>
         <code>255.255.<strong>111</strong>00000.00000000</code> &rarr; <code>128 + 64 + 32 = 224</code> &rarr; Mask = <code><strong>255.255.224.0</strong></code> (<code>/19</code>).</p>
@@ -1571,7 +1496,7 @@
 
       <!-- WORKED PROBLEM 2 & 3: FLSM CLASS C -->
       <div class="worked-box">
-        <div class="worked-title">Worked Problems 2 &amp; 3 (FLSM — Class C): <code>192.168.1.0/24</code> (2 Subnets &amp; 4 Subnets)</div>
+        <div class="worked-title"><span class="lvl easy">Easy</span> Worked Problems 2 &amp; 3 (FLSM — Class C): <code>192.168.1.0/24</code> (2 Subnets &amp; 4 Subnets)</div>
         <p><strong>Case A — Split into 2 Subnets:</strong> Borrow <code>n = 1</code> bit (<code>2<sup>1</sup> = 2</code>) &rarr; Mask = <code>255.255.255.<strong>128</strong></code> (<code>/25</code>) &rarr; Hosts = <code>2<sup>7</sup> - 2 = <strong>126</strong></code> &rarr; Block size = <code>256 - 128 = 128</code> (blocks <code>.0</code> and <code>.128</code>).</p>
         <p><strong>Case B — Split into 4 Subnets (PDF p.13):</strong> Borrow <code>n = 2</code> bits (<code>2<sup>2</sup> = 4</code>) &rarr; Mask = <code>255.255.255.<strong>192</strong></code> (<code>/26</code>) &rarr; Hosts = <code>2<sup>6</sup> - 2 = <strong>62</strong></code> &rarr; Block size = <code>256 - 192 = 64</code>:</p>
         <div class="table-wrap">
@@ -1593,7 +1518,7 @@
       <p><strong>Why VLSM Exists (PDF p.14):</strong> Suppose <code>192.168.0.x</code> must serve Karachi (50 IPs), Islamabad (20), Peshawar (5), and Hyderabad (15). If you use a fixed 30-host mask, Karachi (50) doesn't fit, and Hyderabad (15) wastes 15 IPs! <strong>VLSM</strong> fixes this by giving <strong>each subnet its own custom subnet mask</strong> sized to its exact host count.</p>
 
       <div class="worked-box">
-        <div class="worked-title">Worked Problem 4 (VLSM): <code>172.16.0.0/16</code> for A (300), B (200), C (4), D (2)</div>
+        <div class="worked-title"><span class="lvl hard">Hard</span> Worked Problem 4 (VLSM): <code>172.16.0.0/16</code> for A (300), B (200), C (4), D (2)</div>
         <p><strong>Step 1 — Calculate Mask &amp; Host Bits for Each Subnet:</strong></p>
         <ul>
           <li><strong>Subnet A (300 hosts):</strong> <code>2<sup>9</sup> - 2 = 510 &ge; 300</code> &rarr; <code>h = 9</code> host bits &rarr; <code>/23</code> &rarr; Mask <code><strong>255.255.254.0</strong></code> (Block size = <code>256 - 254 = 2</code> in 3rd octet).</li>
@@ -1654,12 +1579,7 @@
           For <strong>300</strong> hosts: need <code>h = 9</code> host bits &rarr; <code>2<sup>9</sup> - 2 = 510</code> usable hosts &rarr; Prefix <code>/23</code> &rarr; Mask <code>255.255.254.0</code> (Block size = <code>2</code> in 3rd octet).
         </div>
       </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 5: TRANSPORT LAYER — TCP & UDP                     -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-5">
+    </section><section class="section-card searchable" id="mod-5" style="--sh:34">
       <h2><span class="badge">Module 05</span> Transport Layer: TCP &amp; UDP Deep Dive</h2>
 
       <div class="simple-box">
@@ -1747,12 +1667,7 @@
           </tbody>
         </table>
       </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 6: NETWORK LAYER ROUTING & DATA LINK               -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-6">
+    <h3>5.3 Multiplexing and Demultiplexing by Port</h3><p>One computer runs many apps at once. At the sender, the transport layer <strong>multiplexes</strong>: it accepts data from several apps, tags each segment with source and destination <em>ports</em>, and hands them all to IP. At the receiver it <strong>demultiplexes</strong>: it reads the destination port and delivers the segment to the right app. (This is different from FDM/TDM in Module 11.)</p><h3>5.4 Application Layer Protocols and Ports</h3><div class="table-wrap"><table><thead><tr><th>Protocol</th><th>Job</th><th>Port / transport</th></tr></thead><tbody><tr><td>HTTP / HTTPS</td><td>Web pages</td><td>80 / 443, TCP</td></tr><tr><td>FTP</td><td>File transfer</td><td>20 data, 21 control, TCP</td></tr><tr><td>Telnet</td><td>Remote text login (unencrypted)</td><td>23, TCP</td></tr><tr><td>SMTP</td><td>Send email</td><td>25, TCP</td></tr><tr><td>POP3 / IMAP</td><td>Fetch email</td><td>110 / 143, TCP</td></tr><tr><td>DNS</td><td>Name to IP</td><td>53, UDP (TCP for big transfers)</td></tr><tr><td>DHCP</td><td>Auto IP</td><td>67 server, 68 client, UDP</td></tr></tbody></table></div></section><section class="section-card searchable" id="mod-6" style="--sh:12">
       <h2><span class="badge">Module 06</span> Network Layer Routing &amp; Data Link Sublayers</h2>
 
       <h3>6.1 How Network &amp; Transport Layers Work Together (PDF p.25)</h3>
@@ -1777,12 +1692,7 @@
         </div>
       </div>
       <p><span class="badge gold">Guide / Extra</span> <strong>Circuit Switching vs. Packet Switching:</strong> Circuit switching reserves a dedicated end-to-end physical path for the whole call (like old telephone networks — guaranteed bandwidth, wastes capacity when silent). Packet switching chops data into packets that share links dynamically (used by the Internet — efficient, statistical sharing).</p>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 7: PHYSICAL LAYER (CHAPTER 3 PPT)                  -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-7">
+    <h3>6.3 Network Layer Services, ICMP and NAT</h3><ul><li><strong>Packetizing:</strong> wrap the transport segment in an IP header (source and destination IP).</li><li><strong>Routing and forwarding:</strong> routing builds the table; forwarding moves each packet out the right interface. Services also include error and flow control hints, congestion control and <strong>QoS</strong> (priority for voice/video).</li><li><strong>Connectionless</strong> (datagram, IP) vs <strong>connection-oriented</strong> (virtual circuit) service: see Module 12.</li><li><strong>ICMP:</strong> IP&rsquo;s error and test messenger. <code>ping</code> uses echo request/reply; <code>traceroute</code> uses TTL-expired messages; also &ldquo;destination unreachable&rdquo;.</li><li><strong>NAT:</strong> lets many private hosts share one public IP by rewriting addresses (and ports, called PAT). Private ranges: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>.</li></ul></section><section class="section-card searchable" id="mod-7" style="--sh:330">
       <h2><span class="badge">Module 07</span> Physical Layer: Data, Signals &amp; Impairments (Ch. 3)</h2>
 
       <div class="simple-box">
@@ -1809,7 +1719,7 @@
       </div>
 
       <div class="worked-box">
-        <div class="worked-title">Worked Chapter 3 Examples from the Non-Skipped Slides (3.1, 3.2, 3.4, 3.6, 3.7, 3.10–3.12, 3.19, 3.20)</div>
+        <div class="worked-title"><span class="lvl easy">Easy</span> Worked Chapter 3 Examples from the Non-Skipped Slides (3.1, 3.2, 3.4, 3.6, 3.7, 3.10–3.12, 3.19, 3.20)</div>
         <ul style="margin:0;">
           <li><strong>Example 3.1 (Amplitude — Household AC):</strong> Wall outlet voltage is <code>110–120 V RMS</code>, so its peak voltage is <code>&radic;2 &times; (110 to 120) = <strong>155 to 170 V peak</strong></code>.</li>
           <li><strong>Example 3.2 (DC Battery):</strong> An AA battery produces a constant <code>1.5 V</code>, modeled as a sine wave with <strong>zero frequency</strong> (<code>f = 0 Hz</code>) and infinite period.</li>
@@ -1874,12 +1784,7 @@
           <li><strong>Baseband vs. Broadband:</strong> <em>Baseband</em> sends a digital signal directly over the whole channel without modulation (short distance, LANs). <em>Broadband</em> modulates onto analog carrier waves so multiple channels share the medium (long distance).</li>
         </ul>
       </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MODULE 8: VIVA TRAPS, CONFLICTS & 46-QUESTION BANK        -->
-    <!-- ========================================================= -->
-    <section class="section-card searchable" id="mod-8">
+    </section><section class="section-card searchable" id="mod-8" style="--sh:0">
       <h2><span class="badge warn">Module 08</span> Viva Traps, Note Conflicts &amp; 46 Rapid-Fire Q&amp;A</h2>
 
       <div class="callout warn">
@@ -1912,16 +1817,776 @@
       </div>
 
       <div id="vivaBank"></div>
-    </section>
-  </main>
-</div>
+    </section><section class="section-card searchable" id="mod-9" style="--sh:185"><h2><span class="badge">Module 09</span> Mid Labs 1&ndash;5: Cable, Packet Tracer, Switch, VLAN, VTP</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>Labs are where theory becomes commands. Each lab below gives the idea first, then the exact steps, then <em>why</em> each step exists.</div><h3>Lab 1: Ethernet Cable (UTP, RJ-45)</h3><div class="table-wrap"><table><thead><tr><th>Pin</th><th>T568A</th><th>T568B</th></tr></thead><tbody><tr><td>1</td><td>white-green</td><td>white-orange</td></tr><tr><td>2</td><td>green</td><td>orange</td></tr><tr><td>3</td><td>white-orange</td><td>white-green</td></tr><tr><td>4</td><td>blue</td><td>blue</td></tr><tr><td>5</td><td>white-blue</td><td>white-blue</td></tr><tr><td>6</td><td>orange</td><td>green</td></tr><tr><td>7</td><td>white-brown</td><td>white-brown</td></tr><tr><td>8</td><td>brown</td><td>brown</td></tr></tbody></table></div><ul><li><strong>Straight-through</strong> = same standard on both ends. Joins <em>unlike</em> devices: PC&harr;switch, router&harr;switch.</li><li><strong>Crossover</strong> = T568A on one end, T568B on the other. Joins <em>like</em> devices: PC&harr;PC, switch&harr;switch, PC&harr;router. (Modern ports use auto MDI-X, so either works, but exams ask the rule.)</li><li>Tools: stripper, crimper, RJ-45 plugs, cable tester. Max length 100 m.</li></ul><h3>Lab 2: Intro to Packet Tracer</h3><ul><li><strong>Realtime mode</strong> runs the network live; <strong>Simulation mode</strong> shows each PDU hop by hop and which OSI layer handles it (great for encapsulation).</li><li>Cables: copper straight-through, copper crossover, serial (DCE/DTE), console. Test with <code>ping</code> or the Add Simple PDU envelope.</li><li>Always set IP, mask and default gateway on each PC (Desktop &rarr; IP Configuration).</li></ul><h3>Lab 3: Switch Configuration</h3><p>Modes: <code>&gt;</code> user EXEC &rarr; <code>#</code> privileged EXEC &rarr; <code>(config)#</code> global &rarr; <code>(config-if)#</code> interface/line.</p><div class="formula-box">Switch&gt; enable<br>Switch# configure terminal<br>Switch(config)# hostname SW1<br>SW1(config)# enable secret cisco123 &nbsp;! encrypted privileged password<br>SW1(config)# line console 0<br>SW1(config-line)# password cisco<br>SW1(config-line)# login &nbsp;! ask for it<br>SW1(config)# banner motd #Authorized only#<br>SW1(config)# interface vlan 1<br>SW1(config-if)# ip address 192.168.1.2 255.255.255.0 &nbsp;! management IP<br>SW1(config-if)# no shutdown &nbsp;! interfaces start down<br>SW1# show ip interface brief<br>SW1# copy running-config startup-config &nbsp;! save, or lose it on reload</div><h3>Lab 4: VLAN</h3><div class="simple-box"><span class="simple-label">In Plain Words</span>A VLAN splits one physical switch into several <strong>separate broadcast domains</strong>. Sales PCs cannot hear HR broadcasts even on the same switch. Different VLANs need a <strong>router</strong> (Layer 3) to talk.</div><div class="formula-box">SW1(config)# vlan 10<br>SW1(config-vlan)# name SALES<br>SW1(config)# interface fa0/1<br>SW1(config-if)# switchport mode access<br>SW1(config-if)# switchport access vlan 10<br>SW1(config)# interface fa0/24<br>SW1(config-if)# switchport mode trunk &nbsp;! carries many VLANs (802.1Q tags)<br>SW1# show vlan brief<br><br>! Router-on-a-stick (inter-VLAN)<br>R1(config)# interface g0/0.10<br>R1(config-subif)# encapsulation dot1Q 10<br>R1(config-subif)# ip address 192.168.10.1 255.255.255.0</div><h3>Lab 5: VTP (VLAN Trunking Protocol)</h3><p>VTP (Cisco) copies the VLAN database between switches so you create a VLAN once. Switches need a <strong>trunk</strong> between them and the same <strong>domain name</strong> (and password).</p><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Can create VLANs?</th><th>Behaviour</th></tr></thead><tbody><tr><td>Server</td><td>Yes</td><td>Creates/edits/deletes VLANs and advertises them</td></tr><tr><td>Client</td><td>No</td><td>Accepts and forwards updates from the server</td></tr><tr><td>Transparent</td><td>Local only</td><td>Ignores updates but forwards them; keeps its own VLANs</td></tr></tbody></table></div><div class="formula-box">SW1(config)# vtp mode server<br>SW1(config)# vtp domain SUKKUR<br>SW1(config)# vtp password cn123<br>SW2(config)# vtp mode client<br>SW2# show vtp status</div><div class="callout warn"><strong>Trap:</strong> the switch with the <strong>highest configuration revision number</strong> wins. Plugging in an old switch with a higher revision can wipe your VLANs.</div></section><div class="part-banner" style="--pc:34"><span class="badge">Part B</span><strong>Post-Mid Syllabus: Modules 10&ndash;17</strong></div><section class="section-card searchable" id="mod-10" style="--sh:34"><h2><span class="badge">Module 10</span> Transmission Media: Guided and Unguided</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>Media are the roads that signals travel on. <strong>Guided</strong> media give the signal a physical wire or glass strand to follow; <strong>unguided</strong> media let it spread through air or space.</div><div class="table-wrap"><table><thead><tr><th>Guided medium</th><th>Made of</th><th>Strengths</th><th>Weak points</th></tr></thead><tbody><tr><td><strong>UTP</strong> twisted pair</td><td>8 copper wires in 4 twisted pairs; twists cancel crosstalk/EMI</td><td>Cheap, easy, standard LAN cable (Cat5e/6/6a, 100 m)</td><td>Short range, picks up interference</td></tr><tr><td><strong>STP</strong></td><td>Twisted pairs plus metal shield</td><td>Less noise than UTP</td><td>Costlier, heavier</td></tr><tr><td><strong>Coaxial</strong></td><td>Copper core, insulator, braided shield, jacket</td><td>Better shielding, cable TV, older Ethernet</td><td>Bulky, mostly replaced</td></tr><tr><td><strong>Optical fibre</strong></td><td>Glass core + cladding; light by total internal reflection</td><td>Huge bandwidth, long distance, immune to EMI</td><td>Expensive, delicate, costly joints</td></tr></tbody></table></div><ul><li><strong>Single-mode</strong> fibre: thin core (~9 &micro;m), laser, very long distance. <strong>Multimode</strong>: thicker core (50/62.5 &micro;m), LED, short distance (building/campus).</li></ul><div class="table-wrap"><table><thead><tr><th>Unguided (wireless)</th><th>Range / use</th><th>Key point</th></tr></thead><tbody><tr><td><strong>Radio waves</strong> (3 kHz&ndash;1 GHz)</td><td>AM/FM radio, Bluetooth, Wi-Fi band, cellular</td><td>Omnidirectional, pass through walls</td></tr><tr><td><strong>Microwaves</strong> (1&ndash;300 GHz)</td><td>Point-to-point towers, satellite links</td><td>Unidirectional, needs line-of-sight</td></tr><tr><td><strong>Infrared</strong> (300 GHz&ndash;400 THz)</td><td>TV remote, short-range links</td><td>Cannot pass walls, safe from outside interference</td></tr><tr><td><strong>Satellite</strong></td><td>GEO orbit ~36,000 km, TV/VSAT</td><td>Wide coverage, high delay</td></tr><tr><td><strong>Home RF</strong></td><td>Old 2.4 GHz home wireless standard</td><td>Replaced by Wi-Fi</td></tr><tr><td><strong>Bluetooth</strong></td><td>Personal area, ~10 m, 2.4 GHz</td><td>PAN: earbuds, keyboard</td></tr><tr><td><strong>LASER</strong></td><td>Building-to-building optical link</td><td>Line-of-sight, affected by fog</td></tr></tbody></table></div><div class="callout "><strong>Exam tip:</strong> order by capacity: fibre &gt; coax &gt; UTP. Order by interference immunity: fibre &gt; STP/coax &gt; UTP.</div></section><section class="section-card searchable" id="mod-11" style="--sh:270"><h2><span class="badge">Module 11</span> Modulation, Demodulation and Multiplexing (FDM / TDM)</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>Computers make bits, but a medium carries waves. <strong>Modulation</strong> loads data onto a carrier wave so it can travel (and so different users can sit on different carrier frequencies). <strong>Multiplexing</strong> lets many users share one link.</div><h3>11.1 Modulation and Demodulation</h3><div class="table-wrap"><table><thead><tr><th>Type</th><th>Changes the carrier&rsquo;s&hellip;</th><th>Digital data</th><th>Analog data</th></tr></thead><tbody><tr><td>Amplitude</td><td>height</td><td>ASK (Amplitude Shift Keying)</td><td>AM (Amplitude Modulation)</td></tr><tr><td>Frequency</td><td>how fast it oscillates</td><td>FSK</td><td>FM (Frequency Modulation)</td></tr><tr><td>Phase</td><td>starting position</td><td>PSK</td><td>PM (Phase Modulation)</td></tr></tbody></table></div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 760 185" class="w-full h-auto min-w-[540px]" xmlns="http://www.w3.org/2000/svg">
+                <text x="115" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">1. Baseband Digital Data (1 0 1)</text>
+                <polyline points="25,95 45,95 45,45 95,45 95,95 145,95 145,45 195,45 195,95 215,95" fill="none" stroke="#4f46e5" stroke-width="3" />
+                <text x="70" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">1</text>
+                <text x="120" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#64748b">0</text>
+                <text x="170" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">1</text>
 
-<!-- Floating One-Thumb Mobile Dock -->
-<div class="floating-dock" aria-label="Quick Actions">
-  <button type="button" class="dock-btn" id="dockToggleBlurBtn">Reveal All</button>
-  <button type="button" class="dock-btn primary" id="dockTopBtn">&uarr; Top</button>
-</div>
+                <text x="242" y="75" font-size="22" font-weight="800" fill="#64748b">+</text>
 
+                <text x="370" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">2. High-Frequency Carrier (fc)</text>
+                <path d="M 275 70 Q 283 38, 291 70 T 307 70 T 323 70 T 339 70 T 355 70 T 371 70 T 387 70 T 403 70 T 419 70 T 435 70 T 451 70 T 467 70" fill="none" stroke="#0ea5e9" stroke-width="2.5" />
+
+                <text x="488" y="75" font-size="22" font-weight="800" fill="#64748b">=</text>
+
+                <text x="630" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">3. Modulated Passband Signal</text>
+                <path d="M 520 70 L 540 70 Q 548 38, 556 70 T 572 70 T 588 70 L 640 70 Q 648 38, 656 70 T 672 70 T 688 70 L 735 70" fill="none" stroke="#10b981" stroke-width="2.8" />
+                <text x="564" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#10b981">Carrier ON (1)</text>
+                <text x="614" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">OFF (0)</text>
+                <text x="664" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#10b981">Carrier ON (1)</text>
+
+                <rect x="25" y="120" width="710" height="50" rx="10" fill="#eef2ff" stroke="#c7d2fe" />
+                <text x="40" y="138" font-size="11" font-weight="700" fill="#3730a3">Why Modulate? Frequency Domain Shift:</text>
+                <text x="40" y="158" font-size="11" fill="#4338ca">Baseband (0 to 4 kHz) cannot travel wirelessly or share a cable &rarr; Modulation shifts spectrum to Passband around fc (e.g., 101.1 MHz).</text>
+              </svg><div class="diagram-caption">Baseband bits + carrier wave = modulated (ASK) signal. The receiver&rsquo;s <em>demodulator</em> reverses it.</div></div><div class="formula-box">Bit rate (bps) = Baud rate (signal elements/s) &times; bits per element<br>bits per element = log<sub>2</sub>(L), L = number of signal levels</div><div class="worked-box"><div class="worked-title"><span class="lvl easy">Easy</span> Bit rate from baud</div><p>8 signal levels at 1000 baud &rarr; log<sub>2</sub>8 = 3 bits/element &rarr; <strong>3000 bps</strong>.</p></div><h3>11.2 Multiplexing (MUX n-to-1, DEMUX 1-to-n)</h3><p>Do not confuse this with <em>port-based</em> mux/demux of the transport layer (Module 05). Here it is about sharing the physical link.</p><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 270" width="820" height="270" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="28" rx="6" fill="#5b21b6"/>
+          <text x="410" y="29" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">BOOK FIGURE 6.3: FREQUENCY-DIVISION MULTIPLEXING (FDM — ANALOG CARRIER BANDS + GUARD BANDS)</text>
+
+          <!-- Inputs -->
+          <text x="55" y="84" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">Input 1 (f1)</text>
+          <line x1="95" y1="80" x2="175" y2="95" stroke="#2563eb" stroke-width="3"/>
+
+          <text x="55" y="139" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">Input 2 (f2)</text>
+          <line x1="95" y1="135" x2="175" y2="135" stroke="#059669" stroke-width="3"/>
+
+          <text x="55" y="194" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">Input 3 (f3)</text>
+          <line x1="95" y1="190" x2="175" y2="175" stroke="#d97706" stroke-width="3"/>
+
+          <!-- MUX Trapezoid -->
+          <polygon points="175,65 245,92 245,178 175,205" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+          <text x="210" y="132" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">MUX</text>
+          <text x="210" y="148" fill="#93c5fd" font-size="9" text-anchor="middle">(Modulate)</text>
+
+          <!-- Shared Link divided by Frequency -->
+          <rect x="245" y="92" width="330" height="86" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="247" y="94" width="326" height="22" fill="#dbeafe"/>
+          <text x="410" y="109" fill="#1e3a8a" font-size="10.5" font-weight="bold" text-anchor="middle">Channel 1 (Carrier Band f1 — Continuous)</text>
+
+          <rect x="247" y="116" width="326" height="8" fill="#f1f5f9"/>
+          <text x="410" y="123" fill="#64748b" font-size="7.5" font-weight="bold" text-anchor="middle">--- Guard Band ---</text>
+
+          <rect x="247" y="124" width="326" height="22" fill="#d1fae5"/>
+          <text x="410" y="139" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Channel 2 (Carrier Band f2 — Continuous)</text>
+
+          <rect x="247" y="146" width="326" height="8" fill="#f1f5f9"/>
+          <text x="410" y="153" fill="#64748b" font-size="7.5" font-weight="bold" text-anchor="middle">--- Guard Band ---</text>
+
+          <rect x="247" y="154" width="326" height="22" fill="#fef3c7"/>
+          <text x="410" y="169" fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle">Channel 3 (Carrier Band f3 — Continuous)</text>
+
+          <!-- DEMUX Trapezoid -->
+          <polygon points="575,92 645,65 645,205 575,178" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+          <text x="610" y="132" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">DEMUX</text>
+          <text x="610" y="148" fill="#93c5fd" font-size="9" text-anchor="middle">(Filter/Demod)</text>
+
+          <!-- Outputs -->
+          <line x1="645" y1="95" x2="725" y2="80" stroke="#2563eb" stroke-width="3"/>
+          <text x="765" y="84" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">Output 1</text>
+
+          <line x1="645" y1="135" x2="725" y2="135" stroke="#059669" stroke-width="3"/>
+          <text x="765" y="139" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">Output 2</text>
+
+          <line x1="645" y1="175" x2="725" y2="190" stroke="#d97706" stroke-width="3"/>
+          <text x="765" y="194" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">Output 3</text>
+
+          <text x="410" y="242" fill="#334155" font-size="10.5" font-weight="bold" text-anchor="middle">Link is divided by FREQUENCY into permanent sub-channels; all users transmit at the same time (e.g., FM Radio, Cable TV).</text>
+        </svg><div class="diagram-caption">FDM: each signal gets its own carrier band; guard bands stop overlap. All channels run at the same time.</div></div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 350" width="820" height="350" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="28" rx="6" fill="#5b21b6"/>
+          <text x="410" y="29" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">BOOK FIGURES 6.12 &amp; 6.13: TIME-DIVISION MULTIPLEXING (TDM) &amp; SYNCHRONOUS TDM FRAMES</text>
+
+          <!-- PART 1: Figure 6.12 Conceptual TDM -->
+          <text x="410" y="56" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">Book Figure 6.12: Conceptual Time-Division Multiplexing (Link Divided by Time Slots)</text>
+
+          <line x1="80" y1="80" x2="165" y2="95" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="50" y="84" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">Ch 1</text>
+          <line x1="80" y1="112" x2="165" y2="112" stroke="#059669" stroke-width="2.5"/>
+          <text x="50" y="116" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Ch 2</text>
+          <line x1="80" y1="144" x2="165" y2="129" stroke="#d97706" stroke-width="2.5"/>
+          <text x="50" y="148" fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle">Ch 3</text>
+
+          <polygon points="165,72 225,90 225,134 165,152" fill="#0f172a"/>
+          <text x="195" y="116" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">MUX</text>
+
+          <!-- Time-slotted pipe -->
+          <rect x="225" y="92" width="370" height="40" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="227" y="94" width="60" height="36" fill="#dbeafe" stroke="#0f172a"/>
+          <text x="257" y="116" fill="#1e3a8a" font-size="10" font-weight="bold" text-anchor="middle">Slot 1</text>
+          <rect x="287" y="94" width="60" height="36" fill="#d1fae5" stroke="#0f172a"/>
+          <text x="317" y="116" fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle">Slot 2</text>
+          <rect x="347" y="94" width="60" height="36" fill="#fef3c7" stroke="#0f172a"/>
+          <text x="377" y="116" fill="#92400e" font-size="10" font-weight="bold" text-anchor="middle">Slot 3</text>
+          <rect x="407" y="94" width="60" height="36" fill="#dbeafe" stroke="#0f172a"/>
+          <text x="437" y="116" fill="#1e3a8a" font-size="10" font-weight="bold" text-anchor="middle">Slot 1</text>
+          <rect x="467" y="94" width="60" height="36" fill="#d1fae5" stroke="#0f172a"/>
+          <text x="497" y="116" fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle">Slot 2</text>
+          <rect x="527" y="94" width="66" height="36" fill="#fef3c7" stroke="#0f172a"/>
+          <text x="560" y="116" fill="#92400e" font-size="10" font-weight="bold" text-anchor="middle">Slot 3</text>
+
+          <polygon points="595,90 655,72 655,152 595,134" fill="#0f172a"/>
+          <text x="625" y="116" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">DEMUX</text>
+
+          <line x1="655" y1="95" x2="740" y2="80" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="770" y="84" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">Out 1</text>
+          <line x1="655" y1="112" x2="740" y2="112" stroke="#059669" stroke-width="2.5"/>
+          <text x="770" y="116" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Out 2</text>
+          <line x1="655" y1="129" x2="740" y2="144" stroke="#d97706" stroke-width="2.5"/>
+          <text x="770" y="148" fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle">Out 3</text>
+
+          <line x1="25" y1="168" x2="795" y2="168" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
+
+          <!-- PART 2: Figure 6.13 Synchronous TDM with Data Streams & Empty Slots -->
+          <text x="410" y="190" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">Book Figure 6.13: Synchronous TDM Data Streams (Fixed Slots &rarr; Empty Slots When Idle!)</text>
+
+          <!-- Input Streams -->
+          <text x="60" y="218" fill="#1e40af" font-size="10.5" font-weight="bold">Line 1:</text>
+          <rect x="110" y="204" width="32" height="20" fill="#dbeafe" stroke="#0f172a"/><text x="126" y="218" font-size="10" font-weight="bold" text-anchor="middle">A3</text>
+          <rect x="142" y="204" width="32" height="20" fill="#f1f5f9" stroke="#94a3b8"/><text x="158" y="218" fill="#94a3b8" font-size="9" text-anchor="middle">idle</text>
+          <rect x="174" y="204" width="32" height="20" fill="#dbeafe" stroke="#0f172a"/><text x="190" y="218" font-size="10" font-weight="bold" text-anchor="middle">A1</text>
+
+          <text x="60" y="246" fill="#065f46" font-size="10.5" font-weight="bold">Line 2:</text>
+          <rect x="110" y="232" width="32" height="20" fill="#d1fae5" stroke="#0f172a"/><text x="126" y="246" font-size="10" font-weight="bold" text-anchor="middle">B3</text>
+          <rect x="142" y="232" width="32" height="20" fill="#d1fae5" stroke="#0f172a"/><text x="158" y="246" font-size="10" font-weight="bold" text-anchor="middle">B2</text>
+          <rect x="174" y="232" width="32" height="20" fill="#f1f5f9" stroke="#94a3b8"/><text x="190" y="246" fill="#94a3b8" font-size="9" text-anchor="middle">idle</text>
+
+          <text x="60" y="274" fill="#92400e" font-size="10.5" font-weight="bold">Line 3:</text>
+          <rect x="110" y="260" width="32" height="20" fill="#f1f5f9" stroke="#94a3b8"/><text x="126" y="274" fill="#94a3b8" font-size="9" text-anchor="middle">idle</text>
+          <rect x="142" y="260" width="32" height="20" fill="#fef3c7" stroke="#0f172a"/><text x="158" y="274" font-size="10" font-weight="bold" text-anchor="middle">C2</text>
+          <rect x="174" y="260" width="32" height="20" fill="#fef3c7" stroke="#0f172a"/><text x="190" y="274" font-size="10" font-weight="bold" text-anchor="middle">C1</text>
+
+          <!-- MUX block -->
+          <rect x="225" y="210" width="52" height="68" rx="6" fill="#0f172a"/>
+          <text x="251" y="248" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">MUX</text>
+
+          <!-- 3 Output Frames -->
+          <!-- Frame 3 (leftmost/latest) -->
+          <rect x="295" y="220" width="144" height="44" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="295" y="220" width="48" height="44" fill="#f1f5f9" stroke="#0f172a"/><text x="319" y="246" fill="#be123c" font-size="9.5" font-weight="bold" text-anchor="middle">EMPTY</text>
+          <rect x="343" y="220" width="48" height="44" fill="#d1fae5" stroke="#0f172a"/><text x="367" y="246" font-size="10.5" font-weight="bold" text-anchor="middle">B3</text>
+          <rect x="391" y="220" width="48" height="44" fill="#dbeafe" stroke="#0f172a"/><text x="415" y="246" font-size="10.5" font-weight="bold" text-anchor="middle">A3</text>
+          <text x="367" y="280" fill="#475569" font-size="10" font-weight="bold" text-anchor="middle">Frame 3</text>
+
+          <!-- Frame 2 -->
+          <rect x="455" y="220" width="144" height="44" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="455" y="220" width="48" height="44" fill="#fef3c7" stroke="#0f172a"/><text x="479" y="246" font-size="10.5" font-weight="bold" text-anchor="middle">C2</text>
+          <rect x="503" y="220" width="48" height="44" fill="#d1fae5" stroke="#0f172a"/><text x="527" y="246" font-size="10.5" font-weight="bold" text-anchor="middle">B2</text>
+          <rect x="551" y="220" width="48" height="44" fill="#f1f5f9" stroke="#0f172a"/><text x="575" y="246" fill="#be123c" font-size="9.5" font-weight="bold" text-anchor="middle">EMPTY</text>
+          <text x="527" y="280" fill="#475569" font-size="10" font-weight="bold" text-anchor="middle">Frame 2</text>
+
+          <!-- Frame 1 (first sent, rightmost) -->
+          <rect x="615" y="220" width="144" height="44" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="615" y="220" width="48" height="44" fill="#fef3c7" stroke="#0f172a"/><text x="639" y="246" font-size="10.5" font-weight="bold" text-anchor="middle">C1</text>
+          <rect x="663" y="220" width="48" height="44" fill="#f1f5f9" stroke="#0f172a"/><text x="687" y="246" fill="#be123c" font-size="9.5" font-weight="bold" text-anchor="middle">EMPTY</text>
+          <rect x="711" y="220" width="48" height="44" fill="#dbeafe" stroke="#0f172a"/><text x="735" y="246" font-size="10.5" font-weight="bold" text-anchor="middle">A1</text>
+          <text x="687" y="280" fill="#475569" font-size="10" font-weight="bold" text-anchor="middle">Frame 1 (Sent First &rarr;)</text>
+
+          <text x="410" y="325" fill="#be123c" font-size="10.5" font-weight="bold" text-anchor="middle">Notice: No slot addresses needed in Synchronous TDM (position = address), but idle sources leave EMPTY slots that waste bandwidth!</text>
+        </svg><div class="diagram-caption">Synchronous TDM: fixed slots in every frame; an idle line wastes its slot.</div></div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 185" width="820" height="185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="28" rx="6" fill="#0f172a"/>
+          <text x="410" y="29" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">ASYNCHRONOUS (STATISTICAL) TDM: ZERO EMPTY SLOTS + EXPLICIT ADDRESS TAGS [ADDR | DATA]</text>
+
+          <!-- MUX -->
+          <rect x="40" y="65" width="110" height="64" rx="6" fill="#059669"/>
+          <text x="95" y="93" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Statistical MUX</text>
+          <text x="95" y="110" fill="#d1fae5" font-size="9.5" text-anchor="middle">(Skips Idle Inputs)</text>
+
+          <!-- Packed Frame with Address Tags -->
+          <rect x="185" y="72" width="445" height="50" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+
+          <rect x="185" y="72" width="74" height="50" fill="#dbeafe" stroke="#0f172a"/>
+          <text x="222" y="92" fill="#1e3a8a" font-size="9.5" font-weight="bold" text-anchor="middle">Addr: 1</text>
+          <text x="222" y="110" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">A1</text>
+
+          <rect x="259" y="72" width="74" height="50" fill="#fef3c7" stroke="#0f172a"/>
+          <text x="296" y="92" fill="#92400e" font-size="9.5" font-weight="bold" text-anchor="middle">Addr: 3</text>
+          <text x="296" y="110" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">C1</text>
+
+          <rect x="333" y="72" width="74" height="50" fill="#d1fae5" stroke="#0f172a"/>
+          <text x="370" y="92" fill="#065f46" font-size="9.5" font-weight="bold" text-anchor="middle">Addr: 2</text>
+          <text x="370" y="110" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">B2</text>
+
+          <rect x="407" y="72" width="74" height="50" fill="#fef3c7" stroke="#0f172a"/>
+          <text x="444" y="92" fill="#92400e" font-size="9.5" font-weight="bold" text-anchor="middle">Addr: 3</text>
+          <text x="444" y="110" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">C2</text>
+
+          <rect x="481" y="72" width="74" height="50" fill="#dbeafe" stroke="#0f172a"/>
+          <text x="518" y="92" fill="#1e3a8a" font-size="9.5" font-weight="bold" text-anchor="middle">Addr: 1</text>
+          <text x="518" y="110" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">A3</text>
+
+          <rect x="555" y="72" width="75" height="50" fill="#d1fae5" stroke="#0f172a"/>
+          <text x="592" y="92" fill="#065f46" font-size="9.5" font-weight="bold" text-anchor="middle">Addr: 2</text>
+          <text x="592" y="110" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">B3</text>
+
+          <!-- DEMUX -->
+          <rect x="665" y="65" width="115" height="64" rx="6" fill="#059669"/>
+          <text x="722" y="93" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Statistical DEMUX</text>
+          <text x="722" y="110" fill="#d1fae5" font-size="9.5" text-anchor="middle">(Reads Addr Tag)</text>
+
+          <line x1="150" y1="97" x2="185" y2="97" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="630" y1="97" x2="665" y2="97" stroke="#0f172a" stroke-width="2.5"/>
+
+          <text x="410" y="158" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">100% Slot Utilization (No Empty Slots) — Link capacity can be less than the sum of all input line rates!</text>
+        </svg><div class="diagram-caption">Statistical (asynchronous) TDM: only active lines get slots, so each slot carries an address tag.</div></div><div class="table-wrap"><table><thead><tr><th></th><th>FDM</th><th>Sync TDM</th><th>Statistical TDM</th></tr></thead><tbody><tr><td>Signal</td><td>Analog</td><td>Digital</td><td>Digital</td></tr><tr><td>Shares by</td><td>Frequency</td><td>Fixed time slots</td><td>On-demand time slots</td></tr><tr><td>Address bits</td><td>No</td><td>No (position = owner)</td><td>Yes</td></tr><tr><td>Waste</td><td>Guard bands, idle bands</td><td>Empty slots</td><td>Header overhead, buffering delay</td></tr></tbody></table></div><div class="formula-box">Sync TDM, n inputs of rate R, unit time T:<br>Link rate = n &times; R &nbsp;|&nbsp; Output slot = T / n &nbsp;|&nbsp; Frame = n slots = T</div><div class="worked-box"><div class="worked-title"><span class="lvl easy">Easy</span> Sync TDM numbers</div><p>3 lines at 1 Mbps (1 bit = 1 &micro;s). Link rate = 3&times;1 = <strong>3 Mbps</strong>; each output slot = 1/3 &micro;s; a frame of 3 slots lasts <strong>1 &micro;s</strong>.</p></div><p><strong>WDM</strong> is FDM for light: different colours (wavelengths) share one fibre.</p></section><section class="section-card searchable" id="mod-12" style="--sh:150"><h2><span class="badge">Module 12</span> Switching: Circuit, Packet, Datagram, Virtual Circuit</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>A <strong>switched network</strong> is a set of switches joined by links so any two end systems can talk without a wire between every pair (compare Mesh, Module 01). The question is <em>how</em> the switches share the links.</div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 310" width="820" height="310" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="28" rx="6" fill="#0f172a"/>
+          <text x="410" y="29" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">CIRCUIT-SWITCHED NETWORK (3 PHASES &amp; DEDICATED CHANNEL) VS. PACKET-SWITCHED (STORE &amp; FORWARD)</text>
+
+          <!-- TOP: CIRCUIT SWITCHING -->
+          <rect x="20" y="48" width="780" height="122" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="410" y="68" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">A. Circuit-Switched Network (e.g., Traditional Telephone Network — Dedicated Path)</text>
+
+          <!-- End Devices Left -->
+          <rect x="35" y="78" width="85" height="26" rx="4" fill="#ffffff" stroke="#0f172a"/>
+          <text x="77" y="95" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">Phone A1 (Busy)</text>
+          <rect x="35" y="110" width="85" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+          <text x="77" y="127" fill="#64748b" font-size="10" text-anchor="middle">Phone A2 (Idle)</text>
+
+          <!-- Switch 1 -->
+          <rect x="155" y="78" width="80" height="58" rx="6" fill="#0f172a"/>
+          <text x="195" y="104" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">Circuit</text>
+          <text x="195" y="119" fill="#fbbf24" font-size="10" text-anchor="middle">Switch 1</text>
+          <line x1="120" y1="91" x2="155" y2="95" stroke="#059669" stroke-width="2.5"/>
+          <line x1="120" y1="123" x2="155" y2="118" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+          <!-- High Capacity Trunk with 2 channels -->
+          <rect x="235" y="83" width="350" height="48" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="240" y="88" width="340" height="17" fill="#10b981"/>
+          <text x="410" y="100" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">Channel I: RESERVED FOR A1 &harr; B1 (Active; Exclusive)</text>
+          <rect x="240" y="109" width="340" height="17" fill="#e2e8f0"/>
+          <text x="410" y="121" fill="#475569" font-size="10" font-weight="bold" text-anchor="middle">Channel II: IDLE / WASTED (Cannot be shared during silence)</text>
+
+          <!-- Switch 2 -->
+          <rect x="585" y="78" width="80" height="58" rx="6" fill="#0f172a"/>
+          <text x="625" y="104" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">Circuit</text>
+          <text x="625" y="119" fill="#fbbf24" font-size="10" text-anchor="middle">Switch 2</text>
+
+          <!-- End Devices Right -->
+          <rect x="700" y="78" width="85" height="26" rx="4" fill="#ffffff" stroke="#0f172a"/>
+          <text x="742" y="95" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">Phone B1 (Busy)</text>
+          <rect x="700" y="110" width="85" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+          <text x="742" y="127" fill="#64748b" font-size="10" text-anchor="middle">Phone B2 (Idle)</text>
+          <line x1="665" y1="95" x2="700" y2="91" stroke="#059669" stroke-width="2.5"/>
+          <line x1="665" y1="118" x2="700" y2="123" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+          <text x="410" y="158" fill="#78350f" font-size="10.5" font-weight="bold" text-anchor="middle">3 Phases: [1. Setup Signaling] &rarr; [2. Continuous Data Transfer (~0 Queuing Delay)] &rarr; [3. Teardown Signaling]</text>
+
+          <!-- BOTTOM: PACKET SWITCHING -->
+          <rect x="20" y="180" width="780" height="120" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="410" y="199" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">B. Packet-Switched Network (Store-and-Forward Router Queues — Shared On-Demand Link)</text>
+
+          <rect x="45" y="218" width="90" height="36" rx="5" fill="#ffffff" stroke="#0f172a"/>
+          <text x="90" y="240" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">Host A</text>
+
+          <rect x="225" y="212" width="120" height="48" rx="6" fill="#2563eb"/>
+          <text x="285" y="232" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">Router 1</text>
+          <text x="285" y="248" fill="#dbeafe" font-size="9.5" text-anchor="middle">[Queue: w1 wait]</text>
+
+          <rect x="475" y="212" width="120" height="48" rx="6" fill="#2563eb"/>
+          <text x="535" y="232" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">Router 2</text>
+          <text x="535" y="248" fill="#dbeafe" font-size="9.5" text-anchor="middle">[Queue: w2 wait]</text>
+
+          <rect x="685" y="218" width="90" height="36" rx="5" fill="#ffffff" stroke="#0f172a"/>
+          <text x="730" y="240" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">Host B</text>
+
+          <line x1="135" y1="236" x2="225" y2="236" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="345" y1="236" x2="475" y2="236" stroke="#0f172a" stroke-width="3.5"/>
+          <line x1="595" y1="236" x2="685" y2="236" stroke="#0f172a" stroke-width="2.5"/>
+
+          <!-- Packet boxes -->
+          <rect x="160" y="224" width="38" height="16" rx="3" fill="#10b981" stroke="#0f172a"/>
+          <text x="179" y="235" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">Pkt 3</text>
+          <rect x="375" y="224" width="38" height="16" rx="3" fill="#f59e0b" stroke="#0f172a"/>
+          <text x="394" y="235" fill="#0f172a" font-size="9" font-weight="bold" text-anchor="middle">Pkt 2</text>
+          <rect x="622" y="224" width="38" height="16" rx="3" fill="#7c3aed" stroke="#0f172a"/>
+          <text x="641" y="235" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">Pkt 1</text>
+
+          <text x="410" y="286" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">Total Packet Delay Formula (3 Links, 2 Routers): Total Delay = 3T (transmission) + 3&tau; (propagation) + w1 + w2 (queuing)</text>
+        </svg><div class="diagram-caption">Circuit switching reserves a channel for the whole call; packet switching shares links with store-and-forward queues.</div></div><div class="table-wrap"><table><thead><tr><th></th><th>Circuit</th><th>Datagram</th><th>Virtual circuit</th></tr></thead><tbody><tr><td>Setup</td><td>Yes (3 phases)</td><td>None</td><td>Yes (4 phases)</td></tr><tr><td>Path</td><td>Fixed, dedicated</td><td>Each packet independent</td><td>Fixed logical path</td></tr><tr><td>Order</td><td>In order</td><td>May arrive out of order</td><td>In order</td></tr><tr><td>Address in packet</td><td>None in data phase</td><td>Full destination IP, unchanged</td><td>Short local VCI, swapped per hop</td></tr><tr><td>Efficiency</td><td>Low (idle wasted)</td><td>High</td><td>High</td></tr><tr><td>Delay</td><td>Setup, then no queuing</td><td>Queuing + jitter</td><td>Setup, then queuing</td></tr><tr><td>Layer</td><td>Physical</td><td>Network (3)</td><td>Data link/Network</td></tr></tbody></table></div><ul><li><strong>Circuit phases:</strong> (1) setup, (2) data transfer, (3) teardown. Crossbar switch with n inputs and m outputs needs <code>n &times; m</code> crosspoints.</li><li><strong>Datagram:</strong> every switch looks up the destination address in a routing table for every packet.</li><li><strong>Virtual circuit phases:</strong> setup request, acknowledgement, data transfer, teardown. If one switch dies, the whole VC breaks.</li></ul><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 280" width="820" height="280" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="28" rx="6" fill="#5b21b6"/>
+          <text x="410" y="29" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">VIRTUAL CIRCUIT IDENTIFIER (VCI) LABEL SWAPPING VS. END-TO-END IP ADDRESSING</text>
+
+          <!-- End-to-End Banner -->
+          <path d="M 85 68 Q 410 32 735 68" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,4"/>
+          <rect x="225" y="42" width="370" height="20" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="410" y="56" fill="#1e3a8a" font-size="10.5" font-weight="bold" text-anchor="middle">End-to-End Level: End System A &amp; B know each other via Full IPs</text>
+
+          <!-- End System A -->
+          <rect x="25" y="80" width="125" height="65" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="87" y="105" fill="#065f46" font-size="11.5" font-weight="bold" text-anchor="middle">End System A</text>
+          <text x="87" y="123" fill="#047857" font-size="10" text-anchor="middle">(Source IP)</text>
+
+          <!-- L3 Switch 1 -->
+          <rect x="255" y="75" width="135" height="75" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="322" y="98" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle">Layer 3 Switch 1</text>
+          <text x="322" y="116" fill="#78350f" font-size="10" text-anchor="middle">Swaps VCI Label</text>
+          <text x="322" y="133" fill="#be123c" font-size="10.5" font-weight="bold" text-anchor="middle">In: 14 &rarr; Out: 66</text>
+
+          <!-- L3 Switch 2 -->
+          <rect x="465" y="75" width="135" height="75" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="532" y="98" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle">Layer 3 Switch 2</text>
+          <text x="532" y="116" fill="#78350f" font-size="10" text-anchor="middle">Swaps VCI Label</text>
+          <text x="532" y="133" fill="#be123c" font-size="10.5" font-weight="bold" text-anchor="middle">In: 66 &rarr; Out: 22</text>
+
+          <!-- End System B -->
+          <rect x="670" y="80" width="125" height="65" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="732" y="105" fill="#065f46" font-size="11.5" font-weight="bold" text-anchor="middle">End System B</text>
+          <text x="732" y="123" fill="#047857" font-size="10" text-anchor="middle">(Destination IP)</text>
+
+          <!-- Links & VCI tags -->
+          <line x1="150" y1="112" x2="255" y2="112" stroke="#0f172a" stroke-width="3"/>
+          <rect x="167" y="90" width="70" height="20" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="202" y="104" fill="#5b21b6" font-size="10.5" font-weight="bold" text-anchor="middle">VCI = 14</text>
+
+          <line x1="390" y1="112" x2="465" y2="112" stroke="#0f172a" stroke-width="3"/>
+          <rect x="393" y="90" width="68" height="20" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="427" y="104" fill="#5b21b6" font-size="10.5" font-weight="bold" text-anchor="middle">VCI = 66</text>
+
+          <line x1="600" y1="112" x2="670" y2="112" stroke="#0f172a" stroke-width="3"/>
+          <rect x="602" y="90" width="66" height="20" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+          <text x="635" y="104" fill="#5b21b6" font-size="10.5" font-weight="bold" text-anchor="middle">VCI = 22</text>
+
+          <!-- Phase Timeline Box -->
+          <rect x="45" y="172" width="730" height="90" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="410" y="192" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">Four Operational Phases &amp; Intermediate Forwarding Rule</text>
+          <text x="410" y="212" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">1. Setup Request &rarr; 2. Receiver Acknowledgment &rarr; 3. Ordered Data Transfer (VCI Swapping) &rarr; 4. Teardown</text>
+          <text x="410" y="232" fill="#334155" font-size="10" text-anchor="middle">Intermediate Level: Switches have NO concern about original sender or final receiver IP during data transfer—</text>
+          <text x="410" y="248" fill="#334155" font-size="10" text-anchor="middle">they simply swap incoming VCI labels for outgoing VCI labels while sharing link capacity on demand.</text>
+        </svg><div class="diagram-caption">Virtual-circuit label swapping: VCI 14 &rarr; 66 &rarr; 22 along a fixed path.</div></div><div class="formula-box">Packet-switched delay over 3 links, 2 routers:<br>Total = 3T + 3&tau; + w1 + w2 &nbsp;(T = transmit, &tau; = propagation, w = queuing)</div><div class="worked-box"><div class="worked-title"><span class="lvl medium">Medium</span> Total delay</div><p>1000-byte packet = 8000 bits on 8 Mbps &rarr; T = 1 ms. &tau; = 2 ms per link, w1 = w2 = 0.5 ms. Total = 3(1) + 3(2) + 0.5 + 0.5 = <strong>10 ms</strong>.</p></div><div class="worked-box"><div class="worked-title"><span class="lvl medium">Medium</span> Read a VC table</div><p>Switch table row: <code>In port 1, VCI 14 &rarr; Out port 3, VCI 66</code>. A frame arriving on port 1 with VCI 14 leaves port 3 with its header rewritten to <strong>VCI 66</strong>.</p></div></section><section class="section-card searchable" id="mod-13" style="--sh:12"><h2><span class="badge">Module 13</span> Data Link Layer: Nodes, Links, MAC and ARP</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>The network layer plans the whole trip; the data link layer moves the frame across <strong>one hop</strong> to the very next node. Each hop gets a brand-new frame with new MAC addresses, while the IP addresses stay the same.</div><div class="table-wrap"><table><thead><tr><th>Layer</th><th>Delivery</th><th>Address</th><th>Example</th></tr></thead><tbody><tr><td>Data link (2)</td><td>Node-to-node (hop)</td><td>MAC (48-bit)</td><td>Laptop &rarr; switch &rarr; router</td></tr><tr><td>Network (3)</td><td>Host-to-host</td><td>IP</td><td>Karachi PC &rarr; Islamabad PC</td></tr><tr><td>Transport (4)</td><td>Process-to-process</td><td>Port</td><td>Browser &rarr; web server</td></tr></tbody></table></div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 260" width="820" height="260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="30" rx="6" fill="#5b21b6"/>
+          <text x="410" y="30" fill="#ffffff" font-size="12.5" font-weight="bold" text-anchor="middle">BOOK FIGURE 9.1: COMMUNICATION AT THE DATA-LINK LAYER (NODE-TO-NODE ACROSS LINKS)</text>
+
+          <!-- End-to-End Network Layer Dashed Arc -->
+          <path d="M 85 75 Q 410 25 735 75" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <rect x="275" y="42" width="270" height="22" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="410" y="57" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">Network Layer: End-to-End (Alice &rarr; Bob)</text>
+
+          <!-- Nodes -->
+          <!-- Alice -->
+          <rect x="35" y="85" width="100" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="85" y="110" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">Host Alice</text>
+          <text x="85" y="126" fill="#047857" font-size="10" text-anchor="middle">(Node 1)</text>
+
+          <!-- Router R1 -->
+          <rect x="245" y="85" width="100" height="55" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="295" y="110" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">Router R1</text>
+          <text x="295" y="126" fill="#78350f" font-size="10" text-anchor="middle">(Node 2)</text>
+
+          <!-- Router R2 -->
+          <rect x="475" y="85" width="100" height="55" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="525" y="110" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">Router R2</text>
+          <text x="525" y="126" fill="#78350f" font-size="10" text-anchor="middle">(Node 3)</text>
+
+          <!-- Bob -->
+          <rect x="685" y="85" width="100" height="55" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+          <text x="735" y="110" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">Host Bob</text>
+          <text x="735" y="126" fill="#047857" font-size="10" text-anchor="middle">(Node 4)</text>
+
+          <!-- Physical Links -->
+          <line x1="135" y1="112" x2="245" y2="112" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="190" y="103" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">Link 1 (LAN)</text>
+
+          <line x1="345" y1="112" x2="475" y2="112" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="410" y="103" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">Link 2 (WAN)</text>
+
+          <line x1="575" y1="112" x2="685" y2="112" stroke="#0f172a" stroke-width="3.5"/>
+          <text x="630" y="103" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">Link 3 (LAN)</text>
+
+          <!-- Node-to-Node Data Link Braces -->
+          <rect x="138" y="155" width="104" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+          <text x="190" y="175" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Hop 1 DLL</text>
+          <text x="190" y="192" fill="#047857" font-size="9.5" text-anchor="middle">Ethernet Frame</text>
+
+          <rect x="348" y="155" width="124" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+          <text x="410" y="175" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Hop 2 DLL</text>
+          <text x="410" y="192" fill="#047857" font-size="9.5" text-anchor="middle">PPP / HDLC Frame</text>
+
+          <rect x="578" y="155" width="104" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+          <text x="630" y="175" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Hop 3 DLL</text>
+          <text x="630" y="192" fill="#047857" font-size="9.5" text-anchor="middle">Wi-Fi / Eth Frame</text>
+
+          <text x="410" y="235" fill="#334155" font-size="11" font-weight="bold" text-anchor="middle">Each physical link operates its own independent Data-Link protocol to carry the IP datagram one hop forward.</text>
+        </svg><div class="diagram-caption">Alice &rarr; Bob: one IP datagram, three different link frames (Ethernet, WAN, Wi-Fi).</div></div><ul><li><strong>Services:</strong> framing (header + trailer with CRC), flow control, error control.</li><li><strong>Two sublayers:</strong> DLC/LLC (upper: framing, error, flow) and MAC (lower: who may use a shared medium and MAC addressing).</li><li><strong>Link types:</strong> point-to-point (two nodes) vs broadcast (shared).</li><li><strong>MAC types:</strong> unicast (first byte even), multicast (first byte odd, e.g. <code>01:00:5E&hellip;</code>), broadcast <code>FF:FF:FF:FF:FF:FF</code>.</li></ul><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 300" width="820" height="300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="30" rx="6" fill="#5b21b6"/>
+          <text x="410" y="30" fill="#ffffff" font-size="12.5" font-weight="bold" text-anchor="middle">BOOK FIGURE 9.5: END-TO-END IP ADDRESSES (UNCHANGED) VS. NODE-TO-NODE MAC ADDRESSES (CHANGES PER HOP)</text>
+
+          <!-- Host A -->
+          <rect x="25" y="65" width="135" height="75" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="92" y="88" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">Host A (Sender)</text>
+          <text x="92" y="108" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">IP: N1</text>
+          <text x="92" y="125" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">MAC: L1</text>
+
+          <!-- Router R1 -->
+          <rect x="275" y="65" width="145" height="75" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="347" y="88" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">Router R1</text>
+          <text x="347" y="108" fill="#0f172a" font-size="10.5" text-anchor="middle">IPs: N2 (in) | N3 (out)</text>
+          <text x="347" y="125" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">MAC: L2 | L4</text>
+
+          <!-- Router R2 -->
+          <rect x="495" y="65" width="145" height="75" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="567" y="88" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">Router R2</text>
+          <text x="567" y="108" fill="#0f172a" font-size="10.5" text-anchor="middle">IPs: N6 (in) | N7 (out)</text>
+          <text x="567" y="125" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">MAC: L5 | L7</text>
+
+          <!-- Host B -->
+          <rect x="665" y="65" width="135" height="75" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="732" y="88" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">Host B (Receiver)</text>
+          <text x="732" y="108" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">IP: N8</text>
+          <text x="732" y="125" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">MAC: L8</text>
+
+          <!-- Links -->
+          <line x1="160" y1="102" x2="275" y2="102" stroke="#0f172a" stroke-width="3"/>
+          <line x1="420" y1="102" x2="495" y2="102" stroke="#0f172a" stroke-width="3"/>
+          <line x1="640" y1="102" x2="665" y2="102" stroke="#0f172a" stroke-width="3"/>
+
+          <!-- Frame Header Boxes Below Each Link -->
+          <!-- Frame 1 -->
+          <rect x="115" y="162" width="190" height="75" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="115" y="162" width="190" height="22" rx="4" fill="#059669"/>
+          <text x="210" y="177" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">Link 1 Frame</text>
+          <text x="210" y="201" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">MAC: Src L1 &rarr; Dst L2</text>
+          <text x="210" y="222" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">IP: Src N1 &rarr; Dst N8</text>
+
+          <!-- Frame 2 -->
+          <rect x="362" y="162" width="190" height="75" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="362" y="162" width="190" height="22" rx="4" fill="#059669"/>
+          <text x="457" y="177" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">Link 2 Frame</text>
+          <text x="457" y="201" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">MAC: Src L4 &rarr; Dst L5</text>
+          <text x="457" y="222" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">IP: Src N1 &rarr; Dst N8</text>
+
+          <!-- Frame 3 -->
+          <rect x="595" y="162" width="190" height="75" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+          <rect x="595" y="162" width="190" height="22" rx="4" fill="#059669"/>
+          <text x="690" y="177" fill="#ffffff" font-size="10.5" font-weight="bold" text-anchor="middle">Link 3 Frame</text>
+          <text x="690" y="201" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">MAC: Src L7 &rarr; Dst L8</text>
+          <text x="690" y="222" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">IP: Src N1 &rarr; Dst N8</text>
+
+          <rect x="65" y="252" width="690" height="32" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+          <text x="410" y="272" fill="#854d0e" font-size="11" font-weight="bold" text-anchor="middle">EXAM RULE: IP addresses (N1 &rarr; N8) NEVER change across routers; MAC addresses rewrite at EVERY hop (L1&rarr;L2, L4&rarr;L5, L7&rarr;L8)!</text>
+        </svg><div class="diagram-caption">IP stays N1&rarr;N8 end to end; MAC addresses are rewritten at every router.</div></div><h3>ARP: IP to MAC</h3><ol><li>Host knows the destination IP but not its MAC.</li><li>Host <strong>broadcasts</strong> an ARP request: &ldquo;Who has IP X?&rdquo; to <code>FF:FF:FF:FF:FF:FF</code>.</li><li>Only the owner replies with a <strong>unicast</strong> ARP reply carrying its MAC; the asker caches it.</li><li>If the destination is on another network, the host ARPs for its <strong>default gateway</strong> instead.</li></ol><h3>How a switch learns</h3><ol><li><strong>Learn:</strong> note the source MAC and the arrival port in the MAC table.</li><li><strong>Forward:</strong> if the destination MAC is in the table, send out only that port.</li><li><strong>Flood:</strong> unknown unicast, broadcast or multicast goes out all ports <em>except</em> the arrival port.</li></ol><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 780 185" class="w-full h-auto min-w-[560px]" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                  </marker>
+                  <marker id="arrGrn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+                  </marker>
+                </defs>
+                <text x="15" y="18" font-size="11.5" font-weight="800" fill="#4f46e5">A. Switch Flooding Action</text>
+                <line x1="25" y1="102" x2="128" y2="102" stroke="#10b981" stroke-width="3" marker-end="url(#arrGrn)" />
+                <text x="25" y="92" font-size="10" font-weight="700" fill="#059669">In (Port 1)</text>
+                <rect x="135" y="68" width="100" height="68" rx="10" fill="#1e293b" />
+                <text x="185" y="98" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">L2 Switch</text>
+                <text x="185" y="115" text-anchor="middle" font-size="9" fill="#93c5fd">Floods Out 2,3,4</text>
+
+                <line x1="235" y1="78" x2="340" y2="48" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrRed)" />
+                <text x="285" y="50" font-size="9.5" font-weight="700" fill="#ef4444">Port 2</text>
+                <line x1="235" y1="102" x2="345" y2="102" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrRed)" />
+                <text x="290" y="94" font-size="9.5" font-weight="700" fill="#ef4444">Port 3</text>
+                <line x1="235" y1="126" x2="340" y2="156" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrRed)" />
+                <text x="285" y="164" font-size="9.5" font-weight="700" fill="#ef4444">Port 4</text>
+
+                <text x="410" y="18" font-size="11.5" font-weight="800" fill="#4f46e5">B. Broadcast Domain Boundary (Router Blocks L2 Broadcast)</text>
+                <rect x="410" y="34" width="235" height="135" rx="12" fill="#fef3c7" fill-opacity="0.45" stroke="#f59e0b" stroke-dasharray="5,3" />
+                <text x="495" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">Broadcast Domain 1 (LAN)</text>
+                <rect x="425" y="84" width="60" height="36" rx="6" fill="#0ea5e9" /><text x="455" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Switch</text>
+                <line x1="485" y1="102" x2="572" y2="102" stroke="#f59e0b" stroke-width="3" />
+                <text x="530" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Broadcast</text>
+
+                <circle cx="608" cy="102" r="28" fill="#4f46e5" />
+                <text x="608" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Router</text>
+                <text x="636" y="106" font-size="16" font-weight="900" fill="#ef4444">&times;</text>
+                <text x="660" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ef4444">Blocked at Layer 3!</text>
+                <line x1="636" y1="102" x2="765" y2="102" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />
+                <text x="705" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">Broadcast Domain 2</text>
+              </svg><div class="diagram-caption">Flooding is what a switch does; a router stops the broadcast domain.</div></div><div class="callout "><strong>Flooding vs broadcasting:</strong> broadcasting is the <em>intent</em> (message for everyone, e.g. ARP). Flooding is the <em>mechanism</em> (copy to every port but the incoming one), also used for unknown unicast and for OSPF LSAs.</div></section><section class="section-card searchable" id="mod-14" style="--sh:330"><h2><span class="badge">Module 14</span> Spanning Tree Protocol (STP, IEEE 802.1D)</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>Redundant switch links protect against failure, but Ethernet frames have <strong>no TTL</strong>, so a loop makes frames circle forever (broadcast storm, MAC table flapping, duplicate frames). STP switches off just enough links to leave a loop-free tree, and turns one back on if another fails.</div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 340" width="820" height="340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-blk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+            </marker>
+          </defs>
+          <!-- Title Banner -->
+          <rect x="10" y="10" width="800" height="32" rx="6" fill="#0f172a"/>
+          <text x="410" y="31" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">WORKED STP ELECTION TOPOLOGY (SB WINS ROOT BY LOWEST MAC AMONG PRIORITY 32768)</text>
+
+          <!-- Links -->
+          <!-- SA to SB -->
+          <line x1="210" y1="105" x2="335" y2="105" stroke="#059669" stroke-width="3.5"/>
+          <text x="272" y="95" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">gi (1 Gbps)</text>
+
+          <!-- SB to SD -->
+          <line x1="485" y1="105" x2="610" y2="105" stroke="#059669" stroke-width="3.5"/>
+          <text x="548" y="95" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">gi (1 Gbps)</text>
+
+          <!-- SA to SC -->
+          <line x1="130" y1="145" x2="130" y2="235" stroke="#2563eb" stroke-width="3"/>
+          <text x="95" y="193" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">fa (100M)</text>
+
+          <!-- SB to SC (Diagonal) -->
+          <line x1="365" y1="145" x2="205" y2="235" stroke="#059669" stroke-width="3.5"/>
+          <text x="260" y="182" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">gi 0/1</text>
+
+          <!-- SC to SD (Blocked Link) -->
+          <line x1="210" y1="275" x2="610" y2="275" stroke="#e11d48" stroke-width="3" stroke-dasharray="8,5"/>
+          <rect x="330" y="261" width="160" height="24" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="410" y="277" fill="#9f1239" font-size="11" font-weight="bold" text-anchor="middle">BLOCKED REDUNDANT LINK</text>
+
+          <!-- Switch SA -->
+          <rect x="40" y="65" width="170" height="80" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="125" y="88" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">Switch SA (Non-Root)</text>
+          <text x="125" y="106" fill="#475569" font-size="11" text-anchor="middle">Priority: 32769 (Higher)</text>
+          <text x="125" y="122" fill="#475569" font-size="11" text-anchor="middle">MAC: 01C0.1111.2222</text>
+          <rect x="174" y="94" width="32" height="20" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="190" y="108" fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle">RP</text>
+          <rect x="114" y="138" width="32" height="18" rx="3" fill="#d1fae5" stroke="#059669"/>
+          <text x="130" y="151" fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle">DP</text>
+
+          <!-- Switch SB (ROOT) -->
+          <rect x="335" y="60" width="150" height="90" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+          <text x="410" y="84" fill="#92400e" font-size="13" font-weight="bold" text-anchor="middle">Switch SB (ROOT)</text>
+          <text x="410" y="102" fill="#78350f" font-size="11" font-weight="bold" text-anchor="middle">Priority: 32768</text>
+          <text x="410" y="118" fill="#78350f" font-size="11" text-anchor="middle">MAC: 01C0.1111.3333</text>
+          <text x="410" y="136" fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle">All Ports = DP (Active)</text>
+
+          <!-- Switch SD -->
+          <rect x="610" y="65" width="170" height="80" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="695" y="88" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">Switch SD (Non-Root)</text>
+          <text x="695" y="106" fill="#475569" font-size="11" text-anchor="middle">Priority: 32768</text>
+          <text x="695" y="122" fill="#475569" font-size="11" text-anchor="middle">MAC: 01C0.1111.5555</text>
+          <rect x="614" y="94" width="32" height="20" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="630" y="108" fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle">RP</text>
+
+          <!-- Switch SC -->
+          <rect x="40" y="235" width="170" height="80" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="125" y="258" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">Switch SC (Non-Root)</text>
+          <text x="125" y="276" fill="#475569" font-size="11" text-anchor="middle">Priority: 32768</text>
+          <text x="125" y="292" fill="#475569" font-size="11" text-anchor="middle">MAC: 01C0.1111.4444</text>
+          <rect x="172" y="232" width="34" height="18" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="189" y="245" fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle">RP</text>
+          <rect x="180" y="266" width="28" height="18" rx="3" fill="#ffe4e6" stroke="#e11d48"/>
+          <text x="194" y="279" fill="#9f1239" font-size="9" font-weight="bold" text-anchor="middle">BLK</text>
+
+          <!-- Legend -->
+          <rect x="610" y="215" width="170" height="98" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="620" y="233" fill="#0f172a" font-size="11" font-weight="bold">STP Port Legend:</text>
+          <text x="620" y="251" fill="#1e40af" font-size="10.5" font-weight="bold">RP = Root Port (Best to Root)</text>
+          <text x="620" y="269" fill="#065f46" font-size="10.5" font-weight="bold">DP = Designated Port (Active)</text>
+          <text x="620" y="287" fill="#9f1239" font-size="10.5" font-weight="bold">BLK = Blocked (Loop Breaker)</text>
+          <text x="620" y="303" fill="#475569" font-size="10">gi (1G) beats fa (100M)</text>
+        </svg><div class="diagram-caption">STP election: SB is root; each non-root switch picks one root port; one redundant link is blocked.</div></div><ol><li><strong>Elect the root bridge.</strong> Bridge ID = priority (default 32768) + MAC. Lowest wins; priority first, then MAC. Switches exchange <strong>BPDUs</strong> (every 2 s).</li><li><strong>Each non-root switch picks one root port (RP)</strong>, the best path to root. Ties: lowest path cost, then lowest neighbour BID, then lowest port number.</li><li><strong>One designated port (DP) per segment</strong> (forwarding). Every root-switch port is a DP.</li><li><strong>The rest are blocked</strong> (still listen to BPDUs).</li></ol><div class="table-wrap"><table><thead><tr><th>Link speed</th><th>10 Mbps</th><th>100 Mbps</th><th>1 Gbps</th><th>10 Gbps</th></tr></thead><tbody><tr><td>STP cost</td><td>100</td><td>19</td><td>4</td><td>2</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Port state</th><th>Does</th></tr></thead><tbody><tr><td>Blocking (20 s)</td><td>Listens to BPDUs only</td></tr><tr><td>Listening (15 s)</td><td>Takes part in election, no learning</td></tr><tr><td>Learning (15 s)</td><td>Builds MAC table, no forwarding</td></tr><tr><td>Forwarding</td><td>Normal traffic</td></tr><tr><td>Disabled</td><td>Admin shut</td></tr></tbody></table></div><div class="worked-box"><div class="worked-title"><span class="lvl hard">Hard</span> Who blocks?</div><p>SA, SB, SC all priority 32768, MACs ending ...AAAA, ...1111, ...2222. SB&ndash;SA and SB&ndash;SC are gigabit (cost 4); SA&ndash;SC is FastEthernet (19).<br>Root = <strong>SB</strong> (lowest MAC). SA root port = link to SB (cost 4 beats 4+19). SC likewise. On the SA&ndash;SC segment both have root cost 4, tie, so lower BID wins: SC&rsquo;s port is DP and <strong>SA&rsquo;s port is blocked</strong>.</p></div><div class="formula-box">SW1# show spanning-tree<br>SW1(config)# spanning-tree vlan 1 root primary &nbsp;! make it root<br>SW1(config)# spanning-tree vlan 1 priority 4096</div><div class="callout warn"><strong>Drawbacks:</strong> 30&ndash;50 s to converge (fixed by Rapid STP 802.1w), blocked links waste bandwidth, paths may be longer, and a rogue priority-0 switch can steal root (BPDU Guard / Root Guard).</div></section><section class="section-card searchable" id="mod-15" style="--sh:12"><h2><span class="badge">Module 15</span> Routing: Static, Dynamic, AD, DV vs LS, RIP / EIGRP / OSPF</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>A router keeps a <strong>routing table</strong> (destination network, next hop, exit interface, metric). <strong>Routing</strong> builds the table; <strong>forwarding</strong> uses it for each packet. A <em>routing protocol</em> (RIP, OSPF, EIGRP) is the GPS that finds roads; a <em>routed protocol</em> (IP) is the truck that drives on them.</div><div class="table-wrap"><table><thead><tr><th></th><th>Static</th><th>Dynamic</th></tr></thead><tbody><tr><td>Who builds table</td><td>Admin, by hand</td><td>Routers, automatically</td></tr><tr><td>Failover</td><td>None</td><td>Automatic</td></tr><tr><td>Overhead</td><td>Zero CPU/bandwidth</td><td>CPU, RAM, update traffic</td></tr><tr><td>Best for</td><td>Small / stub networks, default route</td><td>Large networks, redundant paths</td></tr><tr><td>AD</td><td>1</td><td>90 &ndash; 120 (by protocol)</td></tr></tbody></table></div><h3>Administrative Distance (trust score, lower wins)</h3><div class="table-wrap"><table><thead><tr><th>Source</th><th>AD</th></tr></thead><tbody><tr><td>Directly connected</td><td>0</td></tr><tr><td>Static</td><td>1</td></tr><tr><td>eBGP</td><td>20</td></tr><tr><td>EIGRP (internal)</td><td>90</td></tr><tr><td>OSPF</td><td>110</td></tr><tr><td>RIP</td><td>120</td></tr><tr><td>iBGP</td><td>200</td></tr><tr><td>Unreachable</td><td>255</td></tr></tbody></table></div><div class="callout "><strong>Decision order:</strong> (1) <em>longest prefix match</em> (/26 beats /24), (2) <em>lowest AD</em>, (3) <em>lowest metric</em> inside the same protocol.</div><div class="worked-box"><div class="worked-title"><span class="lvl medium">Medium</span> Longest prefix beats AD</div><p>Packet to 10.1.1.77. Routes: static 10.1.0.0/16 (AD 1) and OSPF 10.1.1.64/26 (AD 110). The /26 covers .64&ndash;.127, so it matches more bits and <strong>wins</strong>, despite worse AD.</p></div><h3>Autonomous System and IGP vs EGP</h3><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 295" width="820" height="295" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="28" rx="6" fill="#0f172a"/>
+          <text x="410" y="29" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">AUTONOMOUS SYSTEMS (IGP VS. BGP) &amp; REAL-WORLD ISP TIER HIERARCHY</text>
+
+          <!-- Top Half: AS1 <-> BGP <-> AS2 -->
+          <rect x="25" y="50" width="295" height="105" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="172" y="74" fill="#1e3a8a" font-size="12.5" font-weight="bold" text-anchor="middle">Autonomous System 1 (ASN 100)</text>
+          <text x="172" y="94" fill="#1e40af" font-size="11" text-anchor="middle">Intra-AS: IGP Protocols</text>
+          <text x="172" y="112" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">(RIP, OSPF, EIGRP, IS-IS)</text>
+          <text x="172" y="132" fill="#475569" font-size="10" text-anchor="middle">e.g., Country / National Carrier</text>
+
+          <line x1="320" y1="102" x2="500" y2="102" stroke="#e11d48" stroke-width="4"/>
+          <rect x="345" y="75" width="130" height="52" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+          <text x="410" y="97" fill="#9f1239" font-size="11.5" font-weight="bold" text-anchor="middle">Inter-AS: BGP</text>
+          <text x="410" y="114" fill="#881337" font-size="9.5" text-anchor="middle">Path-Vector | Policy-Based</text>
+
+          <rect x="500" y="50" width="295" height="105" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="647" y="74" fill="#1e3a8a" font-size="12.5" font-weight="bold" text-anchor="middle">Autonomous System 2 (ASN 200)</text>
+          <text x="647" y="94" fill="#1e40af" font-size="11" text-anchor="middle">Intra-AS: IGP Protocols</text>
+          <text x="647" y="112" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">(RIP, OSPF, EIGRP, IS-IS)</text>
+          <text x="647" y="132" fill="#475569" font-size="10" text-anchor="middle">e.g., International / Remote Carrier</text>
+
+          <!-- Bottom Half: ISP Hierarchy Flow -->
+          <rect x="25" y="172" width="770" height="110" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+          <text x="410" y="192" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">ISP Hierarchy Tiers &amp; Real-World Bandwidth Flow</text>
+
+          <rect x="42" y="205" width="165" height="62" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="124" y="225" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">Tier 1 (Global Backbone)</text>
+          <text x="124" y="241" fill="#78350f" font-size="9.5" text-anchor="middle">Submarine cables (AT&amp;T, NTT)</text>
+          <text x="124" y="255" fill="#78350f" font-size="9" text-anchor="middle">Settlement-free peering</text>
+
+          <text x="223" y="240" fill="#0f172a" font-size="16" font-weight="bold" text-anchor="middle">&rarr;</text>
+
+          <rect x="240" y="205" width="165" height="62" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="322" y="225" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">Tier 2 (National ISP)</text>
+          <text x="322" y="241" fill="#047857" font-size="9.5" text-anchor="middle">Buys Tier 1 transit (e.g., PTCL)</text>
+          <text x="322" y="255" fill="#047857" font-size="9" text-anchor="middle">Country-wide distribution</text>
+
+          <text x="421" y="240" fill="#0f172a" font-size="16" font-weight="bold" text-anchor="middle">&rarr;</text>
+
+          <rect x="438" y="205" width="165" height="62" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+          <text x="520" y="225" fill="#5b21b6" font-size="11" font-weight="bold" text-anchor="middle">Tier 3 / Academic Backbone</text>
+          <text x="520" y="241" fill="#6d28d9" font-size="9.5" text-anchor="middle">Local ISP / HEC (PERN)</text>
+          <text x="520" y="255" fill="#6d28d9" font-size="9" text-anchor="middle">Regional retail &amp; research</text>
+
+          <text x="619" y="240" fill="#0f172a" font-size="16" font-weight="bold" text-anchor="middle">&rarr;</text>
+
+          <rect x="636" y="205" width="142" height="62" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="707" y="225" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">End Customer</text>
+          <text x="707" y="241" fill="#1e40af" font-size="9.5" text-anchor="middle">University Campus</text>
+          <text x="707" y="255" fill="#1e40af" font-size="9" text-anchor="middle">(e.g., IBA Campus LAN)</text>
+        </svg><div class="diagram-caption">IGPs run inside each AS; BGP joins ASes; ISP tiers sit above campus networks.</div></div><p>An <strong>AS</strong> is a network group under one administration with one ASN. <strong>IGP / interior gateway protocols</strong> (RIP, EIGRP, OSPF) work inside it; <strong>EGP / exterior gateway protocols</strong> (BGP) works between ASes and follows policy, not just speed.</p><h3>Distance Vector vs Link State</h3><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 780 190" class="w-full h-auto min-w-[580px]" xmlns="http://www.w3.org/2000/svg">
+                <rect x="15" y="10" width="360" height="172" rx="10" fill="#fffbeb" stroke="#fde68a" />
+                <text x="195" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">A. Distance Vector (Bellman-Ford)</text>
+                <circle cx="75" cy="95" r="24" fill="#f59e0b" /><text x="75" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R1</text>
+                <circle cx="235" cy="95" r="24" fill="#f59e0b" /><text x="235" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R2</text>
+                <circle cx="335" cy="95" r="20" fill="#94a3b8" /><text x="335" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Net X</text>
+                <line x1="99" y1="95" x2="211" y2="95" stroke="#d97706" stroke-width="2.5" />
+                <line x1="259" y1="95" x2="315" y2="95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,2" />
+                <rect x="92" y="50" width="132" height="26" rx="5" fill="#fff" stroke="#f59e0b" />
+                <text x="158" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">&larr; "Net X is 1 hop away"</text>
+                <text x="195" y="155" text-anchor="middle" font-size="9.5" fill="#78350f">R1 only sees neighbor R2's table (blind beyond R2)</text>
+
+                <rect x="405" y="10" width="360" height="172" rx="10" fill="#eef2ff" stroke="#c7d2fe" />
+                <text x="585" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">B. Link-State (Dijkstra SPF on Full Map)</text>
+                <circle cx="490" cy="75" r="22" fill="#4f46e5" /><text x="490" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R1</text>
+                <circle cx="680" cy="75" r="22" fill="#4f46e5" /><text x="680" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R2</text>
+                <circle cx="610" cy="142" r="22" fill="#0ea5e9" /><text x="610" y="146" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">R3</text>
+
+                <line x1="512" y1="75" x2="658" y2="75" stroke="#94a3b8" stroke-width="2" />
+                <text x="585" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Cost 10</text>
+                <line x1="508" y1="88" x2="590" y2="132" stroke="#10b981" stroke-width="2.5" />
+                <text x="530" y="122" font-size="9" font-weight="800" fill="#059669">Cost 2</text>
+                <line x1="662" y1="91" x2="624" y2="127" stroke="#10b981" stroke-width="2.5" />
+                <text x="665" y="116" font-size="9" font-weight="800" fill="#059669">Cost 3</text>
+
+                <text x="610" y="177" text-anchor="middle" font-size="9.5" fill="#3730a3">Every router holds identical LSDB &amp; picks R1&rarr;R3&rarr;R2 (Cost 5 &lt; 10)!</text>
+              </svg><div class="diagram-caption">DV tells neighbours what it hears (rumour). LS floods the map so every router computes its own tree.</div></div><div class="table-wrap"><table><thead><tr><th></th><th>Distance Vector</th><th>Link State</th></tr></thead><tbody><tr><td>Algorithm (name only)</td><td>Bellman-Ford</td><td>Dijkstra (SPF)</td></tr><tr><td>Knows</td><td>Neighbour&rsquo;s distance</td><td>Whole area map (LSDB)</td></tr><tr><td>Updates</td><td>Whole table, periodic</td><td>Small LSAs when something changes</td></tr><tr><td>Convergence</td><td>Slow, count-to-infinity risk</td><td>Fast</td></tr><tr><td>Resources</td><td>Low</td><td>High</td></tr><tr><td>Examples</td><td>RIP, (E)IGRP</td><td>OSPF, IS-IS</td></tr></tbody></table></div><h3>RIP vs EIGRP vs OSPF</h3><div class="table-wrap"><table><thead><tr><th></th><th>RIP</th><th>EIGRP</th><th>OSPF</th></tr></thead><tbody><tr><td>Type</td><td>Distance vector</td><td>Advanced DV / hybrid (DUAL)</td><td>Link state</td></tr><tr><td>Metric</td><td>Hop count (max 15; 16 = unreachable)</td><td>Bandwidth + delay</td><td>Cost = 100 Mbps / link bandwidth</td></tr><tr><td>AD</td><td>120</td><td>90</td><td>110</td></tr><tr><td>Updates</td><td>Every 30 s, full table</td><td>Triggered, partial</td><td>Triggered LSAs; areas</td></tr><tr><td>Standard</td><td>Open (v1 classful, v2 classless, 224.0.0.9)</td><td>Cisco origin (224.0.0.10)</td><td>Open (224.0.0.5/6)</td></tr><tr><td>Load balancing</td><td>Equal only</td><td>Equal and unequal (variance)</td><td>Equal only</td></tr><tr><td>Scale</td><td>Small</td><td>Medium/large</td><td>Large (Area 0 backbone)</td></tr></tbody></table></div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 270" width="820" height="270" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="30" rx="6" fill="#0f172a"/>
+          <text x="410" y="30" fill="#ffffff" font-size="12.5" font-weight="bold" text-anchor="middle">OSPF HIERARCHICAL AREA ARCHITECTURE: BACKBONE (AREA 0), ABRs &amp; REGULAR AREAS</text>
+
+          <!-- Backbone Area 0 -->
+          <rect x="210" y="55" width="400" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="410" y="82" fill="#92400e" font-size="13" font-weight="bold" text-anchor="middle">Backbone Area (Area 0)</text>
+          <text x="410" y="101" fill="#78350f" font-size="11" text-anchor="middle">Central Transit Core — All inter-area traffic MUST traverse Area 0</text>
+          <text x="410" y="117" fill="#78350f" font-size="10" font-weight="bold" text-anchor="middle">AD = 110 | Dijkstra SPF | Equal-Cost Load Balancing Only</text>
+
+          <!-- ABR 1 -->
+          <rect x="225" y="142" width="140" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+          <text x="295" y="161" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">ABR 1</text>
+          <text x="295" y="176" fill="#1e40af" font-size="9.5" text-anchor="middle">(Area Border Router)</text>
+          <line x1="295" y1="127" x2="295" y2="142" stroke="#0f172a" stroke-width="2.5"/>
+
+          <!-- ABR 2 -->
+          <rect x="455" y="142" width="140" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+          <text x="525" y="161" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">ABR 2</text>
+          <text x="525" y="176" fill="#1e40af" font-size="9.5" text-anchor="middle">(Area Border Router)</text>
+          <line x1="525" y1="127" x2="525" y2="142" stroke="#0f172a" stroke-width="2.5"/>
+
+          <!-- Regular Area 1 -->
+          <rect x="70" y="200" width="310" height="55" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="225" y="222" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">Regular Area 1 (Non-Backbone)</text>
+          <text x="225" y="240" fill="#047857" font-size="10" text-anchor="middle">LSA Flooding Confined Strictly Inside Area 1</text>
+          <line x1="295" y1="186" x2="295" y2="200" stroke="#0f172a" stroke-width="2.5"/>
+
+          <!-- Regular Area 2 -->
+          <rect x="440" y="200" width="310" height="55" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="595" y="222" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">Regular Area 2 (Non-Backbone)</text>
+          <text x="595" y="240" fill="#047857" font-size="10" text-anchor="middle">LSA Flooding Confined Strictly Inside Area 2</text>
+          <line x1="525" y1="186" x2="525" y2="200" stroke="#0f172a" stroke-width="2.5"/>
+
+          <!-- Forbidden Direct Link -->
+          <line x1="380" y1="228" x2="440" y2="228" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="410" y="222" fill="#be123c" font-size="12" font-weight="bold" text-anchor="middle">&times;</text>
+        </svg><div class="diagram-caption">OSPF: all inter-area traffic crosses Area 0 through ABRs; flooding stays inside each area.</div></div><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 220" width="820" height="220" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="28" rx="6" fill="#0f172a"/>
+          <text x="410" y="29" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">EQUAL-COST (OSPF) VS. UNEQUAL-COST (EIGRP) LOAD BALANCING ACROSS MIXED-SPEED LINKS</text>
+
+          <!-- Left Box: Equal Cost -->
+          <rect x="20" y="50" width="380" height="155" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+          <text x="210" y="72" fill="#9f1239" font-size="12" font-weight="bold" text-anchor="middle">Equal-Cost Load Balancing (e.g., OSPF)</text>
+
+          <rect x="35" y="108" width="60" height="44" rx="6" fill="#0f172a"/>
+          <text x="65" y="134" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">R1</text>
+
+          <rect x="325" y="108" width="60" height="44" rx="6" fill="#0f172a"/>
+          <text x="355" y="134" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">R2</text>
+
+          <line x1="95" y1="115" x2="325" y2="115" stroke="#059669" stroke-width="3"/>
+          <text x="210" y="108" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Fast Link (1 Gbps) &rarr; 10 Packets (Underutilized)</text>
+
+          <line x1="95" y1="132" x2="325" y2="132" stroke="#d97706" stroke-width="2.5"/>
+          <text x="210" y="128" fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle">Med Link (100 Mbps) &rarr; 10 Packets</text>
+
+          <line x1="95" y1="150" x2="325" y2="150" stroke="#e11d48" stroke-width="2"/>
+          <text x="210" y="167" fill="#be123c" font-size="10.5" font-weight="bold" text-anchor="middle">Slow Link (10 Mbps) &rarr; 10 Packets (CONGESTED!)</text>
+
+          <!-- Right Box: Unequal Cost -->
+          <rect x="420" y="50" width="380" height="155" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="610" y="72" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">Unequal-Cost Load Balancing (e.g., EIGRP)</text>
+
+          <rect x="435" y="108" width="60" height="44" rx="6" fill="#0f172a"/>
+          <text x="465" y="134" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">R1</text>
+
+          <rect x="725" y="108" width="60" height="44" rx="6" fill="#0f172a"/>
+          <text x="755" y="134" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">R2</text>
+
+          <line x1="495" y1="115" x2="725" y2="115" stroke="#059669" stroke-width="4.5"/>
+          <text x="610" y="108" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Fast Link (1 Gbps) &rarr; 25 Packets (Proportional)</text>
+
+          <line x1="495" y1="132" x2="725" y2="132" stroke="#2563eb" stroke-width="3"/>
+          <text x="610" y="128" fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle">Med Link (100 Mbps) &rarr; 20 Packets</text>
+
+          <line x1="495" y1="150" x2="725" y2="150" stroke="#059669" stroke-width="2"/>
+          <text x="610" y="167" fill="#065f46" font-size="10.5" font-weight="bold" text-anchor="middle">Slow Link (10 Mbps) &rarr; 15 Packets (No Congestion!)</text>
+        </svg><div class="diagram-caption">Equal-cost sends equal shares; EIGRP unequal-cost shares by capacity.</div></div><div class="worked-box"><div class="worked-title"><span class="lvl easy">Easy</span> RIP vs bandwidth</div><p>Path A: 2 hops over 56 kbps. Path B: 3 hops over 1 Gbps. RIP counts hops only, so it picks <strong>A</strong>. OSPF would pick B.</p></div><div class="worked-box"><div class="worked-title"><span class="lvl easy">Easy</span> OSPF cost</div><p>FastEthernet = 100/100 = 1. Ethernet 10 Mbps = 100/10 = 10. Path over one of each = <strong>11</strong>.</p></div><div class="worked-box"><div class="worked-title"><span class="lvl hard">Hard</span> EIGRP variance</div><p>Best path metric (FD) = 10. Backup has FD 18 and reported distance 8; variance 2. Feasible? RD 8 &lt; 10 yes. Within variance? 18 &lt; 2&times;10 = 20 yes. Traffic splits inversely to metric: 1/10 : 1/18 &asymp; <strong>64% : 36%</strong>.</p></div><div class="callout "><strong>Count-to-infinity fixes (DV):</strong> split horizon, route poisoning, hold-down timers, max hop 15.</div></section><section class="section-card searchable" id="mod-16" style="--sh:60"><h2><span class="badge">Module 16</span> Post-Mid Labs 6&ndash;10: DHCP, DNS, Static Routing, Web, Email</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>Rule for every server lab: <strong>ping first</strong>. If ping works, the network and routes are fine and any failure is the service. If ping fails, fix IP, mask, gateway or routes before touching the server.</div><h3>Lab 6: DHCP</h3><p>Leases IP, mask, gateway and DNS automatically (UDP 67 server, 68 client). Four messages, <strong>DORA</strong>: Discover (broadcast), Offer, Request, Acknowledge.</p><div class="formula-box">R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10<br>R1(config)# ip dhcp pool LAN<br>R1(dhcp-config)# network 192.168.1.0 255.255.255.0<br>R1(dhcp-config)# default-router 192.168.1.1<br>R1(dhcp-config)# dns-server 192.168.1.5<br>R1# show ip dhcp binding<br>! Server on another subnet: R1(config-if)# ip helper-address &lt;server-ip&gt;</div><p>Server-Packet-Tracer version: Services &rarr; DHCP &rarr; ON, set pool name, gateway, DNS, start IP, mask, max users, Save. PCs: IP Configuration &rarr; DHCP.</p><h3>Lab 7: DNS</h3><p>Turns names into IPs (UDP/TCP 53). Records: <code>A</code> (name&rarr;IPv4), <code>AAAA</code> (IPv6), <code>CNAME</code> (alias), <code>MX</code> (mail), <code>NS</code> (name server). Steps: Server &rarr; Services &rarr; DNS ON &rarr; add name <code>www.suk.edu.pk</code> = server IP &rarr; set <strong>DNS Server</strong> on every client.</p><h3>Lab 8: Static Routing</h3><div class="diagram-box svg-light"><div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div><svg viewBox="0 0 820 255" width="820" height="255" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="800" height="30" rx="6" fill="#0f172a"/>
+          <text x="410" y="30" fill="#ffffff" font-size="12.5" font-weight="bold" text-anchor="middle">STATIC ROUTING TOPOLOGY: KARACHI LAN (10.0.0.0) &harr; SERIAL WAN (11.0.0.0) &harr; ISLAMABAD LAN (20.0.0.0)</text>
+
+          <!-- Karachi LAN Box -->
+          <rect x="20" y="55" width="235" height="175" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="137" y="75" fill="#1e40af" font-size="11.5" font-weight="bold" text-anchor="middle">Karachi LAN 1 (10.0.0.0/8)</text>
+
+          <rect x="35" y="92" width="75" height="36" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="72" y="108" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">PC1</text>
+          <text x="72" y="122" fill="#475569" font-size="9.5" text-anchor="middle">10.0.0.1</text>
+
+          <rect x="35" y="142" width="75" height="36" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="72" y="158" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">PC2</text>
+          <text x="72" y="172" fill="#475569" font-size="9.5" text-anchor="middle">10.0.0.2</text>
+
+          <rect x="145" y="115" width="90" height="42" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="190" y="140" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">Switch 1</text>
+          <line x1="110" y1="110" x2="145" y2="130" stroke="#0f172a" stroke-width="2"/>
+          <line x1="110" y1="160" x2="145" y2="142" stroke="#0f172a" stroke-width="2"/>
+
+          <!-- Karachi Router -->
+          <rect x="275" y="105" width="95" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="322" y="130" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle">Router Khi</text>
+          <text x="322" y="146" fill="#78350f" font-size="9.5" text-anchor="middle">Eth: 10.0.0.100</text>
+          <text x="322" y="160" fill="#be123c" font-size="9.5" font-weight="bold" text-anchor="middle">Ser: 11.0.0.1</text>
+          <line x1="235" y1="136" x2="275" y2="136" stroke="#0f172a" stroke-width="2.5"/>
+
+          <!-- Serial WAN Link -->
+          <line x1="370" y1="136" x2="450" y2="136" stroke="#e11d48" stroke-width="4"/>
+          <rect x="372" y="80" width="76" height="36" rx="4" fill="#ffe4e6" stroke="#e11d48"/>
+          <text x="410" y="96" fill="#9f1239" font-size="10" font-weight="bold" text-anchor="middle">Serial WAN</text>
+          <text x="410" y="110" fill="#9f1239" font-size="9.5" text-anchor="middle">11.0.0.0/8</text>
+
+          <!-- Islamabad Router -->
+          <rect x="450" y="105" width="95" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="497" y="130" fill="#92400e" font-size="11.5" font-weight="bold" text-anchor="middle">Router Isb</text>
+          <text x="497" y="146" fill="#be123c" font-size="9.5" font-weight="bold" text-anchor="middle">Ser: 11.0.0.2</text>
+          <text x="497" y="160" fill="#78350f" font-size="9.5" text-anchor="middle">Eth: 20.0.0.100</text>
+
+          <!-- Islamabad LAN Box -->
+          <rect x="565" y="55" width="235" height="175" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="682" y="75" fill="#1e40af" font-size="11.5" font-weight="bold" text-anchor="middle">Islamabad LAN 2 (20.0.0.0/8)</text>
+
+          <rect x="585" y="115" width="90" height="42" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="630" y="140" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">Switch 2</text>
+          <line x1="545" y1="136" x2="585" y2="136" stroke="#0f172a" stroke-width="2.5"/>
+
+          <rect x="710" y="92" width="75" height="36" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="747" y="108" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">PC1</text>
+          <text x="747" y="122" fill="#475569" font-size="9.5" text-anchor="middle">20.0.0.1</text>
+
+          <rect x="710" y="142" width="75" height="36" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <text x="747" y="158" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">PC2</text>
+          <text x="747" y="172" fill="#475569" font-size="9.5" text-anchor="middle">20.0.0.2</text>
+
+          <line x1="675" y1="130" x2="710" y2="110" stroke="#0f172a" stroke-width="2"/>
+          <line x1="675" y1="142" x2="710" y2="160" stroke="#0f172a" stroke-width="2"/>
+        </svg><div class="diagram-caption">Karachi 10.0.0.0/8 &harr; Islamabad 20.0.0.0/8 over serial 11.0.0.0/8.</div></div><div class="formula-box">Khi(config)# ip route 20.0.0.0 255.0.0.0 11.0.0.2 &nbsp;! dest network, mask, next hop<br>Isb(config)# ip route 10.0.0.0 255.0.0.0 11.0.0.1 &nbsp;! return route is mandatory<br>Khi(config)# ip route 0.0.0.0 0.0.0.0 11.0.0.2 &nbsp;! default route (classless catch-all)<br>Khi(config-if)# clock rate 64000 &nbsp;! only on the serial DCE end<br>Khi# show ip route &nbsp;! C = connected, S = static</div><ul><li><strong>Next hop</strong> = the neighbour router&rsquo;s IP on the shared link, never a city name.</li><li><strong>Default gateway</strong> = the router LAN IP a PC sends to for anything off-subnet.</li><li>Routing is two-way: without the <em>return</em> route, pings time out.</li></ul><h3>Lab 9: Web Server (with static routing)</h3><ol><li>Finish Lab 8 so both LANs ping each other.</li><li>Server &rarr; Services &rarr; HTTP ON (port 80); edit <code>index.html</code>.</li><li>Client browser: <code>http://20.0.0.5</code>, or the DNS name if Lab 7 is done.</li><li>Not loading? Check gateway, both static routes, then HTTP service.</li></ol><h3>Lab 10: Email Server</h3><p>Send with <strong>SMTP (25)</strong>; receive with <strong>POP3 (110)</strong> (or IMAP 143). Server &rarr; Services &rarr; EMAIL ON &rarr; set domain name &rarr; add users. Client &rarr; Desktop &rarr; Email: name, address <code>user@domain</code>, incoming and outgoing server (IP or DNS name), username, password &rarr; Send/Receive.</p></section><section class="section-card searchable" id="mod-17" style="--sh:100"><h2><span class="badge">Module 17</span> Post-Mid Practice Bank (Tap to Open)</h2><div class="qa-toolbar"><div class="qa-stats-row"><span class="badge ok">24 questions</span><button type="button" class="btn" id="showAllAns" style="min-height:38px;padding:6px 13px;font-size:.84rem">Show all answers</button></div></div><details class="qa-d"><summary>1. What separates guided from unguided media?</summary><p style="margin:8px 0 0">Guided give the signal a physical path (UTP, coax, fibre); unguided radiate through air/space (radio, microwave, infrared).</p></details><details class="qa-d"><summary>2. Why are the pairs in UTP twisted?</summary><p style="margin:8px 0 0">The twists make interference hit both wires equally so it cancels, reducing crosstalk and EMI.</p></details><details class="qa-d"><summary>3. Single-mode vs multimode fibre?</summary><p style="margin:8px 0 0">Single-mode: thin core, laser, long distance. Multimode: thick core, LED, short distance.</p></details><details class="qa-d"><summary>4. 16 levels at 2400 baud: bit rate?</summary><p style="margin:8px 0 0">log<sub>2</sub>16 = 4 bits/element, so 2400 &times; 4 = 9600 bps.</p></details><details class="qa-d"><summary>5. FDM vs TDM in one line each.</summary><p style="margin:8px 0 0">FDM shares by frequency (analog, simultaneous). TDM shares by time slots (digital, taking turns).</p></details><details class="qa-d"><summary>6. Why does statistical TDM need address bits but synchronous does not?</summary><p style="margin:8px 0 0">Sync slots are fixed, so position identifies the owner. Statistical slots go to whoever is active, so each needs a tag.</p></details><details class="qa-d"><summary>7. Three phases of circuit switching?</summary><p style="margin:8px 0 0">Setup, data transfer, teardown.</p></details><details class="qa-d"><summary>8. Datagram vs virtual circuit?</summary><p style="margin:8px 0 0">Datagram: no setup, full destination address per packet, may reorder. VC: setup, short VCI swapped per hop, in order.</p></details><details class="qa-d"><summary>9. Node-to-node, host-to-host, process-to-process?</summary><p style="margin:8px 0 0">Data link (MAC), network (IP), transport (port).</p></details><details class="qa-d"><summary>10. What does ARP do and how?</summary><p style="margin:8px 0 0">Maps IP to MAC: broadcast request, unicast reply.</p></details><details class="qa-d"><summary>11. Why does a switch flood?</summary><p style="margin:8px 0 0">Destination MAC unknown, or the frame is broadcast/multicast. Sent out every port except the incoming one.</p></details><details class="qa-d"><summary>12. Why is STP needed?</summary><p style="margin:8px 0 0">Ethernet has no TTL, so loops cause broadcast storms, MAC flapping and duplicate frames.</p></details><details class="qa-d"><summary>13. How is the STP root chosen?</summary><p style="margin:8px 0 0">Lowest Bridge ID: priority (default 32768) first, then lowest MAC.</p></details><details class="qa-d"><summary>14. Name the STP port states in order.</summary><p style="margin:8px 0 0">Blocking, Listening, Learning, Forwarding (Disabled aside).</p></details><details class="qa-d"><summary>15. AD of connected, static, EIGRP, OSPF, RIP?</summary><p style="margin:8px 0 0">0, 1, 90, 110, 120.</p></details><details class="qa-d"><summary>16. Distance vector vs link state?</summary><p style="margin:8px 0 0">DV: Bellman-Ford, neighbour rumours, periodic. LS: Dijkstra, full map, event-driven.</p></details><details class="qa-d"><summary>17. RIP limits?</summary><p style="margin:8px 0 0">Hop-count metric, max 15 hops, 30 s full-table updates, AD 120.</p></details><details class="qa-d"><summary>18. Why must OSPF areas touch Area 0?</summary><p style="margin:8px 0 0">Inter-area traffic is only exchanged through the backbone via ABRs.</p></details><details class="qa-d"><summary>19. OSPF vs EIGRP: biggest differences?</summary><p style="margin:8px 0 0">OSPF is open, link state, cost metric, areas. EIGRP is Cisco-origin, DUAL, bandwidth+delay, supports unequal-cost balancing.</p></details><details class="qa-d"><summary>20. Expand DORA.</summary><p style="margin:8px 0 0">Discover, Offer, Request, Acknowledge.</p></details><details class="qa-d"><summary>21. Ports for DNS, SMTP, POP3, HTTP?</summary><p style="margin:8px 0 0">53, 25, 110, 80.</p></details><details class="qa-d"><summary>22. Command for a static route and default route?</summary><p style="margin:8px 0 0"><code>ip route &lt;net&gt; &lt;mask&gt; &lt;next-hop&gt;</code>; default is <code>ip route 0.0.0.0 0.0.0.0 &lt;next-hop&gt;</code>.</p></details><details class="qa-d"><summary>23. VLAN: why use it, and how do different VLANs communicate?</summary><p style="margin:8px 0 0">It splits broadcast domains on one switch. Inter-VLAN traffic needs a router (router-on-a-stick) or Layer 3 switch.</p></details><details class="qa-d"><summary>24. VTP: which switch wins an update?</summary><p style="margin:8px 0 0">The one with the highest configuration revision number (same domain and password).</p></details></section><div class="part-banner" style="--pc:215"><span class="badge">Part C</span><strong>Final Revision Hub</strong></div><section class="section-card searchable" id="mod-18" style="--sh:215"><h2><span class="badge">Part C</span> Final Revision Hub: Formulas and 7-Day Checklist</h2><h3>Formula Sheet</h3><div class="formula-box"><strong>Addressing:</strong> hosts = 2<sup>h</sup> &minus; 2 &nbsp;|&nbsp; subnets &le; 2<sup>n</sup> &nbsp;|&nbsp; block = 256 &minus; mask octet &nbsp;|&nbsp; mesh links = n(n&minus;1)/2<br><strong>Signals:</strong> f = 1/T &nbsp;|&nbsp; &lambda; = c/f &nbsp;|&nbsp; B = f<sub>h</sub> &minus; f<sub>l</sub> &nbsp;|&nbsp; V<sub>peak</sub> = &radic;2 V<sub>rms</sub> &nbsp;|&nbsp; phase = fraction &times; 360&deg;<br><strong>Rates:</strong> bit rate = baud &times; log<sub>2</sub>L &nbsp;|&nbsp; sync TDM link = n&times;R, slot = T/n<br><strong>Delay:</strong> 3T + 3&tau; + w1 + w2 &nbsp;|&nbsp; crossbar = n&times;m crosspoints<br><strong>Routing:</strong> OSPF cost = 100 Mbps / bw &nbsp;|&nbsp; order: longest prefix &rarr; AD &rarr; metric &nbsp;|&nbsp; AD 0/1/90/110/120<br><strong>STP:</strong> BID = priority 32768 + MAC &nbsp;|&nbsp; cost 100/19/4/2 &nbsp;|&nbsp; 20 + 15 + 15 s</div><h3>Cross-Topic Traps</h3><ul><li>MAC changes every hop; IP does not (until NAT).</li><li>Port-based mux/demux (transport) is not FDM/TDM (physical).</li><li>VLSM allocation order: state which rule your teacher prefers (Module 08).</li><li>Hub = L1, switch = L2, router = L3.</li><li>STP blocks <em>ports</em>, not whole switches.</li></ul><h3>7-Day Daily Checklist <span class="badge ok" id="chkProg">0 / 21 done</span> <button type="button" class="btn secondary" id="resetChk" style="min-height:32px;padding:3px 10px;font-size:.78rem">Reset</button></h3><p>Ticks are saved in this browser, so they survive a refresh.</p><div class="grid-2"><div class="mini-card" style="margin-bottom:10px"><h4>Day 1 &middot; Mid: Modules 01&ndash;03</h4><label class="chk"><input type="checkbox" data-k="Day 10"><span>Redraw OSI + encapsulation from memory</span></label><label class="chk"><input type="checkbox" data-k="Day 11"><span>Class A/B/C ranges, masks, hosts</span></label><label class="chk"><input type="checkbox" data-k="Day 12"><span>Do Viva Checks 1&ndash;2</span></label></div><div class="mini-card" style="margin-bottom:10px"><h4>Day 2 &middot; Mid: Module 04</h4><label class="chk"><input type="checkbox" data-k="Day 20"><span>Three FLSM problems, no notes</span></label><label class="chk"><input type="checkbox" data-k="Day 21"><span>Two VLSM problems (largest first)</span></label><label class="chk"><input type="checkbox" data-k="Day 22"><span>Use the planner to verify</span></label></div><div class="mini-card" style="margin-bottom:10px"><h4>Day 3 &middot; Mid: Modules 05&ndash;07 and 09</h4><label class="chk"><input type="checkbox" data-k="Day 30"><span>TCP handshake + window drawing</span></label><label class="chk"><input type="checkbox" data-k="Day 31"><span>All Chapter 3 formulas</span></label><label class="chk"><input type="checkbox" data-k="Day 32"><span>Type Lab 3&ndash;5 commands from memory</span></label></div><div class="mini-card" style="margin-bottom:10px"><h4>Day 4 &middot; Post-mid: Modules 10&ndash;12</h4><label class="chk"><input type="checkbox" data-k="Day 40"><span>Media table</span></label><label class="chk"><input type="checkbox" data-k="Day 41"><span>FDM/TDM + bit-rate numerics</span></label><label class="chk"><input type="checkbox" data-k="Day 42"><span>Circuit vs datagram vs VC table</span></label></div><div class="mini-card" style="margin-bottom:10px"><h4>Day 5 &middot; Post-mid: Modules 13&ndash;14</h4><label class="chk"><input type="checkbox" data-k="Day 50"><span>ARP + switch learning in your words</span></label><label class="chk"><input type="checkbox" data-k="Day 51"><span>Run an STP election by hand</span></label><label class="chk"><input type="checkbox" data-k="Day 52"><span>Flooding vs broadcasting</span></label></div><div class="mini-card" style="margin-bottom:10px"><h4>Day 6 &middot; Post-mid: Modules 15&ndash;16</h4><label class="chk"><input type="checkbox" data-k="Day 60"><span>AD ladder + decision order</span></label><label class="chk"><input type="checkbox" data-k="Day 61"><span>RIP/EIGRP/OSPF table</span></label><label class="chk"><input type="checkbox" data-k="Day 62"><span>Lab 6&ndash;10 commands</span></label></div><div class="mini-card" style="margin-bottom:10px"><h4>Day 7 &middot; Final sweep</h4><label class="chk"><input type="checkbox" data-k="Day 70"><span>46 mid Q&amp;A, then 24 post-mid bank</span></label><label class="chk"><input type="checkbox" data-k="Day 71"><span>Formula sheet aloud</span></label><label class="chk"><input type="checkbox" data-k="Day 72"><span>Re-read every callout marked Trap</span></label></div></div></section></main></div>
+<div class="floating-dock"><button type="button" class="dock-btn" id="dockToggleBlurBtn">Reveal All</button><button type="button" class="dock-btn primary" id="dockTopBtn">&uarr; Top</button></div>
 <script>
 function toggleCard(card) {
   const ans = card.querySelector('.viva-a');
@@ -2002,7 +2667,7 @@ function toggleCard(card) {
       if (isMatch && !link.classList.contains('active')) {
         link.classList.add('active');
         if (window.innerWidth <= 920) {
-          link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          const nl=document.getElementById('navList'),nr=nl.getBoundingClientRect(),lr=link.getBoundingClientRect();nl.scrollTo({left:nl.scrollLeft+(lr.left-nr.left)-(nr.width-lr.width)/2,behavior:'smooth'});
         }
       } else if (!isMatch) {
         link.classList.remove('active');
@@ -2254,6 +2919,12 @@ function toggleCard(card) {
     searchInput.focus();
   });
 })();
-</script>
-</body>
-</html>
+</script><script>
+(function(){const K='cn_final_checks';let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const cb=[...document.querySelectorAll('.chk input')];
+function prog(){const el=document.getElementById('chkProg');if(el)el.textContent=cb.filter(c=>c.checked).length+' / '+cb.length+' done'}
+cb.forEach(c=>{c.checked=!!s[c.dataset.k];c.addEventListener('change',()=>{s[c.dataset.k]=c.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}prog()})});prog();
+let o=false;const b=document.getElementById('showAllAns');if(b)b.addEventListener('click',()=>{o=!o;document.querySelectorAll('details.qa-d').forEach(d=>d.open=o);b.textContent=o?'Hide all answers':'Show all answers'});
+const r=document.getElementById('resetChk');if(r)r.addEventListener('click',()=>{cb.forEach(c=>c.checked=false);s={};try{localStorage.removeItem(K)}catch(e){}prog()});
+})();
+</script></body></html>
