@@ -1040,7 +1040,7 @@ addEventListener('scroll',spy,{passive:true});spy();
 // blur recall + download
 $('#blr').onclick=function(){document.body.classList.toggle('br')};
 document.addEventListener('click',function(e){if(document.body.classList.contains('br')){var t=e.target.closest('td,.fx,.ex,.gd i,.fd');if(t)t.classList.toggle('rv')}});
-$('#dl').onclick=function(){var b=new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Data_Structures_Complete_Theory_and_Lab_Guide-v2.html';a.click()};
+$('#dl').onclick=function(){var b=new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data-structures.html';a.click()};
 // finals-only toggle: hides Lab-only sections s12/s13 and their nav links
 var FO=ld('finals')=='1';function applyFinals(){['s12','s13'].forEach(function(id){document.getElementById(id).hidden=FO;$('#nav a[href="#'+id+'"]').hidden=FO});$('#fn').classList.toggle('on',FO)}
 $('#fn').onclick=function(){FO=!FO;sv('finals',FO?'1':'0');applyFinals();spy()};applyFinals();

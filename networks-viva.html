@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Computer Networks — Complete Viva Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --h: 196;
+    --bg: hsl(var(--h), 45%, 97%);
+    --grid: hsla(var(--h), 40%, 72%, 0.28);
+    --surface: #ffffff;
+    --surface-alt: hsl(var(--h), 38%, 94%);
+    --ink: hsl(215, 35%, 14%);
+    --ink-muted: hsl(215, 18%, 38%);
+    --border: hsl(215, 35%, 16%);
+    --accent: hsl(var(--h), 82%, 38%);
+    --accent-soft: hsl(var(--h), 78%, 90%);
+    --accent-2: hsl(34, 92%, 48%);
+    --accent-2-soft: hsl(36, 95%, 91%);
+    --ok: hsl(152, 68%, 34%);
+    --ok-soft: hsl(152, 65%, 91%);
+    --warn: hsl(12, 82%, 48%);
+    --warn-soft: hsl(12, 85%, 93%);
+    --shadow: 4px 4px 0px var(--border);
+    --shadow-sm: 2px 2px 0px var(--border);
+    --radius: 12px;
+  }
+
+  [data-theme="notebook"] {
+    --h: 215;
+    --bg: #f8f9fb;
+    --grid: rgba(120, 145, 185, 0.25);
+    --surface: #ffffff;
+    --surface-alt: #eef2f7;
+    --ink: #172033;
+    --ink-muted: #4b5875;
+    --border: #172033;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+  }
+
+  [data-theme="parchment"] {
+    --h: 38;
+    --bg: #fbf6ec;
+    --grid: rgba(180, 148, 102, 0.24);
+    --surface: #fffdf9;
+    --surface-alt: #f4ead7;
+    --ink: #2a2118;
+    --ink-muted: #5c4d3c;
+    --border: #2a2118;
+    --accent: #b45309;
+    --accent-soft: #fef3c7;
+  }
+
+  [data-theme="lagoon"] {
+    --h: 174;
+    --bg: #f2fbf9;
+    --grid: rgba(65, 165, 150, 0.24);
+    --surface: #ffffff;
+    --surface-alt: #e3f6f2;
+    --ink: #102a27;
+    --ink-muted: #395c57;
+    --border: #102a27;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+  }
+
+  [data-theme="midnight"] {
+    --h: 205;
+    --bg: #0f172a;
+    --grid: rgba(56, 189, 248, 0.12);
+    --surface: #1e293b;
+    --surface-alt: #273549;
+    --ink: #f1f5f9;
+    --ink-muted: #94a3b8;
+    --border: #38bdf8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.18);
+    --accent-2: #fbbf24;
+    --accent-2-soft: rgba(251, 191, 36, 0.16);
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.16);
+    --warn: #fb7185;
+    --warn-soft: rgba(251, 113, 133, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.68;
+    overflow-x: hidden;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 16px));
+  }
+
+  /* Scroll progress bar */
+  #progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: transparent;
+    z-index: 1100;
+    pointer-events: none;
+  }
+  #progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.08s linear;
+  }
+
+  /* Layout */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 28px;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  /* Sidebar (Desktop) */
+  .sidebar {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+
+  .mobile-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mobile-actions {
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-family: 'Figtree', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .icon-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  [data-theme="midnight"] .icon-btn.active { color: #0f172a; }
+
+  .brand-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    margin: 0 0 6px;
+  }
+
+  .brand-sub {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .sidebar-controls {
+    display: block;
+  }
+
+  .theme-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .theme-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-family: 'Figtree', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .theme-btn:hover { transform: translateY(-1px); }
+  .theme-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  [data-theme="midnight"] .theme-btn.active { color: #0f172a; }
+
+  .search-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .search-box {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 34px 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-family: 'Figtree', sans-serif;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+  }
+  .search-box:focus {
+    outline: none;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .clear-search {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    display: none;
+  }
+  .clear-search.visible { display: block; }
+
+  .nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    min-height: 38px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    transition: all 0.12s;
+  }
+  .nav-list a:hover, .nav-list a.active {
+    background: var(--accent-soft);
+    border-color: var(--border);
+    color: var(--ink);
+  }
+  .nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 6px;
+  }
+
+  /* Main content */
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .hero {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .badge.warn { background: var(--warn-soft); }
+  .badge.ok { background: var(--ok-soft); }
+  .badge.gold { background: var(--accent-2-soft); }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1.55rem, 3vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.18;
+    margin: 0 0 10px;
+  }
+
+  h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(1.28rem, 2.2vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 22px 0 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+    color: var(--ink);
+  }
+
+  .section-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 26px;
+    scroll-margin-top: 104px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .section-card ul, .section-card ol {
+    padding-left: 20px;
+  }
+  .section-card li {
+    margin-bottom: 8px;
+  }
+
+  .simple-box {
+    background: var(--accent-soft);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0 18px;
+  }
+  .simple-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .callout {
+    background: var(--accent-2-soft);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .callout.warn { background: var(--warn-soft); }
+  .callout.ok { background: var(--ok-soft); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  .mini-card {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow-sm);
+  }
+  .mini-card h4 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+  }
+
+  /* Tables with mobile scroll cue & sticky first column */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 14px 0;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: var(--surface);
+  }
+  th, td {
+    padding: 9px 12px;
+    border-bottom: 1.5px solid var(--border);
+    border-right: 1.5px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: var(--surface-alt);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+  }
+
+  code, .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86em;
+    background: var(--surface-alt);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(0,0,0,0.15);
+    word-break: break-word;
+  }
+  table code, .formula-box code {
+    word-break: normal;
+  }
+
+  .formula-box {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface-alt);
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin: 12px 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Worked problem box */
+  .worked-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .worked-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+    color: var(--accent);
+  }
+
+  /* Diagrams */
+  .diagram-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 16px 0;
+    text-align: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .diagram-scroll-hint {
+    display: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .diagram-caption {
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* Blur reveal self-test */
+  .viva-check {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 15px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .viva-check:active {
+    transform: translate(1px, 1px);
+  }
+  .viva-q {
+    font-weight: 700;
+    margin-bottom: 9px;
+    line-height: 1.45;
+  }
+  .viva-a {
+    filter: blur(6px);
+    user-select: none;
+    background: var(--surface);
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    line-height: 1.55;
+    transition: filter 0.18s ease, border-style 0.18s ease;
+  }
+  .viva-a.revealed {
+    filter: none;
+    user-select: text;
+    border-style: solid;
+  }
+  .reveal-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--accent);
+    margin-top: 6px;
+    display: inline-block;
+    font-weight: 700;
+  }
+  .viva-check.is-open .reveal-hint {
+    color: var(--ok);
+  }
+
+  /* Q&A Filter Toolbar */
+  .qa-toolbar {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .qa-stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .qa-filter-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .qa-pill {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Figtree', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .qa-pill.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  [data-theme="midnight"] .qa-pill.active { color: #0f172a; }
+
+  /* Interactive Calculator & Quiz Controls */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .calc-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px; /* Prevents iOS auto-zoom */
+  }
+  .btn {
+    border: 2px solid var(--border);
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 0.94rem;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  [data-theme="midnight"] .btn { color: #0f172a; }
+  .btn:hover { transform: translate(-1px, -1px); }
+  .btn:active { transform: translate(1px, 1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  /* Floating Thumb Bar for Phone & Quick Actions */
+  .floating-dock {
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 950;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dock-btn {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    min-height: 42px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .dock-btn.primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  [data-theme="midnight"] .dock-btn.primary { color: #0f172a; }
+
+  .hidden-search, .hidden-cat { display: none !important; }
+
+  /* ========================================================= */
+  /* MOBILE-FIRST PHONE OPTIMIZATIONS (<= 920px)               */
+  /* ========================================================= */
+  @media (max-width: 920px) {
+    html {
+      font-size: 16.5px;
+    }
+    .app-shell {
+      grid-template-columns: 1fr;
+      padding: 8px 10px 48px;
+      gap: 14px;
+    }
+    /* Ultra-compact sticky top header so reading space is maximized */
+    .sidebar {
+      position: sticky;
+      top: 4px;
+      z-index: 900;
+      max-height: none;
+      padding: 9px 11px;
+      border-radius: 10px;
+    }
+    .brand-title {
+      font-size: 1rem;
+      margin: 0;
+    }
+    .brand-sub {
+      display: none;
+    }
+    .mobile-actions {
+      display: flex;
+    }
+    /* Collapsible search & theme drawer on mobile */
+    .sidebar-controls {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border);
+    }
+    .sidebar-controls.open {
+      display: block;
+    }
+    .nav-list {
+      flex-direction: row;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-top: 8px;
+      padding-bottom: 2px;
+      gap: 6px;
+    }
+    .nav-list::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-list a {
+      white-space: nowrap;
+      font-size: 0.8rem;
+      min-height: 34px;
+      padding: 5px 10px;
+      background: var(--surface-alt);
+      border-color: rgba(0,0,0,0.12);
+    }
+    .nav-list a.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--border);
+    }
+    .nav-list a.active .nav-num {
+      color: #fff;
+    }
+    [data-theme="midnight"] .nav-list a.active,
+    [data-theme="midnight"] .nav-list a.active .nav-num {
+      color: #0f172a;
+    }
+
+    .section-card, .hero {
+      padding: 16px 14px;
+      scroll-margin-top: 102px;
+    }
+
+    .hero-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .hero-buttons .btn {
+      font-size: 0.84rem;
+      padding: 9px 10px;
+    }
+
+    /* Sticky first column on mobile tables so row labels never disappear while swiping */
+    table {
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 8px 9px;
+    }
+    th:first-child, td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface-alt);
+      box-shadow: 2px 0 0 var(--border);
+    }
+
+    /* Keep wide SVGs crisp and swipeable on small screens */
+    .diagram-box {
+      padding: 10px;
+      text-align: left;
+    }
+    .diagram-scroll-hint {
+      display: block;
+    }
+    .diagram-box svg {
+      min-width: 640px;
+    }
+    .diagram-caption {
+      text-align: center;
+    }
+
+    .worked-box {
+      padding: 13px 12px;
+    }
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="progress-wrap"><div id="progress-bar"></div></div>
+
+<div class="app-shell">
+  <!-- Sticky Navigation Header / Sidebar -->
+  <aside class="sidebar" id="topNav">
+    <div class="mobile-top-bar">
+      <div>
+        <div class="brand-title">CN Viva Master Guide</div>
+        <p class="brand-sub">Sir Fayaz's notes, handwritten lectures, Chapter 3 slides &amp; audit extras — in plain English.</p>
+      </div>
+      <div class="mobile-actions">
+        <button class="icon-btn" id="toggleSearchBtn" aria-expanded="false" aria-controls="mobileDrawer">Search</button>
+        <button class="icon-btn" id="toggleThemeBtn" aria-expanded="false" aria-controls="mobileDrawer">Themes</button>
+      </div>
+    </div>
+
+    <div class="sidebar-controls" id="mobileDrawer">
+      <div class="theme-row" aria-label="Theme Switcher">
+        <button class="theme-btn active" data-set-theme="aqua">Aqua</button>
+        <button class="theme-btn" data-set-theme="notebook">Notebook</button>
+        <button class="theme-btn" data-set-theme="parchment">Parchment</button>
+        <button class="theme-btn" data-set-theme="lagoon">Lagoon</button>
+        <button class="theme-btn" data-set-theme="midnight">Midnight</button>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="topicSearch" class="search-box" placeholder="Filter (VLSM, SYN, 127, Nyquist)...">
+        <button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+      </div>
+    </div>
+
+    <ul class="nav-list" id="navList">
+      <li><a href="#mod-1"><span class="nav-num">01</span>Basics &amp; Topologies</a></li>
+      <li><a href="#mod-2"><span class="nav-num">02</span>OSI &amp; Addressing</a></li>
+      <li><a href="#mod-3"><span class="nav-num">03</span>IPv4 &amp; CIDR</a></li>
+      <li><a href="#mod-4"><span class="nav-num">04</span>FLSM &amp; VLSM</a></li>
+      <li><a href="#mod-5"><span class="nav-num">05</span>TCP &amp; UDP</a></li>
+      <li><a href="#mod-6"><span class="nav-num">06</span>Routing &amp; L2</a></li>
+      <li><a href="#mod-7"><span class="nav-num">07</span>Physical (Ch. 3)</a></li>
+      <li><a href="#mod-8"><span class="nav-num">08</span>Traps &amp; 46 Q&amp;A</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="pill-row">
+        <span class="badge">Class Notes + Badged Extras</span>
+        <span class="badge ok">Sir Fayaz's Exact Examples</span>
+        <span class="badge gold">Tap-to-Reveal Viva Cards</span>
+        <span class="badge warn">Conflicts Flagged</span>
+      </div>
+      <h1>Computer Networks — Complete Viva Study Guide</h1>
+      <p style="margin:0; color:var(--ink-muted);">
+        Built from every single page of <strong>Sir Fayaz's 26-page PDF</strong>, all <strong>14 handwritten lecture photos</strong>, all <strong>non-skipped Chapter 3 Physical Layer slides</strong>, and the <strong>supplementary guide topics</strong> (badged as <span class="badge gold" style="padding:1px 7px;">Guide / Extra</span>).
+      </p>
+      <div class="hero-buttons" style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn" id="revealAllBtn">Reveal All Answers</button>
+        <button class="btn secondary" id="hideAllBtn">Blur All (Test Mode)</button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: FOUNDATIONS, DEVICES & TOPOLOGIES               -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-1">
+      <h2><span class="badge">Module 01</span> Networking Foundations, Devices &amp; Topologies</h2>
+
+      <div class="simple-box">
+        <span class="simple-label">In Plain Words</span>
+        Networking is simply connecting two or more devices so they can share data reliably and fast. Even when you type a friendly word like <code>"Hello"</code> on WhatsApp, the network doesn't understand English — it converts every character into <strong>bits (0s and 1s)</strong>, packs them into small envelopes called <strong>packets</strong>, and moves them across wires or airwaves to the destination.
+      </div>
+
+      <h3>1.1 Core Definitions (From Handwritten Notes)</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>Networking &amp; Bits</h4>
+          <p style="margin:0;">Connecting computers/devices to share information and moving bits reliably from one device to another. Example: sending <code>"Hello"</code> becomes binary bits: <code>01001000 01100101 01101100 01101100 01101111</code>.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Host</h4>
+          <p style="margin:0;"><strong>Any device</strong> connected to a network that sends or receives data — such as a laptop, smartphone, server, or smart IoT device.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Client</h4>
+          <p style="margin:0;">A device or application that <strong>requests</strong> a service or data. Example: your web browser requesting a page from Google's server (your PC acts as the client).</p>
+        </div>
+        <div class="mini-card">
+          <h4>Server</h4>
+          <p style="margin:0;">A powerful computer or program that <strong>provides</strong> a service or data to other computers (clients) upon request.</p>
+        </div>
+      </div>
+
+      <p><strong>Network vs. internet:</strong> A <strong>network</strong> is a collection of connected devices (e.g., PCs in one lab). An <strong>internet</strong> (lowercase <em>i</em>) is a huge network of interconnected networks — often called <em>"the network of networks."</em> <span class="badge gold">Guide / Extra</span> Capital-<strong>I</strong> <strong>Internet</strong> refers specifically to the global public network using TCP/IP.</p>
+
+      <h3>1.2 Network Scale Ladder: PAN &rarr; LAN &rarr; CAN &rarr; MAN &rarr; WAN</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Full Name</th>
+              <th>Geographic Area</th>
+              <th>Class Examples &amp; Media</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PAN</strong></td>
+              <td>Personal Area Network</td>
+              <td>One person (~1–10 meters)</td>
+              <td>Laptop, phone, wireless earbuds via <strong>Bluetooth</strong> or <strong>USB</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>LAN</strong></td>
+              <td>Local Area Network</td>
+              <td>One room, office, or single building</td>
+              <td>PCs in an <strong>ML lab</strong> connected via <strong>Ethernet, Wi-Fi, or local fibre</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>WLAN</strong></td>
+              <td>Wireless LAN</td>
+              <td>Same as LAN, without cables</td>
+              <td>Laptop, phone, and tablet connected over <strong>Wi-Fi</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>CAN</strong></td>
+              <td>Campus Area Network</td>
+              <td>Multiple buildings on a university/corporate campus</td>
+              <td>Linking different departments inside a campus (e.g., NED / Sukkur IBA).</td>
+            </tr>
+            <tr>
+              <td><strong>MAN</strong></td>
+              <td>Metropolitan Area Network</td>
+              <td>An entire city</td>
+              <td>City-wide ISP backbone or municipal network.</td>
+            </tr>
+            <tr>
+              <td><strong>WAN</strong></td>
+              <td>Wide Area Network</td>
+              <td>Across cities, countries, or continents</td>
+              <td>Linking a <strong>Karachi lab to an Islamabad lab</strong>. The <strong>Internet</strong> is the biggest interconnected WAN infrastructure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.3 Network Hardware Devices (How Your Home &amp; Lab Connect)</h3>
+      <div class="diagram-box">
+        <div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div>
+        <svg viewBox="0 0 820 210" width="100%" style="max-width:800px; height:auto;" role="img" aria-label="ISP Modem Router Switch End Devices Diagram">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <!-- Cloud -->
+          <rect x="15" y="65" width="120" height="70" rx="14" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="2"/>
+          <text x="75" y="96" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">INTERNET</text>
+          <text x="75" y="116" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">ISP (PTCL / Fibre)</text>
+
+          <line x1="135" y1="100" x2="180" y2="100" stroke="var(--border)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Modem -->
+          <rect x="185" y="60" width="130" height="80" rx="10" fill="var(--accent-2-soft)" stroke="var(--border)" stroke-width="2"/>
+          <text x="250" y="92" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">MODEM</text>
+          <text x="250" y="111" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Translates ISP signal</text>
+          <text x="250" y="127" text-anchor="middle" font-size="11" fill="var(--ink-muted)">(Home &harr; ISP)</text>
+
+          <line x1="315" y1="100" x2="360" y2="100" stroke="var(--border)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Router -->
+          <rect x="365" y="55" width="150" height="90" rx="10" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="2"/>
+          <text x="440" y="86" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">ROUTER (L1–L3)</text>
+          <text x="440" y="105" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Uses IP Addresses</text>
+          <text x="440" y="121" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">4–5 Ports • Connects</text>
+          <text x="440" y="136" text-anchor="middle" font-size="11" fill="var(--ink-muted)">different networks</text>
+
+          <line x1="515" y1="100" x2="565" y2="100" stroke="var(--border)" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text x="540" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">Ethernet</text>
+
+          <!-- Switch -->
+          <rect x="570" y="55" width="135" height="90" rx="10" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="2"/>
+          <text x="637" y="86" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">SWITCH (L2)</text>
+          <text x="637" y="105" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">Uses MAC Addresses</text>
+          <text x="637" y="121" text-anchor="middle" font-size="11.5" fill="var(--ink-muted)">~24 Ports • Same LAN</text>
+          <text x="637" y="136" text-anchor="middle" font-size="11" fill="var(--ink-muted)">(Offline LAN games)</text>
+
+          <!-- End Devices -->
+          <line x1="705" y1="75" x2="735" y2="42" stroke="var(--border)" stroke-width="2"/>
+          <line x1="705" y1="100" x2="735" y2="100" stroke="var(--border)" stroke-width="2"/>
+          <line x1="705" y1="125" x2="735" y2="158" stroke="var(--border)" stroke-width="2"/>
+
+          <rect x="735" y="22" width="72" height="36" rx="7" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="771" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">PCs</text>
+
+          <rect x="735" y="82" width="72" height="36" rx="7" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="771" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Printer</text>
+
+          <rect x="735" y="142" width="72" height="36" rx="7" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="771" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Speaker</text>
+        </svg>
+        <div class="diagram-caption">Figure 1.1: Exact device chain from your handwritten notes (HW9). Note: Home ISP boxes often combine Modem + Router in one box (HW3).</div>
+      </div>
+
+      <ul>
+        <li><strong>Switch (Layer 2):</strong> Connects many devices (PCs, printers, speakers) <em>within a single LAN</em> (~24 ports). Forwards frames using <strong>MAC addresses</strong>. As noted in class: <em>"with only a switch, you can play offline LAN games"</em> without Internet.</li>
+        <li><strong>Router (Layers 1–3 — marked <span class="badge warn" style="padding:1px 6px;">IMP</span> in HW13):</strong> Connects <strong>different networks</strong> together (e.g., your LAN to the Internet, or two campus subnets). Uses <strong>IP addresses</strong> and routing protocols to pick the best path. Usually has 4–5 ports. Also provides security, QoS, and compression (PDF p.25).</li>
+        <li><strong>Modem:</strong> The bridge between your home network and your ISP (PTCL, fibre provider). Converts ISP line signals into usable digital data for your router and vice versa.</li>
+        <li><strong>NIC / LAN Card:</strong> Network Interface Card inside a PC that connects it to the network. Its 48-bit MAC address is burned into its ROM.</li>
+        <li><strong>Hub (Layer 1):</strong> Dumb multi-port repeater shown in star diagrams; broadcasts incoming electrical signals to every port (unlike a smart switch).</li>
+      </ul>
+
+      <h3>1.4 Network Topologies (Layout &amp; Design)</h3>
+      <p><strong>Topology</strong> is the way computers and devices are arranged and connected in a network. Choosing a topology depends on <strong>4 factors</strong> (HW14): (1) how devices communicate, (2) how much cable is needed, (3) what happens if one cable/device fails (fault tolerance), and (4) cost.</p>
+      <ul>
+        <li><strong>Physical Topology:</strong> How devices and cables are <em>physically</em> laid out in the room/building.</li>
+        <li><strong>Logical Topology:</strong> How data <em>actually flows</em> between devices (e.g., physically wired as a star, logically passing tokens in a ring).</li>
+      </ul>
+
+      <div class="diagram-box">
+        <div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div>
+        <svg viewBox="0 0 820 205" width="100%" style="max-width:800px; height:auto;" role="img" aria-label="Bus Star Ring Mesh Topologies">
+          <!-- BUS -->
+          <g transform="translate(10,10)">
+            <rect x="0" y="0" width="185" height="180" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="92" y="24" text-anchor="middle" font-weight="800" font-size="13.5" fill="var(--ink)">1. BUS</text>
+            <line x1="20" y1="90" x2="165" y2="90" stroke="var(--accent)" stroke-width="4"/>
+            <line x1="40" y1="55" x2="40" y2="90" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="40" cy="50" r="12" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="40" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">PC1</text>
+            <line x1="92" y1="55" x2="92" y2="90" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="92" cy="50" r="12" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="92" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">PC2</text>
+            <line x1="66" y1="90" x2="66" y2="125" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="66" cy="130" r="12" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="66" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">PC3</text>
+            <line x1="140" y1="90" x2="140" y2="125" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="140" cy="130" r="12" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="140" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">PC4</text>
+            <text x="92" y="165" text-anchor="middle" font-size="11" fill="var(--ink-muted)">1 Backbone Cable</text>
+          </g>
+
+          <!-- STAR -->
+          <g transform="translate(212,10)">
+            <rect x="0" y="0" width="185" height="180" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="92" y="24" text-anchor="middle" font-weight="800" font-size="13.5" fill="var(--ink)">2. STAR</text>
+            <line x1="92" y1="90" x2="45" y2="52" stroke="var(--border)" stroke-width="2"/>
+            <line x1="92" y1="90" x2="140" y2="52" stroke="var(--border)" stroke-width="2"/>
+            <line x1="92" y1="90" x2="45" y2="130" stroke="var(--border)" stroke-width="2"/>
+            <line x1="92" y1="90" x2="140" y2="130" stroke="var(--border)" stroke-width="2"/>
+            <rect x="68" y="76" width="48" height="28" rx="6" fill="var(--accent)" stroke="var(--border)" stroke-width="2"/>
+            <text x="92" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Switch</text>
+            <circle cx="45" cy="52" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="140" cy="52" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="45" cy="130" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="140" cy="130" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <text x="92" y="165" text-anchor="middle" font-size="11" fill="var(--ink-muted)">Central Switch/Hub</text>
+          </g>
+
+          <!-- RING -->
+          <g transform="translate(414,10)">
+            <rect x="0" y="0" width="185" height="180" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="92" y="24" text-anchor="middle" font-weight="800" font-size="13.5" fill="var(--ink)">3. RING</text>
+            <circle cx="92" cy="92" r="42" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <circle cx="92" cy="50" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="134" cy="92" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="92" cy="134" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <circle cx="50" cy="92" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <text x="92" y="165" text-anchor="middle" font-size="11" fill="var(--ink-muted)">1-Direction Closed Loop</text>
+          </g>
+
+          <!-- MESH (n=5 -> 10 links) -->
+          <g transform="translate(616,10)">
+            <rect x="0" y="0" width="192" height="180" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="96" y="24" text-anchor="middle" font-weight="800" font-size="13.5" fill="var(--ink)">4. MESH (n=5)</text>
+            <g stroke="var(--accent)" stroke-width="1.6">
+              <line x1="96" y1="46" x2="144" y2="78"/>
+              <line x1="96" y1="46" x2="126" y2="132"/>
+              <line x1="96" y1="46" x2="66" y2="132"/>
+              <line x1="96" y1="46" x2="48" y2="78"/>
+              <line x1="144" y1="78" x2="126" y2="132"/>
+              <line x1="144" y1="78" x2="66" y2="132"/>
+              <line x1="144" y1="78" x2="48" y2="78"/>
+              <line x1="126" y1="132" x2="66" y2="132"/>
+              <line x1="126" y1="132" x2="48" y2="78"/>
+              <line x1="66" y1="132" x2="48" y2="78"/>
+            </g>
+            <circle cx="96" cy="46" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="96" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">1</text>
+            <circle cx="144" cy="78" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="144" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">2</text>
+            <circle cx="126" cy="132" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="126" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">3</text>
+            <circle cx="66" cy="132" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="66" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">4</text>
+            <circle cx="48" cy="78" r="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text x="48" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">5</text>
+            <text x="96" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">5(4)/2 = 10 Links</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Topology</th>
+              <th>How It Works (Class Details)</th>
+              <th>Pros</th>
+              <th>Cons / Failure Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bus</strong></td>
+              <td>All PCs share one main <strong>backbone cable</strong>. <em>Class example:</em> PC1 sends data to PC4 &rarr; travels along backbone &rarr; PC2 &amp; PC3 inspect destination, see it's not for them, and ignore it; PC4 accepts it.</td>
+              <td>Cheap, easy to install, little cable needed.</td>
+              <td>If the backbone cable breaks, the <strong>entire network stops</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Star</strong></td>
+              <td>Every device connects directly to a central <strong>switch or hub</strong>.</td>
+              <td>Easy to manage; if 1 PC/cable fails, only that PC is affected.</td>
+              <td>Single point of failure: if the <strong>central switch fails, all devices go offline</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Ring</strong></td>
+              <td>Each device connects to exactly 2 neighbors in a loop; data travels in <strong>one direction</strong>.</td>
+              <td>Simple one-direction data path; every device repeats the signal.</td>
+              <td>If <strong>one device or cable fails</strong>, the loop breaks and the whole network fails.</td>
+            </tr>
+            <tr>
+              <td><strong>Mesh</strong></td>
+              <td>Every device connects directly to every other device.<br><strong>Links formula:</strong> <code>n(n - 1) / 2</code><br><em>Worked example:</em> <code>n = 5 &rarr; 5(4)/2 = 10 links</code>. <span class="badge gold">Guide / Extra</span> Ports per device = <code>n - 1</code>.</td>
+              <td><strong>Highest reliability</strong> &amp; fault tolerance (backup paths exist).</td>
+              <td>Very <strong>expensive and complex</strong> to install (lots of cabling).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong><span class="badge gold">Guide / Extra</span> Data Communication Basics (Lectures 1–2 Guides):</strong>
+        <ul style="margin:6px 0 0;">
+          <li><strong>5 Components of Data Communication:</strong> Message, Sender, Receiver, Transmission Medium, and Protocol (set of rules).</li>
+          <li><strong>3 Data Flow Modes:</strong> <em>Simplex</em> (one-way only, e.g., keyboard to monitor / TV broadcast), <em>Half-Duplex</em> (both ways, one at a time, e.g., walkie-talkie), <em>Full-Duplex</em> (both ways simultaneously, e.g., phone call / modern switched Ethernet).</li>
+          <li><strong>Connections:</strong> <em>Point-to-Point</em> (dedicated link between 2 devices) vs. <em>Multipoint</em> (shared link among &gt;2 devices, like Bus topology).</li>
+          <li><strong>3 Network Criteria:</strong> Performance (transit/response time), Reliability (failure frequency/recovery), Security (protecting data from unauthorized access).</li>
+        </ul>
+      </div>
+
+      <div class="viva-check" onclick="toggleCard(this)">
+        <div class="viva-q"><span>Viva Check 1:</span> In a Bus topology with PC1, PC2, PC3, and PC4, if PC1 sends data to PC4, do PC2 and PC3 receive the electrical signal? Why don't they process it?</div>
+        <div class="viva-a">
+          <strong>Yes!</strong> Because all devices share the single backbone cable, the signal travels past PC2 and PC3. Both check the destination address on the frame, see that it belongs to PC4 (not them), and discard/ignore it.
+        </div>
+        <span class="reveal-hint">Tap card to reveal / hide answer</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: OSI MODEL, ENCAPSULATION & ADDRESSING           -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-2">
+      <h2><span class="badge">Module 02</span> OSI Model, Encapsulation &amp; Addressing</h2>
+
+      <div class="simple-box">
+        <span class="simple-label">In Plain Words</span>
+        Sending a message across the world is like mailing a letter. You write the message (<strong>Application</strong>), translate/seal it (<strong>Presentation/Session</strong>), write which person inside the house should open it (<strong>Transport &rarr; Port Number</strong>), write the street/city address (<strong>Network &rarr; IP Address</strong>), hand it to the local postman for the next hop (<strong>Data Link &rarr; MAC Address</strong>), and put it on a truck/plane (<strong>Physical &rarr; Bits/Signals</strong>).
+      </div>
+
+      <h3>2.1 The 7-Layer OSI Reference Model (Developed by ISO)</h3>
+      <p><strong>Class Mnemonic (Layers 7 &rarr; 1):</strong> <code><strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing</code></p>
+
+      <div class="diagram-box">
+        <div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div>
+        <svg viewBox="0 0 860 355" width="100%" style="max-width:840px; height:auto;" role="img" aria-label="OSI 7 Layer Encapsulation and Decapsulation">
+          <!-- Column Headers -->
+          <text x="150" y="22" text-anchor="middle" font-weight="800" font-size="13" fill="var(--accent)">SENDER (Top &rarr; Bottom: Encapsulation)</text>
+          <text x="430" y="22" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)">WhatsApp "Hello" Job &amp; PDU</text>
+          <text x="710" y="22" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ok)">RECEIVER (Bottom &rarr; Top: Decapsulation)</text>
+
+          <!-- Vertical Flow Indicators -->
+          <line x1="16" y1="42" x2="16" y2="294" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#arr)"/>
+          <line x1="844" y1="294" x2="844" y2="42" stroke="var(--ok)" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <g font-size="12.5" font-weight="700">
+            <!-- L7 -->
+            <rect x="30" y="36" width="240" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="150" y="56" text-anchor="middle" fill="var(--ink)">7. Application Layer</text>
+            <text x="430" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-muted)">App UI ("Hello") &bull; PDU: <tspan font-weight="800" fill="var(--ink)">Data</tspan></text>
+            <rect x="590" y="36" width="240" height="32" rx="6" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="710" y="56" text-anchor="middle" fill="var(--ink)">7. Application Layer</text>
+
+            <!-- L6 -->
+            <rect x="30" y="75" width="240" height="32" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="150" y="95" text-anchor="middle" fill="var(--ink)">6. Presentation Layer</text>
+            <text x="430" y="95" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-muted)">Encryption, Compression, Translation</text>
+            <rect x="590" y="75" width="240" height="32" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="710" y="95" text-anchor="middle" fill="var(--ink)">6. Presentation Layer</text>
+
+            <!-- L5 -->
+            <rect x="30" y="114" width="240" height="32" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="150" y="134" text-anchor="middle" fill="var(--ink)">5. Session Layer</text>
+            <text x="430" y="134" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-muted)">Start, Manage &amp; End Session</text>
+            <rect x="590" y="114" width="240" height="32" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="710" y="134" text-anchor="middle" fill="var(--ink)">5. Session Layer</text>
+
+            <!-- L4 -->
+            <rect x="30" y="153" width="240" height="32" rx="6" fill="var(--accent-2-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="150" y="173" text-anchor="middle" fill="var(--ink)">4. Transport Layer</text>
+            <text x="430" y="173" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Which app? &rarr; <tspan font-weight="800">Port No.</tspan> (Segment/Datagram)</text>
+            <rect x="590" y="153" width="240" height="32" rx="6" fill="var(--accent-2-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="710" y="173" text-anchor="middle" fill="var(--ink)">4. Transport Layer</text>
+
+            <!-- L3 -->
+            <rect x="30" y="192" width="240" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="150" y="212" text-anchor="middle" fill="var(--ink)">3. Network Layer (Router)</text>
+            <text x="430" y="212" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Which PC &amp; path? &rarr; <tspan font-weight="800">IP + Routing</tspan> (Packet)</text>
+            <rect x="590" y="192" width="240" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="710" y="212" text-anchor="middle" fill="var(--ink)">3. Network Layer</text>
+
+            <!-- L2 -->
+            <rect x="30" y="231" width="240" height="32" rx="6" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="150" y="251" text-anchor="middle" fill="var(--ink)">2. Data Link Layer (Switch)</text>
+            <text x="430" y="251" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Next local device? &rarr; <tspan font-weight="800">MAC Addr</tspan> (Frame)</text>
+            <rect x="590" y="231" width="240" height="32" rx="6" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="710" y="251" text-anchor="middle" fill="var(--ink)">2. Data Link Layer</text>
+
+            <!-- L1 -->
+            <rect x="30" y="270" width="240" height="32" rx="6" fill="var(--warn-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="150" y="290" text-anchor="middle" fill="var(--ink)">1. Physical Layer (Cable/Wi-Fi)</text>
+            <text x="430" y="290" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">Hardware transmit &rarr; <tspan font-weight="800">Signals / Bits</tspan></text>
+            <rect x="590" y="270" width="240" height="32" rx="6" fill="var(--warn-soft)" stroke="var(--border)" stroke-width="1.8"/>
+            <text x="710" y="290" text-anchor="middle" fill="var(--ink)">1. Physical Layer</text>
+          </g>
+
+          <!-- Bottom wire -->
+          <path d="M 150 302 L 150 332 L 710 332 L 710 305" fill="none" stroke="var(--border)" stroke-width="2.5" marker-end="url(#arr)"/>
+          <rect x="260" y="319" width="340" height="24" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="430" y="335" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">Physical Transmission Medium (Bits: 01001000...)</text>
+        </svg>
+      </div>
+
+      <ul>
+        <li><strong>Encapsulation (Sender Side — Top &rarr; Bottom):</strong> As data moves down the layers, each lower layer wraps the data with its own header/control info (and Layer 2 adds a trailer for error checking).</li>
+        <li><strong>Decapsulation (Receiver Side — Bottom &rarr; Top):</strong> As data moves up the layers at the destination, each layer strips off the header added by its matching sender layer until clean data reaches the app.</li>
+        <li><strong>Packet Example from HW3:</strong> Suppose the system-defined packet size is <code>4</code> characters and you send <code>"HELLOWORLD"</code> &rarr; split into packets (Packet 1 carries <code>Source IP | Destination IP | Packet Info | Data: "Hell"</code>, Packet 2 carries <code>"owor"</code>, etc.).</li>
+        <li><strong>Which Layers Devices Use:</strong> End Hosts (PCs/phones) run <strong>all 7 layers</strong>; Routers work at <strong>Layers 1–3</strong>; Switches work at <strong>Layers 1–2</strong>; Hubs/Cables work at <strong>Layer 1</strong>.</li>
+      </ul>
+
+      <h3>2.2 The Three Addresses in Networking (MAC vs. IP vs. Port)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Address Type</th>
+              <th>OSI Layer</th>
+              <th>Format &amp; Size</th>
+              <th>What It Identifies (Plain English)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MAC Address</strong><br>(Physical / Hardware ID)</td>
+              <td>Layer 2<br>(Data Link)</td>
+              <td><strong>48 bits</strong> (6 hex pairs)<br>e.g. <code>AA:BB:CC:11:22:33</code><br>• First 24 bits: <strong>Vendor Code</strong><br>• Last 24 bits: <strong>OUI</strong> (Organization Unique Identifier)</td>
+              <td>Burned into the NIC/LAN card ROM at the factory. Assigned by <strong>IEEE</strong> (vendors: 3Com, Intel, Repeater, Cisco). Identifies the exact physical device inside a <strong>local LAN</strong>. <em>(Note: modern phones/laptops can use randomized MACs on Wi-Fi for privacy.)</em></td>
+            </tr>
+            <tr>
+              <td><strong>IP Address (IPv4)</strong><br>(Logical Location)</td>
+              <td>Layer 3<br>(Network)</td>
+              <td><strong>32 bits</strong> = 4 octets (8 bits each)<br>Each octet: <code>0</code> (<code>00000000</code>) to <code>255</code> (<code>11111111</code>)<br>e.g. <code>192.168.1.10</code></td>
+              <td>Assigned logically when joining a network (e.g., by your router). Tells routers <strong>where in the world/network</strong> data must travel. <em>Invalid example from notes:</em> <code>256.10.2.1</code> or <code>120.380.926.1060</code> (any octet &gt; 255 is invalid!).</td>
+            </tr>
+            <tr>
+              <td><strong>Port Number</strong><br>(Process / App ID)</td>
+              <td>Layer 4<br>(Transport)</td>
+              <td><strong>16 bits</strong>: range <code>0 to 65535</code> (65,536 values; sir's notes write 1–65536)<br>• Well-known ports: <code>1 to 1024</code></td>
+              <td>Identifies <strong>which specific application</strong> on your PC should receive the data (so WhatsApp, Chrome, and Valorant don't mix up packets).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Key Well-Known Port Numbers from Sir's Notes (PDF p.26):</strong>
+        <code>FTP = 20, 21</code> &bull; <code>Telnet = 23</code> &bull; <code>SMTP = 25</code> &bull; <code>HTTP = 80</code> &bull; <code>HTTPS = 443</code>.
+        <em>(Sir's note: technically any application/protocol can be configured to run on any port number.)</em>
+      </p>
+
+      <div class="viva-check" onclick="toggleCard(this)">
+        <div class="viva-q"><span>Viva Check 2:</span> Why do we need BOTH an IP address and a MAC address? Can't we just use one?</div>
+        <div class="viva-a">
+          <strong>IP address</strong> is hierarchical/logical — it guides packets across multiple routers and networks to reach the right destination LAN (like a city &amp; street address). Once the packet reaches that local LAN, the <strong>MAC address</strong> identifies the exact physical network card (NIC) on that local wire/Wi-Fi (like handing the letter to the specific person inside the house).
+        </div>
+        <span class="reveal-hint">Tap card to reveal / hide answer</span>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: IPv4 CLASSES & CIDR                             -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-3">
+      <h2><span class="badge">Module 03</span> IPv4 Classes (Classful Addressing) &amp; CIDR</h2>
+
+      <div class="simple-box">
+        <span class="simple-label">In Plain Words</span>
+        Originally, <strong>IANA</strong> (Internet Assigned Numbers Authority) divided all IPv4 addresses into 5 classes (<strong>A, B, C, D, E</strong>) so big organizations could get huge networks (Class A) and small offices could get small networks (Class C). You can identify any IP's class just by looking at its <strong>first octet (first number)</strong> or its leading binary bits!
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div>
+        <svg viewBox="0 0 820 215" width="100%" style="max-width:800px; height:auto;" role="img" aria-label="IPv4 Classes Structure and Address Space Pie Chart">
+          <!-- Left: Class Byte Boxes -->
+          <text x="240" y="22" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)">Network (N) vs Host (H) Octets &amp; Leading Bits</text>
+
+          <!-- Class A -->
+          <text x="15" y="54" font-weight="700" font-size="12" fill="var(--ink)">Class A (0...)</text>
+          <rect x="115" y="36" width="85" height="26" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="157" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">N (8 bits)</text>
+          <rect x="200" y="36" width="85" height="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="242" y="53" text-anchor="middle" font-size="11.5" fill="var(--ink)">H (8)</text>
+          <rect x="285" y="36" width="85" height="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="327" y="53" text-anchor="middle" font-size="11.5" fill="var(--ink)">H (8)</text>
+          <rect x="370" y="36" width="85" height="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="412" y="53" text-anchor="middle" font-size="11.5" fill="var(--ink)">H (8)</text>
+
+          <!-- Class B -->
+          <text x="15" y="90" font-weight="700" font-size="12" fill="var(--ink)">Class B (10..)</text>
+          <rect x="115" y="72" width="85" height="26" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="157" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">N (8)</text>
+          <rect x="200" y="72" width="85" height="26" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="242" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">N (8)</text>
+          <rect x="285" y="72" width="85" height="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="327" y="89" text-anchor="middle" font-size="11.5" fill="var(--ink)">H (8)</text>
+          <rect x="370" y="72" width="85" height="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="412" y="89" text-anchor="middle" font-size="11.5" fill="var(--ink)">H (8)</text>
+
+          <!-- Class C -->
+          <text x="15" y="126" font-weight="700" font-size="12" fill="var(--ink)">Class C (110.)</text>
+          <rect x="115" y="108" width="85" height="26" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="157" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">N (8)</text>
+          <rect x="200" y="108" width="85" height="26" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="242" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">N (8)</text>
+          <rect x="285" y="108" width="85" height="26" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="327" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">N (8)</text>
+          <rect x="370" y="108" width="85" height="26" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="412" y="125" text-anchor="middle" font-size="11.5" fill="var(--ink)">H (8)</text>
+
+          <!-- Class D -->
+          <text x="15" y="162" font-weight="700" font-size="12" fill="var(--ink)">Class D (1110)</text>
+          <rect x="115" y="144" width="340" height="26" fill="var(--accent-2-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="285" y="161" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Multicast Address (224 – 239)</text>
+
+          <!-- Class E -->
+          <text x="15" y="198" font-weight="700" font-size="12" fill="var(--ink)">Class E (1111)</text>
+          <rect x="115" y="180" width="340" height="26" fill="var(--warn-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="285" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Reserved / Research / Military (240 – 255)</text>
+
+          <!-- Right: Pie Chart from HW8 -->
+          <text x="650" y="22" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)">IPv4 Space Share (HW8)</text>
+          <circle cx="650" cy="118" r="78" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2"/>
+          <path d="M 650 118 L 650 40 A 78 78 0 0 0 650 196 Z" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.8"/>
+          <path d="M 650 118 L 650 40 A 78 78 0 0 1 728 118 Z" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="1.8"/>
+          <path d="M 650 118 L 728 118 A 78 78 0 0 1 705 173 Z" fill="var(--accent-2-soft)" stroke="var(--border)" stroke-width="1.8"/>
+          <path d="M 650 118 L 705 173 A 78 78 0 0 1 650 196 Z" fill="var(--warn-soft)" stroke="var(--border)" stroke-width="1.8"/>
+          <line x1="650" y1="118" x2="680" y2="190" stroke="var(--border)" stroke-width="1.4"/>
+
+          <text x="610" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--ink)">Class A</text>
+          <text x="610" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">50%</text>
+          <text x="686" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">Class B</text>
+          <text x="686" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">25%</text>
+          <text x="700" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">C: 12.5%</text>
+          <text x="673" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">D &amp; E: 6.25% ea</text>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Leading Bits</th>
+              <th>1st Octet Range</th>
+              <th>Default Mask &amp; Prefix</th>
+              <th>Usable Hosts / Network</th>
+              <th>Purpose &amp; Class Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Class A</strong></td>
+              <td><code>0</code></td>
+              <td><code>1 – 126</code><br><em>(0–127 total; 0 &amp; 127 reserved)</em></td>
+              <td><code>255.0.0.0</code><br>(<code>/8</code>)</td>
+              <td><code>2<sup>24</sup> - 2 = 16,777,214</code><br>(~17 million hosts)</td>
+              <td>Huge networks (50% of IPv4). Example: <code>120.250.150.60</code>. Without B &amp; C, only ~126 networks would exist globally!</td>
+            </tr>
+            <tr>
+              <td><strong>Loopback</strong></td>
+              <td><code>01111111</code></td>
+              <td><code>127.x.x.x</code></td>
+              <td><code>255.0.0.0</code></td>
+              <td>Local machine only</td>
+              <td><code>ping 127.0.0.1</code> tests whether your own PC's TCP/IP stack and LAN card/NIC are working properly.</td>
+            </tr>
+            <tr>
+              <td><strong>Class B</strong></td>
+              <td><code>10</code></td>
+              <td><code>128 – 191</code><br>(64 values)</td>
+              <td><code>255.255.0.0</code><br>(<code>/16</code>)</td>
+              <td><code>2<sup>16</sup> - 2 = 65,534</code></td>
+              <td>Medium-large networks (25% of IPv4). More networks than A, fewer hosts per network.</td>
+            </tr>
+            <tr>
+              <td><strong>Class C</strong></td>
+              <td><code>110</code></td>
+              <td><code>192 – 223</code><br>(32 values)</td>
+              <td><code>255.255.255.0</code><br>(<code>/24</code>)</td>
+              <td><code>2<sup>8</sup> - 2 = 254</code></td>
+              <td>Small networks (12.5% of IPv4). Created because the Internet needed many smaller networks.</td>
+            </tr>
+            <tr>
+              <td><strong>Class D</strong></td>
+              <td><code>1110</code></td>
+              <td><code>224 – 239</code><br>(16 values)</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td><strong>Multicasting</strong> (6.25%). Seen in CCNP routing protocols.</td>
+            </tr>
+            <tr>
+              <td><strong>Class E</strong></td>
+              <td><code>1111</code></td>
+              <td><code>240 – 255</code><br>(16 values)</td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td><strong>Reserved</strong> for research, military, and future experiments (6.25%). "Not used by us."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Subnet Mask &amp; CIDR Note:</strong> A subnet mask uses binary <code>1</code>s to lock the <strong>Network ID</strong> bits and binary <code>0</code>s for the <strong>Host ID</strong> bits (e.g., <code>255.0.0.0</code> = <code>11111111.00000000.00000000.00000000</code>). Prefix notation like <code>/24</code> simply counts the number of <code>1</code>s. <strong>CIDR (Classless Inter-Domain Routing)</strong> replaced rigid classful addressing because fixed Class A/B/C blocks wasted millions of IPs.</p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 4: SUBNETTING MASTERY (FLSM & VLSM)                -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-4">
+      <h2><span class="badge">Module 04</span> Subnetting Mastery: FLSM &amp; VLSM</h2>
+
+      <div class="simple-box">
+        <span class="simple-label">In Plain Words</span>
+        <strong>Subnetting</strong> means slicing one big network ID into multiple smaller network IDs (subnets). Think of buying one giant warehouse and building partition walls inside it so each department gets its own locked room.
+      </div>
+
+      <h3>4.1 Three Reasons Why We Subnet (HW10)</h3>
+      <ol>
+        <li><strong>Easier Management:</strong> Maintaining one huge flat network is hard for the network administrator.</li>
+        <li><strong>Better Security:</strong> Isolating departments (e.g., HR, Finance, IT) prevents unauthorized snooping inside the company.</li>
+        <li><strong>Efficient IP Usage:</strong> Stops massive waste of IP addresses.</li>
+      </ol>
+
+      <div class="formula-box">
+        <strong>Essential Subnetting Math (Memorize These!):</strong><br>
+        • <strong>Binary Bit Weights (1 Octet):</strong> <code>128 &nbsp; 64 &nbsp; 32 &nbsp; 16 &nbsp; 8 &nbsp; 4 &nbsp; 2 &nbsp; 1</code> (Sum = 255)<br>
+        • <strong>Number of Subnets:</strong> <code>2<sup>n</sup> &ge; Required Subnets</code> (where <code>n</code> = borrowed host bits turned into <code>1</code>s)<br>
+        • <strong>Usable Hosts per Subnet:</strong> <code>2<sup>h</sup> - 2</code> (where <code>h</code> = remaining host <code>0</code> bits)<br>
+        • <strong>Why "- 2"?</strong> Because 2 addresses in every block CANNOT be assigned to a PC/server:<br>
+          &nbsp;&nbsp;1. <strong>All-0s host bits</strong> = <strong>Network ID</strong> (identifies the subnet itself)<br>
+          &nbsp;&nbsp;2. <strong>All-1s host bits</strong> = <strong>Broadcast ID (B.C)</strong> (sends to everyone in that subnet)<br>
+        • <strong>Block Size (Magic Number):</strong> <code>256 - (Customized non-255 Mask Octet)</code>
+      </div>
+
+      <h3>4.2 Sir Fayaz's 3-Step Checklist for Every Subnetting Problem (PDF p.7)</h3>
+      <p>In your exam/viva, always solve subnetting in this exact order:
+        <strong>(1)</strong> Find the <strong>Customized Subnet Mask</strong> &rarr;
+        <strong>(2)</strong> Calculate <strong>Hosts per Subnet</strong> (<code>2<sup>h</sup> - 2</code>) &rarr;
+        <strong>(3)</strong> Write out the <strong>IP Ranges</strong> (Network ID, First Host <code>F.H</code>, Last Host <code>L.H</code>, Broadcast <code>B.C</code>).
+      </p>
+
+      <!-- WORKED PROBLEM 1: FLSM CLASS B -->
+      <div class="worked-box">
+        <div class="worked-title">Worked Problem 1 (FLSM — Class B): <code>172.16.0.0/16</code> for 5 Branches</div>
+        <p><strong>Given:</strong> Network <code>172.16.0.0</code> (Class B default mask <code>255.255.0.0</code>). Five branches: <strong>Karachi (400 hosts), Islamabad (129), Hyderabad (50), Quetta (199), Peshawar (200)</strong>.</p>
+        <p><strong>Step 1 — Customized Subnet Mask:</strong> We need 5 subnets. Check powers of 2: <code>2<sup>2</sup> = 4</code> (too small), <code>2<sup>3</sup> = 8 &ge; 5</code> (works!). So borrow <code>n = 3</code> bits from the 3rd octet:<br>
+        <code>255.255.<strong>111</strong>00000.00000000</code> &rarr; <code>128 + 64 + 32 = 224</code> &rarr; Mask = <code><strong>255.255.224.0</strong></code> (<code>/19</code>).</p>
+        <p><strong>Step 2 — Hosts per Subnet:</strong> Remaining host bits <code>h = 16 - 3 = 13</code> &rarr; <code>2<sup>13</sup> - 2 = 8,192 - 2 = <strong>8,190 hosts/subnet</strong></code>.</p>
+        <p><strong>Step 3 — IP Ranges:</strong> Block size in 3rd octet = <code>256 - 224 = <strong>32</strong></code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subnet / Branch</th>
+                <th>Network ID</th>
+                <th>First Host (F.H)</th>
+                <th>Last Host (L.H)</th>
+                <th>Broadcast (B.C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><em>Block 0 (Skipped*)</em></td>
+                <td><code>172.16.0.0</code></td>
+                <td><code>172.16.0.1</code></td>
+                <td><code>172.16.31.254</code></td>
+                <td><code>172.16.31.255</code></td>
+              </tr>
+              <tr>
+                <td><strong>S1 — Karachi (400)</strong></td>
+                <td><code>172.16.32.0</code></td>
+                <td><code>172.16.32.1</code></td>
+                <td><code>172.16.63.254</code></td>
+                <td><code>172.16.63.255</code></td>
+              </tr>
+              <tr>
+                <td><strong>S2 — Islamabad (129)</strong></td>
+                <td><code>172.16.64.0</code></td>
+                <td><code>172.16.64.1</code></td>
+                <td><code>172.16.95.254</code></td>
+                <td><code>172.16.95.255</code></td>
+              </tr>
+              <tr>
+                <td><strong>S3 — Hyderabad (50)</strong></td>
+                <td><code>172.16.96.0</code></td>
+                <td><code>172.16.96.1</code></td>
+                <td><code>172.16.127.254</code></td>
+                <td><code>172.16.127.255</code></td>
+              </tr>
+              <tr>
+                <td><strong>S4 — Quetta (199)</strong></td>
+                <td><code>172.16.128.0</code></td>
+                <td><code>172.16.128.1</code></td>
+                <td><code>172.16.159.254</code></td>
+                <td><code>172.16.159.255</code></td>
+              </tr>
+              <tr>
+                <td><strong>S5 — Peshawar (200)</strong></td>
+                <td><code>172.16.160.0</code></td>
+                <td><code>172.16.160.1</code></td>
+                <td><code>172.16.191.254</code></td>
+                <td><code>172.16.191.255</code></td>
+              </tr>
+              <tr>
+                <td><em>S6 (Reserved Future)</em></td>
+                <td><code>172.16.192.0</code></td>
+                <td><code>172.16.192.1</code></td>
+                <td><code>172.16.223.254</code></td>
+                <td><code>172.16.223.255</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:6px 0 0; font-size:0.88rem;"><strong>*Viva Note:</strong> Sir Fayaz's notes name only Karachi (<code>.32.0</code>) and Islamabad (<code>.64.0</code>); the branches at <code>.96</code>, <code>.128</code> and <code>.160</code> follow the order of his branch list. Sir Fayaz starts assignments at Block 1 (<code>172.16.32.0</code>), following older subnet-zero conventions, whereas modern CIDR allows Block 0 (<code>172.16.0.0</code>). Also notice the <strong>huge FLSM drawback</strong>: Hyderabad only needs 50 hosts, yet gets 8,190 IPs — over 8,100 IPs wasted!</p>
+      </div>
+
+      <!-- WORKED PROBLEM 2 & 3: FLSM CLASS C -->
+      <div class="worked-box">
+        <div class="worked-title">Worked Problems 2 &amp; 3 (FLSM — Class C): <code>192.168.1.0/24</code> (2 Subnets &amp; 4 Subnets)</div>
+        <p><strong>Case A — Split into 2 Subnets:</strong> Borrow <code>n = 1</code> bit (<code>2<sup>1</sup> = 2</code>) &rarr; Mask = <code>255.255.255.<strong>128</strong></code> (<code>/25</code>) &rarr; Hosts = <code>2<sup>7</sup> - 2 = <strong>126</strong></code> &rarr; Block size = <code>256 - 128 = 128</code> (blocks <code>.0</code> and <code>.128</code>).</p>
+        <p><strong>Case B — Split into 4 Subnets (PDF p.13):</strong> Borrow <code>n = 2</code> bits (<code>2<sup>2</sup> = 4</code>) &rarr; Mask = <code>255.255.255.<strong>192</strong></code> (<code>/26</code>) &rarr; Hosts = <code>2<sup>6</sup> - 2 = <strong>62</strong></code> &rarr; Block size = <code>256 - 192 = 64</code>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Subnet</th><th>Network ID</th><th>First Host (F.H)</th><th>Last Host (L.H)</th><th>Broadcast (B.C)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Subnet 0</td><td><code>192.168.1.0</code></td><td><code>192.168.1.1</code></td><td><code>192.168.1.62</code></td><td><code>192.168.1.63</code></td></tr>
+              <tr><td>Subnet 1 (Khi)</td><td><code>192.168.1.64</code></td><td><code>192.168.1.65</code></td><td><code>192.168.1.126</code></td><td><code>192.168.1.127</code></td></tr>
+              <tr><td>Subnet 2</td><td><code>192.168.1.128</code></td><td><code>192.168.1.129</code></td><td><code>192.168.1.190</code></td><td><code>192.168.1.191</code></td></tr>
+              <tr><td>Subnet 3</td><td><code>192.168.1.192</code></td><td><code>192.168.1.193</code></td><td><code>192.168.1.254</code></td><td><code>192.168.1.255</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>4.3 VLSM (Variable Length Subnet Masking)</h3>
+      <p><strong>Why VLSM Exists (PDF p.14):</strong> Suppose <code>192.168.0.x</code> must serve Karachi (50 IPs), Islamabad (20), Peshawar (5), and Hyderabad (15). If you use a fixed 30-host mask, Karachi (50) doesn't fit, and Hyderabad (15) wastes 15 IPs! <strong>VLSM</strong> fixes this by giving <strong>each subnet its own custom subnet mask</strong> sized to its exact host count.</p>
+
+      <div class="worked-box">
+        <div class="worked-title">Worked Problem 4 (VLSM): <code>172.16.0.0/16</code> for A (300), B (200), C (4), D (2)</div>
+        <p><strong>Step 1 — Calculate Mask &amp; Host Bits for Each Subnet:</strong></p>
+        <ul>
+          <li><strong>Subnet A (300 hosts):</strong> <code>2<sup>9</sup> - 2 = 510 &ge; 300</code> &rarr; <code>h = 9</code> host bits &rarr; <code>/23</code> &rarr; Mask <code><strong>255.255.254.0</strong></code> (Block size = <code>256 - 254 = 2</code> in 3rd octet).</li>
+          <li><strong>Subnet B (200 hosts):</strong> <code>2<sup>8</sup> - 2 = 254 &ge; 200</code> &rarr; <code>h = 8</code> host bits &rarr; <code>/24</code> &rarr; Mask <code><strong>255.255.255.0</strong></code> (Block size = <code>1</code> in 3rd octet).</li>
+          <li><strong>Subnet C (4 hosts):</strong> <code>2<sup>3</sup> - 2 = 6 &ge; 4</code> &rarr; <code>h = 3</code> host bits &rarr; <code>/29</code> &rarr; Mask <code><strong>255.255.255.248</strong></code> (Block size = <code>256 - 248 = 8</code> in 4th octet).</li>
+          <li><strong>Subnet D (2 hosts):</strong> <code>2<sup>2</sup> - 2 = 2 &ge; 2</code> &rarr; <code>h = 2</code> host bits &rarr; <code>/30</code> &rarr; Mask <code><strong>255.255.255.252</strong></code> (Block size = <code>256 - 252 = 4</code> in 4th octet).</li>
+        </ul>
+
+        <p><strong>Step 2 — IP Ranges (Sir Fayaz's Exact Board Solution, PDF p.17–19 — Smallest First from <code>.0.4</code>):</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Subnet (Hosts)</th><th>Custom Mask</th><th>Network ID</th><th>First Host (F.H)</th><th>Last Host (L.H)</th><th>Broadcast (B.C)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>D (2 hosts)</strong></td><td><code>255.255.255.252</code> (/30)</td><td><code>172.16.0.4</code></td><td><code>172.16.0.5</code></td><td><code>172.16.0.6</code></td><td><code>172.16.0.7</code></td></tr>
+              <tr><td><strong>C (4 hosts)</strong></td><td><code>255.255.255.248</code> (/29)</td><td><code>172.16.0.8</code></td><td><code>172.16.0.9</code></td><td><code>172.16.0.14</code></td><td><code>172.16.0.15</code></td></tr>
+              <tr><td><strong>B (200 hosts)</strong></td><td><code>255.255.255.0</code> (/24)</td><td><code>172.16.1.0</code></td><td><code>172.16.1.1</code></td><td><code>172.16.1.254</code></td><td><code>172.16.1.255</code></td></tr>
+              <tr><td><strong>A (300 hosts)</strong></td><td><code>255.255.254.0</code> (/23)</td><td><code>172.16.2.0</code></td><td><code>172.16.2.1</code></td><td><code>172.16.3.254</code></td><td><code>172.16.3.255</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:6px 0 0; font-size:0.88rem;"><strong>Standard Textbook Largest-First Alternative (SG2/SG3):</strong> If asked to allocate <em>largest first</em> starting at <code>172.16.0.0</code>: <strong>A</strong> takes <code>172.16.0.0/23</code> (<code>.0.1</code>–<code>.1.254</code>, B.C <code>.1.255</code>), <strong>B</strong> takes <code>172.16.2.0/24</code> (<code>.2.1</code>–<code>.2.254</code>, B.C <code>.2.255</code>), <strong>C</strong> takes <code>172.16.3.0/29</code> (<code>.3.1</code>–<code>.3.6</code>, B.C <code>.3.7</code>), and <strong>D</strong> takes <code>172.16.3.8/30</code> (<code>.3.9</code>–<code>.3.10</code>, B.C <code>.3.11</code>). Both avoid overlaps!</p>
+      </div>
+
+      <!-- VLSM Planner -->
+      <div class="worked-box" style="background:var(--surface);">
+        <div class="worked-title">VLSM Planner (Largest First, Zero Overlaps)</div>
+        <div class="calc-grid">
+          <div>
+            <label for="vlsmBase" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">Base network:</label>
+            <input type="text" id="vlsmBase" class="calc-input" value="172.16.0.0/16">
+          </div>
+          <div>
+            <label for="vlsmHosts" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">Hosts per subnet (comma-separated):</label>
+            <input type="text" id="vlsmHosts" class="calc-input" value="300, 200, 4, 2">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button class="btn" id="vlsmBtn" style="width:100%;">Plan Subnets</button>
+          </div>
+        </div>
+        <div id="vlsmOut" class="table-wrap" style="margin-bottom:0;"></div>
+      </div>
+
+      <!-- Interactive Subnet Helper -->
+      <div class="worked-box" style="background:var(--surface);">
+        <div class="worked-title">Interactive VLSM / Subnet Quick-Checker</div>
+        <div class="calc-grid">
+          <div>
+            <label for="hostInput" style="font-size:0.82rem; font-weight:700; display:block; margin-bottom:4px;">Required Usable Hosts:</label>
+            <input type="number" id="hostInput" class="calc-input" value="300" min="1" max="16777214">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button class="btn" id="calcSubnetBtn" style="width:100%;">Calculate Mask &amp; Capacity</button>
+          </div>
+        </div>
+        <div id="subnetOutput" class="formula-box" style="margin-bottom:0;">
+          For <strong>300</strong> hosts: need <code>h = 9</code> host bits &rarr; <code>2<sup>9</sup> - 2 = 510</code> usable hosts &rarr; Prefix <code>/23</code> &rarr; Mask <code>255.255.254.0</code> (Block size = <code>2</code> in 3rd octet).
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 5: TRANSPORT LAYER — TCP & UDP                     -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-5">
+      <h2><span class="badge">Module 05</span> Transport Layer: TCP &amp; UDP Deep Dive</h2>
+
+      <div class="simple-box">
+        <span class="simple-label">In Plain Words</span>
+        The Transport Layer (Layer 4 — "the middle layer") delivers data <strong>process-to-process</strong> using <strong>port numbers</strong>. The application developer chooses between two open-standard protocols: <strong>TCP</strong> (like registered courier mail with signatures and guaranteed re-delivery) or <strong>UDP</strong> (like throwing postcards fast — no handshake, no waiting for lost cards).
+      </div>
+
+      <h3>5.1 TCP (Transmission Control Protocol) — Mechanisms</h3>
+      <ul>
+        <li><strong>Connection-Oriented &amp; Reliable:</strong> Establishes a logical connection before sending data and guarantees every byte arrives intact and in order.</li>
+        <li><strong>Segmentation, Sequence Numbers &amp; Retransmission (PDF p.20–21):</strong> Suppose a <code>10 MB</code> file is broken into ten <code>1 MB</code> pieces, each tagged with a <strong>Sequence Number</strong>. If 9 arrive and 1 drops, the receiver detects the missing sequence number, sends <strong>ACKs</strong> only for received packets, and TCP <strong>retransmits</strong> the lost piece!</li>
+        <li><strong>3-Way Handshake (Connection Establishment — HW5, PDF p.22):</strong>
+          <ol>
+            <li><code>SYN</code> (Client &rarr; Server): Synchronization request (<em>"I want to connect, here's my initial sequence number"</em>).</li>
+            <li><code>SYN-ACK</code> (Server &rarr; Client): Synchronize + Acknowledge (<em>"I am ready and received your request"</em>).</li>
+            <li><code>ACK</code> (Client &rarr; Server): Acknowledge (<em>"I received your confirmation — data communication starts!"</em>).</li>
+          </ol>
+        </li>
+        <li><strong>Connection Termination (PDF p.23):</strong> <code>FIN</code> (A finishes) &rarr; <code>FIN-ACK</code> (B acknowledges &amp; closes) &rarr; <code>ACK</code> &rarr; Connection terminates cleanly.</li>
+        <li><strong>Flow Control &amp; TCP Window Size (Karachi &rarr; UK Scenario, PDF p.21–23):</strong>
+          <ul>
+            <li><em>Problem:</em> Karachi sends on a <code>512 kbps</code> link toward a remote UK office (British Telecom <code>2 Mbps</code>), or a fast sender blasts packets into a slower receiver/router. The router's buffer fills up and packets get discarded.</li>
+            <li><em>Solution:</em> <strong>Flow Control</strong> matches sending speed to receiving capacity using <strong>TCP Window Size</strong> (how many packets can be sent before waiting for an ACK).</li>
+            <li><em>Worked Window Examples (PDF p.23):</em> Window = <code>1</code> (1 packet &rarr; 1 ACK); Window = <code>2</code> (2 packets &rarr; 1 ACK); Window = <code>3</code> (3 packets &rarr; 1 ACK); Window = <code>20</code> (20 packets &rarr; 1 ACK). If Window = <code>15</code> and packets <code>12, 14, 15</code> drop, no ACK returns for them &rarr; TCP retransmits them and <strong>reduces the window size</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Congestion Control (Sawtooth Threshold Graph, PDF p.23):</strong> While there is no network congestion, TCP steadily increases its window size. As soon as congestion hits a threshold (packet loss), TCP sharply cuts (halves) the window size to relieve router congestion, then grows again. <span class="badge gold">Guide / Extra</span> Below the threshold the window grows fast (<em>Slow Start</em>); above it, slowly (<em>Congestion Avoidance</em>). The window moving forward as ACKs arrive is the <em>Sliding Window</em>.</li>
+      </ul>
+
+      <div class="diagram-box">
+        <div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div>
+        <svg viewBox="0 0 820 230" width="100%" style="max-width:800px; height:auto;" role="img" aria-label="TCP 3-Way Handshake and Header Comparison">
+          <!-- Left: 3-Way Handshake -->
+          <text x="190" y="22" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)">TCP 3-Way Handshake (HW5 / PDF p.22)</text>
+          <rect x="45" y="34" width="84" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="87" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Client (PC A)</text>
+          <rect x="253" y="34" width="84" height="28" rx="6" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="295" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Server (PC B)</text>
+
+          <line x1="87" y1="62" x2="87" y2="210" stroke="var(--border)" stroke-width="2"/>
+          <line x1="295" y1="62" x2="295" y2="210" stroke="var(--border)" stroke-width="2"/>
+
+          <line x1="87" y1="80" x2="290" y2="108" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr)"/>
+          <text x="190" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">1. SYN (Sync Request)</text>
+
+          <line x1="295" y1="122" x2="92" y2="150" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#arr)"/>
+          <text x="190" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">2. SYN-ACK ("I am ready")</text>
+
+          <line x1="87" y1="164" x2="290" y2="192" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr)"/>
+          <text x="190" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">3. ACK ("I received") &rarr; Data Starts</text>
+
+          <!-- Right: TCP Segment vs UDP Datagram boxes -->
+          <text x="610" y="22" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)">TCP Segment vs. UDP Datagram (HW5 &amp; HW6)</text>
+
+          <!-- TCP Box -->
+          <text x="505" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent)">TCP Segment (20+ B hdr)</text>
+          <rect x="420" y="54" width="170" height="26" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="505" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Source Port | Dest Port</text>
+          <rect x="420" y="80" width="170" height="24" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="505" y="96" text-anchor="middle" font-size="11" fill="var(--ink)">Sequence Number</text>
+          <rect x="420" y="104" width="170" height="24" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="505" y="120" text-anchor="middle" font-size="11" fill="var(--ink)">Acknowledgement Number</text>
+          <rect x="420" y="128" width="170" height="24" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.6"/><text x="505" y="144" text-anchor="middle" font-size="11" fill="var(--ink)">Other TCP Info (Window/Flags)</text>
+          <rect x="420" y="152" width="170" height="44" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="505" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">App Data</text>
+
+          <!-- UDP Box -->
+          <text x="715" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-2)">UDP Datagram (8 B hdr)</text>
+          <rect x="630" y="54" width="170" height="32" fill="var(--accent-2-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="715" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Source Port | Dest Port</text>
+          <rect x="630" y="86" width="170" height="110" fill="var(--ok-soft)" stroke="var(--border)" stroke-width="1.6"/><text x="715" y="145" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">App Data</text>
+        </svg>
+      </div>
+
+      <h3>5.2 UDP (User Datagram Protocol) &amp; TCP vs. UDP Comparison</h3>
+      <p><strong>UDP</strong> sends a <strong>Datagram</strong> without establishing a prior connection. It gives <strong>best-effort delivery</strong> — fast and lightweight, with <strong>no handshake, no ACKs, no sequence numbers, no retransmission, and no flow control</strong>. Why use it? For <strong>delay-sensitive real-time apps</strong> (voice calls, live video, screen sharing, online multiplayer games) because waiting to retransmit old lost packets is worse than continuing smoothly with live new data (HW6).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Connection</strong></td><td>Connection-oriented (3-way handshake)</td><td>Connectionless (no handshake)</td></tr>
+            <tr><td><strong>Reliability</strong></td><td>Reliable (ACKs + retransmission + error correction)</td><td>Unreliable / Best-effort (no ACKs or resend)</td></tr>
+            <tr><td><strong>Ordering</strong></td><td>Ordered via Sequence Numbers</td><td>No ordering guarantee</td></tr>
+            <tr><td><strong>Flow &amp; Congestion Control</strong></td><td>Yes (TCP Window Size &amp; threshold control)</td><td>None</td></tr>
+            <tr><td><strong>Speed &amp; Overhead</strong></td><td>Slower; heavier header (<span class="badge gold">Guide</span> 20+ bytes)</td><td>Very fast; lightweight header (<span class="badge gold">Guide</span> 8 bytes)</td></tr>
+            <tr><td><strong>Examples (Class)</strong></td><td>Web browsing (HTTP/HTTPS), file transfer (FTP), email (SMTP)</td><td>Real-time voice, video conferencing, live screen sharing, online games</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 6: NETWORK LAYER ROUTING & DATA LINK               -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-6">
+      <h2><span class="badge">Module 06</span> Network Layer Routing &amp; Data Link Sublayers</h2>
+
+      <h3>6.1 How Network &amp; Transport Layers Work Together (PDF p.25)</h3>
+      <p>Suppose Host A on one LAN wants to communicate with Host B across multiple interconnected routers:</p>
+      <ol>
+        <li><strong>Know Destination IP:</strong> A must know B's IP address.</li>
+        <li><strong>IP Locates Destination:</strong> Internet Protocol (IP) identifies which destination network B lives on.</li>
+        <li><strong>Routing Protocol Picks Best Path:</strong> When multiple router paths exist, a <strong>routing protocol</strong> selects the best path based on minimum time / path cost. Class-named routing protocols: <code>RIP</code>, <code>IGRP</code>, <code>EIGRP</code>, <code>OSPF</code> (and <span class="badge gold">Guide</span> <code>BGP</code> between Autonomous Systems).</li>
+        <li><strong>Transport Transfers Data:</strong> Once the path is known, TCP or UDP handles the actual end-to-end data transfer.</li>
+      </ol>
+      <p><em>Class Context (PDF p.25):</em> Routers aren't just for the public Internet — they are also used inside large organizations or campuses (e.g., linking different departmental networks inside <strong>NED</strong>) and provide <strong>security, QoS (Quality of Service), and compression</strong>.</p>
+
+      <h3>6.2 Data Link Layer Sublayers (PDF p.26)</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1. LLC (Logical Link Control) Sublayer</h4>
+          <p style="margin:0;">Upper half of Layer 2; interfaces with the Network Layer (Layer 3), identifies which network protocol is encapsulated, and manages link-level control.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. MAC (Media Access Control) Sublayer</h4>
+          <p style="margin:0;">Lower half of Layer 2; controls physical medium access and handles local hop-to-hop addressing using the <strong>48-bit MAC address</strong> (24-bit Vendor Code + 24-bit OUI assigned by IEEE) burned into the NIC ROM.</p>
+        </div>
+      </div>
+      <p><span class="badge gold">Guide / Extra</span> <strong>Circuit Switching vs. Packet Switching:</strong> Circuit switching reserves a dedicated end-to-end physical path for the whole call (like old telephone networks — guaranteed bandwidth, wastes capacity when silent). Packet switching chops data into packets that share links dynamically (used by the Internet — efficient, statistical sharing).</p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 7: PHYSICAL LAYER (CHAPTER 3 PPT)                  -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-7">
+      <h2><span class="badge">Module 07</span> Physical Layer: Data, Signals &amp; Impairments (Ch. 3)</h2>
+
+      <div class="simple-box">
+        <span class="simple-label">In Plain Words</span>
+        Computers create 0s and 1s, but wires and airwaves only carry <strong>electromagnetic signals</strong>. Chapter 3 teaches how analog and digital signals behave, how to measure their speed, frequency, and bandwidth, and why signals weaken or distort as they travel.
+      </div>
+
+      <h3>7.1 Analog vs. Digital Data &amp; Signals</h3>
+      <ul>
+        <li><strong>Analog vs. Digital Data:</strong> Analog data is continuous (e.g., an <strong>analog clock</strong> whose hands sweep smoothly, or human voice). Digital data has discrete steps (e.g., a <strong>digital clock</strong> that jumps from <code>8:05</code> to <code>8:06</code>, or text stored in memory).</li>
+        <li><strong>Analog vs. Digital Signals:</strong> An <strong>analog signal</strong> has infinitely many smooth voltage levels over time. A <strong>digital signal</strong> has only a limited set of defined levels (e.g., <code>+V</code> for <code>1</code> and <code>0 V</code> for <code>0</code>, or 4 levels carrying 2 bits per level).</li>
+        <li><strong>Periodic vs. Nonperiodic Signals:</strong> A <strong>periodic signal</strong> repeats an identical pattern over a fixed time called a <strong>period (T)</strong>; one complete pattern is a <strong>cycle</strong>. A <strong>nonperiodic signal</strong> changes without repeating a pattern.</li>
+        <li><strong>Simple vs. Composite Analog Signals:</strong> A <strong>simple</strong> periodic analog signal is a single pure <strong>sine wave</strong> (e.g., 60 Hz power company electricity or a burglar alarm tone). A <strong>composite</strong> signal is built by adding multiple sine waves together (Fourier analysis).</li>
+      </ul>
+
+      <h3>7.2 Sine Wave Characteristics &amp; All Worked Slide Examples</h3>
+      <div class="formula-box">
+        <strong>Core Physical Layer Equations:</strong><br>
+        • <strong>Period &amp; Frequency:</strong> <code>f = 1 / T</code> &nbsp;and&nbsp; <code>T = 1 / f</code> &nbsp;(Units: <code>s &harr; Hz</code>, <code>ms (10<sup>-3</sup>) &harr; kHz (10<sup>3</sup>)</code>, <code>&mu;s (10<sup>-6</sup>) &harr; MHz (10<sup>6</sup>)</code>, <code>ns (10<sup>-9</sup>) &harr; GHz (10<sup>9</sup>)</code>, <code>ps (10<sup>-12</sup>) &harr; THz (10<sup>12</sup>)</code>)<br>
+        • <strong>Peak vs. RMS Voltage:</strong> <code>V<sub>peak</sub> = &radic;2 &times; V<sub>rms</sub> &approx; 1.414 &times; V<sub>rms</sub></code><br>
+        • <strong>Wavelength:</strong> <code>&lambda; = c &times; T = c / f</code> (distance one cycle occupies in the medium; <code>c &approx; 3 &times; 10<sup>8</sup> m/s</code> in vacuum)<br>
+        • <strong>Composite Bandwidth:</strong> <code>B = f<sub>h</sub> - f<sub>l</sub></code> (Highest frequency minus lowest frequency)<br>
+        • <strong>Bit Length:</strong> <code>Bit Length = Propagation Speed &times; Bit Duration</code> (digital equivalent of wavelength)
+      </div>
+
+      <div class="worked-box">
+        <div class="worked-title">Worked Chapter 3 Examples from the Non-Skipped Slides (3.1, 3.2, 3.4, 3.6, 3.7, 3.10–3.12, 3.19, 3.20)</div>
+        <ul style="margin:0;">
+          <li><strong>Example 3.1 (Amplitude — Household AC):</strong> Wall outlet voltage is <code>110–120 V RMS</code>, so its peak voltage is <code>&radic;2 &times; (110 to 120) = <strong>155 to 170 V peak</strong></code>.</li>
+          <li><strong>Example 3.2 (DC Battery):</strong> An AA battery produces a constant <code>1.5 V</code>, modeled as a sine wave with <strong>zero frequency</strong> (<code>f = 0 Hz</code>) and infinite period.</li>
+          <li><strong>Example 3.4 (Unit Conversion):</strong> Express a period of <code>100 ms</code> in microseconds:<br>
+          <code>100 ms = 100 &times; 10<sup>-3</sup> s = 100 &times; 10<sup>-3</sup> &times; 10<sup>6</sup> &mu;s = <strong>10<sup>5</sup> &mu;s (100,000 &mu;s)</strong></code>.</li>
+          <li><strong>Example 3.6 (Phase Shift — Slide 22):</strong> A sine wave offset by <code>1/6</code> of a cycle has phase:<br>
+          <code>(1/6) &times; 360&deg; = <strong>60&deg;</strong></code> &nbsp;or&nbsp; <code>(1/6) &times; 2&pi; = <strong>&pi;/3 radians</strong></code>.</li>
+          <li><strong>Example 3.7 (Time vs. Frequency Domain):</strong> Three sine waves look messy added together in the <em>time domain</em> (amplitude vs. time), but appear as <strong>3 clean vertical spikes</strong> in the <em>frequency domain</em> (amplitude vs. frequency).</li>
+          <li><strong>Example 3.10 (Bandwidth):</strong> A composite signal made of 5 sine waves at <code>100, 300, 500, 700, 900 Hz</code> (each 10 V) has:<br>
+          <code>B = f<sub>h</sub> - f<sub>l</sub> = 900 - 100 = <strong>800 Hz</strong></code>.</li>
+          <li><strong>Example 3.11 (Finding Lowest Frequency):</strong> If <code>B = 20 Hz</code> and <code>f<sub>h</sub> = 60 Hz</code> &rarr; <code>f<sub>l</sub> = 60 - 20 = <strong>40 Hz</strong></code> (all frequencies from 40 to 60 Hz are present).</li>
+          <li><strong>Example 3.12 (Center Frequency):</strong> If <code>B = 200 kHz</code> and center frequency is <code>140 kHz</code> &rarr; half-bandwidth is <code>100 kHz</code> &rarr; <code>f<sub>l</sub> = 140 - 100 = <strong>40 kHz</strong></code>, <code>f<sub>h</sub> = 140 + 100 = <strong>240 kHz</strong></code>.</li>
+          <li><strong>Example 3.19 (Voice Bit Rate):</strong> A 4 kHz telephone voice channel sampled at <code>8,000 samples/sec</code> with <code>8 bits/sample</code> gives:<br>
+          <code>Bit Rate = 8,000 &times; 8 = <strong>64,000 bps (64 kbps)</strong></code>.</li>
+          <li><strong>Example 3.20 (HDTV Bit Rate):</strong> Screen resolution <code>1920 &times; 1080 pixels</code>, <code>24 bits/pixel</code>, <code>30 frames/sec</code>:<br>
+          <code>Bit Rate = 1920 &times; 1080 &times; 24 &times; 30 = 1,492,992,000 bps &approx; <strong>1.49 Gbps</strong></code> (compressed by TV stations to <code>20–40 Mbps</code>).</li>
+        </ul>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-scroll-hint">&larr; Swipe diagram sideways &rarr;</div>
+        <svg viewBox="0 0 820 190" width="100%" style="max-width:800px; height:auto;" role="img" aria-label="Time vs Frequency Domain and Transmission Impairments">
+          <!-- Left: Frequency Domain Spectrum (Ex 3.10) -->
+          <text x="195" y="20" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)">Frequency Domain (Ex. 3.10: B = 800 Hz)</text>
+          <line x1="40" y1="150" x2="365" y2="150" stroke="var(--border)" stroke-width="2"/>
+          <line x1="40" y1="35" x2="40" y2="150" stroke="var(--border)" stroke-width="2"/>
+          <text x="25" y="65" font-size="11" font-weight="700" fill="var(--ink)">10V</text>
+          <line x1="75" y1="150" x2="75" y2="62" stroke="var(--accent)" stroke-width="3"/><text x="75" y="167" text-anchor="middle" font-size="11" fill="var(--ink)">100</text>
+          <line x1="135" y1="150" x2="135" y2="62" stroke="var(--accent)" stroke-width="3"/><text x="135" y="167" text-anchor="middle" font-size="11" fill="var(--ink)">300</text>
+          <line x1="195" y1="150" x2="195" y2="62" stroke="var(--accent)" stroke-width="3"/><text x="195" y="167" text-anchor="middle" font-size="11" fill="var(--ink)">500</text>
+          <line x1="255" y1="150" x2="255" y2="62" stroke="var(--accent)" stroke-width="3"/><text x="255" y="167" text-anchor="middle" font-size="11" fill="var(--ink)">700</text>
+          <line x1="315" y1="150" x2="315" y2="62" stroke="var(--accent)" stroke-width="3"/><text x="315" y="167" text-anchor="middle" font-size="11" fill="var(--ink)">900 Hz</text>
+          <line x1="75" y1="45" x2="315" y2="45" stroke="var(--accent-2)" stroke-width="2"/>
+          <text x="195" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-2)">B = 900 - 100 = 800 Hz</text>
+
+          <!-- Right: Impairments -->
+          <text x="605" y="20" text-anchor="middle" font-weight="800" font-size="13" fill="var(--ink)">Transmission Impairments ("Sent &ne; Received")</text>
+          <rect x="415" y="38" width="380" height="42" rx="8" fill="var(--accent-soft)" stroke="var(--border)" stroke-width="1.6"/>
+          <text x="428" y="56" font-size="11.5" font-weight="800" fill="var(--ink)">1. Attenuation (Energy Loss):</text>
+          <text x="428" y="72" font-size="11" fill="var(--ink-muted)">Signal weakens over distance (heat in wire). Fixed by Amplifiers.</text>
+
+          <rect x="415" y="88" width="380" height="42" rx="8" fill="var(--accent-2-soft)" stroke="var(--border)" stroke-width="1.6"/>
+          <text x="428" y="106" font-size="11.5" font-weight="800" fill="var(--ink)">2. Distortion (Shape Change):</text>
+          <text x="428" y="122" font-size="11" fill="var(--ink-muted)">Different frequencies travel at different speeds &rarr; phase shift.</text>
+
+          <rect x="415" y="138" width="380" height="42" rx="8" fill="var(--warn-soft)" stroke="var(--border)" stroke-width="1.6"/>
+          <text x="428" y="156" font-size="11.5" font-weight="800" fill="var(--ink)">3. Noise (Skipped in PPT / Guide-Only):</text>
+          <text x="428" y="172" font-size="11" fill="var(--ink-muted)">Unwanted random signals: Thermal, Induced, Crosstalk, Impulse.</text>
+        </svg>
+      </div>
+
+      <p><strong>Why Digital Signals Have Infinite Bandwidth (Slides 52–54):</strong> By Fourier analysis, a square digital pulse contains sharp vertical jumps (which require infinitely high frequencies to form) and flat horizontal segments (0 Hz). In real cables with finite bandwidth, high harmonics get cut off, rounding the square edges.</p>
+
+      <div class="callout">
+        <strong><span class="badge gold">Guide / Extra</span> Data Rate Limits &amp; Performance (Missing from PPT Slides 61–65, Covered in HTML Guides):</strong>
+        <ul style="margin:6px 0 0;">
+          <li><strong>Nyquist Bit Rate (Noiseless Channel):</strong> <code>BitRate = 2 &times; B &times; log<sub>2</sub>(L)</code> (where <code>B</code> = bandwidth in Hz, <code>L</code> = number of signal levels).</li>
+          <li><strong>Shannon Capacity (Noisy Channel):</strong> <code>Capacity = B &times; log<sub>2</sub>(1 + SNR)</code> (gives theoretical maximum bps; note <code>SNR</code> here is linear ratio, not dB!).</li>
+          <li><strong>Decibels (dB):</strong> Measures relative power loss/gain: <code>dB = 10 &times; log<sub>10</sub>(P<sub>2</sub> / P<sub>1</sub>)</code> (negative = attenuation/loss, positive = amplification/gain).</li>
+          <li><strong>4 Performance Metrics:</strong> <em>Bandwidth</em> (max capacity in Hz or bps), <em>Throughput</em> (actual data rate achieved), <em>Latency / Delay</em> (<code>Propagation + Transmission + Queuing + Processing</code>), and <em>Jitter</em> (variation in packet arrival delay — bad for voice/video).</li>
+          <li><strong>Bandwidth-Delay Product:</strong> <code>Bandwidth &times; Delay</code> = maximum number of bits that can fill the "pipe" in transit at one time.</li>
+          <li><strong>Baseband vs. Broadband:</strong> <em>Baseband</em> sends a digital signal directly over the whole channel without modulation (short distance, LANs). <em>Broadband</em> modulates onto analog carrier waves so multiple channels share the medium (long distance).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 8: VIVA TRAPS, CONFLICTS & 46-QUESTION BANK        -->
+    <!-- ========================================================= -->
+    <section class="section-card searchable" id="mod-8">
+      <h2><span class="badge warn">Module 08</span> Viva Traps, Note Conflicts &amp; 46 Rapid-Fire Q&amp;A</h2>
+
+      <div class="callout warn">
+        <strong>Audit Watch-Out — Know Both Conventions for Your Viva:</strong>
+        <ul style="margin:6px 0 0;">
+          <li><strong>VLSM Allocation Order:</strong> Sir Fayaz's PDF (p.17–19) allocates <em>smallest-first</em> starting at <code>172.16.0.4</code> (D &rarr; C &rarr; B &rarr; A), whereas standard textbooks allocate <em>largest-first</em> starting at <code>172.16.0.0/23</code> (A &rarr; B &rarr; C &rarr; D). Both produce zero overlap — state whichever rule your sir prefers!</li>
+          <li><strong>Subnet 0 in FLSM:</strong> Sir Fayaz starts Class B FLSM at <code>172.16.32.0</code> (skipping block <code>172.16.0.0</code>), whereas modern CIDR allows Block 0. Mention that Block 0 was historically reserved so the subnet ID wouldn't match the major network ID.</li>
+          <li><strong>Class A First Octet:</strong> <code>1–126</code> are usable Class A networks; <code>0</code> (this network) and <code>127</code> (loopback) are special/reserved (giving <code>0–127</code> = 128 total first-octet patterns).</li>
+          <li><strong>Flow Control vs. Congestion Control:</strong> Sir uses the Karachi (512 kbps) &rarr; UK (2 Mbps) router buffer overflow story to introduce Flow Control, though buffer overflow is technically Congestion. Know both definitions clearly: <em>Flow control</em> protects a slow <strong>receiver</strong>; <em>Congestion control</em> protects overloaded <strong>intermediate routers/links</strong>.</li>
+          <li><strong>TCP/IP Layer Count:</strong> Classic model has <strong>4 layers</strong> (Application, Transport, Internet, Network Access); modern textbook (Forouzan) splits Network Access into Data Link + Physical = <strong>5 layers</strong>.</li>
+        </ul>
+      </div>
+
+      <h3>46 Rapid-Fire Viva Questions (Tap Any Card to Reveal Answer)</h3>
+
+      <!-- Mobile-friendly Q&A Practice Bar -->
+      <div class="qa-toolbar">
+        <div class="qa-stats-row">
+          <span class="badge ok" id="qaCounter">Revealed: 0 / 46</span>
+          <button type="button" class="btn" id="randomQaBtn" style="min-height:38px; padding:6px 13px; font-size:0.84rem;">Pick Random Unrevealed Q</button>
+        </div>
+        <div class="qa-filter-pills" id="qaFilterPills" role="tablist" aria-label="Filter Viva Questions">
+          <button type="button" class="qa-pill active" data-cat="all">All (46)</button>
+          <button type="button" class="qa-pill" data-cat="basics">Basics &amp; OSI</button>
+          <button type="button" class="qa-pill" data-cat="ip">IPv4 &amp; Subnetting</button>
+          <button type="button" class="qa-pill" data-cat="transport">TCP/UDP &amp; Routing</button>
+          <button type="button" class="qa-pill" data-cat="physical">Physical (Ch. 3)</button>
+          <button type="button" class="qa-pill" data-cat="unrevealed">Unrevealed Only</button>
+        </div>
+      </div>
+
+      <div id="vivaBank"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Floating One-Thumb Mobile Dock -->
+<div class="floating-dock" aria-label="Quick Actions">
+  <button type="button" class="dock-btn" id="dockToggleBlurBtn">Reveal All</button>
+  <button type="button" class="dock-btn primary" id="dockTopBtn">&uarr; Top</button>
+</div>
+
+<script>
+function toggleCard(card) {
+  const ans = card.querySelector('.viva-a');
+  if (!ans) return;
+  const opened = ans.classList.toggle('revealed');
+  card.classList.toggle('is-open', opened);
+  const hint = card.querySelector('.reveal-hint');
+  if (hint) hint.textContent = opened ? 'Revealed — tap to blur again' : 'Tap card to reveal answer';
+  if (window.updateQaProgress) window.updateQaProgress();
+}
+
+(function() {
+  // Theme switcher with safe try/catch localStorage
+  const buttons = document.querySelectorAll('[data-set-theme]');
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-set-theme') === theme));
+    try { localStorage.setItem('cn_viva_theme', theme); } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem('cn_viva_theme');
+    if (saved) applyTheme(saved);
+  } catch (e) {}
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-set-theme')));
+  });
+
+  // Mobile collapsible Search / Themes drawer
+  const drawer = document.getElementById('mobileDrawer');
+  const toggleSearchBtn = document.getElementById('toggleSearchBtn');
+  const toggleThemeBtn = document.getElementById('toggleThemeBtn');
+  const searchInput = document.getElementById('topicSearch');
+
+  function openMobileDrawer(focusSearch) {
+    const isOpen = drawer.classList.contains('open');
+    if (!isOpen) {
+      drawer.classList.add('open');
+      toggleSearchBtn.setAttribute('aria-expanded', 'true');
+      toggleThemeBtn.setAttribute('aria-expanded', 'true');
+    }
+    if (focusSearch) {
+      setTimeout(() => searchInput.focus(), 40);
+    }
+  }
+
+  toggleSearchBtn.addEventListener('click', () => {
+    if (drawer.classList.contains('open') && document.activeElement === searchInput) {
+      drawer.classList.remove('open');
+      toggleSearchBtn.setAttribute('aria-expanded', 'false');
+      toggleThemeBtn.setAttribute('aria-expanded', 'false');
+    } else {
+      openMobileDrawer(true);
+    }
+  });
+
+  toggleThemeBtn.addEventListener('click', () => {
+    const willOpen = !drawer.classList.contains('open');
+    drawer.classList.toggle('open', willOpen);
+    toggleSearchBtn.setAttribute('aria-expanded', String(willOpen));
+    toggleThemeBtn.setAttribute('aria-expanded', String(willOpen));
+  });
+
+  // Scroll progress bar & active section pill sync
+  const bar = document.getElementById('progress-bar');
+  const sections = Array.from(document.querySelectorAll('section[id^="mod-"]'));
+  const navLinks = Array.from(document.querySelectorAll('#navList a'));
+
+  function syncActiveNav() {
+    const scrollPos = window.scrollY + 140;
+    let currentId = sections[0] ? sections[0].id : '';
+    for (const sec of sections) {
+      if (!sec.classList.contains('hidden-search') && sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    }
+    navLinks.forEach(link => {
+      const isMatch = link.getAttribute('href') === '#' + currentId;
+      if (isMatch && !link.classList.contains('active')) {
+        link.classList.add('active');
+        if (window.innerWidth <= 920) {
+          link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      } else if (!isMatch) {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    bar.style.width = pct + '%';
+    syncActiveNav();
+  }, { passive: true });
+  syncActiveNav();
+
+  // Reveal / Hide all answers
+  let allRevealed = false;
+  const dockToggleBlurBtn = document.getElementById('dockToggleBlurBtn');
+
+  function setAllCards(reveal) {
+    allRevealed = reveal;
+    document.querySelectorAll('.viva-check').forEach(card => {
+      const ans = card.querySelector('.viva-a');
+      const hint = card.querySelector('.reveal-hint');
+      if (ans) ans.classList.toggle('revealed', reveal);
+      card.classList.toggle('is-open', reveal);
+      if (hint) hint.textContent = reveal ? 'Revealed — tap to blur again' : 'Tap card to reveal answer';
+    });
+    dockToggleBlurBtn.textContent = reveal ? 'Blur All' : 'Reveal All';
+    if (window.updateQaProgress) window.updateQaProgress();
+  }
+
+  document.getElementById('revealAllBtn').addEventListener('click', () => setAllCards(true));
+  document.getElementById('hideAllBtn').addEventListener('click', () => setAllCards(false));
+  dockToggleBlurBtn.addEventListener('click', () => setAllCards(!allRevealed));
+  document.getElementById('dockTopBtn').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Interactive Subnet Quick-Checker
+  document.getElementById('calcSubnetBtn').addEventListener('click', () => {
+    const req = parseInt(document.getElementById('hostInput').value, 10);
+    const out = document.getElementById('subnetOutput');
+    if (!req || req < 1 || req > 16777214) {
+      out.innerHTML = 'Enter a valid host count between 1 and 16,777,214.';
+      return;
+    }
+    let h = 2;
+    while ((Math.pow(2, h) - 2) < req) h++;
+    const prefix = 32 - h;
+    const usable = Math.pow(2, h) - 2;
+    const octets = [];
+    let rem = prefix;
+    for (let i = 0; i < 4; i++) {
+      const ones = Math.max(0, Math.min(8, rem));
+      rem -= ones;
+      octets.push(ones === 0 ? 0 : 256 - Math.pow(2, 8 - ones));
+    }
+    const mask = octets.join('.');
+    let interestingIdx = octets.findIndex(o => o < 255);
+    if (interestingIdx === -1) interestingIdx = 3;
+    const blockSize = 256 - octets[interestingIdx];
+    out.innerHTML = `For <strong>${req.toLocaleString()}</strong> hosts: need <code>h = ${h}</code> host bits &rarr; <code>2<sup>${h}</sup> - 2 = ${usable.toLocaleString()}</code> usable hosts &rarr; Prefix <code>/${prefix}</code> &rarr; Mask <code>${mask}</code> (Block size = <code>${blockSize}</code> in octet ${interestingIdx + 1}).`;
+  });
+
+  // VLSM planner: largest first, each block aligned to its own size
+  const ipStr = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+  function planVlsm(baseText, hostList) {
+    const m = baseText.trim().match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)\/(\d+)$/);
+    if (!m || m.slice(1, 5).some(x => +x > 255) || +m[5] < 8 || +m[5] > 30 || !hostList.length) return null;
+    const total = Math.pow(2, 32 - +m[5]);
+    const base = ((+m[1] * 256 + +m[2]) * 256 + +m[3]) * 256 + +m[4];
+    const start = Math.floor(base / total) * total, end = start + total;
+    let cur = start;
+    return hostList.slice().sort((a, b) => b - a).map(n => {
+      let h = 2; while (Math.pow(2, h) - 2 < n) h++;
+      const blk = Math.pow(2, h);
+      cur = Math.ceil(cur / blk) * blk;
+      if (cur + blk > end) return { n, fits: false };
+      const row = { n, fits: true, prefix: 32 - h, mask: ipStr(Math.pow(2, 32) - blk), id: ipStr(cur),
+                    first: ipStr(cur + 1), last: ipStr(cur + blk - 2), bc: ipStr(cur + blk - 1), usable: blk - 2 };
+      cur += blk;
+      return row;
+    });
+  }
+  function renderVlsm() {
+    const out = document.getElementById('vlsmOut');
+    const hosts = document.getElementById('vlsmHosts').value.split(',').map(x => parseInt(x, 10)).filter(x => x > 0);
+    const rows = planVlsm(document.getElementById('vlsmBase').value, hosts);
+    if (!rows) {
+      out.innerHTML = '<div style="padding:10px 12px; font-size:0.86rem;">Enter a base like <code>172.16.0.0/16</code> (prefix 8 to 30) and host counts like <code>300, 200, 4, 2</code>.</div>';
+      return;
+    }
+    out.innerHTML = '<table><thead><tr><th>Need</th><th>Prefix / Mask</th><th>Network ID</th><th>First Host</th><th>Last Host</th><th>Broadcast</th></tr></thead><tbody>' +
+      rows.map(r => r.fits
+        ? `<tr><td><strong>${r.n}</strong></td><td><code>/${r.prefix}</code> &middot; <code>${r.mask}</code></td><td><code>${r.id}</code></td><td><code>${r.first}</code></td><td><code>${r.last}</code></td><td><code>${r.bc}</code></td></tr>`
+        : `<tr><td><strong>${r.n}</strong></td><td colspan="5">Does not fit in this base network.</td></tr>`).join('') + '</tbody></table>';
+  }
+  document.getElementById('vlsmBtn').addEventListener('click', renderVlsm);
+  renderVlsm();
+
+  // 46 Viva Q&A Bank with category tags
+  const qaList = [
+    ["1. What is the difference between a Host, a Client, and a Server?", "A Host is ANY device connected to a network. A Client is a device/app that requests a service (e.g., Chrome requesting Google). A Server is a computer that provides data/services to clients.", "basics"],
+    ["2. Why is the internet called a 'network of networks'?", "Because a network connects individual devices (like PCs in one lab), whereas an internet interconnects many separate networks together across cities and countries.", "basics"],
+    ["3. Put PAN, LAN, CAN, MAN, and WAN in order from smallest to largest.", "PAN (Personal: Bluetooth/USB) < LAN (Local: room/office) < CAN (Campus) < MAN (Metropolitan: city) < WAN (Wide: country/Internet).", "basics"],
+    ["4. What is the core difference between a Switch and a Router?", "A Switch works at Layer 2 using MAC addresses to connect devices within ONE local LAN (~24 ports). A Router works at Layers 1–3 using IP addresses to connect DIFFERENT networks and pick the best path.", "basics"],
+    ["5. Can you play multiplayer games using only a Switch without Internet?", "Yes! As taught in class, with only a switch you can connect PCs in the same LAN and play offline LAN games using MAC addresses.", "basics"],
+    ["6. What does a Modem do, and why do home users often see one box?", "A Modem connects your home network to your ISP (PTCL/fibre) and converts ISP signals. Many ISPs supply a combo box containing both a modem and a router.", "basics"],
+    ["7. What is a MAC address, how many bits is it, and how is it structured?", "Media Access Control address — a 48-bit physical/hardware ID burned into the NIC ROM, assigned by IEEE: 24-bit Vendor Code + 24-bit OUI (Organization Unique Identifier), e.g., AA:BB:CC:11:22:33.", "basics"],
+    ["8. Why is 256.10.2.1 an invalid IPv4 address?", "An IPv4 address has 4 octets (8 bits each). The smallest 8-bit value is 00000000 (0) and the largest is 11111111 (255). 256 exceeds 255.", "ip"],
+    ["9. What is the difference between Physical Topology and Logical Topology?", "Physical topology is how cables and devices are physically arranged. Logical topology is the actual path data takes as it flows between devices.", "basics"],
+    ["10. Which topology is most reliable and how many links does a 5-node Mesh need?", "Mesh topology is the most reliable because every node connects to every other node. Formula: n(n-1)/2 = 5(4)/2 = 10 links.", "basics"],
+    ["11. What happens in a Star topology if one PC fails vs. if the central switch fails?", "If one PC/cable fails, only that single PC loses connectivity. If the central switch fails, the ENTIRE network goes down.", "basics"],
+    ["12. Recite the 7 OSI layers from top (Layer 7) to bottom (Layer 1) and the mnemonic.", "Application, Presentation, Session, Transport, Network, Data Link, Physical. Mnemonic: 'All People Seem To Need Data Processing'.", "basics"],
+    ["13. What is Encapsulation vs. Decapsulation?", "Encapsulation (sender: top to bottom) is each layer adding its own header to the data. Decapsulation (receiver: bottom to top) is each layer stripping off its matching header.", "basics"],
+    ["14. Name the Protocol Data Unit (PDU) at Transport, Network, Data Link, and Physical layers.", "Transport = Segment (TCP) / Datagram (UDP); Network = Packet; Data Link = Frame; Physical = Bits.", "basics"],
+    ["15. What are the well-known port numbers for FTP, Telnet, SMTP, HTTP, and HTTPS?", "FTP = 20 & 21, Telnet = 23, SMTP = 25, HTTP = 80, HTTPS = 443. Total port range is 0–65535 (65,536 ports); well-known ports are 1–1024.", "basics"],
+    ["16. Give the first-octet range, leading bits, and default mask for Classes A, B, and C.", "Class A: 1–126 (leading bit 0), 255.0.0.0 (/8); Class B: 128–191 (leading bits 10), 255.255.0.0 (/16); Class C: 192–223 (leading bits 110), 255.255.255.0 (/24).", "ip"],
+    ["17. What are Classes D and E used for?", "Class D (224–239, prefix 1110) is for Multicasting. Class E (240–255, prefix 1111) is reserved for research/military/experimental use.", "ip"],
+    ["18. What is 127.0.0.1 used for?", "It is the Loopback address. Pinging 127.0.0.1 tests whether your local computer's network card (NIC) and TCP/IP stack are working properly.", "ip"],
+    ["19. What percentage of the total IPv4 address space does each class occupy?", "Class A = 50%, Class B = 25%, Class C = 12.5%, Class D = 6.25%, Class E = 6.25%.", "ip"],
+    ["20. What are the 3 main reasons we perform Subnetting?", "1) Easier network administration/maintenance, 2) Improved internal security between departments, 3) Efficient use of IP addresses.", "ip"],
+    ["21. Why is the usable hosts formula 2^h - 2 instead of 2^h?", "We subtract 2 because the all-0s host address is the Network ID and the all-1s host address is the Broadcast ID — neither can be assigned to a host/PC.", "ip"],
+    ["22. What are Sir Fayaz's 3 questions/steps to solve any FLSM subnetting problem?", "1) Find the Customized Subnet Mask, 2) Calculate Number of Hosts per Subnet (2^h - 2), 3) Write the IP Ranges (Network ID, F.H, L.H, B.C).", "ip"],
+    ["23. If you borrow 3 host bits from a Class B (/16) network, what is the new mask, block size, and hosts per subnet?", "New prefix = /19 -> Mask = 255.255.224.0 (128+64+32=224). Block size = 256 - 224 = 32 in the 3rd octet. Hosts = 2^13 - 2 = 8,190.", "ip"],
+    ["24. Why was VLSM invented to replace FLSM?", "FLSM gives every subnet the same fixed block size, wasting huge numbers of IPs on small branches (e.g., 50 hosts getting 8,190 IPs). VLSM assigns a custom mask to each subnet based on its actual host need.", "ip"],
+    ["25. How many host bits and what subnet mask do you need for a 2-host point-to-point link?", "2^2 - 2 = 2 usable hosts -> h = 2 host bits -> /30 -> Mask 255.255.255.252 (block size = 4).", "ip"],
+    ["26. Walk through the TCP 3-Way Handshake.", "1) Client sends SYN (synchronization request), 2) Server replies SYN-ACK ('I am ready'), 3) Client sends ACK ('I received') -> communication starts.", "transport"],
+    ["27. How does TCP terminate a connection?", "Sir's notes show FIN -> FIN-ACK -> ACK, after which the connection closes. (Real TCP often does a four-step FIN / ACK / FIN / ACK close.)", "transport"],
+    ["28. How does TCP recover when 1 out of 10 segments is dropped?", "Each segment has a Sequence Number. The receiver sees the missing sequence number, does not ACK it, and TCP retransmits the lost segment.", "transport"],
+    ["29. What is TCP Flow Control and how does TCP Window Size work?", "Flow control prevents a fast sender from overwhelming a slower link/receiver. Window size sets how many packets are sent before waiting for an ACK; if packets drop, the window shrinks.", "transport"],
+    ["30. How does TCP Congestion Control behave when congestion starts?", "While congestion-free, the window size grows up toward a threshold. Once congestion causes packet loss, TCP sharply reduces (halves) the window size.", "transport"],
+    ["31. Why do Zoom calls, voice chat, and online games use UDP instead of TCP?", "Because they are delay-sensitive: waiting for TCP handshakes and retransmissions of old lost packets causes lag, whereas UDP delivers new live data immediately.", "transport"],
+    ["32. Name the 4 routing protocols mentioned in Sir Fayaz's notes and their job.", "RIP, IGRP, EIGRP, and OSPF — they run on routers at the Network Layer to choose the best path (minimum time/cost) among multiple paths.", "transport"],
+    ["33. What are the two sublayers of the Data Link Layer?", "LLC (Logical Link Control) and MAC (Media Access Control).", "transport"],
+    ["34. What is the difference between an Analog signal and a Digital signal?", "An analog signal has infinitely many continuous levels over time (like a smooth sine wave), while a digital signal has a discrete, limited set of voltage levels (like 0 and 1).", "physical"],
+    ["35. If a signal's period T is 100 ms, what is its period in microseconds and its frequency in Hz?", "100 ms = 0.1 s = 100,000 microseconds (10^5 µs). Frequency f = 1 / 0.1 s = 10 Hz.", "physical"],
+    ["36. A sine wave is shifted by 1/6 of a cycle. What is its phase in degrees and radians?", "(1/6) * 360° = 60 degrees, or (1/6) * 2π = π/3 radians.", "physical"],
+    ["37. How do you calculate the Bandwidth of a composite signal? Give an example.", "B = f_highest - f_lowest. Example: frequencies from 100 Hz to 900 Hz give B = 900 - 100 = 800 Hz.", "physical"],
+    ["38. Why does a digital signal theoretically have infinite bandwidth?", "By Fourier analysis, sharp vertical transitions in a square wave require an infinite sum of high-frequency sine wave components.", "physical"],
+    ["39. Distinguish between Attenuation and Distortion.", "Attenuation is loss of signal energy/strength over distance (fixed by amplifiers). Distortion is a change in waveform shape because different frequencies travel at different speeds and shift out of phase.", "physical"],
+    ["40. [Guide/Extra] State the Nyquist and Shannon channel capacity formulas.", "Nyquist (noiseless): BitRate = 2 * B * log2(L). Shannon (noisy): Capacity = B * log2(1 + SNR).", "physical"],
+    ["41. Find the network ID, first host, last host and broadcast of 192.168.1.130/26.", "/26 gives block size 64 (mask 255.255.255.192). 130 falls in the 128 block: Network ID 192.168.1.128, F.H 192.168.1.129, L.H 192.168.1.190, B.C 192.168.1.191.", "ip"],
+    ["42. How many usable hosts does a /27 give, and what is its mask?", "5 host bits: 2^5 - 2 = 30 usable hosts. Mask 255.255.255.224, block size 32.", "ip"],
+    ["43. Flow control vs congestion control: what is the difference?", "Flow control protects a slow receiver from a fast sender. Congestion control protects overloaded routers and links. Sir introduced flow control with the Karachi (512 kbps) to UK (2 Mbps) story, where the router buffer overflow is really congestion.", "transport"],
+    ["44. Give three differences between TCP and UDP.", "TCP is connection-oriented (3-way handshake), UDP is connectionless. TCP uses sequence numbers, ACKs and retransmission, UDP has none. TCP is slower with flow and congestion control, UDP is fast and lightweight. TCP suits web, email and files; UDP suits voice, video and games.", "transport"],
+    ["45. At which OSI layers do a hub, a switch, a router and an end host work?", "Hub: Layer 1. Switch: Layers 1-2 (MAC addresses). Router: Layers 1-3 (IP addresses), which sir marked as important. End host: all layers.", "basics"],
+    ["46. In the VLSM example (A 300, B 200, C 4, D 2), why does C get a /29 and not a /30?", "A /30 gives only 2 usable hosts (2^2 - 2). C needs 4, so it needs 3 host bits: 2^3 - 2 = 6 usable, which is a /29 (mask 255.255.255.248).", "ip"]
+  ];
+
+  const bank = document.getElementById('vivaBank');
+  let activeCat = 'all';
+
+  qaList.forEach(([q, a, cat]) => {
+    const item = document.createElement('div');
+    item.className = 'viva-check searchable-qa';
+    item.setAttribute('data-cat', cat);
+    item.setAttribute('onclick', 'toggleCard(this)');
+    item.innerHTML = `
+      <div class="viva-q">${q}</div>
+      <div class="viva-a">${a}</div>
+      <span class="reveal-hint">Tap card to reveal answer</span>
+    `;
+    bank.appendChild(item);
+  });
+
+  // Keyboard accessibility for all viva-check cards
+  document.querySelectorAll('.viva-check').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard(card);
+      }
+    });
+  });
+
+  // Update Q&A counter and category filter
+  window.updateQaProgress = function() {
+    const qaCards = Array.from(document.querySelectorAll('#vivaBank .viva-check'));
+    const revealedCount = qaCards.filter(c => c.querySelector('.viva-a').classList.contains('revealed')).length;
+    document.getElementById('qaCounter').textContent = `Revealed: ${revealedCount} / ${qaCards.length}`;
+
+    qaCards.forEach(card => {
+      const cardCat = card.getAttribute('data-cat');
+      const isRevealed = card.querySelector('.viva-a').classList.contains('revealed');
+      let show = true;
+      if (activeCat === 'unrevealed') {
+        show = !isRevealed;
+      } else if (activeCat !== 'all') {
+        show = (cardCat === activeCat);
+      }
+      card.classList.toggle('hidden-cat', !show);
+    });
+  };
+
+  document.querySelectorAll('#qaFilterPills .qa-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      activeCat = pill.getAttribute('data-cat');
+      document.querySelectorAll('#qaFilterPills .qa-pill').forEach(p => p.classList.toggle('active', p === pill));
+      window.updateQaProgress();
+    });
+  });
+
+  // Random Unrevealed Question Jump Button
+  document.getElementById('randomQaBtn').addEventListener('click', () => {
+    const candidates = Array.from(document.querySelectorAll('#vivaBank .viva-check')).filter(c =>
+      !c.classList.contains('hidden-search') && !c.querySelector('.viva-a').classList.contains('revealed')
+    );
+    const pool = candidates.length ? candidates : Array.from(document.querySelectorAll('#vivaBank .viva-check'));
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) {
+      pick.classList.remove('hidden-cat');
+      pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      pick.style.outline = '3px solid var(--accent-2)';
+      setTimeout(() => { pick.style.outline = ''; }, 1400);
+    }
+  });
+
+  // Search filter across sections and Q&A
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
+  function applySearch() {
+    const term = searchInput.value.trim().toLowerCase();
+    clearSearchBtn.classList.toggle('visible', term.length > 0);
+    document.querySelectorAll('.searchable').forEach(sec => {
+      if (!term) {
+        sec.classList.remove('hidden-search');
+        return;
+      }
+      sec.classList.toggle('hidden-search', !sec.textContent.toLowerCase().includes(term));
+    });
+    document.querySelectorAll('.searchable-qa').forEach(qa => {
+      if (!term) {
+        qa.classList.remove('hidden-search');
+        return;
+      }
+      qa.classList.toggle('hidden-search', !qa.textContent.toLowerCase().includes(term));
+    });
+    syncActiveNav();
+  }
+
+  searchInput.addEventListener('input', applySearch);
+  clearSearchBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    applySearch();
+    searchInput.focus();
+  });
+})();
+</script>
+</body>
+</html>

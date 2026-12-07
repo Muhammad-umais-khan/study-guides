@@ -4,7 +4,7 @@
   const rawPath = window.location.pathname;
   const pagePath = rawPath.toLowerCase();
   const pageKey = 'studyTimer:' + pagePath;
-  const sessionsKey = pagePath.endsWith('/software_engineering_guide.html')
+  const sessionsKey = pagePath.endsWith('/software-engineering.html')
     ? 'sweStudySessions'
     : pageKey + ':sessions';
   const activeKey = pageKey + ':active';
