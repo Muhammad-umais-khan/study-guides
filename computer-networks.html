@@ -86,6 +86,11 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  :focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
+  }
+
   html {
     scroll-behavior: smooth;
     font-size: 17px;
@@ -166,7 +171,7 @@
     font-family: 'Figtree', sans-serif;
     font-size: 0.82rem;
     font-weight: 700;
-    min-height: 38px;
+    min-height: 44px;
     padding: 6px 10px;
     border-radius: 8px;
     cursor: pointer;
@@ -213,7 +218,7 @@
     font-family: 'Figtree', sans-serif;
     font-size: 0.78rem;
     font-weight: 700;
-    min-height: 34px;
+    min-height: 44px;
     padding: 5px 11px;
     border-radius: 999px;
     cursor: pointer;
@@ -262,6 +267,12 @@
     display: none;
   }
   .clear-search.visible { display: block; }
+  .search-status {
+    margin: -4px 0 10px;
+    color: var(--warn);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
 
   .nav-list {
     list-style: none;
@@ -279,7 +290,7 @@
     color: var(--ink);
     font-size: 0.86rem;
     font-weight: 600;
-    min-height: 38px;
+    min-height: 44px;
     padding: 7px 10px;
     border-radius: 8px;
     border: 1.5px solid transparent;
@@ -698,6 +709,15 @@
 
   .hidden-search, .hidden-cat { display: none !important; }
 
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
   /* ========================================================= */
   /* MOBILE-FIRST PHONE OPTIMIZATIONS (<= 920px)               */
   /* ========================================================= */
@@ -754,7 +774,7 @@
     .nav-list a {
       white-space: nowrap;
       font-size: 0.8rem;
-      min-height: 34px;
+      min-height: 44px;
       padding: 5px 10px;
       background: var(--surface-alt);
       border-color: rgba(0,0,0,0.12);
@@ -836,10 +856,10 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
 .part-banner{display:flex;gap:10px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px}
 @media(max-width:920px){.nav-part{display:none}}
 </style></head><body>
-<div id="progress-wrap"><div id="progress-bar"></div></div><div class="app-shell">
+<div id="progress-wrap"><div id="progress-bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div><div class="app-shell">
 <aside class="sidebar" id="topNav"><div class="mobile-top-bar"><div><div class="brand-title">CN Final Master Guide</div><p class="brand-sub">Mid + Post-Mid + Labs, one guide.</p></div><div class="mobile-actions"><button class="icon-btn" id="toggleSearchBtn" aria-expanded="false" aria-controls="mobileDrawer">Search</button><button class="icon-btn" id="toggleThemeBtn" aria-expanded="false" aria-controls="mobileDrawer">Themes</button></div></div>
-<div class="sidebar-controls" id="mobileDrawer"><div class="theme-row"><button class="theme-btn active" data-set-theme="aqua">Aqua</button><button class="theme-btn" data-set-theme="notebook">Notebook</button><button class="theme-btn" data-set-theme="parchment">Parchment</button><button class="theme-btn" data-set-theme="lagoon">Lagoon</button><button class="theme-btn" data-set-theme="midnight">Midnight</button></div><div class="search-wrap"><input type="search" id="topicSearch" class="search-box" placeholder="Filter (VLSM, STP, DHCP, AD)..."><button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">&times;</button></div></div>
-<ul class="nav-list" id="navList"><li><a href="#mod-0"><span class="nav-num">00</span>Syllabus Map</a></li><li class="nav-part">Part A &middot; Mid</li><li><a href="#mod-1"><span class="nav-num">01</span>Basics &amp; Topologies</a></li><li><a href="#mod-2"><span class="nav-num">02</span>OSI &amp; Addressing</a></li><li><a href="#mod-3"><span class="nav-num">03</span>IPv4 &amp; CIDR</a></li><li><a href="#mod-4"><span class="nav-num">04</span>FLSM &amp; VLSM</a></li><li><a href="#mod-5"><span class="nav-num">05</span>TCP &amp; UDP</a></li><li><a href="#mod-6"><span class="nav-num">06</span>Routing &amp; L2</a></li><li><a href="#mod-7"><span class="nav-num">07</span>Physical (Ch. 3)</a></li><li><a href="#mod-8"><span class="nav-num">08</span>Traps &amp; 46 Q&amp;A</a></li><li><a href="#mod-9"><span class="nav-num">09</span>Mid Labs 1&ndash;5</a></li><li class="nav-part">Part B &middot; Post-Mid</li><li><a href="#mod-10"><span class="nav-num">10</span>Media</a></li><li><a href="#mod-11"><span class="nav-num">11</span>Modulation &amp; Mux</a></li><li><a href="#mod-12"><span class="nav-num">12</span>Switching</a></li><li><a href="#mod-13"><span class="nav-num">13</span>Data Link &amp; ARP</a></li><li><a href="#mod-14"><span class="nav-num">14</span>STP</a></li><li><a href="#mod-15"><span class="nav-num">15</span>Routing Protocols</a></li><li><a href="#mod-16"><span class="nav-num">16</span>Labs 6&ndash;10</a></li><li><a href="#mod-17"><span class="nav-num">17</span>Practice Bank</a></li><li class="nav-part">Part C &middot; Final</li><li><a href="#mod-18"><span class="nav-num">18</span>Formulas &amp; Checklist</a></li></ul></aside>
+<div class="sidebar-controls" id="mobileDrawer"><div class="theme-row"><button class="theme-btn active" data-set-theme="aqua">Aqua</button><button class="theme-btn" data-set-theme="notebook">Notebook</button><button class="theme-btn" data-set-theme="parchment">Parchment</button><button class="theme-btn" data-set-theme="lagoon">Lagoon</button><button class="theme-btn" data-set-theme="midnight">Midnight</button></div><div class="search-wrap"><input type="search" id="topicSearch" class="search-box" aria-label="Filter guide content" placeholder="Filter (VLSM, STP, DHCP, AD)..."><button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">&times;</button></div><p class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></p></div>
+<ul class="nav-list" id="navList" role="navigation" aria-label="Guide modules"><li><a href="#mod-0"><span class="nav-num">00</span>Syllabus Map</a></li><li class="nav-part">Part A &middot; Mid</li><li><a href="#mod-1"><span class="nav-num">01</span>Basics &amp; Topologies</a></li><li><a href="#mod-2"><span class="nav-num">02</span>OSI &amp; Addressing</a></li><li><a href="#mod-3"><span class="nav-num">03</span>IPv4 &amp; CIDR</a></li><li><a href="#mod-4"><span class="nav-num">04</span>FLSM &amp; VLSM</a></li><li><a href="#mod-5"><span class="nav-num">05</span>TCP &amp; UDP</a></li><li><a href="#mod-6"><span class="nav-num">06</span>Routing &amp; L2</a></li><li><a href="#mod-7"><span class="nav-num">07</span>Physical (Ch. 3)</a></li><li><a href="#mod-8"><span class="nav-num">08</span>Traps &amp; 46 Q&amp;A</a></li><li><a href="#mod-9"><span class="nav-num">09</span>Mid Labs 1&ndash;5</a></li><li class="nav-part">Part B &middot; Post-Mid</li><li><a href="#mod-10"><span class="nav-num">10</span>Media</a></li><li><a href="#mod-11"><span class="nav-num">11</span>Modulation &amp; Mux</a></li><li><a href="#mod-12"><span class="nav-num">12</span>Switching</a></li><li><a href="#mod-13"><span class="nav-num">13</span>Data Link &amp; ARP</a></li><li><a href="#mod-14"><span class="nav-num">14</span>STP</a></li><li><a href="#mod-15"><span class="nav-num">15</span>Routing Protocols</a></li><li><a href="#mod-16"><span class="nav-num">16</span>Labs 6&ndash;10</a></li><li><a href="#mod-17"><span class="nav-num">17</span>Practice Bank</a></li><li class="nav-part">Part C &middot; Final</li><li><a href="#mod-18"><span class="nav-num">18</span>Formulas &amp; Checklist</a></li></ul></aside>
 <main class="main-content"><header class="hero"><div class="pill-row"><span class="badge">Part A &middot; Mid</span><span class="badge warn">Part B &middot; Post-Mid</span><span class="badge ok">Part C &middot; Final Hub</span><span class="badge gold">Labs 1&ndash;10</span></div><h1>Computer Networks &mdash; Combined Final Study Guide</h1><p style="margin:0;color:var(--ink-muted)">Fall 2026 topics list, course outline and your three guides merged into one. Mid syllabus stays in Part A, post-mid sits in Part B, and Part C gives formulas and a tickable 7-day plan.</p><div class="hero-buttons" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="revealAllBtn">Reveal All Answers</button><button class="btn secondary" id="hideAllBtn">Blur All (Test Mode)</button></div></header><section class="section-card searchable" id="mod-0" style="--sh:200"><h2><span class="badge">Start Here</span> Syllabus Map: What Is Mid, What Is Post-Mid</h2><div class="simple-box"><span class="simple-label">In Plain Words</span>This guide is split in two on purpose. <strong>Part A = Mid syllabus</strong> (everything up to the physical layer: basics, OSI/TCP-IP, IPv4, subnetting, TCP/UDP, signals). <strong>Part B = Post-Mid</strong> (media, modulation, multiplexing, switching, data link, STP, routing, and Labs 6&ndash;10). Part C is the final revision hub: formulas, a 7-day tickable checklist and cross-topic traps.</div><div class="table-wrap"><table><thead><tr><th>Topics-list #</th><th>Topic</th><th>Part</th><th>Module</th></tr></thead><tbody><tr><td>1, 3&ndash;8, 11, 12</td><td>Intro, serial/parallel, duplex modes, P2P/multipoint, topologies, LAN/WAN, switched &amp; heterogeneous networks, Internet, logical connections (01, section 1.5)</td><td><span class="badge">A &middot; Mid</span></td><td>01</td></tr><tr><td>13&ndash;16</td><td>OSI, TCP/IP, encapsulation, port-based mux/demux</td><td><span class="badge">A &middot; Mid</span></td><td>02, 05 (5.3)</td></tr><tr><td>17&ndash;21</td><td>IPv4, subnet mask, subnetting, VLSM, classful/classless, TCP, UDP</td><td><span class="badge">A &middot; Mid</span></td><td>03, 04, 05 (also 5.4 app protocols, 6.3 ICMP/NAT)</td></tr><tr><td>22&ndash;28, 30</td><td>Signals, periodic/aperiodic, phase, wavelength, domains, composite, bandwidth, levels, bit rate, impairments, jitter</td><td><span class="badge">A &middot; Mid</span></td><td>07</td></tr><tr><td>Labs 1&ndash;5</td><td>Ethernet cable, Packet Tracer, switch config, VLAN, VTP</td><td><span class="badge">A &middot; Mid</span></td><td>09</td></tr><tr><td>2</td><td>Guided and unguided media</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>10</td></tr><tr><td>29, 16 (FDM/TDM)</td><td>Modulation, demodulation, FDM, TDM</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>11</td></tr><tr><td>9, 10, 37, 38</td><td>Circuit, packet, datagram, virtual-circuit switching</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>12</td></tr><tr><td>39</td><td>Data link layer, node-to-node, MAC, link-layer address</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>13</td></tr><tr><td>31</td><td>Spanning Tree Protocol</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>14</td></tr><tr><td>32&ndash;36</td><td>Static/dynamic routing, DV/LS, AD, AS, Bellman-Ford/Dijkstra, RIP/EIGRP/OSPF</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>15</td></tr><tr><td>Labs 6&ndash;10</td><td>DHCP, DNS, static routing, web server, email server</td><td><span class="badge warn">B &middot; Post-Mid</span></td><td>16</td></tr></tbody></table></div><div class="callout "><strong>Note:</strong> your course outline schedules modulation and multiplexing before the mid week, but your own notes and uploaded guides treated them as later material, so they sit in Part B. Circuit/packet switching is introduced in Part A (Module 06) and finished in Module 12.</div></section><div class="part-banner" style="--pc:196"><span class="badge">Part A</span><strong>Mid Syllabus: Modules 01&ndash;09</strong></div><section class="section-card searchable" id="mod-1" style="--sh:196">
       <h2><span class="badge">Module 01</span> Networking Foundations, Devices &amp; Topologies</h2>
 
@@ -982,9 +1002,9 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
 
       <ul>
         <li><strong>Switch (Layer 2):</strong> Connects many devices (PCs, printers, speakers) <em>within a single LAN</em> (~24 ports). Forwards frames using <strong>MAC addresses</strong>. As noted in class: <em>"with only a switch, you can play offline LAN games"</em> without Internet.</li>
-        <li><strong>Router (Layers 1–3 — marked <span class="badge warn" style="padding:1px 6px;">IMP</span> in HW13):</strong> Connects <strong>different networks</strong> together (e.g., your LAN to the Internet, or two campus subnets). Uses <strong>IP addresses</strong> and routing protocols to pick the best path. Usually has 4–5 ports. Also provides security, QoS, and compression (PDF p.25).</li>
+        <li><strong>Router (Layers 1–3 — marked <span class="badge warn" style="padding:1px 6px;">IMP</span> in HW13):</strong> Connects <strong>different networks</strong> together (e.g., your LAN to the Internet, or two campus subnets). Uses <strong>IP addresses</strong> and routing information to choose a path. Home routers often include a small Ethernet switch; security and QoS features depend on the device and configuration.</li>
         <li><strong>Modem:</strong> The bridge between your home network and your ISP (PTCL, fibre provider). Converts ISP line signals into usable digital data for your router and vice versa.</li>
-        <li><strong>NIC / LAN Card:</strong> Network Interface Card inside a PC that connects it to the network. Its 48-bit MAC address is burned into its ROM.</li>
+        <li><strong>NIC / LAN Card:</strong> A Network Interface Card connects a device to a network. It uses a MAC address for local-link delivery; the address is commonly assigned by the manufacturer but may be overridden or randomized.</li>
         <li><strong>Hub (Layer 1):</strong> Dumb multi-port repeater shown in star diagrams; broadcasts incoming electrical signals to every port (unlike a smart switch).</li>
       </ul>
 
@@ -1226,21 +1246,21 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
           </thead>
           <tbody>
             <tr>
-              <td><strong>MAC Address</strong><br>(Physical / Hardware ID)</td>
+              <td><strong>MAC Address</strong><br>(Link-layer interface address)</td>
               <td>Layer 2<br>(Data Link)</td>
-              <td><strong>48 bits</strong> (6 hex pairs)<br>e.g. <code>AA:BB:CC:11:22:33</code><br>• First 24 bits: <strong>Vendor Code</strong><br>• Last 24 bits: <strong>OUI</strong> (Organization Unique Identifier)</td>
-              <td>Burned into the NIC/LAN card ROM at the factory. Assigned by <strong>IEEE</strong> (vendors: 3Com, Intel, Repeater, Cisco). Identifies the exact physical device inside a <strong>local LAN</strong>. <em>(Note: modern phones/laptops can use randomized MACs on Wi-Fi for privacy.)</em></td>
+              <td><strong>48 bits</strong> (6 hex pairs)<br>e.g. <code>AA:BB:CC:11:22:33</code><br>• First 24 bits: <strong>OUI</strong> (Organizationally Unique Identifier, assigned to an organization)<br>• Remaining 24 bits: interface-specific identifier</td>
+              <td>Usually assigned to a network interface; it is used for delivery on the local link, not as a global physical-device location. Vendors receive OUIs from <strong>IEEE</strong>. <em>(Note: modern phones/laptops can use randomized or locally administered MAC addresses on Wi-Fi for privacy.)</em></td>
             </tr>
             <tr>
               <td><strong>IP Address (IPv4)</strong><br>(Logical Location)</td>
               <td>Layer 3<br>(Network)</td>
               <td><strong>32 bits</strong> = 4 octets (8 bits each)<br>Each octet: <code>0</code> (<code>00000000</code>) to <code>255</code> (<code>11111111</code>)<br>e.g. <code>192.168.1.10</code></td>
-              <td>Assigned logically when joining a network (e.g., by your router). Tells routers <strong>where in the world/network</strong> data must travel. <em>Invalid example from notes:</em> <code>256.10.2.1</code> or <code>120.380.926.1060</code> (any octet &gt; 255 is invalid!).</td>
+              <td>Assigned logically when joining a network (e.g., by your router). Tells routers <strong>which network and destination</strong> data must reach; it does not encode a precise geographic location. <em>Invalid example from notes:</em> <code>256.10.2.1</code> or <code>120.380.926.1060</code> (any octet &gt; 255 is invalid!).</td>
             </tr>
             <tr>
               <td><strong>Port Number</strong><br>(Process / App ID)</td>
               <td>Layer 4<br>(Transport)</td>
-              <td><strong>16 bits</strong>: range <code>0 to 65535</code> (65,536 values; sir's notes write 1–65536)<br>• Well-known ports: <code>1 to 1024</code></td>
+              <td><strong>16 bits</strong>: range <code>0 to 65535</code> (65,536 values)<br>• IANA ranges: well-known <code>0–1023</code>, registered <code>1024–49151</code>, dynamic/private <code>49152–65535</code></td>
               <td>Identifies <strong>which specific application</strong> on your PC should receive the data (so WhatsApp, Chrome, and Valorant don't mix up packets).</td>
             </tr>
           </tbody>
@@ -1255,7 +1275,7 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
       <div class="viva-check" onclick="toggleCard(this)">
         <div class="viva-q"><span>Viva Check 2:</span> Why do we need BOTH an IP address and a MAC address? Can't we just use one?</div>
         <div class="viva-a">
-          <strong>IP address</strong> is hierarchical/logical — it guides packets across multiple routers and networks to reach the right destination LAN (like a city &amp; street address). Once the packet reaches that local LAN, the <strong>MAC address</strong> identifies the exact physical network card (NIC) on that local wire/Wi-Fi (like handing the letter to the specific person inside the house).
+          <strong>IP address</strong> is hierarchical/logical — it guides packets across multiple routers and networks to reach the right destination LAN (like a city &amp; street address). On each local link, the <strong>destination MAC address</strong> identifies the next interface to receive the frame; routers replace the link-layer addresses at each hop.
         </div>
         <span class="reveal-hint">Tap card to reveal / hide answer</span>
       </div>
@@ -1264,7 +1284,7 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
 
       <div class="simple-box">
         <span class="simple-label">In Plain Words</span>
-        Originally, <strong>IANA</strong> (Internet Assigned Numbers Authority) divided all IPv4 addresses into 5 classes (<strong>A, B, C, D, E</strong>) so big organizations could get huge networks (Class A) and small offices could get small networks (Class C). You can identify any IP's class just by looking at its <strong>first octet (first number)</strong> or its leading binary bits!
+        Historically, IPv4 used five address classes (<strong>A, B, C, D, E</strong>) to define fixed-size network ranges. Classful addressing is now obsolete; modern networks use <strong>CIDR</strong>. You can identify a classful address by its <strong>first octet</strong> or leading binary bits.
       </div>
 
       <div class="diagram-box">
@@ -1584,29 +1604,29 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
 
       <div class="simple-box">
         <span class="simple-label">In Plain Words</span>
-        The Transport Layer (Layer 4 — "the middle layer") delivers data <strong>process-to-process</strong> using <strong>port numbers</strong>. The application developer chooses between two open-standard protocols: <strong>TCP</strong> (like registered courier mail with signatures and guaranteed re-delivery) or <strong>UDP</strong> (like throwing postcards fast — no handshake, no waiting for lost cards).
+        The Transport Layer (Layer 4 — "the middle layer") delivers data <strong>process-to-process</strong> using <strong>port numbers</strong>. Applications commonly use <strong>TCP</strong> (like tracked courier mail with acknowledgments and retries) or <strong>UDP</strong> (like sending postcards without delivery confirmation or automatic retries).
       </div>
 
       <h3>5.1 TCP (Transmission Control Protocol) — Mechanisms</h3>
       <ul>
-        <li><strong>Connection-Oriented &amp; Reliable:</strong> Establishes a logical connection before sending data and guarantees every byte arrives intact and in order.</li>
-        <li><strong>Segmentation, Sequence Numbers &amp; Retransmission (PDF p.20–21):</strong> Suppose a <code>10 MB</code> file is broken into ten <code>1 MB</code> pieces, each tagged with a <strong>Sequence Number</strong>. If 9 arrive and 1 drops, the receiver detects the missing sequence number, sends <strong>ACKs</strong> only for received packets, and TCP <strong>retransmits</strong> the lost piece!</li>
+        <li><strong>Connection-Oriented &amp; Reliable:</strong> Establishes a logical connection before sending data and provides an ordered byte stream with acknowledgments and retransmissions. Delivery can still fail if the connection times out or is reset, so applications should handle connection errors.</li>
+        <li><strong>Segmentation, Sequence Numbers &amp; Retransmission (PDF p.20–21):</strong> TCP divides a byte stream into segments sized for the path's maximum segment size (MSS); sequence numbers identify byte positions. If data is missing, cumulative acknowledgments indicate the next byte expected, and TCP retransmits missing data (optionally using SACK information).</li>
         <li><strong>3-Way Handshake (Connection Establishment — HW5, PDF p.22):</strong>
           <ol>
             <li><code>SYN</code> (Client &rarr; Server): Synchronization request (<em>"I want to connect, here's my initial sequence number"</em>).</li>
-            <li><code>SYN-ACK</code> (Server &rarr; Client): Synchronize + Acknowledge (<em>"I am ready and received your request"</em>).</li>
+            <li><code>SYN-ACK</code> (Server &rarr; Client): Acknowledges the client's SYN and sends the server's own initial sequence number.</li>
             <li><code>ACK</code> (Client &rarr; Server): Acknowledge (<em>"I received your confirmation — data communication starts!"</em>).</li>
           </ol>
         </li>
-        <li><strong>Connection Termination (PDF p.23):</strong> <code>FIN</code> (A finishes) &rarr; <code>FIN-ACK</code> (B acknowledges &amp; closes) &rarr; <code>ACK</code> &rarr; Connection terminates cleanly.</li>
+        <li><strong>Connection Termination (PDF p.23):</strong> Each direction closes independently. A common exchange is <code>FIN</code> &rarr; <code>ACK</code> &rarr; peer <code>FIN</code> &rarr; <code>ACK</code>; a peer may combine its ACK and FIN when appropriate.</li>
         <li><strong>Flow Control &amp; TCP Window Size (Karachi &rarr; UK Scenario, PDF p.21–23):</strong>
           <ul>
             <li><em>Problem:</em> Karachi sends on a <code>512 kbps</code> link toward a remote UK office (British Telecom <code>2 Mbps</code>), or a fast sender blasts packets into a slower receiver/router. The router's buffer fills up and packets get discarded.</li>
-            <li><em>Solution:</em> <strong>Flow Control</strong> matches sending speed to receiving capacity using <strong>TCP Window Size</strong> (how many packets can be sent before waiting for an ACK).</li>
-            <li><em>Worked Window Examples (PDF p.23):</em> Window = <code>1</code> (1 packet &rarr; 1 ACK); Window = <code>2</code> (2 packets &rarr; 1 ACK); Window = <code>3</code> (3 packets &rarr; 1 ACK); Window = <code>20</code> (20 packets &rarr; 1 ACK). If Window = <code>15</code> and packets <code>12, 14, 15</code> drop, no ACK returns for them &rarr; TCP retransmits them and <strong>reduces the window size</strong>.</li>
+            <li><em>Solution:</em> <strong>Flow control</strong> protects the receiver: its advertised receive window (<code>rwnd</code>) tells the sender how many bytes it can accept. The sender limits unacknowledged data to that window; real TCP windows are measured in bytes, not packets.</li>
+            <li><em>Classroom window example:</em> A simplified window of <code>1</code>, <code>2</code>, or <code>20</code> packets illustrates how multiple units may be in flight before acknowledgment. TCP retransmits missing data; reducing the congestion window in response to loss is part of <strong>congestion control</strong>, not receiver flow control.</li>
           </ul>
         </li>
-        <li><strong>Congestion Control (Sawtooth Threshold Graph, PDF p.23):</strong> While there is no network congestion, TCP steadily increases its window size. As soon as congestion hits a threshold (packet loss), TCP sharply cuts (halves) the window size to relieve router congestion, then grows again. <span class="badge gold">Guide / Extra</span> Below the threshold the window grows fast (<em>Slow Start</em>); above it, slowly (<em>Congestion Avoidance</em>). The window moving forward as ACKs arrive is the <em>Sliding Window</em>.</li>
+        <li><strong>Congestion Control (Sawtooth Threshold Graph, PDF p.23):</strong> TCP adjusts its congestion window (<code>cwnd</code>) as it estimates network capacity. In classic TCP Reno, detected loss reduces <code>cwnd</code> (often by about half) and updates the slow-start threshold; growth is exponential during <em>Slow Start</em> and roughly linear during <em>Congestion Avoidance</em>. Exact behavior varies by congestion-control algorithm. The sliding window allows data to remain in flight as acknowledgments arrive.</li>
       </ul>
 
       <div class="diagram-box">
@@ -1626,7 +1646,7 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
           <text x="190" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">1. SYN (Sync Request)</text>
 
           <line x1="295" y1="122" x2="92" y2="150" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#arr)"/>
-          <text x="190" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">2. SYN-ACK ("I am ready")</text>
+          <text x="190" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">2. SYN-ACK (ACK + server ISN)</text>
 
           <line x1="87" y1="164" x2="290" y2="192" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr)"/>
           <text x="190" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">3. ACK ("I received") &rarr; Data Starts</text>
@@ -1675,10 +1695,10 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
       <ol>
         <li><strong>Know Destination IP:</strong> A must know B's IP address.</li>
         <li><strong>IP Locates Destination:</strong> Internet Protocol (IP) identifies which destination network B lives on.</li>
-        <li><strong>Routing Protocol Picks Best Path:</strong> When multiple router paths exist, a <strong>routing protocol</strong> selects the best path based on minimum time / path cost. Class-named routing protocols: <code>RIP</code>, <code>IGRP</code>, <code>EIGRP</code>, <code>OSPF</code> (and <span class="badge gold">Guide</span> <code>BGP</code> between Autonomous Systems).</li>
+        <li><strong>Routing and Path Selection:</strong> Routing protocols exchange reachability information; routers choose routes using protocol-specific metrics and policies. Examples include <code>RIP</code>, <code>IGRP</code>, <code>EIGRP</code>, <code>OSPF</code>, and <span class="badge gold">Guide</span> <code>BGP</code> between Autonomous Systems (which is strongly policy-based).</li>
         <li><strong>Transport Transfers Data:</strong> Once the path is known, TCP or UDP handles the actual end-to-end data transfer.</li>
       </ol>
-      <p><em>Class Context (PDF p.25):</em> Routers aren't just for the public Internet — they are also used inside large organizations or campuses (e.g., linking different departmental networks inside <strong>NED</strong>) and provide <strong>security, QoS (Quality of Service), and compression</strong>.</p>
+      <p><em>Class Context (PDF p.25):</em> Routers aren't just for the public Internet — they are also used inside large organizations or campuses (e.g., linking different departmental networks inside <strong>NED</strong>). Many routers offer configurable security and QoS features; capabilities vary by device, and compression is not a general router function.</p>
 
       <h3>6.2 Data Link Layer Sublayers (PDF p.26)</h3>
       <div class="grid-2">
@@ -1688,7 +1708,7 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
         </div>
         <div class="mini-card">
           <h4>2. MAC (Media Access Control) Sublayer</h4>
-          <p style="margin:0;">Lower half of Layer 2; controls physical medium access and handles local hop-to-hop addressing using the <strong>48-bit MAC address</strong> (24-bit Vendor Code + 24-bit OUI assigned by IEEE) burned into the NIC ROM.</p>
+          <p style="margin:0;">Lower half of Layer 2; controls access to the physical medium and uses MAC addresses for local-link delivery. A common 48-bit Ethernet address has an OUI in its first 24 bits and an interface-specific identifier in the remaining 24 bits.</p>
         </div>
       </div>
       <p><span class="badge gold">Guide / Extra</span> <strong>Circuit Switching vs. Packet Switching:</strong> Circuit switching reserves a dedicated end-to-end physical path for the whole call (like old telephone networks — guaranteed bandwidth, wastes capacity when silent). Packet switching chops data into packets that share links dynamically (used by the Internet — efficient, statistical sharing).</p>
@@ -1779,8 +1799,8 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
           <li><strong>Nyquist Bit Rate (Noiseless Channel):</strong> <code>BitRate = 2 &times; B &times; log<sub>2</sub>(L)</code> (where <code>B</code> = bandwidth in Hz, <code>L</code> = number of signal levels).</li>
           <li><strong>Shannon Capacity (Noisy Channel):</strong> <code>Capacity = B &times; log<sub>2</sub>(1 + SNR)</code> (gives theoretical maximum bps; note <code>SNR</code> here is linear ratio, not dB!).</li>
           <li><strong>Decibels (dB):</strong> Measures relative power loss/gain: <code>dB = 10 &times; log<sub>10</sub>(P<sub>2</sub> / P<sub>1</sub>)</code> (negative = attenuation/loss, positive = amplification/gain).</li>
-          <li><strong>4 Performance Metrics:</strong> <em>Bandwidth</em> (max capacity in Hz or bps), <em>Throughput</em> (actual data rate achieved), <em>Latency / Delay</em> (<code>Propagation + Transmission + Queuing + Processing</code>), and <em>Jitter</em> (variation in packet arrival delay — bad for voice/video).</li>
-          <li><strong>Bandwidth-Delay Product:</strong> <code>Bandwidth &times; Delay</code> = maximum number of bits that can fill the "pipe" in transit at one time.</li>
+          <li><strong>4 Performance Metrics:</strong> <em>Bandwidth</em> (frequency range in Hz; data-rate capacity is commonly stated in bits/s), <em>Throughput</em> (actual data rate achieved), <em>Latency / Delay</em> (<code>Propagation + Transmission + Queuing + Processing</code>), and <em>Jitter</em> (variation in packet arrival delay — bad for voice/video).</li>
+          <li><strong>Bandwidth-Delay Product:</strong> <code>Data rate (bits/s) &times; Delay (s)</code> = the number of bits that can be in flight in the "pipe" at one time.</li>
           <li><strong>Baseband vs. Broadband:</strong> <em>Baseband</em> sends a digital signal directly over the whole channel without modulation (short distance, LANs). <em>Broadband</em> modulates onto analog carrier waves so multiple channels share the medium (long distance).</li>
         </ul>
       </div>
@@ -1792,7 +1812,7 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
         <ul style="margin:6px 0 0;">
           <li><strong>VLSM Allocation Order:</strong> Sir Fayaz's PDF (p.17–19) allocates <em>smallest-first</em> starting at <code>172.16.0.4</code> (D &rarr; C &rarr; B &rarr; A), whereas standard textbooks allocate <em>largest-first</em> starting at <code>172.16.0.0/23</code> (A &rarr; B &rarr; C &rarr; D). Both produce zero overlap — state whichever rule your sir prefers!</li>
           <li><strong>Subnet 0 in FLSM:</strong> Sir Fayaz starts Class B FLSM at <code>172.16.32.0</code> (skipping block <code>172.16.0.0</code>), whereas modern CIDR allows Block 0. Mention that Block 0 was historically reserved so the subnet ID wouldn't match the major network ID.</li>
-          <li><strong>Class A First Octet:</strong> <code>1–126</code> are usable Class A networks; <code>0</code> (this network) and <code>127</code> (loopback) are special/reserved (giving <code>0–127</code> = 128 total first-octet patterns).</li>
+          <li><strong>Class A First Octet:</strong> <code>1–126</code> were usable Class A network numbers; <code>0</code> and <code>127</code> are special/reserved. Classful addressing is historical; CIDR is used today.</li>
           <li><strong>Flow Control vs. Congestion Control:</strong> Sir uses the Karachi (512 kbps) &rarr; UK (2 Mbps) router buffer overflow story to introduce Flow Control, though buffer overflow is technically Congestion. Know both definitions clearly: <em>Flow control</em> protects a slow <strong>receiver</strong>; <em>Congestion control</em> protects overloaded <strong>intermediate routers/links</strong>.</li>
           <li><strong>TCP/IP Layer Count:</strong> Classic model has <strong>4 layers</strong> (Application, Transport, Internet, Network Access); modern textbook (Forouzan) splits Network Access into Data Link + Physical = <strong>5 layers</strong>.</li>
         </ul>
@@ -1806,7 +1826,7 @@ details.qa-d{border:2px solid var(--border);border-radius:10px;background:var(--
           <span class="badge ok" id="qaCounter">Revealed: 0 / 46</span>
           <button type="button" class="btn" id="randomQaBtn" style="min-height:38px; padding:6px 13px; font-size:0.84rem;">Pick Random Unrevealed Q</button>
         </div>
-        <div class="qa-filter-pills" id="qaFilterPills" role="tablist" aria-label="Filter Viva Questions">
+        <div class="qa-filter-pills" id="qaFilterPills" role="group" aria-label="Filter Viva Questions">
           <button type="button" class="qa-pill active" data-cat="all">All (46)</button>
           <button type="button" class="qa-pill" data-cat="basics">Basics &amp; OSI</button>
           <button type="button" class="qa-pill" data-cat="ip">IPv4 &amp; Subnetting</button>
@@ -2593,6 +2613,7 @@ function toggleCard(card) {
   if (!ans) return;
   const opened = ans.classList.toggle('revealed');
   card.classList.toggle('is-open', opened);
+  card.setAttribute('aria-expanded', String(opened));
   const hint = card.querySelector('.reveal-hint');
   if (hint) hint.textContent = opened ? 'Revealed — tap to blur again' : 'Tap card to reveal answer';
   if (window.updateQaProgress) window.updateQaProgress();
@@ -2603,12 +2624,16 @@ function toggleCard(card) {
   const buttons = document.querySelectorAll('[data-set-theme]');
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-set-theme') === theme));
+    buttons.forEach(b => {
+      const selected = b.getAttribute('data-set-theme') === theme;
+      b.classList.toggle('active', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
     try { localStorage.setItem('cn_viva_theme', theme); } catch (e) {}
   }
   try {
     const saved = localStorage.getItem('cn_viva_theme');
-    if (saved) applyTheme(saved);
+    applyTheme(saved || document.documentElement.getAttribute('data-theme') || 'aqua');
   } catch (e) {}
   buttons.forEach(btn => {
     btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-set-theme')));
@@ -2620,33 +2645,21 @@ function toggleCard(card) {
   const toggleThemeBtn = document.getElementById('toggleThemeBtn');
   const searchInput = document.getElementById('topicSearch');
 
-  function openMobileDrawer(focusSearch) {
-    const isOpen = drawer.classList.contains('open');
-    if (!isOpen) {
-      drawer.classList.add('open');
-      toggleSearchBtn.setAttribute('aria-expanded', 'true');
-      toggleThemeBtn.setAttribute('aria-expanded', 'true');
-    }
-    if (focusSearch) {
-      setTimeout(() => searchInput.focus(), 40);
-    }
+  function setMobileDrawer(open, focusSearch) {
+    drawer.classList.toggle('open', open);
+    toggleSearchBtn.setAttribute('aria-expanded', String(open));
+    toggleThemeBtn.setAttribute('aria-expanded', String(open));
+    if (open && focusSearch) setTimeout(() => searchInput.focus(), 40);
   }
 
   toggleSearchBtn.addEventListener('click', () => {
-    if (drawer.classList.contains('open') && document.activeElement === searchInput) {
-      drawer.classList.remove('open');
-      toggleSearchBtn.setAttribute('aria-expanded', 'false');
-      toggleThemeBtn.setAttribute('aria-expanded', 'false');
-    } else {
-      openMobileDrawer(true);
-    }
+    const willOpen = !drawer.classList.contains('open');
+    setMobileDrawer(willOpen, willOpen);
   });
 
   toggleThemeBtn.addEventListener('click', () => {
     const willOpen = !drawer.classList.contains('open');
-    drawer.classList.toggle('open', willOpen);
-    toggleSearchBtn.setAttribute('aria-expanded', String(willOpen));
-    toggleThemeBtn.setAttribute('aria-expanded', String(willOpen));
+    setMobileDrawer(willOpen, false);
   });
 
   // Scroll progress bar & active section pill sync
@@ -2666,11 +2679,13 @@ function toggleCard(card) {
       const isMatch = link.getAttribute('href') === '#' + currentId;
       if (isMatch && !link.classList.contains('active')) {
         link.classList.add('active');
+        link.setAttribute('aria-current', 'location');
         if (window.innerWidth <= 920) {
           const nl=document.getElementById('navList'),nr=nl.getBoundingClientRect(),lr=link.getBoundingClientRect();nl.scrollTo({left:nl.scrollLeft+(lr.left-nr.left)-(nr.width-lr.width)/2,behavior:'smooth'});
         }
       } else if (!isMatch) {
         link.classList.remove('active');
+        link.removeAttribute('aria-current');
       }
     });
   }
@@ -2680,6 +2695,7 @@ function toggleCard(card) {
     const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
     bar.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', String(Math.round(pct)));
     syncActiveNav();
   }, { passive: true });
   syncActiveNav();
@@ -2695,6 +2711,7 @@ function toggleCard(card) {
       const hint = card.querySelector('.reveal-hint');
       if (ans) ans.classList.toggle('revealed', reveal);
       card.classList.toggle('is-open', reveal);
+      card.setAttribute('aria-expanded', String(reveal));
       if (hint) hint.textContent = reveal ? 'Revealed — tap to blur again' : 'Tap card to reveal answer';
     });
     dockToggleBlurBtn.textContent = reveal ? 'Blur All' : 'Reveal All';
@@ -2710,9 +2727,9 @@ function toggleCard(card) {
 
   // Interactive Subnet Quick-Checker
   document.getElementById('calcSubnetBtn').addEventListener('click', () => {
-    const req = parseInt(document.getElementById('hostInput').value, 10);
+    const req = Number(document.getElementById('hostInput').value);
     const out = document.getElementById('subnetOutput');
-    if (!req || req < 1 || req > 16777214) {
+    if (!Number.isInteger(req) || req < 1 || req > 16777214) {
       out.innerHTML = 'Enter a valid host count between 1 and 16,777,214.';
       return;
     }
@@ -2742,6 +2759,7 @@ function toggleCard(card) {
     const total = Math.pow(2, 32 - +m[5]);
     const base = ((+m[1] * 256 + +m[2]) * 256 + +m[3]) * 256 + +m[4];
     const start = Math.floor(base / total) * total, end = start + total;
+    if (base !== start) return null;
     let cur = start;
     return hostList.slice().sort((a, b) => b - a).map(n => {
       let h = 2; while (Math.pow(2, h) - 2 < n) h++;
@@ -2756,10 +2774,15 @@ function toggleCard(card) {
   }
   function renderVlsm() {
     const out = document.getElementById('vlsmOut');
-    const hosts = document.getElementById('vlsmHosts').value.split(',').map(x => parseInt(x, 10)).filter(x => x > 0);
+    const hostValues = document.getElementById('vlsmHosts').value.split(',').map(x => x.trim());
+    const hosts = hostValues.map(x => /^\d+$/.test(x) ? Number(x) : NaN);
+    if (hosts.some(n => !Number.isSafeInteger(n) || n < 1 || n > 16777214)) {
+      out.innerHTML = '<div style="padding:10px 12px; font-size:0.86rem;">Enter positive whole-number host counts, separated by commas (maximum 16,777,214 per subnet).</div>';
+      return;
+    }
     const rows = planVlsm(document.getElementById('vlsmBase').value, hosts);
     if (!rows) {
-      out.innerHTML = '<div style="padding:10px 12px; font-size:0.86rem;">Enter a base like <code>172.16.0.0/16</code> (prefix 8 to 30) and host counts like <code>300, 200, 4, 2</code>.</div>';
+      out.innerHTML = '<div style="padding:10px 12px; font-size:0.86rem;">Enter a network address on its CIDR boundary (prefix /8 to /30) and positive, comma-separated host counts, e.g. <code>172.16.0.0/16</code> and <code>300, 200, 4, 2</code>.</div>';
       return;
     }
     out.innerHTML = '<table><thead><tr><th>Need</th><th>Prefix / Mask</th><th>Network ID</th><th>First Host</th><th>Last Host</th><th>Broadcast</th></tr></thead><tbody>' +
@@ -2778,15 +2801,15 @@ function toggleCard(card) {
     ["4. What is the core difference between a Switch and a Router?", "A Switch works at Layer 2 using MAC addresses to connect devices within ONE local LAN (~24 ports). A Router works at Layers 1–3 using IP addresses to connect DIFFERENT networks and pick the best path.", "basics"],
     ["5. Can you play multiplayer games using only a Switch without Internet?", "Yes! As taught in class, with only a switch you can connect PCs in the same LAN and play offline LAN games using MAC addresses.", "basics"],
     ["6. What does a Modem do, and why do home users often see one box?", "A Modem connects your home network to your ISP (PTCL/fibre) and converts ISP signals. Many ISPs supply a combo box containing both a modem and a router.", "basics"],
-    ["7. What is a MAC address, how many bits is it, and how is it structured?", "Media Access Control address — a 48-bit physical/hardware ID burned into the NIC ROM, assigned by IEEE: 24-bit Vendor Code + 24-bit OUI (Organization Unique Identifier), e.g., AA:BB:CC:11:22:33.", "basics"],
+    ["7. What is a MAC address, how many bits is it, and how is it structured?", "A common Ethernet MAC address is 48 bits. Its first 24 bits are the OUI assigned to an organization; the remaining 24 bits identify an interface within that allocation. Addresses can be changed or randomized, so they are not always permanent hardware IDs.", "basics"],
     ["8. Why is 256.10.2.1 an invalid IPv4 address?", "An IPv4 address has 4 octets (8 bits each). The smallest 8-bit value is 00000000 (0) and the largest is 11111111 (255). 256 exceeds 255.", "ip"],
     ["9. What is the difference between Physical Topology and Logical Topology?", "Physical topology is how cables and devices are physically arranged. Logical topology is the actual path data takes as it flows between devices.", "basics"],
-    ["10. Which topology is most reliable and how many links does a 5-node Mesh need?", "Mesh topology is the most reliable because every node connects to every other node. Formula: n(n-1)/2 = 5(4)/2 = 10 links.", "basics"],
+    ["10. Which topology provides high link redundancy, and how many links does a 5-node full mesh need?", "A full mesh provides a direct redundant path between every pair of nodes (assuming independent link failures). Formula: n(n-1)/2 = 5(4)/2 = 10 links.", "basics"],
     ["11. What happens in a Star topology if one PC fails vs. if the central switch fails?", "If one PC/cable fails, only that single PC loses connectivity. If the central switch fails, the ENTIRE network goes down.", "basics"],
     ["12. Recite the 7 OSI layers from top (Layer 7) to bottom (Layer 1) and the mnemonic.", "Application, Presentation, Session, Transport, Network, Data Link, Physical. Mnemonic: 'All People Seem To Need Data Processing'.", "basics"],
     ["13. What is Encapsulation vs. Decapsulation?", "Encapsulation (sender: top to bottom) is each layer adding its own header to the data. Decapsulation (receiver: bottom to top) is each layer stripping off its matching header.", "basics"],
     ["14. Name the Protocol Data Unit (PDU) at Transport, Network, Data Link, and Physical layers.", "Transport = Segment (TCP) / Datagram (UDP); Network = Packet; Data Link = Frame; Physical = Bits.", "basics"],
-    ["15. What are the well-known port numbers for FTP, Telnet, SMTP, HTTP, and HTTPS?", "FTP = 20 & 21, Telnet = 23, SMTP = 25, HTTP = 80, HTTPS = 443. Total port range is 0–65535 (65,536 ports); well-known ports are 1–1024.", "basics"],
+    ["15. What are the well-known port numbers for FTP, Telnet, SMTP, HTTP, and HTTPS?", "FTP = 20 & 21, Telnet = 23, SMTP = 25, HTTP = 80, HTTPS = 443. The port range is 0–65535; IANA classifies 0–1023 as well-known, 1024–49151 as registered, and 49152–65535 as dynamic/private.", "basics"],
     ["16. Give the first-octet range, leading bits, and default mask for Classes A, B, and C.", "Class A: 1–126 (leading bit 0), 255.0.0.0 (/8); Class B: 128–191 (leading bits 10), 255.255.0.0 (/16); Class C: 192–223 (leading bits 110), 255.255.255.0 (/24).", "ip"],
     ["17. What are Classes D and E used for?", "Class D (224–239, prefix 1110) is for Multicasting. Class E (240–255, prefix 1111) is reserved for research/military/experimental use.", "ip"],
     ["18. What is 127.0.0.1 used for?", "It is the Loopback address. Pinging 127.0.0.1 tests whether your local computer's network card (NIC) and TCP/IP stack are working properly.", "ip"],
@@ -2798,12 +2821,12 @@ function toggleCard(card) {
     ["24. Why was VLSM invented to replace FLSM?", "FLSM gives every subnet the same fixed block size, wasting huge numbers of IPs on small branches (e.g., 50 hosts getting 8,190 IPs). VLSM assigns a custom mask to each subnet based on its actual host need.", "ip"],
     ["25. How many host bits and what subnet mask do you need for a 2-host point-to-point link?", "2^2 - 2 = 2 usable hosts -> h = 2 host bits -> /30 -> Mask 255.255.255.252 (block size = 4).", "ip"],
     ["26. Walk through the TCP 3-Way Handshake.", "1) Client sends SYN (synchronization request), 2) Server replies SYN-ACK ('I am ready'), 3) Client sends ACK ('I received') -> communication starts.", "transport"],
-    ["27. How does TCP terminate a connection?", "Sir's notes show FIN -> FIN-ACK -> ACK, after which the connection closes. (Real TCP often does a four-step FIN / ACK / FIN / ACK close.)", "transport"],
-    ["28. How does TCP recover when 1 out of 10 segments is dropped?", "Each segment has a Sequence Number. The receiver sees the missing sequence number, does not ACK it, and TCP retransmits the lost segment.", "transport"],
-    ["29. What is TCP Flow Control and how does TCP Window Size work?", "Flow control prevents a fast sender from overwhelming a slower link/receiver. Window size sets how many packets are sent before waiting for an ACK; if packets drop, the window shrinks.", "transport"],
-    ["30. How does TCP Congestion Control behave when congestion starts?", "While congestion-free, the window size grows up toward a threshold. Once congestion causes packet loss, TCP sharply reduces (halves) the window size.", "transport"],
+    ["27. How does TCP terminate a connection?", "Each direction closes independently. A common exchange is FIN -> ACK -> peer FIN -> ACK; an endpoint can combine its ACK and FIN. The exact exchange depends on how each side closes.", "transport"],
+    ["28. How does TCP recover when data is missing?", "TCP uses sequence numbers and acknowledgments. A receiver normally sends cumulative ACKs for the next byte expected; duplicate ACKs or a timeout can trigger retransmission, and SACK may report additional received ranges.", "transport"],
+    ["29. What is TCP Flow Control and how does TCP Window Size work?", "The receiver advertises a receive window (rwnd) in bytes. The sender limits unacknowledged data to what the receiver says it can buffer; congestion control separately limits traffic using the congestion window (cwnd).", "transport"],
+    ["30. How does TCP Congestion Control behave when congestion starts?", "TCP adjusts cwnd based on signs of congestion. Classic Reno reduces cwnd on detected loss, often by about half, but exact behavior depends on the congestion-control algorithm; slow start and congestion avoidance govern how it grows.", "transport"],
     ["31. Why do Zoom calls, voice chat, and online games use UDP instead of TCP?", "Because they are delay-sensitive: waiting for TCP handshakes and retransmissions of old lost packets causes lag, whereas UDP delivers new live data immediately.", "transport"],
-    ["32. Name the 4 routing protocols mentioned in Sir Fayaz's notes and their job.", "RIP, IGRP, EIGRP, and OSPF — they run on routers at the Network Layer to choose the best path (minimum time/cost) among multiple paths.", "transport"],
+    ["32. Name the 4 routing protocols mentioned in Sir Fayaz's notes and their job.", "RIP, IGRP, EIGRP, and OSPF exchange route information. Routers select paths using each protocol's metrics; the path is not necessarily the one with the lowest delay.", "transport"],
     ["33. What are the two sublayers of the Data Link Layer?", "LLC (Logical Link Control) and MAC (Media Access Control).", "transport"],
     ["34. What is the difference between an Analog signal and a Digital signal?", "An analog signal has infinitely many continuous levels over time (like a smooth sine wave), while a digital signal has a discrete, limited set of voltage levels (like 0 and 1).", "physical"],
     ["35. If a signal's period T is 100 ms, what is its period in microseconds and its frequency in Hz?", "100 ms = 0.1 s = 100,000 microseconds (10^5 µs). Frequency f = 1 / 0.1 s = 10 Hz.", "physical"],
@@ -2840,6 +2863,7 @@ function toggleCard(card) {
   document.querySelectorAll('.viva-check').forEach(card => {
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
+    card.setAttribute('aria-expanded', 'false');
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -2868,9 +2892,14 @@ function toggleCard(card) {
   };
 
   document.querySelectorAll('#qaFilterPills .qa-pill').forEach(pill => {
+    pill.setAttribute('aria-pressed', String(pill.classList.contains('active')));
     pill.addEventListener('click', () => {
       activeCat = pill.getAttribute('data-cat');
-      document.querySelectorAll('#qaFilterPills .qa-pill').forEach(p => p.classList.toggle('active', p === pill));
+      document.querySelectorAll('#qaFilterPills .qa-pill').forEach(p => {
+        const selected = p === pill;
+        p.classList.toggle('active', selected);
+        p.setAttribute('aria-pressed', String(selected));
+      });
       window.updateQaProgress();
     });
   });
@@ -2892,6 +2921,7 @@ function toggleCard(card) {
 
   // Search filter across sections and Q&A
   const clearSearchBtn = document.getElementById('clearSearchBtn');
+  const searchStatus = document.getElementById('searchStatus');
   function applySearch() {
     const term = searchInput.value.trim().toLowerCase();
     clearSearchBtn.classList.toggle('visible', term.length > 0);
@@ -2909,10 +2939,20 @@ function toggleCard(card) {
       }
       qa.classList.toggle('hidden-search', !qa.textContent.toLowerCase().includes(term));
     });
+    const hasMatches = Array.from(document.querySelectorAll('.searchable, .searchable-qa'))
+      .some(item => !item.classList.contains('hidden-search'));
+    searchStatus.hidden = !term || hasMatches;
+    searchStatus.textContent = term ? `No sections or questions matched "${term}".` : '';
     syncActiveNav();
   }
 
   searchInput.addEventListener('input', applySearch);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && drawer.classList.contains('open')) {
+      setMobileDrawer(false, false);
+      toggleSearchBtn.focus();
+    }
+  });
   clearSearchBtn.addEventListener('click', () => {
     searchInput.value = '';
     applySearch();
