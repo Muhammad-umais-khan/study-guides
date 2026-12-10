@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HEC USEP Fall 2027 Master Plan v6 - Muhammad Umais Khan</title>
+<style>
+  :root {
+    --bg: #f6f7f2;
+    --grid: rgba(20, 32, 27, 0.06);
+    --surface: #ffffff;
+    --surface-alt: #eef2ec;
+    --ink: #141d19;
+    --muted: #4b5a53;
+    --border: #141d19;
+    --soft-border: #ccd6cf;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --accent-ink: #ffffff;
+    --warn-bg: #fef3c7;
+    --warn-ink: #78350f;
+    --warn-border: #d97706;
+    --danger-bg: #fee2e2;
+    --danger-ink: #7f1d1d;
+    --danger-border: #dc2626;
+    --ok-bg: #dcfce7;
+    --ok-ink: #14532d;
+    --ok-border: #16a34a;
+    --info-bg: #e0f2fe;
+    --info-ink: #0c4a6e;
+    --info-border: #0284c7;
+    --quote-bg: #f8faf8;
+    --shadow: 4px 4px 0px #141d19;
+    --shadow-sm: 2px 2px 0px #141d19;
+    --radius: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111614;
+    --grid: rgba(255, 255, 255, 0.05);
+    --surface: #19221f;
+    --surface-alt: #212e2a;
+    --ink: #edf2ef;
+    --muted: #9eb0a7;
+    --border: #5eead4;
+    --soft-border: #2f423b;
+    --accent: #2dd4bf;
+    --accent-soft: #134e4a;
+    --accent-ink: #081513;
+    --warn-bg: #332409;
+    --warn-ink: #fde68a;
+    --warn-border: #f59e0b;
+    --danger-bg: #3b1212;
+    --danger-ink: #fecaca;
+    --danger-border: #f87171;
+    --ok-bg: #0f2e1c;
+    --ok-ink: #bbf7d0;
+    --ok-border: #4ade80;
+    --info-bg: #0d2a3d;
+    --info-ink: #bae6fd;
+    --info-border: #38bdf8;
+    --quote-bg: #141d1a;
+    --shadow: 4px 4px 0px rgba(94, 234, 212, 0.35);
+    --shadow-sm: 2px 2px 0px rgba(94, 234, 212, 0.35);
+  }
+
+  [data-theme="paper"] {
+    --bg: #f4ecd8;
+    --grid: rgba(92, 70, 38, 0.08);
+    --surface: #fffdf7;
+    --surface-alt: #f3e8cf;
+    --ink: #2b2114;
+    --muted: #66553e;
+    --border: #3b2c1a;
+    --soft-border: #d9c8a6;
+    --accent: #9a3412;
+    --accent-soft: #ffedd5;
+    --accent-ink: #ffffff;
+    --warn-bg: #fef3c7;
+    --warn-ink: #78350f;
+    --warn-border: #b45309;
+    --danger-bg: #fee2e2;
+    --danger-ink: #7f1d1d;
+    --danger-border: #b91c1c;
+    --ok-bg: #dcfce7;
+    --ok-ink: #14532d;
+    --ok-border: #15803d;
+    --info-bg: #e0f2fe;
+    --info-ink: #0c4a6e;
+    --info-border: #0369a1;
+    --quote-bg: #fbf5e6;
+    --shadow: 4px 4px 0px #3b2c1a;
+    --shadow-sm: 2px 2px 0px #3b2c1a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font: 15.5px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 14px 72px;
+  }
+
+  /* Top Utility Bar */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .id-pill {
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 99px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-pill {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.1s;
+  }
+  .btn-pill:active { transform: translate(1px, 1px); }
+
+  /* Hero Card */
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .countdown {
+    width: 96px;
+    height: 96px;
+    border: 3px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.05;
+    transform: rotate(-2deg);
+    box-shadow: var(--shadow-sm);
+  }
+  .countdown b { font-size: 2.35rem; font-weight: 900; }
+  .countdown span { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; margin-top: 3px; }
+
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    font-weight: 900;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .hero p strong { color: var(--ink); }
+
+  /* Quick Status Strip */
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 13px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-box small {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .stat-box b {
+    display: block;
+    font-size: 0.96rem;
+    margin-top: 2px;
+  }
+
+  /* Sticky Nav Tabs */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: 10px 0 12px;
+    background: linear-gradient(var(--bg) 82%, transparent);
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .ntab {
+    flex: none;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
+  .ntab.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.18rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    margin: 16px 0 8px;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .card p { margin: 6px 0 10px; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+
+  /* Callouts */
+  .callout {
+    border: 2px solid var(--warn-border);
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-radius: 8px;
+    padding: 11px 13px;
+    margin: 10px 0;
+    font-size: 0.91rem;
+  }
+  .callout.ok {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+  }
+  .callout.danger {
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+  }
+  .callout.info {
+    border-color: var(--info-border);
+    background: var(--info-bg);
+    color: var(--info-ink);
+  }
+
+  /* Deep Dive Cards (Tab 2) */
+  .deep-card {
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .deep-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--soft-border);
+    margin-bottom: 12px;
+  }
+  .deep-title {
+    margin: 0;
+    font-size: 1.16rem;
+    font-weight: 900;
+  }
+  .deep-meta {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-top: 3px;
+    font-family: ui-monospace, Menlo, monospace;
+    word-break: break-all;
+  }
+  .deep-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .deep-sec-label {
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin: 14px 0 6px;
+  }
+  .verbatim-box {
+    background: var(--quote-bg);
+    border-left: 5px solid var(--accent);
+    border-top: 1.5px solid var(--soft-border);
+    border-right: 1.5px solid var(--soft-border);
+    border-bottom: 1.5px solid var(--soft-border);
+    border-radius: 6px;
+    padding: 11px 14px;
+    margin: 6px 0 10px;
+    font-size: 0.89rem;
+    color: var(--ink);
+  }
+  .verbatim-box p {
+    margin: 0 0 8px;
+    font-style: italic;
+  }
+  .verbatim-box p:last-child { margin-bottom: 0; }
+  .verbatim-who {
+    display: block;
+    font-style: normal;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .action-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+  }
+  .action-box ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  .action-box li {
+    margin-bottom: 5px;
+  }
+  .action-box li:last-child { margin-bottom: 0; }
+
+  /* Badges */
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1.5px solid currentColor;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .tag-hot { color: #15803d; background: var(--ok-bg); }
+  .tag-ca { color: #0369a1; background: var(--info-bg); }
+  .tag-warn { color: #b45309; background: var(--warn-bg); }
+  .tag-dead { color: #b91c1c; background: var(--danger-bg); }
+  [data-theme="dark"] .tag-hot { color: #86efac; }
+  [data-theme="dark"] .tag-ca { color: #7dd3fc; }
+  [data-theme="dark"] .tag-warn { color: #fde68a; }
+  [data-theme="dark"] .tag-dead { color: #fca5a5; }
+
+  /* Progress Bar */
+  .prog-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .bar {
+    flex: 1;
+    height: 14px;
+    border-radius: 99px;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  #task-count { font-weight: 900; font-size: 0.9rem; white-space: nowrap; }
+
+  /* Checklists */
+  ul.tasks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul.tasks li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1.5px dashed var(--soft-border);
+  }
+  ul.tasks li:first-child { border-top: none; padding-top: 4px; }
+  ul.tasks li.hidden { display: none; }
+
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+  }
+  input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--border);
+  }
+  input[type="checkbox"]:checked::after {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid var(--accent-ink);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+
+  .task-title {
+    font-weight: 800;
+    font-size: 0.97rem;
+    cursor: pointer;
+    display: block;
+  }
+  .task-desc {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .done .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .done .task-desc { display: none; }
+
+  /* Filter Buttons */
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 10px 0 12px;
+  }
+  .fbtn {
+    font: inherit;
+    font-size: 0.79rem;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 99px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .fbtn.active {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Spoken Script & Copy Boxes */
+  .script-box {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 14px;
+    margin: 10px 0;
+    font-size: 0.92rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  pre.tpl {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink);
+  }
+
+  .copy-btn {
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .copy-btn:active { transform: translate(1px, 1px); }
+
+  /* Accordion */
+  details {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    padding: 10px 13px;
+    margin: 10px 0;
+  }
+  summary {
+    font-weight: 800;
+    font-size: 0.94rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  details[open] summary::after { content: "-"; }
+  details .det-body { margin-top: 10px; font-size: 0.9rem; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    background: var(--surface);
+  }
+  th, td {
+    border: 1.5px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 900;
+  }
+
+  /* University Cards */
+  .uni-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .uni-card {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 13px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .uni-card.hidden { display: none; }
+  .uni-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .uni-name { font-weight: 900; font-size: 0.96rem; }
+  .uni-email {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.8rem;
+    word-break: break-all;
+    margin: 4px 0 6px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .uni-note { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; }
+  .uni-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding-top: 8px;
+    border-top: 1px dashed var(--soft-border);
+  }
+  .uni-foot select {
+    font: inherit;
+    font-size: 0.78rem;
+    padding: 4px 7px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    max-width: 170px;
+  }
+
+  /* Two-Column Grid for Comparisons */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 10px 0;
+  }
+  .mini-card {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: var(--surface-alt);
+  }
+  .mini-card h4 { margin: 0 0 6px; font-size: 0.96rem; font-weight: 900; }
+  .mini-card p, .mini-card li { font-size: 0.88rem; }
+  .mini-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+  code {
+    background: var(--surface-alt);
+    border: 1px solid var(--soft-border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+
+  a { color: var(--accent); font-weight: 700; }
+
+  footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; text-align: left; }
+    .countdown { width: 100%; height: auto; flex-direction: row; gap: 10px; padding: 10px; transform: none; }
+    .countdown b { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <div class="topbar">
+    <span class="id-pill">Muhammad Umais Khan | BS-CS Sem 3 | CMS: 023-25-0073 | CGPA: 3.53</span>
+    <div class="top-actions">
+      <button id="themeBtn" class="btn-pill" type="button">Theme: Light</button>
+      <button id="resetBtn" class="btn-pill" type="button">Reset Ticks</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="countdown" aria-live="polite">
+      <b id="daysLeft">-</b>
+      <span id="daysLabel">days left</span>
+    </div>
+    <div>
+      <h1>HEC USEP Fall 2027 Master Plan (v6)</h1>
+      <p><strong>Hard HEC Deadline:</strong> Dec 31, 2026 &nbsp;|&nbsp; <strong>Target Submit:</strong> Dec 28, 2026 &nbsp;|&nbsp; <strong>Passport Pickup:</strong> Thu, Dec 17 (Token <code>#12501782596</code>) &nbsp;|&nbsp; <strong>Official Provisional Transcript:</strong> Already Applied (PKR 1,500 paid) &nbsp;|&nbsp; <strong>UniMi Ticket:</strong> <code>#18848802</code> Live.</p>
+    </div>
+  </header>
+
+  <section class="status-strip">
+    <div class="stat-box">
+      <small>Passport Status</small>
+      <b>Paid (PKR 15k) -&gt; Pickup Dec 17</b>
+    </div>
+    <div class="stat-box">
+      <small>Official Transcript (IBA)</small>
+      <b>Applied (PKR 1,500) -&gt; Check Date</b>
+    </div>
+    <div class="stat-box">
+      <small>Top 3 Letterhead Leads</small>
+      <b>1. UAIC &nbsp; 2. Khazar &nbsp; 3. Sapienza</b>
+    </div>
+    <div class="stat-box">
+      <small>HEC Verbal Rule (Dec 10)</small>
+      <b>Need Official Letterhead Proof</b>
+    </div>
+  </section>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs" role="tablist">
+      <button class="ntab active" data-tab="overview" type="button">1. Big Picture</button>
+      <button class="ntab" data-tab="topunis" type="button">2. Top Unis (Easy Breakdown)</button>
+      <button class="ntab" data-tab="friday" type="button">3. Fri Dec 11 &amp; IRL Scripts</button>
+      <button class="ntab" data-tab="checklist" type="button">4. Full Checklists</button>
+      <button class="ntab" data-tab="south" type="button">5. If Things Go South</button>
+      <button class="ntab" data-tab="tracker" type="button">6. 32-Uni Tracker</button>
+      <button class="ntab" data-tab="templates" type="button">7. Copy Emails &amp; Courses</button>
+    </div>
+  </nav>
+
+  <!-- ==================== TAB 1: BIG PICTURE ==================== -->
+  <section id="tab-overview" class="panel active">
+    <div class="card">
+      <h2>The Whole Situation in Plain English</h2>
+      <p>You are applying for the <strong>HEC Undergraduate Semester Exchange Programme (USEP)</strong> for <strong>Fall 2027 (your 5th semester)</strong>. HEC offers 160 fully funded seats: <strong>100 Global seats</strong> ($700/mo stipend) and <strong>60 Central Asian seats</strong> ($300/mo stipend + $100/mo housing), plus economy return airfare (up to PKR 300,000) and an average one-time enrollment fee budget (~USD 2,000).</p>
+      <div class="callout ok">
+        <strong>Three blockers already handled:</strong><br>
+        1. <strong>Passport:</strong> Urgent 36-page E-Passport paid (PKR 15,000) and ready for pickup <strong>Thursday, Dec 17</strong>.<br>
+        2. <strong>Official Stamped Transcript:</strong> Already applied via Sukkur IBA's No Dues Form + PKR 1,500 challan ("Provisional Transcript" IS Sukkur IBA's official stamped transcript for active students). Just verify tomorrow whether the 15-day wait lands before the Dec 25 holiday.<br>
+        3. <strong>UniMi Portal Ticket:</strong> Already submitted on Dec 9 (Ticket <code>#18848802</code>, Step 3 Gestione, all 3 PDFs attached).
+      </div>
+      <div class="callout">
+        <strong>Your #1 mission right now:</strong> HEC told you on Dec 10 to get <strong>official letterhead proof</strong> from a foreign university confirming they will let you in when Fall 2027 opens. Open <strong>Tab 2 (Top Unis)</strong> for the full plain-language breakdown of your strongest universities and their exact replies.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sukkur IBA "Provisional" vs. "Official" Documents (100% Clarified)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>What Sukkur IBA / Unis Call It</th>
+              <th>Your Real Status Right Now</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CMS Result Printout (Free)</strong></td>
+              <td>Unofficial CMS PDF (your 3 KB <code>transcript.pdf</code>). Fine for emailing foreign universities, <strong>not</strong> accepted by HEC.</td>
+              <td>Already have &amp; attached to your university emails.</td>
+            </tr>
+            <tr>
+              <td><strong>Provisional Transcript (PKR 1,500)</strong></td>
+              <td><strong>This IS your official stamped transcript.</strong> Sukkur IBA calls it "Provisional" only because you have not graduated yet ("Final Transcript" is PKR 2,500 after 8 semesters + FYP).</td>
+              <td><strong>DONE / IN PROCESS.</strong> You already submitted the No Dues Form and paid PKR 1,500. Confirm tomorrow whether "15 days" means calendar days (~Dec 24) or working days (Jan), and push for pickup by <strong>Dec 22-24</strong> (Dec 25 is a public holiday).</td>
+            </tr>
+            <tr>
+              <td><strong>English MOI Certificate</strong></td>
+              <td><strong>Central Exam Office MOI</strong> (can take ~2 weeks) vs. <strong>1-Day CS Dept / IAO Letterhead MOI</strong> (signed letter stating BS-CS is taught in English).</td>
+              <td><strong>Action tomorrow:</strong> Check Exam Office timeline AND ask CS HoD / Room 113 for a 1-day letterhead confirmation so UAIC does not stall for 2 weeks.</td>
+            </tr>
+            <tr>
+              <td><strong>Host Acceptance Letter</strong></td>
+              <td><strong>Provisional Letterhead</strong> (eligible / will admit when Fall 2027 opens) vs. <strong>Final Letter</strong> (issued in Spring 2027).</td>
+              <td><strong>Your goal before Dec 28 is a Provisional Letterhead</strong> from UAIC, Khazar, or Sapienza.</td>
+            </tr>
+            <tr>
+              <td><strong>Exchange NOC + Bonafide</strong></td>
+              <td>Official Sukkur IBA NOC &amp; Bonafide (Sukkur IBA limits official letters to 1 per semester, so bundle NOC + Bonafide + MOI when requesting from Student Affairs).</td>
+              <td>CS HoD confirmed he will issue this once your host university offer arrives.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TOP UNIS DEEP DIVE (EASY + ROMAN URDU) ==================== -->
+  <section id="tab-topunis" class="panel">
+    <div class="card">
+      <h2>Top Universities Deep Dive (Asaan Alfaaz + Exact Wording)</h2>
+      <p>Yahan sirf woh <strong>most important universities</strong> hain jahan se asli replies aaye hain aur jahan kuch real ban sakta hai. Har uni ka exact scene: <strong>unhon ne literally kya likha</strong>, <strong>unhein asaan alfaaz mein kya chahiye</strong>, aur <strong>ab tumhein kya karna hai</strong>.</p>
+      <div class="callout ok">
+        <strong>Short Summary:</strong> Sab se ziada chance abhi <strong>#1 UAIC Romania</strong>, <strong>#2 Khazar Azerbaijan (60 seats!)</strong>, aur <strong>#3 Sapienza Rome</strong> ka hai. <strong>UniMi</strong>, <strong>AGH</strong>, aur <strong>UniBo</strong> side backups hain. <strong>Masaryk</strong> aur <strong>UI</strong> December mein letter nahi dengi, lekin HEC ko proof dikhanay aur Jan-Spring 2027 mein apply karne ke liye gold hain.
+      </div>
+    </div>
+
+    <!-- 1. UAIC -->
+    <article class="deep-card">
+      <div class="deep-head">
+        <div>
+          <h3 class="deep-title">1. UAIC Iași (Alexandru Ioan Cuza University, Romania)</h3>
+          <div class="deep-meta">gina.marinescu@uaic.ro | CC: lacramioara.leonte@, corina.forascu@, lenuta.alboaie@, relint@uaic.ro</div>
+        </div>
+        <div class="deep-badges">
+          <span class="tag tag-hot">#1 Top Lead</span>
+          <span class="tag tag-warn">Global (100 Seats)</span>
+        </div>
+      </div>
+
+      <div class="deep-sec-label">Exact Wording They Used (Dec 10 — Gina Marinescu)</div>
+      <div class="verbatim-box">
+        <span class="verbatim-who">On provisional Acceptance Letter using CNIC before Dec 28:</span>
+        <p>"Yes, subject to approval of your request for a study mobility by our Faculty of Computer Science, AND provided that you identified the courses you wish to attend during the study mobility at our university."</p>
+        <span class="verbatim-who">On courses:</span>
+        <p>"Availble courses in the excel file attached. Make sure you can identify the courses you wish to attend during a study mobility at our university."</p>
+        <span class="verbatim-who">On Sukkur IBA English MOI certificate:</span>
+        <p>"Please provide a scanned copy."</p>
+        <span class="verbatim-who">On tuition fees:</span>
+        <p>"Current fees available at: Tuition-fees-FREEMOVERS_updated-April-2023.pdf (For your information, please note that the fees may be subject to change for the academic year 27/28 as they have not been revised since 2023)"</p>
+      </div>
+
+      <div class="deep-sec-label">Asaan Alfaaz Mein — Unhein Kya Chahiye?</div>
+      <p>Ye akeli university hai jis ne seedha <strong>"Yes"</strong> bola hai ke woh <strong>28 December se pehle provisional acceptance letter</strong> de sakti hai, wo bhi CNIC par! Unki sirf <strong>do shartein</strong> hain:</p>
+      <p>1. Unki Computer Science Faculty tumhari selected courses ki list approve kar de (jo tum ne Dec 10 ko 8:02 PM bhej di hai).<br>
+      2. Tum unhein <strong>English Medium of Instruction (MOI) certificate ki scanned copy</strong> bhej do.</p>
+      <p><strong>Chhota sa catch:</strong> Jo 6 courses tum ne bheje (<code>CS2103</code>, <code>CS3103 AI</code>, <code>CS3102 Info Security</code>, <code>CS3101 ML</code>, <code>CS3105O3 Neural Networks</code>, <code>CS3104 Python</code>), un mein se <strong>AI aur Info Security</strong> tum aglay semester (Sem 4, Spring 2027) mein Sukkur IBA mein hi parh logay. Toh IBA dobara unka credit nahi dega — lekin ghabrana nahi hai, hum MOI bhejtay waqt aaram se woh do courses swap karwa lenge.</p>
+
+      <div class="deep-sec-label">Ab Tumhein Kya Karna Hai?</div>
+      <div class="action-box">
+        <ul>
+          <li><strong>Aaj raat kuch mat bhejo:</strong> Faculty ko apna initial review karne do, warna spam lagega.</li>
+          <li><strong>Kal (Fri Dec 11):</strong> CS HoD ya Room 113 se <strong>1-day signed letterhead MOI</strong> maango (kyunki Exam Office wala MOI 2 haftay le sakta hai, aur UAIC ko scan jaldi chahiye).</li>
+          <li><strong>Excel aur Fees check karo:</strong> Gina wali attached <code>BSc courses (EN)@FII.xlsx</code> aur 2023 fee PDF upload/check kar lena taake AI aur Info Security ki jagah 2 behtar courses choose karein.</li>
+          <li><strong>Jab MOI (ya HoD letterhead) mil jaye:</strong> Tab 7 wala UAIC follow-up template bhej kar scan attach kar do aur woh 2 overlapping courses cleanly swap karwa lo. 17 Dec ko passport milte hi bio-page bhi bhej dena.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 2. KHAZAR -->
+    <article class="deep-card">
+      <div class="deep-head">
+        <div>
+          <h3 class="deep-title">2. Khazar University (Baku, Azerbaijan)</h3>
+          <div class="deep-meta">international@khazar.org | fsuleymanov@khazar.org</div>
+        </div>
+        <div class="deep-badges">
+          <span class="tag tag-hot">#2 Top Lead</span>
+          <span class="tag tag-ca">Central Asia (60 Seats!)</span>
+        </div>
+      </div>
+
+      <div class="deep-sec-label">Exact Wording They Used (Dec 9 &amp; Dec 10 — Sent Twice!)</div>
+      <div class="verbatim-box">
+        <span class="verbatim-who">International Affairs Office, Khazar University (Dec 9 at 11:36 AM AND again Dec 10 at 3:49 PM):</span>
+        <p>"We kindly ask you to request the International Relations Office of your home university to contact our International Affairs Office directly and officially nominate you for the exchange programme. Please note that an official nomination from your home university is required for us to consider your acceptance as an exchange student."</p>
+      </div>
+
+      <div class="deep-sec-label">Asaan Alfaaz Mein — Unhein Kya Chahiye?</div>
+      <p>Khazar bohat bara golden chance hai kyunki ye HEC ke <strong>60 Central Asia seats</strong> walay quota mein aata hai (jahan competition kaafi kam hai aur Azerbaijan ka visa sirf ~$20 ka e-Visa hai). Unhon ne reject nahi kiya — bas unka strict rule hai ke <strong>student ki apni email par nomination count nahi hoti</strong>.</p>
+      <p>Jab tum ne Dec 10 ko 2:46 PM par IBA ko CC kar ke reply bheja, toh Khazar ne 1 ghantay baad 3:49 PM par <strong>bilkul wahi copy-paste message wapas bhej diya</strong> — matlab unhein literally Sukkur IBA ke <code>iao@iba-suk.edu.pk</code> address se direct email chahiye.</p>
+
+      <div class="deep-sec-label">Ab Tumhein Kya Karna Hai?</div>
+      <div class="action-box">
+        <ul>
+          <li><strong>Khazar ko khud dobara email MAT karna</strong> — woh phir wahi boilerplate bhej denge.</li>
+          <li><strong>Kal (Fri Dec 11, 9:30 AM - 12:15 PM):</strong> Seedha <strong>Room 113 (IAO — Ms. Kainat / Mr. Sher)</strong> jao. Unko phone par Khazar ka 3:49 PM wala reply dikhao.</li>
+          <li><strong>Apna kaam asaan banao:</strong> Jaane se pehle Tab 3 wala 5-line nomination draft <code>iao@iba-suk.edu.pk</code> par forward kar do, taake unko bas copy-paste kar ke <code>international@khazar.org</code> par Send dabana pare. (Note: <code>psagar@</code> par mat bhejna, woh bounce ho chuka hai.)</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 3. SAPIENZA -->
+    <article class="deep-card">
+      <div class="deep-head">
+        <div>
+          <h3 class="deep-title">3. Sapienza University of Rome (Italy)</h3>
+          <div class="deep-meta">segr.didattica@di.uniroma1.it | CC: intstudex@uniroma1.it, acsai@di.uniroma1.it</div>
+        </div>
+        <div class="deep-badges">
+          <span class="tag tag-hot">#3 Top Lead</span>
+          <span class="tag tag-warn">Global (100 Seats)</span>
+        </div>
+      </div>
+
+      <div class="deep-sec-label">Exact Wording They Used (Dec 9 &amp; Dec 10)</div>
+      <div class="verbatim-box">
+        <span class="verbatim-who">Central Exchange Office (intstudex@uniroma1.it — Dec 9):</span>
+        <p>"Please, refer to the International Office of your home University in order to know how to be nominated for the exchange program."</p>
+        <span class="verbatim-who">CS Department Educational Affairs (segr.didattica@di.uniroma1.it — Dec 10):</span>
+        <p>"We therefore ask you to prepare a list of the courses that you consider most relevant to your academic background and that could realistically be attended during a semester of study at Sapienza, also indicating the names of the lecturers responsible for each course. Once we receive your list, we will be able to forward the individual requests to the lecturers concerned and assess whether it would be possible for you to attend their lectures and sit the corresponding examinations."</p>
+        <span class="verbatim-who">Their two important warnings:</span>
+        <p>"At this stage, therefore, we cannot guarantee the issuance of an official acceptance letter or confirm a specific enrolment procedure before the above-mentioned checks have been completed."</p>
+        <p>"Please note: Authorisation to attend classes does not automatically grant students the right to register for examination sessions, sit examinations or have examination results officially recorded in Sapienza's academic records."</p>
+      </div>
+
+      <div class="deep-sec-label">Asaan Alfaaz Mein — Unhein Kya Chahiye?</div>
+      <p>Central office ne toh standard partner-nomination wali baat kahi, lekin <strong>Sapienza ke CS Department ne Free Mover wala asli rasta khol diya</strong>! Unhon ne kaha ke pehle humein apni courses ki list aur unke professors (lecturers) ke naam bhejo — phir department khud har professor ko email forward kar ke poochega ke kya tum unki class le sakte ho aur <strong>exam de kar grades record karwa sakte ho ya nahi</strong>.</p>
+      <p><strong>Good news:</strong> Tum ne aaj raat (Dec 10, 9:34 PM) ek dam solid reply already bhej diya hai — 5 ACSAI courses + sab ke lecturer names + 2 alternates + single-unit fallback (full 12-CFU Systems &amp; Networking) + 28 December deadline + fees aur exam registration ke 4 sawal. Auto-receipt bhi aa gayi hai.</p>
+
+      <div class="deep-sec-label">Ab Tumhein Kya Karna Hai?</div>
+      <div class="action-box">
+        <ul>
+          <li><strong>Abhi bas wait karo:</strong> Tumhara hissa 100% done hai. Department ab professors se confirm karega.</li>
+          <li><strong>Agar woh kahein "single unit (Unit I / Unit 1) record nahi hota":</strong> Chill — tum ne already email mein full 12-CFU <em>Systems and Networking</em> ka fallback de rakha hai, bas wahi confirm kar dena (aur <em>Computer Architecture Unit 1</em> drop kar dena kyunki woh Digital Logic hai jo tum Sem 3 mein kar chuke ho).</li>
+          <li><strong>Follow-up date:</strong> Agar Wednesday Dec 16 tak koi human reply na aaye, tab ek chhota polite reminder bhejna (Europe 18-21 Dec ke aas paas winter break par chala jata hai).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 4. UNIMI -->
+    <article class="deep-card">
+      <div class="deep-head">
+        <div>
+          <h3 class="deep-title">4. University of Milan / UniMi (Italy)</h3>
+          <div class="deep-meta">InformaStudenti Ticket #18848802 (Username: umaisxoxo) | incomingexchange@unimi.it</div>
+        </div>
+        <div class="deep-badges">
+          <span class="tag tag-hot">Ticket Live (Step 3)</span>
+          <span class="tag tag-warn">Global (100 Seats)</span>
+        </div>
+      </div>
+
+      <div class="deep-sec-label">Exact Wording They Used (Dec 9 — Giacomo Petrini)</div>
+      <div class="verbatim-box">
+        <span class="verbatim-who">Incoming Mobility Office (incomingexchange@unimi.it):</span>
+        <p>"for information about single courses, please consult this webpage. You can contact the responsible office through the platform Informastudenti, linked on the same webpage."</p>
+      </div>
+
+      <div class="deep-sec-label">Asaan Alfaaz Mein — Scene Kya Hai?</div>
+      <p>Giacomo ne tumhein email ke bajaye unke official ticketing portal <strong>InformaStudenti</strong> par bheja tha. Aur mast baat ye hai ke tum ne Dec 9 ko hi account bana kar <strong>Ticket <code>#18848802</code></strong> bilkul sahi department (<em>Admission and enrollment with a foreign qualification -&gt; Requisiti e scadenze</em>) mein submit kar diya tha, saari 3 PDFs (CV, Transcript, CNIC+ID) ke saath!</p>
+      <p>Abhi ticket <strong>Step 3 (Gestione)</strong> par hai, matlab unke operator ke desk par review ke liye para hai. (UniMi mein single courses saste hain — max 4 courses = €558 — bas check karna hai ke undergraduate CS English mein milta hai ya nahi aur Universitaly pre-enrollment ka kya scene hai.)</p>
+
+      <div class="deep-sec-label">Ab Tumhein Kya Karna Hai?</div>
+      <div class="action-box">
+        <ul>
+          <li><strong>Kuch naya submit MAT karo:</strong> Comment box khali chhor do taake ticket queue mein neeche na jaye.</li>
+          <li><strong>IBA email aur InformaStudenti check karte raho:</strong> Reply aane par dekh lenge. 17 Dec ko passport milte hi agar zaroorat ho toh usi ticket mein comment/attach kar denge.</li>
+          <li><strong>Chhota check:</strong> UniMi profile par Date of Birth <code>03/11/2007</code> likhi hai (Italian format mein ye <strong>3 November 2007</strong> hota hai). Agar tumhari birthday March 11 hai toh baad mein <em>Modifica i dati</em> se theek kar lena.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 5. MASARYK -->
+    <article class="deep-card">
+      <div class="deep-head">
+        <div>
+          <h3 class="deep-title">5. Masaryk University — Faculty of Informatics (Czechia)</h3>
+          <div class="deep-meta">brolikova@fi.muni.cz | CC: admission@fi.muni.cz</div>
+        </div>
+        <div class="deep-badges">
+          <span class="tag tag-ca">Academic YES (Free!)</span>
+          <span class="tag tag-warn">Opens Jan 2027</span>
+        </div>
+      </div>
+
+      <div class="deep-sec-label">Exact Wording They Used (Dec 8 — Ing. Radka Brolíková)</div>
+      <div class="verbatim-box">
+        <span class="verbatim-who">Head of Office for Doctoral &amp; International Studies, FI MU:</span>
+        <p>Confirmed <strong>"no tuition fee"</strong> for visiting/freemover students, <strong>"MOI on B2 level is sufficient"</strong> (no IELTS needed), Autumn 2027 fits 3rd-year CS standing, applications open <strong>January – April 30, 2027</strong>, and they <strong>do not issue preliminary acceptance letters</strong> before the official portal opens. Out of office <strong>Dec 18, 2026 – Jan 3, 2027</strong>.</p>
+      </div>
+
+      <div class="deep-sec-label">Asaan Alfaaz Mein — Scene Kya Hai?</div>
+      <p>Academically ye <strong>dream offer</strong> hai — <strong>zero tuition fee</strong>, no IELTS (sirf IBA ka MOI chalta hai), aur 5th semester (3rd year) perfect fit hai! Masla sirf calendar ka hai: unka Fall 2027 portal <strong>January 2027</strong> mein khulta hai, is liye 31 December se pehle koi letter nahi mil sakta.</p>
+
+      <div class="deep-sec-label">Ab Tumhein Kya Karna Hai?</div>
+      <div class="action-box">
+        <ul>
+          <li><strong>Unhain dobara email kar ke tang MAT karna:</strong> Unhon ne clear mana kar diya hai early letter se, aur 18 Dec se chutti par hain.</li>
+          <li><strong>Is email thread ko PDF save karo:</strong> HEC ko call/ticket mein proof dikhanay ke liye ke Europe ki top free CS universities Fall 2027 ke liye January mein khulti hain.</li>
+          <li><strong>January 2027 Plan:</strong> 17 Dec ko passport haath mein hoga — agar HEC Batch 2 ya IBA internal exchange ya Jan mein portal khulay toh pehle week mein Masaryk apply kar dena!</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 6. UNIVERSITAS INDONESIA -->
+    <article class="deep-card">
+      <div class="deep-head">
+        <div>
+          <h3 class="deep-title">6. Universitas Indonesia — UI (Indonesia)</h3>
+          <div class="deep-meta">inbound@ui.ac.id (Syifa — Inbound Student Mobility)</div>
+        </div>
+        <div class="deep-badges">
+          <span class="tag tag-ca">Academic YES</span>
+          <span class="tag tag-warn">No Dec Letter</span>
+        </div>
+      </div>
+
+      <div class="deep-sec-label">Exact Wording They Used (Dec 9 — Syifa)</div>
+      <div class="verbatim-box">
+        <span class="verbatim-who">Directorate for Internationalization of Education, UI:</span>
+        <p>"Universitas Indonesia can issue an official Letter of Acceptance for applicants applying through the HEC exchange programme, provided that they successfully complete our admission process."</p>
+        <p>"The tuition fees vary depending on the selected faculty and study program, generally ranging from IDR 15,000,000 to IDR 60,000,000."</p>
+        <p>"Should you wish to proceed with your application for Fall 2027, we would like to highlight that we cannot guarantee the issuance of an official Letter of Acceptance within this month."</p>
+      </div>
+
+      <div class="deep-sec-label">Asaan Alfaaz Mein — Scene Kya Hai?</div>
+      <p>UI ne confirm kar diya ke non-partner HEC students <strong>Fee-Paying Study Abroad (Option B)</strong> ke through Fall 2027 mein apply kar sakte hain. Lekin 2 cheezein clear hain: (1) December ke andar Acceptance Letter nahi mil sakta kyunki multi-stage review hota hai, aur (2) fee range bohat bari hai (~$930 se ~$3,750), toh CS (Fasilkom) ki exact fee jaanna zaroori hai.</p>
+
+      <div class="deep-sec-label">Ab Tumhein Kya Karna Hai?</div>
+      <div class="action-box">
+        <ul>
+          <li><strong>Agar Syifa ko 2-question follow-up nahi bheja:</strong> Ek chhota reply bhej do (exact Fasilkom CS fee + Fall 2027 portal dates poochne ke liye). Agar bhej chuke ho toh wait karo.</li>
+          <li><strong>Thread PDF save karo:</strong> Masaryk ke saath HEC ko proof dikhanay ke liye rakho.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 7. AGH & UNIBO -->
+    <article class="deep-card">
+      <div class="deep-head">
+        <div>
+          <h3 class="deep-title">7. Secondary Active Replies: AGH Krakow (Poland) &amp; Univ. of Bologna (Italy)</h3>
+          <div class="deep-meta">AGH: exchange@agh.edu.pl &nbsp;|&nbsp; UniBo: ases.visiting@unibo.it</div>
+        </div>
+        <div class="deep-badges">
+          <span class="tag tag-warn">Secondary Backups</span>
+          <span class="tag tag-warn">Global (100 Seats)</span>
+        </div>
+      </div>
+
+      <div class="deep-sec-label">Exact Wording They Used (Dec 10)</div>
+      <div class="verbatim-box">
+        <span class="verbatim-who">AGH Welcome Point (wtp@agh.edu.pl — Dec 10):</span>
+        <p>"Please contact the Department for International Students directly regarding this matter. They will be able to answer your questions... E-mail: exchange@agh.edu.pl"</p>
+        <span class="verbatim-who">University of Bologna (Pierfrancesco Naccarato, ases.visiting@unibo.it — Dec 10):</span>
+        <p>"Please note Visiting Students are not allowed to sit exams and gain credits. On the other hand, in case you are interested in registering for exams, there's a different procedure (not that of visiting students), i.e. enrolment in single course units... You have to verify with the relevant Student Administration office if the specific courses you would be interested would be available for your or not."</p>
+      </div>
+
+      <div class="deep-sec-label">Asaan Alfaaz Mein — Scene Kya Hai &amp; Kya Karna Hai?</div>
+      <div class="action-box">
+        <ul>
+          <li><strong>AGH Poland:</strong> Welcome Point ne sahi department (<code>exchange@agh.edu.pl</code>) bataya, aur tum ne Dec 10 ko 2:58 PM par full clean email (with Dec 17 passport date + letterhead request) already forward kar di! <strong>Abhi bas wait karo</strong> — agar Wed Dec 16 tak reply na aaye toh bump karna.</li>
+          <li><strong>UniBo Italy:</strong> Unhon ne clear rule bata diya ke "Visiting Student" exams nahi de sakta aur credits nahi milte — credits ke liye <strong>Single Learning Activities (corsi singoli)</strong> lena parta hai aur CS Student Admin office se verify karna parta hai. <strong>Is par abhi time zaya mat karo</strong> jab tak UAIC, Khazar, aur Sapienza chal rahe hain; sirf tab pursue karna agar top 3 atak jayein.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== TAB 3: FRIDAY DEC 11 CAMPUS PLAN & IRL SCRIPTS ==================== -->
+  <section id="tab-friday" class="panel">
+    <div class="card">
+      <h2>Friday, Dec 11 Campus Battle Plan (Fast — Between Lab Exam &amp; Viva)</h2>
+      <p>Keep this under 15-20 minutes total so your focus stays on your lab exam and viva. Visit offices between <strong>9:30 AM and 12:15 PM</strong> (Friday prayer break starts early).</p>
+      <div class="callout info">
+        <strong>Your 3 quick stops tomorrow (No transcript application needed — already paid):</strong><br>
+        1. <strong>Room 113 (IAO):</strong> Have them send the direct Khazar nomination email from <code>iao@iba-suk.edu.pk</code>.<br>
+        2. <strong>CS HoD:</strong> Ask (a) for a 1-day Departmental MOI letterhead fallback for UAIC (in case Exam Office takes 2 weeks), and (b) the 10-second course-mapping rule.<br>
+        3. <strong>Exam Office (Admin Block — 30-sec check):</strong> Verify your PKR 1,500 Provisional Transcript pickup date (calendar vs. working days; Dec 25 holiday), ask to release it by <strong>Dec 22-24</strong>, and check on the official MOI.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Stop 1: International Affairs Office (Room 113 / CDC — Ms. Kainat or Mr. Sher)</h2>
+      <p class="muted"><strong>Bring:</strong> Khazar's Dec 10 3:49 PM reply open on your phone + forward the 5-line English draft below to <code>iao@iba-suk.edu.pk</code> right before walking in.</p>
+      <div class="script-box"><strong>IRL Script (Roman Urdu — 20 seconds):</strong>
+"Assalam-o-Alaikum Ma'am/Sir, main kal walay HEC USEP session mein aya tha. Jaisa aapne bataya tha, maine Khazar University (Azerbaijan) ko reply kiya aur IAO ko CC kar diya, lekin Khazar ne ek ghantay baad bilkul wahi reply wapas bhej diya ke nomination email student ki taraf se nahi balkay directly Sukkur IBA ke International Office se aani chahiye.
+
+Maine abhi iao@iba-suk.edu.pk par ek chhota sa 5-line draft forward kiya hai mere CMS ID, 3.53 CGPA, aur passport token ke saath. Kya aap please aaj international@khazar.org par woh nomination email bhej sakte hain?
+
+Aur ek aur cheez: Romania ki UAIC university ne confirm kar diya hai ke woh 28 December se pehle mujhe provisional letter de denge bas unhein English MOI ka scan chahiye. Agar Exam Office wala MOI 2 weeks le le, toh kya IAO mujhe letterhead par ek short English-medium confirmation de sakta hai tab tak ke liye?"</div>
+
+      <h3>Ready Email for Room 113 to Copy-Paste &amp; Send to Khazar (Pure English)</h3>
+      <p class="muted">Forward this to <code>iao@iba-suk.edu.pk</code> and <code>kainat.abdulmajeed@iba-suk.edu.pk</code> (do NOT email <code>psagar@</code>, it bounced):</p>
+      <pre class="tpl" id="tpl-khazar-nom">To: international@khazar.org
+CC: fsuleymanov@khazar.org, muhammadumais.bscsf25@iba-suk.edu.pk
+Subject: Official Student Nomination (Fall 2027 CS Exchange - HEC USEP) - Muhammad Umais Khan
+
+Dear Khazar University International Affairs Office,
+
+Sukkur IBA University officially nominates our undergraduate student Muhammad Umais Khan for one-semester exchange studies in Computer Science for Fall 2027 under the Government of Pakistan HEC Undergraduate Semester Exchange Programme (USEP).
+
+Student Details:
+- Full Name: Muhammad Umais Khan
+- Program &amp; Standing: BS Computer Science, 3rd Semester (CGPA: 3.53/4.00)
+- CMS ID: 023-25-0073 | Medium of Instruction: English
+- Passport Status: Urgent E-Passport processed (issuing December 17, 2026)
+
+As the HEC scholarship portal closes on December 31, 2026, we would greatly appreciate it if your office could advise on the next steps and issue a provisional/conditional acceptance letter on university letterhead before December 28, 2026.
+
+Best regards,
+International Affairs Office
+Sukkur IBA University, Pakistan</pre>
+      <button class="copy-btn" data-copy="tpl-khazar-nom" type="button">Copy Khazar Nomination Draft</button>
+    </div>
+
+    <div class="card">
+      <h2>Stop 2: CS Head of Department (HoD)</h2>
+      <p class="muted"><strong>Goal:</strong> Get a 1-day fallback MOI on letterhead (if Exam Office takes 2 weeks) + clear up course-mapping flexibility in 30 seconds.</p>
+      <div class="script-box"><strong>IRL Script (Roman Urdu — 25 seconds):</strong>
+"Assalam-o-Alaikum Sir, HEC exchange par ek chhota sa update aur 2 quick questions thay. Romania ki UAIC university ne confirm kar diya hai ke woh 28 December se pehle provisional acceptance letter de denge bas English Medium of Instruction ka scan maanga hai, aur Sapienza Rome bhi meri course list review kar rahi hai.
+
+Sir bas yeh 2 cheezein confirm karni thin:
+1. Agar Exam Office wala central MOI 2 weeks le le, toh mera 28 December wala window miss ho jayega. Kya CS Department letterhead par ek short signed letter de sakta hai ke hamara BS-CS program English mein parhaya jata hai, taake main foran UAIC ko bhej sakoon?
+2. Fall 2027 (5th semester) credit transfer ke liye kya mujhe lazmi Operating Systems, Computer Architecture, aur Linear Algebra bahar se hi parhne honge, ya main wahan se CS Electives / Semester 6 ke courses transfer karwa kar baqi Sem 5 core courses wapas aa kar IBA mein le sakta hoon?"</div>
+    </div>
+
+    <div class="card">
+      <h2>Stop 3: Examination Office (Admin Block) — 30-Second Date &amp; MOI Check</h2>
+      <p class="muted"><strong>Bring:</strong> Your PKR 1,500 challan receipt + HEC Dec 31 deadline notice on your phone.</p>
+      <div class="script-box"><strong>IRL Script (Roman Urdu — 15 seconds):</strong>
+"Assalam-o-Alaikum Sir, maine No Dues Form jama karwa diya tha aur Provisional Transcript ka 1,500 wala challan bhi pay kar diya hai (CMS ID: 023-25-0073). Sir mera HEC government scholarship ka portal 31 December ko band ho raha hai aur 25 December ko public holiday bhi hai — kya aap please check kar ke bata sakte hain ke 15 din wali pickup date 24 December se pehle ban rahi hai ya January mein? Aur agar late ban rahi ho toh kya 22-24 December tak expedite ho sakti hai? Saath hi English Medium of Instruction certificate jaldi lene ka kya procedure hai?"</div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: FULL CHECKLISTS ==================== -->
+  <section id="tab-checklist" class="panel">
+    <div class="card">
+      <h2>Interactive Master Checklist (Saves Automatically)</h2>
+      <div class="prog-row">
+        <div class="bar"><i id="task-fill"></i></div>
+        <span id="task-count">0 of 0 done</span>
+      </div>
+      <div class="filter-row">
+        <button class="fbtn active" data-tfilter="all" type="button">All Tasks</button>
+        <button class="fbtn" data-tfilter="todo" type="button">Remaining</button>
+        <button class="fbtn" data-tfilter="done" type="button">Done</button>
+      </div>
+    </div>
+    <div id="checklist-container"></div>
+  </section>
+
+  <!-- ==================== TAB 5: IF THINGS GO SOUTH ==================== -->
+  <section id="tab-south" class="panel">
+    <div class="card">
+      <h2>Contingency Playbook: What to Do If Things Go South</h2>
+      <p class="muted">Tap any scenario below if something stalls or breaks. Every failure mode has a concrete fallback.</p>
+
+      <details open>
+        <summary>1. Official MOI takes 2 weeks and UAIC will not wait until Dec 25+</summary>
+        <div class="det-body">
+          <p><strong>Move A (Fastest):</strong> Ask your CS HoD or Room 113 (IAO) for a <strong>signed Departmental / IAO letterhead letter</strong> stating BS-CS at Sukkur IBA is 100% English-medium. Email that scan to UAIC immediately and state that the central Exam Office copy is also in process.</p>
+          <p><strong>Move B (If nobody signs a quick letter):</strong> Send UAIC a single clean PDF combining: (1) your Exam Office MOI application receipt/slip showing it is under process, (2) a screenshot/PDF of Sukkur IBA's official BS-CS curriculum/catalog page showing English instruction, and (3) your CMS transcript. Ask Gina Marinescu if the Faculty can issue a <em>conditional provisional letter</em> pending the central MOI scan.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>2. Your PKR 1,500 Provisional Transcript (15-day wait) slips past Dec 24 / Dec 28</summary>
+        <div class="det-body">
+          <p><strong>Watch out for calendar vs. working days:</strong> 15 <em>working</em> days from Dec 10 lands in early January (past HEC's Dec 31 cutoff), and Dec 25 is a public holiday.</p>
+          <p><strong>Move A (Push early):</strong> Tomorrow (Dec 11), verify the exact pickup date at the Exam Office. If it is after Dec 24, show your PKR 1,500 challan + HEC Dec 31 notice and ask your CS HoD to sign a 1-line "Urgent - HEC Scholarship Deadline Dec 31" note on a copy of your receipt to present to the Controller of Examinations.</p>
+          <p><strong>Move B (Emergency Dec 28 fallback):</strong> If the stamped transcript is still trapped at the counter by Dec 28, ask the Controller of Examinations or CS HoD to physically stamp and sign your printed CMS grade sheet as an attested interim copy alongside your PKR 1,500 challan receipt so you never miss the Dec 31 portal cutoff.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Room 113 (IAO) delays or hesitates to send the Khazar nomination email</summary>
+        <div class="det-body">
+          <p><strong>Move A:</strong> Do not leave it vague. Show them Khazar's Dec 10 3:49 PM reply and forward them the exact 5-line draft (Tab 3) to <code>iao@iba-suk.edu.pk</code> so sending it takes 60 seconds.</p>
+          <p><strong>Move B:</strong> If they say "we need HoD sign-off first," walk to your CS HoD with Khazar's email and ask him to write <em>"Recommended for IAO nomination"</em> and sign it.</p>
+          <p><strong>Move C:</strong> If it is still stuck by Monday Dec 14, message or visit <strong>Mr. Attaullah Jatoi (CDC)</strong> for a quick internal nudge.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. UAIC flags the Sem 4 course overlap (AI / Info Security) or rejects a course</summary>
+        <div class="det-body">
+          <p><strong>Do not panic.</strong> Do NOT email UAIC again tonight. Check Gina's attached <code>BSc courses (EN)@FII.xlsx</code> first and confirm your HoD's credit-transfer rule tomorrow. When you reply with your MOI scan (or HoD letterhead), cleanly swap <code>CS3103 AI</code> and <code>CS3102 Information Security</code> for two non-overlapping Fall courses. Learning Agreements are routinely adjusted before departure anyway.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>5. Sapienza says single units (Unit I / Unit 1) cannot be certified for Free Movers</summary>
+        <div class="det-body">
+          <p>You already baked the fix into your Dec 10 email. Drop <code>Computer Architecture Unit 1</code> (which is Digital Logic) and switch to the <strong>full 12-CFU Systems and Networking course</strong> (both units run in Fall) + <code>Linear Algebra</code> (6) + <code>Web &amp; Software Architecture</code> (6) + <code>Cybersecurity</code> or <code>Multicore Programming</code> (6) = <strong>30 CFU</strong>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>6. European universities shut down for Winter Break (Dec 18-21) with ZERO letterheads issued</summary>
+        <div class="det-body">
+          <p><strong>Move A (Central Asia &amp; Asia Pivot):</strong> Uzbekistan, Kazakhstan, Malaysia, Taiwan, and Türkiye do NOT shut down for Christmas the way Europe does. Push hard on Dec 14 follow-ups to <strong>Khazar, NewUU, AITU, UM, NCKU, NTHU, and BAU</strong>.</p>
+          <p><strong>Move B (HEC Official Ruling):</strong> Call HEC USEP desk (<code>051-90408036</code> / <code>051-90808036</code>) on Dec 14-15 (10 AM-12:30 PM). Explain you have official replies from Masaryk FI, UI, UAIC, and Sapienza confirming Fall 2027 portals open in Jan-Apr 2027, plus UPM rejecting due to 600+ HEC applicants. Ask directly: (1) Will HEC accept a merged PDF of official host replies + Sukkur IBA NOC/Bonafide? (2) Will HEC open a Batch 2 for Fall 2027?</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>7. Urgent E-Passport (Token #12501782596) is delayed past Dec 17</summary>
+        <div class="det-body">
+          <p>SMS your token number <code>12501782596</code> to <strong>9988</strong> or call DGI&amp;P Helpline <code>051-111-344-777</code>. If not ready by Friday Dec 18 morning, visit RPO Sukkur (Passport Office Road) with your printed HEC Dec 31 deadline notice and ask to meet the Assistant Director for manual expedition.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>8. Host university tuition turns out higher than HEC's ~$2,000 average fee budget</summary>
+        <div class="det-body">
+          <p>Remember: HEC's <code>SCHOLARSHIP-COVERAGE.pdf</code> calls USD 2,000 an <em>"Average Enrollment Fee (If required)"</em> rather than a published hard disqualification wall, but stay near or below it to avoid out-of-pocket surprises. Prioritize zero/low-fee hosts first: <strong>Masaryk FI (free)</strong>, <strong>UAIC</strong>, <strong>Sapienza</strong>, <strong>Khazar</strong>, <strong>UniMi (€558 max)</strong>, <strong>NCKU/NTHU (~$1,500)</strong>, <strong>RTU (~€1,500-1,750)</strong>. Drop high-tuition hosts (like QUB £9,650 or Koç).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>9. Worst Case: Dec 31 passes without a usable HEC portal submission</summary>
+        <div class="det-body">
+          <p><strong>Zero work is wasted.</strong> By Dec 24 you will already hold: (1) a brand-new 36-page E-Passport, (2) a clean 1-page academic CV, (3) your official stamped Provisional Transcript &amp; MOI, and (4) warm threads with <strong>Masaryk FI</strong> (tuition-free, MOI accepted, portal opens <strong>January 2027</strong>), <strong>UAIC</strong>, and <strong>Sapienza</strong>. You can immediately apply to <strong>Sukkur IBA's own Jan/Feb internal exchange call</strong>, Erasmus+ ICM calls, or HEC USEP Batch 2 if announced.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: 32-UNI TRACKER ==================== -->
+  <section id="tab-tracker" class="panel">
+    <div class="card">
+      <h2>Live 32-University Outreach Board</h2>
+      <p class="muted">Updated with all Dec 10 replies (including UniMi Ticket #18848802 confirmed live, KIUT deadend, AGH forward, Sapienza course list sent, UAIC reply sent, UPM/AUCA deadends). Dropdown changes save on your device.</p>
+      <div class="filter-row">
+        <button class="fbtn active" data-ufilter="all" type="button">All (32)</button>
+        <button class="fbtn" data-ufilter="hot" type="button">Hot / Actionable (4)</button>
+        <button class="fbtn" data-ufilter="active" type="button">Active / Redirected (7)</button>
+        <button class="fbtn" data-ufilter="pending" type="button">Silent / Pending (11)</button>
+        <button class="fbtn" data-ufilter="proof" type="button">2027 Proof (2)</button>
+        <button class="fbtn" data-ufilter="dead" type="button">Deadends (8)</button>
+      </div>
+      <div id="uni-grid" class="uni-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 7: COPY EMAILS & COURSES ==================== -->
+  <section id="tab-templates" class="panel">
+    <div class="card">
+      <h2>Ready-to-Copy Emails &amp; Phone Script (Zero Em Dashes)</h2>
+
+      <details open>
+        <summary>1. UAIC Follow-Up (Send ONLY after MOI / HoD Letter is ready + Courses Checked)</summary>
+        <div class="det-body">
+          <p class="muted"><strong>To:</strong> <code>gina.marinescu@uaic.ro</code> &nbsp;|&nbsp; <strong>CC:</strong> <code>lacramioara.leonte@info.uaic.ro, corina.forascu@info.uaic.ro, lenuta.alboaie@info.uaic.ro, relint@uaic.ro, professional.umais@gmail.com</code></p>
+          <pre class="tpl" id="tpl-uaic-moi">Dear Ms. Marinescu and Faculty of Computer Science Team,
+
+Following up on my previous email, please find attached my English Medium of Instruction (MOI) confirmation from Sukkur IBA University.
+
+In addition, while cross-checking my Spring 2027 (Semester IV) coursework at Sukkur IBA, I noticed that Artificial Intelligence and Information Security are already part of my upcoming semester at home. To avoid credit-transfer overlap, could we please replace CS3103 and CS3102 on my preliminary Fall 2027 list with [Replacement Course 1 - Code &amp; Title] and [Replacement Course 2 - Code &amp; Title] (keeping the total around 30 ECTS)?
+
+My Urgent E-Passport is scheduled for pickup on December 17, 2026, and I will forward the biodata scan immediately upon collection. I would be very grateful if the Faculty could issue the provisional acceptance letter on official letterhead before December 28, 2026 for my HEC scholarship portal submission.
+
+Thank you very much for your time and help.
+
+Best regards,
+Muhammad Umais Khan
+BS Computer Science (3rd Semester) | CMS ID: 023-25-0073
+Sukkur IBA University, Pakistan</pre>
+          <button class="copy-btn" data-copy="tpl-uaic-moi" type="button">Copy UAIC Follow-Up</button>
+        </div>
+      </details>
+
+      <details>
+        <summary>2. University of Tartu Forward (Send Today/Tomorrow to Covering Contact)</summary>
+        <div class="det-body">
+          <p class="muted"><strong>To:</strong> <code>Selja.Taipale@ut.ee</code> &nbsp;|&nbsp; <strong>CC:</strong> <code>erasmusin@ut.ee, professional.umais@gmail.com</code> &nbsp;|&nbsp; <strong>Attach:</strong> Transcript, CV, CNIC/ID</p>
+          <pre class="tpl" id="tpl-tartu">Subject: Inquiry: One-Semester Visiting CS Admission - Fall 2027 (HEC Pakistan Funded)
+
+Dear Ms. Taipale,
+
+Ms. Merilin Piirmann's out-of-office reply indicated that you are covering incoming Computer Science mobility inquiries during her leave. I am forwarding my time-sensitive inquiry below.
+
+I am Muhammad Umais Khan, a 3rd-semester BS Computer Science student (CGPA: 3.53/4.00, English-medium) at Sukkur IBA University, Pakistan, applying for the Government of Pakistan HEC Undergraduate Semester Exchange Programme (portal deadline: December 31, 2026). My Urgent E-Passport is already processed and issues on December 17, 2026.
+
+Could you please confirm:
+1. Whether non-partner visiting CS students can enroll for Fall 2027 (~30 ECTS in English) and the approximate per-credit fee;
+2. Whether Sukkur IBA's official English Medium of Instruction certificate meets your English requirement; and
+3. Whether your office can issue a brief signed eligibility/provisional letter on official letterhead before December 28, 2026.
+
+My transcript, CV, CNIC, and student ID are attached. Thank you for your time.
+
+Best regards,
+Muhammad Umais Khan
+BS Computer Science (3rd Semester) | CMS ID: 023-25-0073
+Sukkur IBA University, Pakistan</pre>
+          <button class="copy-btn" data-copy="tpl-tartu" type="button">Copy Tartu Email</button>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Short Polite Bump for Silent Universities (Send Monday, Dec 14)</summary>
+        <div class="det-body">
+          <p class="muted">Use on NewUU, AITU, UM, NCKU, NTHU, BAU, UTCN, UBB, BUT, UNAV, and RTU (<code>mariia.sushko@rtu.lv</code>) by hitting Reply-All on your original thread:</p>
+          <pre class="tpl" id="tpl-bump">Dear International Mobility Team,
+
+I am politely following up on my inquiry below regarding a one-semester visiting / free-mover placement in Computer Science for Fall 2027 under the Government of Pakistan HEC fully funded exchange scholarship.
+
+As a quick update, my Urgent E-Passport is now processed and will be issued on December 17, 2026. Since the HEC scholarship portal closes strictly on December 31, 2026, I would be very grateful if you could let me know whether non-partner Fall 2027 visiting admission is possible and whether your office can provide a brief provisional confirmation on official letterhead before December 28.
+
+Thank you very much for your time.
+
+Best regards,
+Muhammad Umais Khan
+BS Computer Science (3rd Semester) | CMS ID: 023-25-0073
+Sukkur IBA University, Pakistan</pre>
+          <button class="copy-btn" data-copy="tpl-bump" type="button">Copy Dec 14 Bump</button>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. HEC Follow-Up IRL Phone Script (Roman Urdu — Mon-Tue, Dec 14-15 | 10:00 AM - 12:30 PM)</summary>
+        <div class="det-body">
+          <p class="muted"><strong>Call:</strong> <code>051-90408036</code> or <code>051-90808036</code> (HEC HRD / USEP Desk)</p>
+          <div class="script-box">"Assalam-o-Alaikum Sir, main Muhammad Umais Khan baat kar raha hoon Sukkur IBA University se, BS Computer Science 3rd semester, CGPA 3.53. Main HEC USEP (31 December deadline) ke liye apply kar raha hoon aur 10 December ko helpline par query bhi log ki thi.
+
+Sir mera passport 17 December ko issue ho raha hai aur Romania ki UAIC aur Italy ki Sapienza mera course review kar rahi hain. Bas 2 cheezein confirm karni thin:
+1. Agar foreign university apnay official letterhead par provisional / conditional confirmation de de ke Fall 2027 portal khulnay par admission process hoga, toh kya woh 31 December portal submission ke liye valid hai?
+2. Agar European universities winter break ki wajah se 31 December se pehle letterhead na de sakein, toh kya Masaryk aur Universitas Indonesia ki official email replies + Sukkur IBA NOC accept hongi, ya phir Fall 2027 ke liye Batch 2 aayega?"</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Sukkur IBA BS-CS Course Roadmap (Never Duplicate Sem 4 Again)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Semester IV (Spring 2027 - Taking at IBA)</th>
+              <th>Semester V (Fall 2027 - Target Exchange Sem)</th>
+              <th>Semester VI (Spring 2028 - Watch Prereqs)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>DO NOT PICK THESE FOR FALL 2027:</strong><br>
+                • CS250 Computer Org &amp; Assembly (COAL)<br>
+                • CS251 Theory of Automata<br>
+                • CS252 Advanced DBMS<br>
+                • <strong>CS253 Artificial Intelligence</strong> (Overlap in UAIC)<br>
+                • <strong>CS254 Information Security</strong> (Overlap in UAIC)<br>
+                • MT250 Probability &amp; Statistics<br>
+                • GE253/254 Fehm-e-Quran II
+              </td>
+              <td>
+                <strong>TRY TO MATCH THESE (18 Cr / ~30 ECTS):</strong><br>
+                • <strong>CS301 Operating Systems</strong> (Prereq for Sem VI CS351)<br>
+                • <strong>CS302 Compiler Construction</strong> (Prereq: TA)<br>
+                • <strong>CS303 Computer Architecture</strong> (Prereq: COAL)<br>
+                • <strong>MT301 Linear Algebra</strong><br>
+                • <strong>CS3xx Domain Elective I</strong> (e.g., ML)<br>
+                • <strong>CS3xx Domain Elective II</strong> (e.g., Neural Nets / Web)
+              </td>
+              <td>
+                <strong>CAN ALSO ASK HOD TO SWAP ELECTIVES/CORE:</strong><br>
+                • CS350 HCI &amp; Computer Graphics<br>
+                • CS351 Parallel &amp; Distributed Computing (Needs OS)<br>
+                • CS352 Analysis of Algorithms (Prereq: DS)<br>
+                • CS3xx Domain Elective III &amp; IV<br>
+                • EN350 Technical &amp; Business Writing
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Verified Contacts (Dead Addresses Removed)</h2>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>Sukkur IBA University</h4>
+          <ul>
+            <li><strong>IAO Office (Room 113):</strong> <code>iao@iba-suk.edu.pk</code>, <code>kainat.abdulmajeed@iba-suk.edu.pk</code>, <code>sher@iba-suk.edu.pk</code> (ext. 4044). <em>Do NOT use psagar@ (bounced).</em></li>
+            <li><strong>CDC / Financial Aid:</strong> Mr. Attaullah Jatoi (<code>attaullah.jatoi@iba-suk.edu.pk</code>), Ms. Aqeela (<code>aqeela@iba-suk.edu.pk</code>), <code>sao@iba-suk.edu.pk</code></li>
+            <li><strong>Exam Office (Admin Block):</strong> <code>controller@iba-suk.edu.pk</code> | 071-5644115 / 071-5644045</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>HEC &amp; Passport Office</h4>
+          <ul>
+            <li><strong>HEC USEP Desk:</strong> <code>studyinpak@hec.gov.pk</code> | +92 51 90408036 / 90808036 | <code>onlinehelp.hec.gov.pk</code></li>
+            <li><strong>HEC Portal:</strong> <code>scholarship.hec.gov.pk</code> (User ID: <code>4550443376625</code>)</li>
+            <li><strong>RPO Sukkur:</strong> Passport Office Road | Token <code>#12501782596</code> | Pickup: Thu, Dec 17 | SMS <code>9988</code> | 071-5625453</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>HEC USEP Master Plan v6 (Verified Dec 10, 2026) | Works 100% Offline</span>
+    <span>Progress saves automatically in your browser</span>
+  </footer>
+</div>
+
+<script>
+(function() {
+  var TASK_KEY = "usep_v4_tasks";
+  var UNI_KEY = "usep_v4_unis";
+  var THEME_KEY = "usep_v4_theme";
+
+  var PHASES = [
+    {
+      title: "Phase 1: Friday, Dec 11 (Campus Push + Quick Wins)",
+      items: [
+        { id: "viva", t: "Finish Lab Exam + Data Structures Viva", d: "Keep campus office visits quick (9:30 AM - 12:15 PM before Friday break) so exams stay priority #1." },
+        { id: "khazar_nom", t: "Room 113 (IAO): Trigger Direct Khazar Nomination Email", d: "Show Khazar's Dec 10 3:49 PM reply and forward the 5-line draft to iao@iba-suk.edu.pk so they email international@khazar.org directly." },
+        { id: "hod_check", t: "CS HoD: Ask 1-Day MOI Letterhead Fallback + Course Mapping Rule", d: "Ask (1) if CS Dept can sign a quick English MOI letterhead for UAIC while Exam Office processes, and (2) whether you can transfer electives/Sem 6 courses and take missing Sem 5 cores later." },
+        { id: "exam_office", t: "Admin Block (Exam Office): Verify Transcript 15-Day Date + Check MOI", d: "Your PKR 1,500 Provisional Transcript (official stamped copy) is ALREADY applied. Verify if 15 days = calendar (Dec 24) or working days (Jan), watch the Dec 25 holiday, ask for release by Dec 22-24, and check your official MOI." },
+        { id: "unimi_act", t: "UniMi Ticket #18848802 Confirmed Live (Already Submitted Dec 9)", d: "Already submitted under Admission with foreign qualification (Step 3 Gestione, 3 PDFs attached). Tick this off and wait for their reply." },
+        { id: "tartu_fwd", t: "Forward Inquiry to University of Tartu Covering Contact", d: "Send Tab 7 Template #2 to Selja.Taipale@ut.ee (CC erasmusin@ut.ee) since Merilin Piirmann is on parental leave." }
+      ]
+    },
+    {
+      title: "Phase 2: Dec 12 - 16 (Finals Start Dec 14 + Strategic Follow-Ups)",
+      items: [
+        { id: "uaic_moi", t: "Send MOI Scan + Clean Course Swap to UAIC Iași", d: "Check BSc courses (EN)@FII.xlsx first; replace AI & Info Security (Sem 4 duplicates) when replying to gina.marinescu@uaic.ro with your MOI scan (or HoD letterhead MOI)." },
+        { id: "hec_call", t: "Mon/Tue Dec 14-15 (10 AM - 12:30 PM): Call HEC USEP Desk", d: "Call 051-90408036 / 90808036 using the Roman Urdu script in Tab 7 to confirm provisional letterhead & email-proof rules." },
+        { id: "bumps", t: "Mon Dec 14: Send 4-Line Follow-Up Bumps to Silent Leads", d: "Reply-All with Template #3 to NewUU, AITU, UM, RTU (mariia.sushko@rtu.lv), UTCN, UBB, BUT, UNAV, NCKU, NTHU, BAU." },
+        { id: "sapienza_check", t: "Check Sapienza CS Dept Reply (segr.didattica@di.uniroma1.it)", d: "Monitor lecturer approvals, single-unit rule (fallback: full 12-CFU Systems & Networking), fees, and Dec 28 feasibility note." }
+      ]
+    },
+    {
+      title: "Phase 3: Dec 17 - 24 (Passport Pickup + Collect Official Docs + Lock In Letterhead)",
+      items: [
+        { id: "pp_pickup", t: "Thu Dec 17: Pick Up Urgent E-Passport at RPO Sukkur", d: "Bring Token #12501782596 + original CNIC. Verify spelling & DOB at counter, then scan bio-page cleanly (< 2 MB)." },
+        { id: "pp_send", t: "Email Passport Bio-Page Scan to Top Active Hosts", d: "Send scan immediately to UAIC, Khazar, and Sapienza (whichever is moving fastest) to unlock official letterhead confirmation." },
+        { id: "iba_collect", t: "Collect Official Stamped Provisional Transcript & MOI (Target: Dec 22-24)", d: "Pick up before the Dec 25 public holiday. Bring your PKR 1,500 challan receipt." },
+        { id: "noc_la", t: "Take Best Host Letterhead to CS HoD & CDC for Bundled NOC + Learning Agreement", d: "Get your combined NOC + Bonafide + English-Medium letter and HoD-signed Learning Agreement." }
+      ]
+    },
+    {
+      title: "Phase 4: Dec 24 - 28 (Final HEC Portal Upload — Beat Dec 31 Rush)",
+      items: [
+        { id: "pdf_prep", t: "Prepare Clean PDFs (< 2 MB Each, Underscore Filenames)", d: "Umais_Acceptance_Letter.pdf, Umais_NOC_Bonafide_MOI.pdf, Umais_Official_Transcript.pdf, Umais_Passport_CNIC.pdf." },
+        { id: "hec_submit", t: "Final Submit on scholarship.hec.gov.pk by Dec 28", d: "Log in with CNIC 4550443376625, verify every upload, click FINAL SUBMIT (Draft applications are disqualified)." },
+        { id: "proof_save", t: "Save Timestamped Confirmation Screenshot + Application ID PDF", d: "Email the screenshot to yourself as permanent backup." }
+      ]
+    }
+  ];
+
+  var UNIS = [
+    // HOT (4)
+    { id: "uaic", name: "UAIC Iași (Romania)", cat: "hot", track: "Global", email: "gina.marinescu@uaic.ro; relint@uaic.ro", note: "TOP #1 LEAD. Confirmed pre-Dec 28 provisional letter possible on CNIC after CS faculty approval + MOI scan. Swap out AI & Info Security (Sem 4 overlap) when sending MOI.", def: "Waiting on MOI / Review" },
+    { id: "khazar", name: "Khazar University (Azerbaijan)", cat: "hot", track: "Central Asia (60)", email: "international@khazar.org; fsuleymanov@khazar.org", note: "BEST HEC ODDS (60-seat track). Will consider Fall 2027 once Sukkur IBA IAO emails them directly. CCing IBA failed; push Room 113 tomorrow.", def: "Needs Direct IBA Email" },
+    { id: "sapienza", name: "Sapienza University of Rome (Italy)", cat: "hot", track: "Global", email: "segr.didattica@di.uniroma1.it", note: "LIVE CS DEPT REVIEW. Sent 30-CFU ACSAI course + lecturer list on Dec 10 (9:34 PM) with alternates & Dec 28 deadline.", def: "Course List Sent" },
+    { id: "unimi", name: "University of Milan / UniMi (Italy)", cat: "hot", track: "Global", email: "InformaStudenti Ticket #18848802 (umaisxoxo)", note: "TICKET LIVE (Step 3 Gestione). Submitted Dec 9 with CV, Transcript, CNIC/ID attached. Wait for operator reply; do not comment yet.", def: "Ticket Logged" },
+
+    // ACTIVE / REDIRECTED (7)
+    { id: "agh", name: "AGH University of Krakow (Poland)", cat: "active", track: "Global", email: "exchange@agh.edu.pl", note: "Welcome Point redirected to Dept for International Students; forwarded cleanly on Dec 10 (2:58 PM) with Dec 17 passport date.", def: "Forwarded Dec 10" },
+    { id: "tartu", name: "University of Tartu (Estonia)", cat: "active", track: "Global", email: "Selja.Taipale@ut.ee; erasmusin@ut.ee", note: "Merilin Piirmann is on parental leave; forward directly to covering coordinator Selja.Taipale@ut.ee.", def: "Forward to Covering Contact" },
+    { id: "rtu", name: "Riga Technical University (Latvia)", cat: "active", track: "Global", email: "incomingexchange@rtu.lv; mariia.sushko@rtu.lv", note: "Auto-receipt identified Mariia Sushko as Study Abroad coordinator. Bump her directly on Mon Dec 14 if silent.", def: "Waiting on Reply" },
+    { id: "unige", name: "University of Genoa (Italy)", cat: "active", track: "Global", email: "relint@unige.it; sass@info.unige.it", note: "Ticket SP#202612-78-04886-8 logged by Welcome Office; wait a few days without sending duplicates.", def: "Ticket Logged" },
+    { id: "unibo", name: "University of Bologna (Italy)", cat: "active", track: "Global", email: "ases.visiting@unibo.it", note: "Clarified Visiting Students cannot take exams; must use Single Learning Activities (corsi singoli) via CS Student Admin.", def: "Check Corsi Singoli" },
+    { id: "but", name: "Brno Univ. of Technology (Czechia)", cat: "active", track: "Global", email: "studena@fit.vut.cz; international@vut.cz", note: "Old OOO from studena@; central international@vut.cz received cleanly. Bump Mon Dec 14 if silent.", def: "Waiting on Reply" },
+    { id: "unav", name: "University of Navarra (Spain)", cat: "active", track: "Global", email: "exchangeunav@unav.es", note: "Fixed wrong faculty email and resent Dec 8 to central incoming desk. Follow up Dec 14 with jganuza@tecnun.es.", def: "Waiting on Reply" },
+
+    // 2027 ACADEMIC YES / HEC PROOF (2)
+    { id: "masaryk", name: "Masaryk University FI (Czechia)", cat: "proof", track: "Global", email: "brolikova@fi.muni.cz", note: "ACADEMIC YES: Zero tuition, MOI B2 accepted, 3rd-year CS eligible. Portal opens Jan - Apr 30, 2027 (no Dec letter). Save PDF for HEC & apply in Jan.", def: "2027 Portal (Jan)" },
+    { id: "ui", name: "Universitas Indonesia (Indonesia)", cat: "proof", track: "Global", email: "inbound@ui.ac.id", note: "ACADEMIC YES: Non-partner HEC applicants eligible (Option B, IDR 15M-60M), no Dec letter. Waiting on Fasilkom exact fee & Spring portal dates.", def: "2027 Portal (Spring)" },
+
+    // PENDING / SILENT (11)
+    { id: "newuu", name: "New Uzbekistan University (Uzbekistan)", cat: "pending", track: "Central Asia (60)", email: "international@newuu.uz", note: "Sent Dec 8. Strong 60-seat Central Asia target. Bump Monday Dec 14.", def: "Pending Reply" },
+    { id: "aitu", name: "Astana IT University (Kazakhstan)", cat: "pending", track: "Central Asia (60)", email: "a.zeinollayev@astanait.edu.kz", note: "Sent Dec 9. Strong 60-seat Central Asia IT target. Bump Monday Dec 14.", def: "Pending Reply" },
+    { id: "um", name: "Universiti Malaya (Malaysia)", cat: "pending", track: "Global", email: "studyabroad@um.edu.my", note: "Sent Dec 8. Open Free Mover track (CGPA >= 3.00, 90% English CS). Bump Monday Dec 14.", def: "Pending Reply" },
+    { id: "ncku", name: "National Cheng Kung Univ. (Taiwan)", cat: "pending", track: "Global", email: "em50961@email.ncku.edu.tw", note: "Sent Dec 9. Non-nominated visiting CS route (~$1,400-1,600/sem). Bump Dec 14.", def: "Pending Reply" },
+    { id: "nthu", name: "National Tsing Hua Univ. (Taiwan)", cat: "pending", track: "Global", email: "drs@my.nthu.edu.tw", note: "Sent Dec 9. Visiting EECS/CS (~$1,530/sem). Bump Dec 14.", def: "Pending Reply" },
+    { id: "bau", name: "Bahcesehir University (Turkiye)", cat: "pending", track: "Global", email: "intoffice@int.bau.edu.tr", note: "Sent Dec 9. English CS/SE. Bump Dec 14.", def: "Pending Reply" },
+    { id: "utcn", name: "TU Cluj-Napoca (Romania)", cat: "pending", track: "Global", email: "erasmus@staff.utcluj.ro", note: "Sent Dec 8. English CS/IT Free Mover. Bump Dec 14 before winter break.", def: "Pending Reply" },
+    { id: "ubb", name: "Babes-Bolyai University (Romania)", cat: "pending", track: "Global", email: "cci@ubbcluj.ro", note: "Sent Dec 9. English CS track (note: ~EUR 2,500/sem may exceed budget). Bump Dec 14.", def: "Pending Reply" },
+    { id: "tuiasi", name: "TUIASI Iași (Romania)", cat: "pending", track: "Global", email: "international@groups.tuiasi.ro", note: "Sent Dec 9 (CC bounced, main delivered). Wait for reply before Dec 20 break.", def: "Pending Reply" },
+    { id: "usv", name: "USV Suceava (Romania)", cat: "pending", track: "Global", email: "relint@usm.ro", note: "Sent Dec 9 (CC bounced, main delivered). Wait for reply before Dec 20 break.", def: "Pending Reply" },
+    { id: "qub", name: "Queen's University Belfast (UK)", cat: "pending", track: "Global", email: "studyabroad@qub.ac.uk", note: "Sent Dec 8. Low priority: UK Study Abroad fee (£9,650) heavily exceeds HEC budget.", def: "Pending (High Fee)" },
+
+    // DEADENDS (8)
+    { id: "upm", name: "Universiti Putra Malaysia (Malaysia)", cat: "dead", track: "Global", email: "mobility@upm.edu.my", note: "CLOSED: Over 600 HEC Pakistan applications received; capacity full. Keep email as proof of demand for HEC.", def: "Deadend" },
+    { id: "auca", name: "AUCA (Kyrgyzstan)", cat: "dead", track: "Central Asia (60)", email: "international@auca.kg", note: "CLOSED: Rejects MOI & CNIC, requires IELTS/TOEFL/Duolingo by Dec 16, tuition $3,120-$3,900 with no waivers.", def: "Deadend" },
+    { id: "kiut", name: "KIUT (Uzbekistan)", cat: "dead", track: "Central Asia (60)", email: "i.akramov@kiut.uz", note: "CLOSED: Computer Engineering just launched in 2026-27 (only 1st-semester courses exist).", def: "Deadend" },
+    { id: "ada", name: "ADA University (Azerbaijan)", cat: "dead", track: "Central Asia (60)", email: "exchange@ada.edu.az", note: "CLOSED FOR DEC: Non-degree Fall 2027 opens June 2027. Save email as HEC proof.", def: "Deadend" },
+    { id: "unipa", name: "University of Palermo (Italy)", cat: "dead", track: "Global", email: "incoming.students@unipa.it", note: "CLOSED: Erasmus+ bilateral partner agreements only.", def: "Deadend" },
+    { id: "koc", name: "Koc University (Turkiye)", cat: "dead", track: "Global", email: "registrar@ku.edu.tr", note: "CLOSED: Cannot issue pre-application letters + high private tuition.", def: "Deadend" },
+    { id: "taltech", name: "TalTech (Estonia)", cat: "dead", track: "Global", email: "incoming@taltech.ee", note: "CLOSED: Ruled out for Fall 2027 in tracker.", def: "Deadend" },
+    { id: "unipd", name: "University of Padua (Italy)", cat: "dead", track: "Global", email: "international.admission@unipd.it", note: "CLOSED: Marked deadend in tracker.", def: "Deadend" }
+  ];
+
+  var taskState = {};
+  var uniState = {};
+  var taskFilter = "all";
+  var uniFilter = "all";
+
+  try { taskState = JSON.parse(localStorage.getItem(TASK_KEY) || "{}"); } catch(e) {}
+  try { uniState = JSON.parse(localStorage.getItem(UNI_KEY) || "{}"); } catch(e) {}
+
+  function saveTasks() { try { localStorage.setItem(TASK_KEY, JSON.stringify(taskState)); } catch(e) {} }
+  function saveUnis() { try { localStorage.setItem(UNI_KEY, JSON.stringify(uniState)); } catch(e) {} }
+
+  // Countdown to Dec 31, 2026
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var dl = new Date(2026, 11, 31);
+  var diff = Math.round((dl - today) / 86400000);
+  document.getElementById("daysLeft").textContent = diff < 0 ? 0 : diff;
+  document.getElementById("daysLabel").textContent = diff === 1 ? "day to Dec 31" : "days to Dec 31";
+
+  // Tabs
+  var ntabs = document.querySelectorAll(".ntab");
+  var panels = document.querySelectorAll(".panel");
+  Array.prototype.forEach.call(ntabs, function(btn) {
+    btn.addEventListener("click", function() {
+      Array.prototype.forEach.call(ntabs, function(b) { b.classList.remove("active"); });
+      Array.prototype.forEach.call(panels, function(p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Render Checklists
+  var totalTasks = 0;
+  PHASES.forEach(function(p) { totalTasks += p.items.length; });
+  var cc = document.getElementById("checklist-container");
+  cc.innerHTML = PHASES.map(function(p) {
+    return '<div class="card"><h2>' + p.title + '</h2><ul class="tasks">' +
+      p.items.map(function(item) {
+        var checked = !!taskState[item.id];
+        return '<li class="' + (checked ? "done" : "") + '" data-tid="' + item.id + '">' +
+          '<input type="checkbox" id="chk-' + item.id + '"' + (checked ? " checked" : "") + '>' +
+          '<div><label class="task-title" for="chk-' + item.id + '">' + item.t + '</label>' +
+          '<p class="task-desc">' + item.d + '</p></div></li>';
+      }).join("") + '</ul></div>';
+  }).join("");
+
+  function updateTaskProgress() {
+    var doneCount = Object.keys(taskState).length;
+    document.getElementById("task-count").textContent = doneCount + " of " + totalTasks + " done";
+    document.getElementById("task-fill").style.width = (totalTasks ? (doneCount / totalTasks * 100) : 0) + "%";
+    Array.prototype.forEach.call(cc.querySelectorAll("li"), function(li) {
+      var isDone = li.classList.contains("done");
+      var show = taskFilter === "all" || (taskFilter === "done" && isDone) || (taskFilter === "todo" && !isDone);
+      li.classList.toggle("hidden", !show);
+    });
+  }
+
+  cc.addEventListener("change", function(e) {
+    if (e.target.type !== "checkbox") return;
+    var li = e.target.closest("li");
+    var tid = li.getAttribute("data-tid");
+    if (e.target.checked) taskState[tid] = 1; else delete taskState[tid];
+    li.classList.toggle("done", e.target.checked);
+    saveTasks();
+    updateTaskProgress();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tfilter]"), function(btn) {
+    btn.addEventListener("click", function() {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-tfilter]"), function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      taskFilter = btn.getAttribute("data-tfilter");
+      updateTaskProgress();
+    });
+  });
+
+  // Render University Grid
+  var STATUS_OPTS = [
+    "Waiting on MOI / Review",
+    "Needs Direct IBA Email",
+    "Course List Sent",
+    "Ticket Logged",
+    "Forwarded Dec 10",
+    "Forward to Covering Contact",
+    "Waiting on Reply",
+    "Check Corsi Singoli",
+    "2027 Portal (Jan)",
+    "2027 Portal (Spring)",
+    "Pending Reply",
+    "Pending (High Fee)",
+    "Bumped Dec 14",
+    "Provisional Letter Received!",
+    "Deadend"
+  ];
+
+  var ug = document.getElementById("uni-grid");
+  function renderUnis() {
+    ug.innerHTML = UNIS.map(function(u) {
+      var cur = uniState[u.id] || u.def;
+      var tagClass = u.cat === "hot" ? "tag-hot" : (u.cat === "dead" ? "tag-dead" : (u.track.indexOf("Central") !== -1 ? "tag-ca" : "tag-warn"));
+      var hidden = (uniFilter !== "all" && u.cat !== uniFilter) ? " hidden" : "";
+      var opts = STATUS_OPTS.map(function(o) {
+        return '<option value="' + o + '"' + (cur === o ? " selected" : "") + '>' + o + '</option>';
+      }).join("");
+      return '<div class="uni-card' + hidden + '" data-ucat="' + u.cat + '">' +
+        '<div><div class="uni-head"><span class="uni-name">' + u.name + '</span><span class="tag ' + tagClass + '">' + u.track + '</span></div>' +
+        '<div class="uni-email">' + u.email + '</div>' +
+        '<p class="uni-note">' + u.note + '</p></div>' +
+        '<div class="uni-foot"><span>Status:</span><select data-uid="' + u.id + '">' + opts + '</select></div></div>';
+    }).join("");
+  }
+  renderUnis();
+
+  ug.addEventListener("change", function(e) {
+    var uid = e.target.getAttribute("data-uid");
+    if (!uid) return;
+    uniState[uid] = e.target.value;
+    saveUnis();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ufilter]"), function(btn) {
+    btn.addEventListener("click", function() {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-ufilter]"), function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      uniFilter = btn.getAttribute("data-ufilter");
+      renderUnis();
+    });
+  });
+
+  // Copy Buttons
+  Array.prototype.forEach.call(document.querySelectorAll(".copy-btn"), function(btn) {
+    btn.addEventListener("click", function() {
+      var target = document.getElementById(btn.getAttribute("data-copy"));
+      if (!target) return;
+      var txt = target.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function() { btn.textContent = orig; }, 1500);
+        });
+      }
+    });
+  });
+
+  // Theme Switcher (Light -> Dark -> Paper)
+  var themes = ["light", "dark", "paper"];
+  var themeBtn = document.getElementById("themeBtn");
+  var curTheme = "light";
+  try { curTheme = localStorage.getItem(THEME_KEY) || "light"; } catch(e) {}
+  function applyTheme(t) {
+    if (t === "light") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", t);
+    themeBtn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1);
+    try { localStorage.setItem(THEME_KEY, t); } catch(e) {}
+  }
+  applyTheme(curTheme);
+  themeBtn.addEventListener("click", function() {
+    curTheme = themes[(themes.indexOf(curTheme) + 1) % themes.length];
+    applyTheme(curTheme);
+  });
+
+  // Reset Button (Double-Tap Safety)
+  var resetBtn = document.getElementById("resetBtn");
+  var armTimer = null;
+  resetBtn.addEventListener("click", function() {
+    if (resetBtn.getAttribute("data-arm") !== "1") {
+      resetBtn.setAttribute("data-arm", "1");
+      resetBtn.textContent = "Tap Again to Reset";
+      armTimer = setTimeout(function() {
+        resetBtn.removeAttribute("data-arm");
+        resetBtn.textContent = "Reset Ticks";
+      }, 3500);
+      return;
+    }
+    clearTimeout(armTimer);
+    taskState = {};
+    uniState = {};
+    saveTasks();
+    saveUnis();
+    Array.prototype.forEach.call(cc.querySelectorAll("li"), function(li) {
+      li.classList.remove("done");
+      li.querySelector("input").checked = false;
+    });
+    renderUnis();
+    updateTaskProgress();
+    resetBtn.removeAttribute("data-arm");
+    resetBtn.textContent = "Reset Ticks";
+  });
+
+  updateTaskProgress();
+})();
+</script>
+</body>
+</html>
