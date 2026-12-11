@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Data Structures &amp; Algorithms: Complete Theory, Lab &amp; Exam Master Guide (Weeks 0–14)</title>
+<title>Data Structures &amp; Algorithms: Ultimate Unified Master Guide (Weeks 0–14)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -163,6 +163,20 @@ pre.dcode span.on{background:var(--cmp);box-shadow:inset 5px 0 0 var(--cmpb);pad
 pre.dcode span.on::before{content:"\25B6 ";color:var(--cmpb)}
 .dnote{border-left:7px solid var(--c)}
 .dprog{height:8px;border:2px solid var(--ink);border-radius:9px;background:var(--cd);flex:1;min-width:90px;overflow:hidden}.dprog i{display:block;height:100%;width:0;background:var(--c);transition:.3s}
+
+details.code-exp{background:color-mix(in srgb,var(--cb) 78%,var(--cd));border:2px solid var(--ink);border-left:6px solid var(--c);border-radius:10px;padding:.65rem .9rem;margin:.45rem 0 1rem}
+details.code-exp summary{font:700 .86rem var(--fm);cursor:pointer;color:var(--c);list-style:none}
+details.code-exp summary::before{content:"\25BE  ";font-size:.9em}
+details.code-exp:not([open]) summary::before{content:"\25B8  "}
+details.code-exp[open] summary{margin-bottom:.45rem;padding-bottom:.35rem;border-bottom:1.5px dashed var(--ink)}
+details.code-exp .ce-sum{margin:.35rem 0 .45rem;font-size:.93rem}
+details.code-exp .ce-list{margin:.3rem 0 .1rem;padding-left:1.25rem;font-size:.9rem}
+details.code-exp .ce-list li{margin:.32rem 0;line-height:1.55}
+.timer-box{display:flex;align-items:center;gap:.35rem;margin:.25rem 0 .4rem;padding:.35rem .5rem;border:2px solid var(--ink);border-radius:10px;background:var(--cd);font:700 .78rem var(--fm)}
+.timer-box span{min-width:3.2rem;text-align:center;color:var(--c)}
+.timer-box button{font:700 .68rem var(--fm);border:1.5px solid var(--ink);border-radius:7px;background:var(--cb);color:var(--ink);padding:.18rem .42rem;cursor:pointer}
+.timer-box button:hover{background:var(--ink);color:var(--bg)}
+
 </style>
 </head>
 <body>
@@ -172,17 +186,24 @@ pre.dcode span.on::before{content:"\25B6 ";color:var(--cmpb)}
   <div class="tl">DSA Master Guide</div>
   <div class="nav-tools">
     <button class="bt" id="blr" title="Toggle blur recall mode">Blur Recall</button>
+    <button class="bt" id="ce-tog" title="Expand or collapse all plain-English code walkthroughs">Hide Code Notes</button>
     <button class="bt" id="dl" title="Download standalone HTML">Download HTML</button>
     <button class="bt on" data-scope="all">All (00–24)</button>
     <button class="bt" data-scope="mid">Mid (01–07)</button>
     <button class="bt" data-scope="fin">Finals (08–18)</button>
+    <button class="bt" data-scope="lab">Lab/Viva (19–20)</button>
+  </div>
+  <div class="timer-box" title="Built-in 25-minute Pomodoro study timer">
+    <span id="tm-disp">25:00</span>
+    <button id="tm-go" type="button">Start</button>
+    <button id="tm-rst" type="button">Reset</button>
   </div>
 </nav>
 <main>
 
 <div class="hero-banner">
-  <h1>Data Structures &amp; Algorithms: Complete Master Guide</h1>
-  <p>Unified end-to-end study companion covering <b>Part I (Weeks 0–7 / Lectures 01–07 / Labs 01–06)</b> and <b>Part II (Weeks 8–14 / Lectures 08–14 / Labs 08–10)</b>. Unified with the <b>Interactive Step-by-Step Code Dry-Run Visualizer</b> (19 live line-highlighted code walkthroughs) and <b>21 Viva Quick-Recall Cards</b> (Define &rarr; Mechanism &rarr; Cost &rarr; Trap). Every topic features plain-English intuition, formal definitions, memory &amp; pointer mechanics, complete annotated Java implementations, complexity proofs, interactive visualizers, paper dry runs, a 75+ term searchable glossary, and an 85+ question shuffled quiz.</p>
+  <h1>Data Structures &amp; Algorithms: Ultimate Unified Master Guide</h1>
+  <p>The single all-in-one study companion combining the full <b>Weeks 0–14 curriculum (Lectures 01–14 + Labs 01–10)</b>, <b>58 Interactive Step-by-Step Code Dry-Run Visualizers</b> (with auto-play, variable pills &amp; live line highlighting), <b>21 Viva Quick-Recall Cards</b>, <b>Beginner Deep Dives &amp; Hand Traces</b>, a <b>Write-From-Memory Short-Code Bank</b>, <b>Plain-English Walkthroughs for EVERY single code block</b>, a <b>100-term searchable glossary</b>, a <b>104-question shuffled quiz</b>, and a built-in Pomodoro study timer.</p>
   <div class="roadmap" aria-label="Curriculum Roadmap">
     <a href="#s01">01. Big-O</a><span>&rarr;</span>
     <a href="#s02">02. Arrays</a><span>&rarr;</span>
@@ -260,7 +281,7 @@ pre.dcode span.on::before{content:"\25B6 ";color:var(--cmpb)}
 </div>
 
 <div class="cd">
-<h3>19 Interactive Step-by-Step Code Dry-Run Visualizers (Embedded in Sections 02–20)</h3>
+<h3>58 Interactive Step-by-Step Code Dry-Run Visualizers (Embedded in Sections 02–20)</h3>
 <p class="fb">Press <b>Next &#9654;</b> on any dry-run card inside a topic section to highlight the active line of code and watch pointers, array indices, linked-list arrows, or SVG binary trees update step by step:</p>
 <div class="djump" id="djump"></div>
 </div>
@@ -476,6 +497,7 @@ static int binarySearch(int[] a, int size, int target) { // precondition: a[0..s
     if (a[mid] &lt; target) low = mid + 1;           // discard left half including mid
     else high = mid - 1; }                        // discard right half including mid
   return -1; }                                    // worst case: floor(log2 n) + 1 comparisons, O(log n)</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Array Insert, Delete & Binary Search</summary><p class="ce-sum"><b>What this code does:</b> These three methods show how to safely insert a number into an array, delete one without leaving a hole, and search a sorted array super fast by cutting it in half each time.</p><ul class="ce-list"><li><b><code>insertAt</code> safety check:</b> First checks if the array is already full (<code>size == a.length</code>) or if the requested slot <code>idx</code> is out of bounds. If so, it stops with an error instead of crashing later.</li><li><b>Why <code>insertAt</code> loops backwards (<code>i = size; i &gt; idx; i--</code>):</b> Picture sliding books right on a shelf to make room at spot <code>idx</code>. You MUST move the rightmost book first! If you moved from left to right, each book would overwrite its neighbor.</li><li><b><code>a[idx] = val; return size + 1;</code>:</b> Drops the new value into the newly opened slot and returns the updated active count.</li><li><b><code>deleteAt</code> loops forwards (<code>i = idx; i &lt; size - 1; i++</code>):</b> To close the gap at <code>idx</code>, pull every element to its right one step left (<code>a[i] = a[i + 1]</code>), then shrink <code>size</code> by 1.</li><li><b><code>binarySearch</code> setup:</b> Starts with <code>low = 0</code> and <code>high = size - 1</code>. As long as there is still a valid range (<code>low &lt;= high</code>), it checks the middle slot.</li><li><b>Why <code>low + (high - low) / 2</code> instead of <code>(low + high) / 2</code>:</b> Both give the exact same midpoint, but subtracting first avoids a huge integer overflow bug when arrays have billions of slots.</li><li><b>Halving the search:</b> If <code>a[mid] == target</code>, we found it! If <code>a[mid] &lt; target</code>, the target can only be to the right, so we jump <code>low = mid + 1</code>. Otherwise it must be to the left, so we pull <code>high = mid - 1</code>. If the loop ends, return <code>-1</code> (not found).</li></ul></details>
 <p class="ex"><b>What breaks:</b> Shifting left-to-right during <code>insertAt</code> overwrites every element with <code>a[idx]</code>. Running binary search on an unsorted array does not just run slowly &mdash; it returns wrong answers.</p>
 </div>
 
@@ -572,6 +594,7 @@ static int binarySearch(int[] a, int size, int target) { // precondition: a[0..s
     if (p.next == tail) tail = p;
     p.next = p.next.next; }
 }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Complete Generic SinglyLinkedList<T></summary><p class="ce-sum"><b>What this code does:</b> Builds a chain of nodes in memory where each node holds a piece of data and an arrow (<code>next</code>) pointing to the next node. Keeping both <code>head</code> (first) and <code>tail</code> (last) makes adding at either end instant.</p><ul class="ce-list"><li><b><code>Node&lt;T&gt;</code>:</b> A tiny container holding any type of value (<code>T data</code>) plus one link (<code>next</code>) that starts as <code>null</code>.</li><li><b><code>addToFront(d)</code>:</b> Creates a new node <code>n</code>, points <code>n.next</code> to the old <code>head</code>, and moves <code>head = n</code>. If the list was empty (<code>tail == null</code>), <code>tail</code> also points to <code>n</code>.</li><li><b><code>addToBack(d)</code>:</b> If empty, both <code>head</code> and <code>tail</code> become <code>n</code>. Otherwise, hooks <code>tail.next = n</code> and moves <code>tail</code> forward to <code>n</code> in O(1) time.</li><li><b><code>removeFrontItem()</code>:</b> Saves <code>head.data</code>, jumps <code>head = head.next</code> (dropping the first node). If <code>head</code> became <code>null</code>, it also clears <code>tail = null</code> so nothing dangles.</li><li><b><code>removeBackItem()</code>:</b> If there is only 1 node (<code>head == tail</code>), clears both. Otherwise walks a helper pointer <code>cur</code> from <code>head</code> until <code>cur.next == tail</code> (the second-to-last node), cuts the link (<code>cur.next = null</code>), and updates <code>tail = cur</code>.</li><li><b><code>find(key)</code> &amp; <code>remove(key)</code>:</b> Walks node by node comparing with <code>.equals()</code>. To remove a middle node, stops at the node <em>right before</em> the target and bypasses it with <code>cur.next = cur.next.next</code>.</li><li><b>Index methods (<code>size</code>, <code>get</code>, <code>insertAt</code>, <code>removeFrom</code>):</b> Simulate array indexing by counting hops from <code>head</code>. In <code>insertAt</code>, stopping at <code>idx - 1</code> finds the predecessor <code>p</code>; we ALWAYS hook <code>n.next = p.next</code> FIRST so we do not lose the rest of the chain, then set <code>p.next = n</code>.</li></ul></details>
 <p class="ex"><b>Pointer-Order Trap:</b> When inserting <code>n</code> after <code>p</code>, always set <code>n.next = p.next</code> <b>before</b> <code>p.next = n</code>. Reversing those two lines points <code>n</code> to itself and drops the entire remainder of the list!</p>
 </div>
 
@@ -600,6 +623,7 @@ boolean hasCycle() {
     slow = slow.next; fast = fast.next.next;
     if (slow == fast) return true; }                // fast lapped slow inside a cycle
   return false; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: In-Place Reversal & Slow/Fast Pointer Tricks</summary><p class="ce-sum"><b>What this code does:</b> Flips an entire linked list backwards without creating any new nodes, finds the exact middle in one pass, and detects infinite loops (cycles).</p><ul class="ce-list"><li><b><code>reverse()</code> uses 3 pointers:</b> <code>prev</code> (starts at <code>null</code>), <code>cur</code> (starts at <code>head</code>), and <code>nxt</code> (temporary bookmark). First, <code>tail = head</code> because the old first node will end up last.</li><li><b>The 4 lines inside the reversal loop:</b> (1) Save the rest of the list in <code>nxt = cur.next</code> before cutting the wire; (2) Flip the arrow backwards with <code>cur.next = prev</code>; (3) Slide <code>prev</code> up to <code>cur</code>; (4) Slide <code>cur</code> up to <code>nxt</code>. When <code>cur</code> hits <code>null</code>, <code>prev</code> is sitting on the new front, so set <code>head = prev</code>.</li><li><b><code>findMiddle()</code>:</b> Sends <code>slow</code> forward 1 step at a time and <code>fast</code> forward 2 steps at a time. Like two runners where one runs at twice the speed, when <code>fast</code> reaches the finish line, <code>slow</code> is standing right at the halfway mark.</li><li><b><code>hasCycle()</code> (Floyd's Tortoise &amp; Hare):</b> Uses the exact same 1-step vs 2-step runners. If the list ends normally, <code>fast</code> hits <code>null</code>. If there is a loop, <code>fast</code> eventually laps <code>slow</code> from behind so <code>slow == fast</code> becomes <code>true</code>.</li></ul></details>
 <div class="hood"><b>Step-by-Step Trace of <code>reverse()</code> on <code>10 &rarr; 20 &rarr; 30 &rarr; null</code>:</b>
 <ul class="steps">
 <li><b>Init:</b> <code>prev = null</code>, <code>cur = 10</code>, <code>tail = 10</code>.</li>
@@ -655,6 +679,7 @@ void removeAfter(CNode prev) {
   if (rem == head) head = rem.next;
   if (rem == tail) tail = prev;
   if (rem == current) current = rem.next; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Doubly Linked List Removal & Circular Linked List Turn Ring</summary><p class="ce-sum"><b>What this code does:</b> Shows how to cleanly unplug a node that has both <code>prev</code> and <code>next</code> links (like a song in a playlist) and how to build an endless loop of players (like turns in a board game).</p><ul class="ce-list"><li><b><code>removeTrack(Track n)</code> (DLL unlink):</b> To remove song <code>n</code>, we stitch its left neighbor directly to its right neighbor. If <code>n.prev != null</code>, point <code>n.prev.next = n.next</code>; otherwise <code>n</code> was the very first track, so move <code>head = n.next</code>.</li><li><b>Mirror fix on the right side:</b> If <code>n.next != null</code>, point <code>n.next.prev = n.prev</code>; otherwise <code>n</code> was the last track, so move <code>tail = n.prev</code>. Finally, if <code>n</code> was currently playing, move <code>current</code> to the next song (or wrap to <code>head</code>).</li><li><b><code>addCircular(name)</code> (CLL):</b> If the ring is empty, the single node points to itself (<code>n.next = head</code>). Otherwise, attach <code>n.next = head</code> (closing the loop), link <code>tail.next = n</code>, and update <code>tail = n</code>.</li><li><b><code>nextTurn()</code>:</b> Simply moves <code>current = current.next</code>. Because <code>tail.next</code> is <code>head</code>, the last player automatically wraps back to player 1 with zero extra <code>if</code> statements!</li><li><b><code>removeAfter(prev)</code>:</b> Removes the node <code>rem = prev.next</code>. If <code>rem == prev</code>, only 1 player was left so clear everything to <code>null</code>. Otherwise bypass <code>rem</code> with <code>prev.next = rem.next</code> and adjust <code>head</code>, <code>tail</code>, or <code>current</code> if any of them pointed at the removed player.</li></ul></details>
 <p class="ex"><b>What breaks:</b> Forgetting to check <code>n.prev == null</code> or <code>n.next == null</code> in a DLL throws <code>NullPointerException</code> when deleting the first or last track. In a CLL, traversing with <code>while (cur != null)</code> loops infinitely &mdash; always use a <code>do { ... } while (cur != head);</code> loop!</p>
 </div>
 
@@ -706,6 +731,7 @@ class LinkedStack {
   int peek() { if (head == null) throw new RuntimeException("Empty"); return head.d; }
   boolean isEmpty() { return head == null; }
 }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: ArrayStack vs. LinkedStack</summary><p class="ce-sum"><b>What this code does:</b> Implements the exact same Last-In First-Out (LIFO) Stack behavior in two different ways: once inside a fixed-size array, and once using growable linked nodes.</p><ul class="ce-list"><li><b><code>ArrayStack</code> tracks <code>top = -1</code>:</b> Starting at <code>-1</code> means &ldquo;no items yet.&rdquo; Therefore <code>size()</code> is always <code>top + 1</code>, and the stack is full when <code>top == data.length - 1</code>.</li><li><b><code>data[++top] = x</code> in <code>push</code>:</b> The <code>++top</code> increases <code>top</code> FIRST (e.g. from -1 to 0), then stores <code>x</code> in that new slot.</li><li><b><code>return data[top--]</code> in <code>pop</code>:</b> Reads the value at <code>top</code> FIRST, then decreases <code>top</code> by 1. The old number stays in memory harmlessly until a future <code>push</code> overwrites it.</li><li><b><code>LinkedStack</code> uses <code>head</code> as the top:</b> <code>push(x)</code> puts a new node right at <code>head</code> (<code>n.next = head; head = n;</code>). <code>pop()</code> grabs <code>head.d</code> and moves <code>head = head.next</code>. Both take constant O(1) time and never hit a fixed capacity limit.</li></ul></details>
 <p class="fb"><b>Note:</b> <code>ArrayStack.pop()</code> does not erase <code>data[top]</code>; decrementing <code>top</code> logically removes it, and the next <code>push</code> overwrites that slot.</p>
 </div>
 
@@ -740,6 +766,7 @@ static Stack&lt;Integer&gt; sortStack(Stack&lt;Integer&gt; in) {
       in.push(h.pop());                             // 2. move larger items temporarily back to 'in'
     h.push(x); }                                    // 3. place x in sorted position (largest on top)
   return h; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Three Classic Stack Applications (Palindrome, Brackets & Sort Stack)</summary><p class="ce-sum"><b>What this code does:</b> Demonstrates the three superpower patterns of a stack: reversing sequences, matching nested pairs, and sorting using a helper stack.</p><ul class="ce-list"><li><b><code>isPalindrome(s)</code>:</b> First loop pushes every character of the word onto a stack. Because a stack pops backwards, the second loop pops characters in reverse order and compares them to the original word left-to-right. Any mismatch returns <code>false</code>.</li><li><b><code>isBalanced(s)</code>:</b> Whenever we see an opening bracket (<code>(</code>, <code>[</code>, <code>{</code>), we push it onto the stack. Whenever we see a closing bracket, the stack MUST not be empty, and its top element MUST be the matching opener. At the end, <code>return st.isEmpty()</code> guarantees no leftover unclosed openers remain.</li><li><b><code>sortStack(in)</code>:</b> Builds a sorted helper stack <code>h</code> (largest on top). For each item <code>x</code> popped from <code>in</code>, while <code>h</code> has items bigger than <code>x</code> on top, temporarily bounce those bigger items back onto <code>in</code>. Then drop <code>x</code> onto <code>h</code> in its proper spot. The outer loop will naturally pick those bounced items back up and place them right on top of <code>x</code>!</li></ul></details>
 <p class="ex"><b>What breaks:</b> Forgetting <code>return st.isEmpty()</code> at the end of <code>isBalanced</code> wrongly accepts strings like <code>"((("</code>. In <code>sortStack</code>, each of <code>n</code> elements can trigger up to <code>n</code> shuttles between stacks, giving <code>O(n&sup2;)</code> time.</p>
 <details class="qa"><summary>Practice Q1: Output of push(1), push(2), push(3), pop(), push(4), pop(), print peek()?</summary><div class="ans-body"><span class="ans-tag">2</span> After pushes: <code>[1, 2, 3]</code>; <code>pop()</code> removes 3 &rarr; <code>[1, 2]</code>; <code>push(4)</code> &rarr; <code>[1, 2, 4]</code>; <code>pop()</code> removes 4 &rarr; <code>[1, 2]</code>; <code>peek()</code> = <b>2</b>.</div></details>
 <details class="qa"><summary>Practice Q2: How do you support getMin() in O(1) time alongside push and pop?</summary><div class="ans-body"><span class="ans-tag">Auxiliary Min-Stack</span> Maintain a second stack <code>minSt</code> that pushes <code>x</code> whenever <code>minSt.isEmpty() || x &lt;= minSt.peek()</code>, and pops from <code>minSt</code> whenever the main stack pops <code>minSt.peek()</code>. Then <code>minSt.peek()</code> is always the minimum in <code>O(1)</code>.</div></details>
@@ -807,6 +834,7 @@ class QueueUsingTwoStacks&lt;T&gt; {
     if (stackOut.isEmpty()) throw new RuntimeException("Empty");
     return stackOut.pop(); }                        // each element transferred at most once -&gt; amortized O(1)
 }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Circular ArrayQueue, LinkedQueue & Queue Using Two Stacks</summary><p class="ce-sum"><b>What this code does:</b> Implements First-In First-Out (FIFO) queues three ways: a wrap-around array that never wastes space, a dynamic linked list, and a clever interview classic built from two stacks.</p><ul class="ce-list"><li><b>Circular <code>ArrayQueue</code>:</b> Uses <code>front</code>, <code>rear</code>, and a <code>size</code> counter. Instead of stopping when <code>rear</code> reaches the last array slot, <code>rear = (rear + 1) % cap</code> wraps back around to index <code>0</code>! Same for <code>front = (front + 1) % cap</code> when dequeuing. Clearing <code>a[front] = null</code> helps Java's garbage collector free unused objects.</li><li><b><code>LinkedQueue</code>:</b> Adds new items at <code>rear</code> (<code>rear.next = n; rear = n;</code>) and removes old items from <code>front</code> (<code>front = front.next</code>). The crucial safety line <code>if (front == null) rear = null;</code> prevents <code>rear</code> from pointing to a removed node when the last item leaves.</li><li><b><code>QueueUsingTwoStacks</code>:</b> Think of <code>stackIn</code> as the &ldquo;inbox&rdquo; and <code>stackOut</code> as the &ldquo;outbox.&rdquo; <code>enqueue</code> always drops items into <code>stackIn</code>. When <code>dequeue</code> is called and <code>stackOut</code> is empty, we pour everything from <code>stackIn</code> into <code>stackOut</code> — pouring flips the order upside down so the oldest item lands right on top of <code>stackOut</code>! We NEVER pour while <code>stackOut</code> still has items.</li></ul></details>
 <p class="ex"><b>What breaks:</b> In <code>LinkedQueue.dequeue()</code>, forgetting <code>if (front == null) rear = null;</code> leaves <code>rear</code> pointing to a dead node so the next <code>enqueue</code> attaches onto garbage. In <code>QueueUsingTwoStacks</code>, transferring while <code>stackOut</code> is non-empty scrambles FIFO order.</p>
 <details class="qa"><summary>Practice Q: enqueue 5, 10, 15; dequeue; enqueue 20; print getFront()?</summary><div class="ans-body"><span class="ans-tag">10</span> <code>dequeue()</code> removes 5; queue holds <code>[10, 15, 20]</code>; <code>getFront()</code> = <b>10</b>.</div></details>
 </div>
@@ -874,6 +902,7 @@ void hanoi(int n, char from, char to, char aux) {
   hanoi(n - 1, from, aux, to);                      // 1. move n-1 disks to auxiliary peg
   System.out.println("Move disk " + n + ": " + from + " -&gt; " + to); // 2. move largest disk
   hanoi(n - 1, aux, to, from); }                    // 3. move n-1 disks onto largest disk</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: All 8 Recursive Algorithms (Lab 06)</summary><p class="ce-sum"><b>What this code does:</b> Shows how recursion breaks big problems into smaller identical copies until reaching a simple stopping rule (the base case).</p><ul class="ce-list"><li><b>1. Recursive <code>binarySearch</code>:</b> If <code>low &gt; high</code>, nothing left &rarr; return <code>-1</code>. Otherwise check <code>mid</code> and recursively search either the left half <code>(low, mid-1)</code> or right half <code>(mid+1, high)</code>.</li><li><b>2. <code>factorial(n)</code>:</b> Rejects negatives. Base case <code>n &lt;= 1</code> returns <code>1</code>. Otherwise asks for <code>factorial(n - 1)</code> and multiplies by <code>n</code> on the way back up.</li><li><b>3. <code>fib(n)</code>:</b> Base cases 0 and 1 return themselves. Otherwise spawns TWO recursive calls (<code>fib(n-1) + fib(n-2)</code>), which branches like a tree and repeats work (making it slow, O(2<sup>n</sup>)).</li><li><b>4. <code>reverseStack</code> &amp; <code>insertAtBottom</code>:</b> Pops the top item <code>x</code>, holds it inside Java's call stack, reverses the remaining stack, then calls <code>insertAtBottom</code> to push <code>x</code> underneath everything. <code>insertAtBottom</code> temporarily pops everything out, drops <code>x</code> into the empty stack, and puts the popped items back on top as it returns.</li><li><b>5 &amp; 6. <code>printForward</code> vs <code>printReverse</code>:</b> Identical except for 1 line order! Printing <em>before</em> the recursive call prints nodes on the way down (forward); printing <em>after</em> the recursive call waits until the end of the list is reached and prints on the way back up (reverse).</li><li><b>7. <code>isPal(s, l, r)</code>:</b> Compares outer characters at indices <code>l</code> and <code>r</code> (ignoring case) and moves both inward (<code>l + 1, r - 1</code>). Stops with <code>true</code> once pointers meet or cross (<code>l &gt;= r</code>).</li><li><b>8. <code>hanoi(n, from, to, aux)</code>:</b> To move <code>n</code> disks from <code>from</code> to <code>to</code>: (1) move top <code>n-1</code> disks out of the way onto <code>aux</code>; (2) move the biggest bottom disk directly to <code>to</code>; (3) move the <code>n-1</code> disks from <code>aux</code> onto <code>to</code>.</li></ul></details>
 <details class="qa"><summary>Practice Q: Output of void f(int n){ if(n==0) return; print(n); f(n-1); print(n); } for f(3)?</summary><div class="ans-body"><span class="ans-tag">3 2 1 1 2 3</span> Prints <code>3 2 1</code> on the way down (winding), hits <code>f(0)</code>, then prints <code>1 2 3</code> on the way back up (unwinding).</div></details>
 </div>
 
@@ -916,6 +945,7 @@ public static void countdownNonTail(int n) {
 // Indirect recursion
 void functionA() { /* some code */ functionB(); }
 void functionB() { /* some code */ functionA(); }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Tail vs. Non-Tail & Indirect Recursion (Slide Code)</summary><p class="ce-sum"><b>What this code does:</b> Demonstrates how moving ONE line above or below a recursive call completely reverses the printed output, and shows how two functions can call each other.</p><ul class="ce-list"><li><b><code>countdownTail(3)</code>:</b> Prints <code>3</code> BEFORE calling <code>countdownTail(2)</code>, then prints <code>2</code>, then <code>1</code>, then stops at <code>0</code>. Because the recursive call is the very last line, there is nothing left to do when calls return &rarr; prints <b>3 2 1</b>.</li><li><b><code>countdownNonTail(3)</code>:</b> Calls <code>countdownNonTail(2)</code> FIRST before printing! So 3 waits for 2, 2 waits for 1, 1 waits for 0. Only when 0 returns do the waiting prints happen in reverse order &rarr; prints <b>1 2 3</b>.</li><li><b>Indirect Recursion (<code>functionA</code> &harr; <code>functionB</code>):</b> Neither function calls itself directly; instead A calls B and B calls A in a loop (in real code, one of them must have a base case to stop!).</li></ul></details>
 <div class="hood"><b>Linking the types together:</b>
 <ul class="steps">
 <li>The slide&rsquo;s linear-recursion <code>factorial</code> is <em>not</em> tail recursive: it multiplies by <code>n</code> after the call returns. Linear vs tree is about <em>how many</em> calls; tail vs non-tail is about <em>when</em> the call happens. A function can be linear and non-tail at once.</li>
@@ -1067,8 +1097,25 @@ class BinaryTree {
     if (Math.abs(l - r) &gt; 1) return -2;             // balance violated at this node
     return 1 + Math.max(l, r); }                    // return edge-count height
 }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: All 5 Core Binary Tree Algorithms (Lab 09)</summary><p class="ce-sum"><b>What this code does:</b> Solves five classic tree problems using recursion, visiting each node only once so every method runs in O(n) time.</p><ul class="ce-list"><li><b>1. <code>isUnivalued</code> &amp; <code>uni(n, v)</code>:</b> Remembers the root's value <code>v</code>. An empty spot returns <code>true</code>. Any node whose data differs from <code>v</code> immediately returns <code>false</code>; otherwise both left AND right subtrees must also match <code>v</code>.</li><li><b>2. <code>findTilt</code> &amp; <code>sum(n)</code>:</b> Calculates left subtree sum <code>l</code> and right subtree sum <code>r</code> FIRST (postorder). Adds their absolute difference <code>Math.abs(l - r)</code> to the shared <code>tilt</code> total, then hands <code>l + r + n.data</code> upward to its parent.</li><li><b>3. <code>binaryTreePaths</code> &amp; <code>walk</code> (Backtracking):</b> Uses one shared <code>StringBuilder</code> instead of making slow String copies. Saves <code>len = sb.length()</code> before adding the current node. If it's a leaf, saves the completed path string. After exploring children, <code>sb.setLength(len)</code> erases just what this node added so sibling paths start clean!</li><li><b>4. <code>invertTree(n)</code>:</b> Mirrors a tree left-to-right. Saves <code>n.left</code> in temporary variable <code>t</code> first (so it doesn't get lost!), puts the inverted right subtree on the left, and puts the inverted old left subtree on the right.</li><li><b>5. <code>isBalanced</code> &amp; <code>ht(n)</code>:</b> Uses <code>-1</code> for an empty tree (so a leaf is <code>1 + max(-1, -1) = 0</code>) and reserves <code>-2</code> as an &ldquo;UNBALANCED ALARM!&rdquo; If either child returns <code>-2</code>, or if <code>|l - r| &gt; 1</code>, immediately return <code>-2</code> all the way to the top.</li></ul></details>
 <p class="ex"><b>What breaks:</b> Calling a separate <code>height()</code> method inside <code>isBalanced()</code> at every node turns an <code>O(n)</code> algorithm into <code>O(n&sup2;)</code>. Forgetting <code>sb.setLength(len)</code> leaks earlier branches into sibling paths.</p>
 </div>
+<div class="cd"><h3>How to Read Recursive Tree Code Without Getting Lost</h3>
+<p>Every recursive tree method in Lab 09 follows the exact same 3-step blueprint:</p>
+<ol class="steps">
+<li><b>Base Case (<code>if (n == null)</code>):</b> Decide what an empty spot returns (<code>true</code> for univalued, <code>0</code> for sum/count, <code>-1</code> for edge-count height).</li>
+<li><b>Trust the Children (<code>left</code> and <code>right</code> calls):</b> Pretend the recursive call already solved the left subtree and right subtree for you.</li>
+<li><b>Combine at Current Node:</b> Use the left and right answers to compute this node&rsquo;s answer (e.g., <code>1 + Math.max(l, r)</code> for height).</li>
+</ol>
+<details class="walk" open><summary>Step-by-Step Trace: How <code>isBalanced</code> Works in One Pass (O(n))</summary>
+<p>Instead of calling <code>height()</code> repeatedly at every node (which wastes time and costs O(n&sup2;)), <code>ht(n)</code> does two jobs at once: it returns the node&rsquo;s <b>actual height</b> if balanced, or the special alarm code <b>&minus;2</b> the moment any subtree tilts by more than 1.</p>
+<ul class="steps">
+<li>If <code>n == null</code> &rarr; return <code>-1</code> (empty height).</li>
+<li>Compute left height <code>l = ht(n.left)</code>. If <code>l == -2</code>, pass the alarm straight up immediately!</li>
+<li>Compute right height <code>r = ht(n.right)</code>. If <code>r == -2</code>, pass the alarm straight up immediately!</li>
+<li>If <code>Math.abs(l - r) &gt; 1</code> &rarr; return <code>-2</code> (this node just broke balance).</li>
+<li>Otherwise return <code>1 + Math.max(l, r)</code> (normal height).</li>
+</ul></details></div>
 
 
 <div class="cd">
@@ -1083,6 +1130,7 @@ class BinaryTree {
 </tbody></table></div>
 <div class="hood"><b>Node structure:</b> a node holds <code>data</code> plus two links, one to the left child and one to the right child (drawn as a three-cell box <code>[left | data | right]</code> or an oval with two arrows). The slides assume integer data.</div>
 <pre>class Node { int data; Node left, right; }   // minimal binary-tree node</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Minimal Binary Tree Node</summary><p class="ce-sum"><b>What this code does:</b> Defines the basic building block of any binary tree.</p><ul class="ce-list"><li><b><code>int data</code>:</b> Stores the value inside this node.</li><li><b><code>Node left, right</code>:</b> Two references pointing to the left child and right child. If a child does not exist, that reference is <code>null</code>.</li></ul></details>
 <p class="fb"><b>Basic operations:</b> insert an element, delete an element, search for an element, traverse the tree.</p>
 <div class="hood"><b>Applications named on the slides:</b>
 <ul class="steps">
@@ -1166,10 +1214,20 @@ PreOrderTraversal(tree):        InOrderTraversal(tree):        PostOrderTraversa
   PreOrderTraversal(tree.left)    Print(tree.key)                 PostOrderTraversal(tree.right)
   PreOrderTraversal(tree.right)   InOrderTraversal(tree.right)    Print(tree.key)
 
-// Same three in Java
+// All four traversals in Java (3 recursive DFS + 1 queue-based BFS Level Order)
 void pre(Node t)  { if (t == null) return; System.out.print(t.data + " "); pre(t.left);  pre(t.right); }
 void in(Node t)   { if (t == null) return; in(t.left);  System.out.print(t.data + " "); in(t.right); }
-void post(Node t) { if (t == null) return; post(t.left); post(t.right); System.out.print(t.data + " "); }</pre>
+void post(Node t) { if (t == null) return; post(t.left); post(t.right); System.out.print(t.data + " "); }
+
+void level(Node r) {                                 // Breadth-First Search (BFS) using a FIFO queue
+  if (r == null) return;
+  Queue&lt;Node&gt; q = new LinkedList&lt;&gt;(); q.add(r);      // start by placing root in the waiting line
+  while (!q.isEmpty()) {
+    Node n = q.remove();                             // serve oldest node first (FIFO)
+    System.out.print(n.data + " ");
+    if (n.left != null)  q.add(n.left);              // enqueue children for the next floor down
+    if (n.right != null) q.add(n.right); } }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: All Four Tree Traversals (Preorder, Inorder, Postorder & Level Order)</summary><p class="ce-sum"><b>What this code does:</b> Visits every single node in a binary tree in four different orders: three depth-first (recursive) and one breadth-first (using a queue).</p><ul class="ce-list"><li><b>Base case (<code>if (t == null) return;</code>):</b> In all three recursive methods, hitting an empty child simply stops and returns.</li><li><b><code>pre(t)</code> (Pre = BEFORE):</b> Prints <code>t.data</code> FIRST, then dives left, then dives right.</li><li><b><code>in(t)</code> (In = IN-BETWEEN):</b> Dives all the way left FIRST, prints <code>t.data</code> in the middle, then dives right. On a BST, this prints numbers in sorted order!</li><li><b><code>post(t)</code> (Post = AFTER):</b> Finishes BOTH left and right children FIRST, and prints <code>t.data</code> LAST (useful when deleting a tree from bottom up).</li><li><b><code>level(r)</code> (BFS Level Order):</b> Uses a FIFO <code>Queue</code> instead of recursion. Pulls one node out of the front of the line, prints it, and puts its non-null left and right children at the back of the line. That guarantees floor 0 finishes before floor 1, floor 1 before floor 2, and so on.</li></ul></details>
 <p class="fb">Only the position of the <code>Print</code> line moves: first = Pre, middle = In, last = Post. All three are tree recursion (two calls per node) with <code>O(n)</code> time and <code>O(h)</code> stack.</p>
 </div>
 
@@ -1221,6 +1279,19 @@ void post(Node t) { if (t == null) return; post(t.left); post(t.right); System.o
 <p id="co" class="fd">parent = 1 | left = 9 | right = 10 (outside) | first leaf = 5 | last internal = 4</p>
 <div class="tr"><div class="hv" data-a="90,70,80,40,50,60" data-s="1">Max-heap [90, 70, 80, 40, 50, 60] tree &amp; array view</div></div>
 </div>
+<div class="cd"><h3>Symbol-by-Symbol Decoder: Why Heap Index Math Works</h3>
+<p>Because a binary heap is a <b>complete binary tree</b> (filled level-by-level from left to right with zero gaps), each level doubles in size (1 node, then 2, then 4, then 8). Multiplying your index by 2 jumps down one whole level in the array:</p>
+<div class="sym">
+<div><b>parent(i) = &lfloor;(i &minus; 1) / 2&rfloor;</b>Subtract 1 and divide by 2 (dropping any decimal). Example: for index <code>4</code>, <code>(4&minus;1)/2 = 1</code>.</div>
+<div><b>left(i) = 2i + 1</b>Double the index and add 1. Example: for index <code>1</code>, left child is <code>2(1)+1 = 3</code>.</div>
+<div><b>right(i) = 2i + 2</b>Always sits immediately after the left child. Example: for index <code>1</code>, right child is <code>2(1)+2 = 4</code>.</div>
+<div><b>first leaf = &lfloor;n / 2&rfloor;</b>The second half of the array has zero children. With <code>n = 6</code> items, indices <code>3, 4, 5</code> are all leaves.</div>
+</div>
+<div class="hood"><b>How <code>siftUp</code> vs. <code>siftDown</code> Work:</b>
+<ul class="steps">
+<li><b><code>insert(val)</code> uses <code>siftUp</code>:</b> Place the new number at the very end of the array (<code>a[n]</code>) to keep the tree shape complete, then repeatedly swap it upward with its parent while <code>parent &lt; child</code>.</li>
+<li><b><code>extractMax()</code> uses <code>siftDown</code>:</b> Save <code>a[0]</code>, move the <em>last</em> element in the array into slot <code>0</code> (leaving a hole at the end so the tree stays complete), then repeatedly swap it downward with its <b>larger</b> child until it is bigger than both children.</li>
+</ul></div></div>
 
 <div class="cd">
 <h3>Java: <code>MaxHeap</code>, Dynamic Resize, Min-Heap Dual &amp; <code>isMaxHeap</code></h3>
@@ -1261,6 +1332,7 @@ static boolean isMaxHeap(int[] a) {
   for (int i = 1; i &lt; a.length; i++)
     if (a[(i - 1) / 2] &lt; a[i]) return false;
   return true; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: MaxHeap (insert & extractMax), Min-Heap siftDown & isMaxHeap</summary><p class="ce-sum"><b>What this code does:</b> Stores a complete binary tree inside a plain array without node pointers, keeping the biggest item always at index 0.</p><ul class="ce-list"><li><b><code>insert(v)</code> resizing &amp; placement:</b> First checks if the array is full (<code>n == a.length</code>) and doubles it using <code>Arrays.copyOf</code> BEFORE writing. Then places <code>v</code> at the next open slot <code>a[n]</code>, remembers its index in <code>i</code>, and increments <code>n</code>.</li><li><b><code>siftUp</code> loop:</b> While <code>i &gt; 0</code> (not yet at the root) AND the parent <code>a[(i-1)/2]</code> is smaller than <code>a[i]</code>, swap them and move <code>i</code> up to the parent's index.</li><li><b><code>extractMax()</code>:</b> Saves the winner <code>top = a[0]</code>, shrinks <code>n</code> by 1, and copies the very last item <code>a[--n]</code> into slot <code>0</code> so there is no gap in the array.</li><li><b><code>siftDown</code> loop:</b> Runs as long as a left child exists (<code>2*i + 1 &lt; n</code>). Starts with <code>c = left</code>; if a right child also exists (<code>c + 1 &lt; n</code>) and is even bigger, switches <code>c</code> to the right child. If the parent <code>a[i]</code> is already &ge; <code>a[c]</code>, we stop; otherwise swap down and continue from <code>c</code>.</li><li><b><code>siftDownMin</code>:</b> Exact mirror of max-heap <code>siftDown</code> — simply flips <code>&gt;</code> to <code>&lt;</code> so the SMALLEST child moves up instead.</li><li><b><code>isMaxHeap(a)</code>:</b> Loops through every non-root element (<code>i = 1..n-1</code>) and checks if its parent <code>a[(i-1)/2]</code> is smaller than it. If any parent is smaller than its child, returns <code>false</code>.</li></ul></details>
 <p class="ex"><b>Top 6 Heap Pitfalls:</b> (1) Assuming <code>left &lt; right</code> as in a BST; (2) swapping with the smaller child in a max-heap; (3) writing <code>2*i</code> for the left child of index 0 (infinite loop &mdash; use <code>2*i+1</code>); (4) claiming <code>buildHeap</code> is <code>O(n log n)</code>; (5) reading <code>a[right]</code> without checking <code>right &lt; n</code>; (6) sifting across full <code>n</code> instead of shrinking <code>size</code> in HeapSort.</p>
 </div>
 
@@ -1296,6 +1368,7 @@ static void siftDown(int[] a, int i, int n) {
     if (largest == i) break;
     int t = a[i]; a[i] = a[largest]; a[largest] = t;
     i = largest; } }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Floyd buildHeap + In-Place HeapSort</summary><p class="ce-sum"><b>What this code does:</b> Turns any scrambled array into a sorted ascending array in O(n log n) time using ZERO extra arrays.</p><ul class="ce-list"><li><b>Phase 1 — Floyd <code>buildHeap</code> (<code>for (i = n/2 - 1; i &gt;= 0; i--)</code>):</b> Indices <code>n/2</code> to <code>n-1</code> are leaves (no children, so already valid 1-node heaps). Starting from the last parent <code>n/2 - 1</code> and walking backwards to <code>0</code>, calling <code>siftDown</code> repairs every subtree bottom-up in O(n) total time.</li><li><b>Phase 2 — Repeated Extraction (<code>for (size = n - 1; size &gt; 0; size--)</code>):</b> The biggest number is always sitting at <code>arr[0]</code>. Swap <code>arr[0]</code> with <code>arr[size]</code> to lock the biggest number into its permanent final seat at the back of the array.</li><li><b>Why we pass <code>size</code> (not <code>n</code>) to <code>siftDown(arr, 0, size)</code>:</b> Everything from <code>size</code> to <code>n-1</code> is already sorted and locked! Passing <code>size</code> makes <code>siftDown</code> ignore the sorted tail and only repair the shrinking heap <code>0..size-1</code>.</li><li><b>Inside <code>siftDown</code>:</b> Compares <code>a[i]</code> against its left child <code>2*i+1</code> and right child <code>2*i+2</code> (always checking <code>&lt; n</code> first so we don't read past the heap boundary). Swaps with whichever child is largest until <code>largest == i</code>.</li></ul></details>
 <div class="tw"><table>
 <thead><tr><th>Phase / Step</th><th>Array State (<code>|</code> separates locked sorted tail)</th><th>Action</th></tr></thead>
 <tbody>
@@ -1360,6 +1433,7 @@ int rangeSumBST(Node n, int lo, int hi) {
   if (n.data &lt; lo) return rangeSumBST(n.right, lo, hi); // prune entire left subtree
   if (n.data &gt; hi) return rangeSumBST(n.left, lo, hi);  // prune entire right subtree
   return n.data + rangeSumBST(n.left, lo, hi) + rangeSumBST(n.right, lo, hi); }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Core BST Operations, Two-Sum & Range Sum Pruning</summary><p class="ce-sum"><b>What this code does:</b> Uses the BST rule (everything left is smaller, everything right is bigger) to search, insert, find extremes, and answer smart range queries quickly.</p><ul class="ce-list"><li><b><code>search(n, k)</code> (recursive) &amp; <code>searchBST(n, v)</code> (iterative):</b> Compare target with current node. Equal? Found! Smaller? Go left. Larger? Go right. The iterative <code>while</code> loop avoids recursion stack memory (uses O(1) extra space) and returns the matching <code>Node</code> itself.</li><li><b><code>insert(n, k)</code>:</b> Searches left or right until hitting a <code>null</code> spot, then creates <code>new Node(k)</code> there. Reassigning <code>n.left = insert(...)</code> hooks the brand-new leaf back onto its parent. If <code>k == n.data</code>, it does nothing (Lab 10 rejects duplicates).</li><li><b><code>findMin</code> &amp; <code>findMax</code>:</b> The smallest value in a BST is always reached by walking left until you can't go left anymore; the largest is reached by walking right until you can't go right anymore.</li><li><b><code>findTarget</code> (Two-Sum in BST):</b> Walks the tree keeping a <code>HashSet</code> of visited numbers. At each node, asks: &ldquo;Have I already seen the partner number <code>k - n.data</code>?&rdquo; Checking <em>before</em> adding <code>n.data</code> guarantees a node (like 5 when k = 10) never pairs with itself!</li><li><b><code>rangeSumBST(n, lo, hi)</code> (Subtree Pruning):</b> If <code>n.data &lt; lo</code>, then <code>n</code> AND its entire left subtree are too small — skip them and only check <code>n.right</code>! If <code>n.data &gt; hi</code>, skip <code>n</code> and its entire right subtree and only check <code>n.left</code>! Otherwise <code>n</code> is inside <code>[lo, hi]</code>, so add <code>n.data</code> plus both sides.</li></ul></details>
 <p class="fb"><b>Convention Note:</b> Lab 10 rejects duplicate keys (<code>else if</code> above). Lecture 10&rsquo;s theory slide routes duplicates right (<code>else</code>). Always follow the convention stated in the exam question.</p>
 <p class="ex"><b>What breaks:</b> Validating a BST by checking only <code>n.left.data &lt; n.data &lt; n.right.data</code> fails when a deep grandchild violates an ancestor&rsquo;s bound (e.g., <code>25</code> in the right subtree of <code>20</code> under root <code>22</code>). Validate with <code>(min, max)</code> bounds or sorted inorder!</p>
 </div>
@@ -1380,6 +1454,7 @@ int rangeSumBST(Node n, int lo, int hi) {
 </div>
 <div class="hood"><b>TreeNode data type (slide):</b> <code>Key</code>, <code>Parent</code>, <code>Left Child</code>, <code>Right Child</code>. The <b>parent</b> pointer is in this lecture&rsquo;s node (the Lab&rsquo;s <code>Node</code> only has <code>left</code>/<code>right</code>).</div>
 <pre>class TreeNode { int key; TreeNode parent, left, right; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: BST TreeNode with Parent Pointer (Slide Model)</summary><p class="ce-sum"><b>What this code does:</b> Extends a standard tree node by adding an upward link to its parent.</p><ul class="ce-list"><li><b><code>int key</code>:</b> The searchable value stored in the node.</li><li><b><code>parent</code>, <code>left</code>, <code>right</code>:</b> Three links — left and right point down to children, while <code>parent</code> points up so algorithms can walk upward toward the root without recursion.</li></ul></details>
 <p class="ex"><b>Search Tree Property (slide):</b> node <code>X</code>&rsquo;s key is <b>larger than the key of every descendant of its left child</b> and <b>smaller than the key of every descendant of its right child</b>. It is about <em>all descendants</em>, not only the immediate children.</p>
 <div class="hood"><b>Slide problem &mdash; which of A, B, C satisfies the property? Answer: B only.</b>
 <ul class="steps">
@@ -1430,6 +1505,7 @@ int countNodes(Node r) {
   for (Node b = r; b != null; b = b.right) rh++;
   if (lh == rh) return (1 &lt;&lt; lh) - 1;               // perfect subtree: 2^h - 1 in O(1)
   return 1 + countNodes(r.left) + countNodes(r.right); }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: BST Deletion (All 3 Cases) & Fast Complete-Tree Node Counter</summary><p class="ce-sum"><b>What this code does:</b> Safely deletes any key from a BST without breaking sorted order, and counts all nodes in a complete binary tree faster than visiting every node.</p><ul class="ce-list"><li><b>Finding the node in <code>delete(n, k)</code>:</b> Just like insert, walks left if <code>k &lt; n.data</code> or right if <code>k &gt; n.data</code>, re-attaching the updated child pointer on the way back up.</li><li><b>Cases 1 &amp; 2 (0 or 1 child):</b> Once <code>k == n.data</code>, if <code>n.left == null</code>, return <code>n.right</code> (if it was a leaf, <code>n.right</code> is <code>null</code> so the leaf disappears; if it had a right child, that child slides up to replace <code>n</code>). Same if <code>n.right == null</code>.</li><li><b>Case 3 (2 children):</b> We cannot just delete <code>n</code> and leave two orphaned subtrees. Instead, find the <b>in-order predecessor</b> <code>p = findMax(n.left)</code> (the largest value still smaller than <code>n</code>), copy <code>p.data</code> into <code>n.data</code>, and recursively delete that old donor node <code>p</code> from <code>n.left</code> (easy, because <code>p</code> has no right child!).</li><li><b><code>countNodes(r)</code> in O(log&sup2; n):</b> Measures the leftmost height <code>lh</code> and rightmost height <code>rh</code>. In a complete tree, if <code>lh == rh</code>, the subtree is a completely filled triangle (perfect!), so we instantly compute <code>2<sup>lh</sup> &minus; 1</code> using the bit shift <code>(1 &lt;&lt; lh) - 1</code> without visiting its inner nodes! Otherwise we recurse on left and right.</li></ul></details>
 <p class="ex"><b>What breaks:</b> Calling <code>delete(n.left, p.data)</code> without assigning <code>n.left = ...</code> fails to detach the deleted leaf. Using <code>countNodes</code> on a non-complete tree produces wrong counts.</p>
 </div>
 
@@ -1472,6 +1548,12 @@ int countNodes(Node r) {
 <div><b>Bent Knee Right-Left (RL: BF = &minus;2, child BF &gt; 0)</b>Opposite signs (&minus;/+): straighten child with <code>rotateRight</code>, then <code>rotateLeft</code> on &minus;2 node.</div>
 </div>
 </div>
+<div class="cd"><h3>Abstract LL Rotation View &amp; Why AVL Height Is Bounded by 1.44 log<sub>2</sub> n</h3>
+<p>AVL is the <b>HB(1)</b> height-balanced tree family (every node allows at most 1 level difference between left and right). The sparsest valid AVL tree of height <code>h</code> follows a Fibonacci-like rule: <code>N(h) = N(h&minus;1) + N(h&minus;2) + 1</code> (1, 2, 4, 7, 12&hellip;). Because Fibonacci numbers grow exponentially by the golden ratio (~1.618), even the most lopsided legal AVL tree is at most <b>44% taller</b> than a perfect tree (<code>h &le; 1.44 log<sub>2</sub> n</code>).</p>
+<div class="tr">
+  <div class="hv" data-a="X,W,C,A,B">Abstract LL before: X is unbalanced (+2), W is its left child</div>
+  <div class="hv" data-a="W,A,X,_,_,B,C">After rotateRight(X): W lifts up, and subtree B safely moves to X.left</div>
+</div></div>
 
 <div class="cd">
 <h3>Java: Complete <code>AVLTree</code> (Insert &amp; Delete with Ancestor Rebalancing)</h3>
@@ -1523,6 +1605,7 @@ int countNodes(Node r) {
     if (b &lt; -1) { n.right = rotateRight(n.right); return rotateLeft(n); }
     return n; }
 }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Complete Self-Balancing AVLTree (Rotations, Insert & Delete)</summary><p class="ce-sum"><b>What this code does:</b> Keeps a Binary Search Tree automatically balanced after every single insert or delete so operations stay O(log n) forever.</p><ul class="ce-list"><li><b>Helper methods (<code>h</code>, <code>bf</code>, <code>fix</code>):</b> Uses node-count height where <code>null</code> is 0 and a new leaf starts at <code>h = 1</code>. <code>bf(n)</code> computes <code>leftHeight - rightHeight</code>. <code>fix(n)</code> recalculates a node's height as <code>1 + max(left, right)</code>.</li><li><b><code>rotateRight(y)</code>:</b> Lifts <code>y</code>'s left child <code>x</code> up to become the new root of this subtree. Any middle subtree that hung on <code>x.right</code> slides neatly over to <code>y.left</code> (preserving BST order!), and <code>y</code> becomes <code>x.right</code>. Crucially, we call <code>fix(y)</code> FIRST (because <code>y</code> is now lower), then <code>fix(x)</code>! <code>rotateLeft(x)</code> is the exact mirror image.</li><li><b><code>insert(n, k)</code>:</b> First inserts like a normal BST. On the way back up from recursion, calls <code>fix(n)</code> and checks <code>b = bf(n)</code>. If <code>b &gt; 1</code> (left-heavy): if <code>k &lt; n.left.key</code> it's straight-line <b>LL</b> (1 right rotation); otherwise it's bent-knee <b>LR</b> (rotate left child left, then <code>n</code> right). Mirror logic handles <code>b &lt; -1</code> (<b>RR</b> vs <b>RL</b>).</li><li><b><code>delete(n, k)</code>:</b> First removes the key using standard 3-case BST deletion (using in-order successor <code>s = min(right)</code> for 2 children). Then on the way back up EVERY ancestor, updates height and rebalances. Notice <code>bf(n.left) &gt;= 0</code> and <code>bf(n.right) &lt;= 0</code>: if a heavy child has a tie (<code>bf == 0</code>), a single rotation is used.</li></ul></details>
 <p class="ex"><b>What breaks:</b> Updating <code>fix(x)</code> before <code>fix(y)</code> in <code>rotateRight</code> leaves stale heights. Forgetting <code>root = insert(root, k)</code> drops a newly rotated root. Using <code>&gt; 0</code> instead of <code>&gt;= 0</code> on deletion tie cases triggers the wrong double rotation.</p>
 </div>
 
@@ -1603,7 +1686,71 @@ class OAHash {
   boolean delete(int k) {
     int j = find(k); if (j &lt; 0) return false;
     st[j] = DEL; N--; return true; } }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Open Addressing Hash Table (Linear, Quadratic & Double Hashing)</summary><p class="ce-sum"><b>What this code does:</b> Stores every key directly inside a flat array with zero linked lists, using a <code>st[]</code> status array to distinguish untouched slots from deleted tombstones.</p><ul class="ce-list"><li><b>Three slot states (<code>EMPTY = 0, OCC = 1, DEL = 2</code>):</b> Every slot remembers whether it has NEVER been used (<code>EMPTY</code>), currently holds a key (<code>OCC</code>), or used to hold a deleted key (<code>DEL</code> tombstone).</li><li><b><code>probe(k, i)</code>:</b> Computes the slot for attempt <code>i</code> based on <code>mode</code>: <code>0</code> = Linear (<code>+ i</code>), <code>1</code> = Quadratic (<code>+ i*i</code>), <code>2</code> = Double Hashing (<code>+ i*h2(k)</code>), always wrapped with <code>% M</code>.</li><li><b><code>find(k)</code>:</b> Probes up to <code>M</code> times. If it hits <code>EMPTY</code>, stops immediately and returns <code>-1</code> (the key could never have skipped past an untouched slot). If it hits <code>DEL</code>, it keeps going! If it hits <code>OCC</code> with matching key, returns its index.</li><li><b><code>insert(k)</code>:</b> Calls <code>find(k)</code> first so we don't accidentally insert a duplicate further back in a tombstone slot. Then probes until it finds the first slot that isn't occupied (either <code>EMPTY</code> or reusable <code>DEL</code>) and writes the key there.</li><li><b><code>delete(k)</code>:</b> Finds the key and marks <code>st[j] = DEL</code> (NEVER <code>EMPTY</code>!), keeping probe chains intact for keys parked further along.</li></ul></details>
 </div>
+<div class="cd"><h3>Why Not Direct-Address Arrays? &amp; Polynomial String Hashing</h3>
+<p><b>Direct-Address Table Limit:</b> Using the key directly as an array index (<code>A[key] = value</code>) gives O(1) lookup, but a 13-digit CNIC has <code>10<sup>13</sup></code> possibilities &mdash; at 8 bytes each, that demands <b>80 TB of RAM</b> for only 50,000 people! Strings, negatives, and decimals cannot even be array indices.</p>
+<p><b>String Hashing (Horner&rsquo;s Rule):</b> Simply adding ASCII codes gives <code>115+116+111+112 = 454</code> for both <code>&quot;stop&quot;</code> and <code>&quot;pots&quot;</code> (anagram collision). Multiplying by prime <code>31</code> at each letter weights positions: for <code>&quot;CAT&quot;</code> (67, 65, 84) with <code>M = 101</code> &rarr; <code>67</code> &rarr; <code>(67&times;31 + 65) % 101 = 21</code> &rarr; <code>(21&times;31 + 84) % 101 = 28</code>.</p>
+<pre>// Deterministic Polynomial String Hash (Horner's rule) &amp; Negative-Safe Integer Hash
+static int hash(String s, int M) {
+  int h = 0;                                       // start accumulator at 0
+  for (char c : s.toCharArray())                   // read characters left to right
+    h = (h * 31 + c) % M;                          // weight previous total by 31, add char, stay in 0..M-1
+  return h; }                                      // deterministic: same string always gives same slot
+static int hashInt(int k, int M) {
+  return ((k % M) + M) % M; }                      // prevents negative array index if k &lt; 0 in Java</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Polynomial String Hash & Negative-Safe Integer Hash</summary><p class="ce-sum"><b>What this code does:</b> Converts any word or integer (even negative integers!) into a valid array index between 0 and M&minus;1 without colliding anagrams.</p><ul class="ce-list"><li><b><code>h = (h * 31 + c) % M</code>:</b> At every letter, multiplies the running total by 31 (a prime number) and adds the character's ASCII code. Applying <code>% M</code> inside the loop keeps the number small so it never overflows <code>int</code>.</li><li><b>Why anagrams differ:</b> Because earlier letters get multiplied by 31 more times than later letters, <code>&quot;stop&quot;</code> and <code>&quot;pots&quot;</code> end up in completely different slots.</li><li><b><code>((k % M) + M) % M</code>:</b> In Java, <code>-5 % 11</code> produces <code>-5</code> (which would crash an array lookup!). Adding <code>M</code> shifts it to <code>+6</code>, and the second <code>% M</code> keeps positive numbers unchanged.</li></ul></details></div>
+
+<div class="cd"><h3>Plain-English Probing &amp; Double Hashing Decoder (Parking Lot Analogy)</h3>
+<p>Imagine an Open-Addressing hash table as a <b>parking lot</b> with numbered spaces <code>0..M&minus;1</code>. When your assigned space is taken, <b>probing</b> is your fixed detour rule. Retrieval is NEVER random because <code>search(k)</code> replays the <b>exact same detour steps</b> as <code>insert(k)</code>, stopping only when it finds the key or hits an untouched <code>EMPTY</code> space.</p>
+<div class="hood"><b>Master Probing Formula:</b> <code>Slot to Check = ( Home_Spot + Attempt_Number &times; Jump_Size ) mod Table_Size</code></div>
+<div class="sym">
+<div><b>Home_Spot = h<sub>1</sub>(k)</b>Your first-choice space (<code>k % M</code>).</div>
+<div><b>Attempt_Number = i</b>Retry counter: <code>i = 0</code> is home, <code>i = 1</code> is 1st retry, <code>i = 2</code> is 2nd retry.</div>
+<div><b>Jump_Size</b>Linear uses <code>1</code>; Quadratic uses <code>i</code> (total offset <code>i&sup2;</code>); Double Hashing uses custom stride <code>h<sub>2</sub>(k)</code>!</div>
+<div><b>mod M</b>Wraps smoothly back to index <code>0</code> if your jump passes the end of the lot.</div>
+</div>
+<details class="walk" open><summary>Worked Trace: Double Hashing with M = 11, h<sub>1</sub>(k) = k mod 11, h<sub>2</sub>(k) = 7 &minus; (k mod 7)</summary>
+<ul class="steps">
+<li><b>Insert 12:</b> <code>h<sub>1</sub>(12) = 12 mod 11 = 1</code>. Slot <code>1</code> is empty &rarr; parks at <b>index 1</b>.</li>
+<li><b>Insert 23:</b> <code>h<sub>1</sub>(23) = 23 mod 11 = 1</code>. <b>Collision!</b> Slot <code>1</code> holds <code>12</code>.</li>
+<li><b>Compute custom stride:</b> <code>h<sub>2</sub>(23) = 7 &minus; (23 mod 7) = 7 &minus; 2 = 5</code>.</li>
+<li><b>1st jump (i = 1):</b> <code>(1 + 1 &times; 5) mod 11 = 6</code>. Slot <code>6</code> is empty &rarr; parks at <b>index 6</b>!</li>
+</ul></details>
+</div>
+
+<div class="cd"><h3>Java: Complete Separate Chaining Hash Table (with Dynamic Rehashing)</h3>
+<pre>class ChainHash {
+  static class E { int k; E next; E(int k, E n) { this.k = k; next = n; } }
+  E[] t; int M, N = 0;
+  ChainHash(int m) { M = m; t = new E[M]; }          // every bucket starts empty (null)
+  int h(int k) { return ((k % M) + M) % M; }         // map key into 0..M-1
+  boolean contains(int k) {
+    for (E e = t[h(k)]; e != null; e = e.next)       // walk ONLY the single chain at slot h(k)
+      if (e.k == k) return true;
+    return false; }
+  void put(int k) {
+    if (contains(k)) return;                         // reject duplicate keys
+    int i = h(k); t[i] = new E(k, t[i]); N++;        // insert at head of chain in O(1)
+    if ((double) N / M &gt;= 0.75) rehash(); }          // grow table when load factor reaches 0.75
+  boolean remove(int k) {
+    int i = h(k); E prev = null;
+    for (E e = t[i]; e != null; prev = e, e = e.next)
+      if (e.k == k) {
+        if (prev == null) t[i] = e.next; else prev.next = e.next; // standard linked-list unlink
+        N--; return true; }
+    return false; }
+  void rehash() {
+    E[] old = t; M = nextPrime(2 * M);               // allocate a fresh prime table around 2x size
+    t = new E[M]; N = 0;
+    for (E head : old) for (E e = head; e != null; e = e.next)
+      put(e.k); }                                    // MUST re-insert using the NEW M!
+  static int nextPrime(int x) {
+    while (true) { x++; boolean p = true;
+      for (int d = 2; d * d &lt;= x; d++) if (x % d == 0) { p = false; break; }
+      if (p) return x; } }
+}</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Separate Chaining Hash Table with Dynamic Rehashing</summary><p class="ce-sum"><b>What this code does:</b> Handles collisions by turning each array slot into a mini linked list, and automatically doubles to a prime size when the table gets 75% full.</p><ul class="ce-list"><li><b><code>E[] t</code>:</b> An array where each cell holds the <code>head</code> of a linked list (a &ldquo;bucket&rdquo; of colliding keys).</li><li><b><code>contains(k)</code>:</b> Jumps straight to bucket <code>t[h(k)]</code> and walks only that short chain.</li><li><b><code>put(k)</code>:</b> Checks for duplicates first, then slips the new entry right at the FRONT of bucket <code>t[i]</code> in O(1) time (<code>t[i] = new E(k, t[i])</code>). If <code>N / M &gt;= 0.75</code>, triggers <code>rehash()</code>.</li><li><b><code>remove(k)</code>:</b> Standard linked-list deletion inside bucket <code>t[i]</code>: keeps a <code>prev</code> pointer so when <code>e.k == k</code>, it bypasses <code>e</code>.</li><li><b><code>rehash()</code> &amp; <code>nextPrime(2 * M)</code>:</b> Finds the next prime number above <code>2 * M</code>, creates a brand-new empty array, and calls <code>put(e.k)</code> on every old item so every key gets recomputed under the new modulo <code>M</code>.</li></ul></details></div>
 
 <div class="vslot" data-c="11" data-d="5"></div>
 </section>
@@ -1660,7 +1807,48 @@ static void sortByGpaDesc(Student[] s) {
     Student key = s[i]; int j = i - 1;
     while (j &gt;= 0 &amp;&amp; s[j].gpa &lt; key.gpa) { s[j + 1] = s[j]; j--; } // moves whole Student objects!
     s[j + 1] = key; } }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Counted Bubble, Selection, Insertion, Concat-Sort & Student GPA Sort</summary><p class="ce-sum"><b>What this code does:</b> Shows all three elementary sorting algorithms with comparison/swap counters, plus Lab 08's array-joining and object-sorting tasks.</p><ul class="ce-list"><li><b><code>bubble(a)</code>:</b> Each outer pass bubbles the biggest remaining item to the back, so the inner loop stops at <code>a.length - 1 - i</code> (skipping the already-sorted tail). Strict <code>&gt;</code> keeps equal items in order. If an entire pass makes zero swaps (<code>!swapped</code>), it exits early in O(n)!</li><li><b><code>selection(a)</code>:</b> Scans the unsorted right side (<code>j = i+1..n-1</code>) just to remember the index <code>m</code> of the smallest element. Only performs at most ONE swap per outer pass (<code>if (m != i)</code>), minimizing writes.</li><li><b><code>insertion(a)</code>:</b> Picks up <code>key = a[i]</code> like a playing card. Walks backwards through the sorted left side, shifting bigger items one slot right (<code>a[j+1] = a[j]</code>). Stops as soon as <code>a[j] &lt;= key</code> (keeping equal keys stable) and drops <code>key</code> into <code>a[j+1]</code>.</li><li><b><code>concatAndSort(a, b)</code>:</b> Creates a combined array <code>c</code> of size <code>a.length + b.length</code>, copies <code>a</code> into the front and <code>b</code> right after it via <code>System.arraycopy</code>, then sorts <code>c</code>.</li><li><b><code>sortByGpaDesc(Student[] s)</code>:</b> Same insertion sort, except it holds whole <code>Student</code> objects (so names and GPAs stay attached!) and flips the check to <code>s[j].gpa &lt; key.gpa</code> so higher GPAs slide to the front (descending order).</li></ul></details>
 </div>
+<div class="cd"><h3>Six Sorting Classifications &amp; Lab 08 Task 1 Benchmark Counts</h3>
+<div class="tw"><table>
+<thead><tr><th>Dimension</th><th>Meaning</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Comparison vs. Non-comparison</td><td>Pairwise compares vs. integer/digit structure (can beat <code>n log n</code>)</td><td>Merge, Quick vs. Counting, Radix, Bucket</td></tr>
+<tr><td>Internal vs. External</td><td>Fits in RAM vs. spilled across disk (external merge sort)</td><td>500 GB file on 16 GB RAM</td></tr>
+<tr><td>In-place vs. Out-of-place</td><td><code>O(1)</code> extra memory vs. auxiliary buffer</td><td>Bubble, Selection, Insertion, Heap vs. Merge <code>O(n)</code></td></tr>
+<tr><td>Stable vs. Unstable</td><td>Equal keys preserve original input order</td><td>Stable: Bubble, Insertion, Merge. Unstable: Selection, Quick, Heap</td></tr>
+<tr><td>Adaptive vs. Non-adaptive</td><td>Runs faster on nearly sorted input</td><td>Insertion, flagged Bubble vs. Selection</td></tr>
+<tr><td>Online</td><td>Sorts a live incoming stream one item at a time</td><td>Insertion Sort</td></tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead><tr><th>Lab 08 Input</th><th>Bubble (flagged)</th><th>Selection</th><th>Insertion</th></tr></thead>
+<tbody>
+<tr><td><code>[9, 7, 5, 3, 1]</code> (10 inversions)</td><td>10 cmp, 10 swaps</td><td>10 cmp, 2 swaps</td><td>10 cmp, 10 shifts</td></tr>
+<tr><td><code>[1, 2, 3, 5, 4]</code> (1 inversion)</td><td>7 cmp, 1 swap</td><td>10 cmp, 1 swap</td><td>5 cmp, 1 shift</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="cd"><h3>Complete Pass-by-Pass Hand Traces of All 3 Elementary Sorts</h3>
+<details class="walk" open><summary>Trace A: Flagged Bubble Sort on [5, 1, 4, 2, 8] (Adjacent Swaps + Early Exit)</summary>
+<ul class="steps">
+<li><b>Pass 1 (bubbles 8 to index 4):</b> (5,1)&rarr;swap <code>[1,5,4,2,8]</code>; (5,4)&rarr;swap <code>[1,4,5,2,8]</code>; (5,2)&rarr;swap <code>[1,4,2,5,8]</code>; (5,8)&rarr;ok &rarr; <code>[1, 4, 2, 5 | 8]</code>, <code>swapped = true</code>.</li>
+<li><b>Pass 2 (bubbles 5 to index 3):</b> (1,4)&rarr;ok; (4,2)&rarr;swap <code>[1,2,4,5,8]</code>; (4,5)&rarr;ok &rarr; <code>[1, 2, 4 | 5, 8]</code>, <code>swapped = true</code>.</li>
+<li><b>Pass 3 (early exit):</b> (1,2)&rarr;ok; (2,4)&rarr;ok. Zero swaps! <code>swapped == false</code> &rarr; <b><code>break</code> early!</b></li>
+</ul></details>
+<details class="walk" open><summary>Trace B: Selection Sort on [29, 10, 14, 37, 13] (At Most n &minus; 1 Swaps)</summary>
+<ul class="steps">
+<li><b>Pass 1 (i = 0):</b> Smallest is <code>10</code> at index 1. Swap 0 &amp; 1 &rarr; <code>[10 | 29, 14, 37, 13]</code>.</li>
+<li><b>Pass 2 (i = 1):</b> Smallest in rest is <code>13</code> at index 4. Swap 1 &amp; 4 &rarr; <code>[10, 13 | 14, 37, 29]</code>.</li>
+<li><b>Pass 3 (i = 2):</b> Smallest in rest is <code>14</code> at index 2 (already in place, 0 swaps) &rarr; <code>[10, 13, 14 | 37, 29]</code>.</li>
+<li><b>Pass 4 (i = 3):</b> Smallest in rest is <code>29</code> at index 4. Swap 3 &amp; 4 &rarr; <code>[10, 13, 14, 29 | 37]</code>. Done in only <b>3 swaps</b>!</li>
+</ul></details>
+<details class="walk" open><summary>Trace C: Insertion Sort on [12, 11, 13, 5, 6] (Shifts = Inversions)</summary>
+<ul class="steps">
+<li><b>i = 1 (key = 11):</b> 12 &gt; 11 shifts right &rarr; <code>[11, 12 | 13, 5, 6]</code> (1 shift).</li>
+<li><b>i = 2 (key = 13):</b> 12 &le; 13 stops immediately &rarr; <code>[11, 12, 13 | 5, 6]</code> (0 shifts).</li>
+<li><b>i = 3 (key = 5):</b> 13, 12, 11 all shift right &rarr; <code>[5, 11, 12, 13 | 6]</code> (3 shifts).</li>
+<li><b>i = 4 (key = 6):</b> 13, 12, 11 shift right; stop at 5 &le; 6 &rarr; <code>[5, 6, 11, 12, 13]</code> (3 shifts). Total = <b>7 shifts = 7 inversions</b>!</li>
+</ul></details></div>
 
 <div class="vslot" data-c="12" data-d="15,4"></div>
 </section>
@@ -1684,15 +1872,47 @@ static void sortByGpaDesc(Student[] s) {
   while (i &lt; n1) a[k++] = L[i++];
   while (j &lt; n2) a[k++] = R[j++]; }
 
+static void mergeSort(int[] a, int low, int high) {
+  if (low &gt;= high) return;                          // base case: 0 or 1 element is already sorted
+  int mid = low + (high - low) / 2;                 // overflow-safe midpoint
+  mergeSort(a, low, mid); mergeSort(a, mid + 1, high); // sort left half and right half
+  merge(a, low, mid, high); }                       // zip the two sorted halves together
+
 static int partition(int[] a, int low, int high) {  // Lomuto partition with randomized pivot
   int r = low + (int)(Math.random() * (high - low + 1));
-  int tmp = a[r]; a[r] = a[high]; a[high] = tmp;
-  int pivot = a[high], i = low - 1;
+  int tmp = a[r]; a[r] = a[high]; a[high] = tmp;    // move random pivot to the end
+  int pivot = a[high], i = low - 1;                 // i marks the end of the "&lt;= pivot" zone
   for (int j = low; j &lt; high; j++)
     if (a[j] &lt;= pivot) { i++; int t = a[i]; a[i] = a[j]; a[j] = t; }
-  int t = a[i + 1]; a[i + 1] = a[high]; a[high] = t;
-  return i + 1; }</pre>
+  int t = a[i + 1]; a[i + 1] = a[high]; a[high] = t; // drop pivot into its permanent final seat
+  return i + 1; }
+
+static void quickSort(int[] a, int low, int high) {
+  if (low &lt; high) {
+    int pi = partition(a, low, high);               // a[pi] is now permanently sorted
+    quickSort(a, low, pi - 1);                      // sort everything strictly left of pivot
+    quickSort(a, pi + 1, high); } }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Complete MergeSort & Randomized QuickSort</summary><p class="ce-sum"><b>What this code does:</b> Two O(n log n) divide-and-conquer sorts: MergeSort splits blindly and zips sorted halves carefully, while QuickSort partitions carefully around a pivot and needs no merge step.</p><ul class="ce-list"><li><b><code>merge(a, low, mid, high)</code>:</b> Copies the sorted left run into temporary array <code>L</code> and right run into <code>R</code>. Uses two fingers <code>i</code> and <code>j</code> to repeatedly copy the smaller front item back into <code>a[k++]</code>. Using <code>&lt;=</code> picks from <code>L</code> on ties, which keeps MergeSort <b>stable</b>. The last two <code>while</code> loops drain whichever side still has leftovers.</li><li><b><code>mergeSort(a, low, high)</code>:</b> Stops when <code>low &gt;= high</code> (1 element). Otherwise halves the array, sorts both halves recursively, and calls <code>merge</code>.</li><li><b><code>partition(a, low, high)</code>:</b> Picks a random index <code>r</code> between <code>low</code> and <code>high</code> and swaps it to <code>a[high]</code> so already-sorted inputs cannot trigger the O(n&sup2;) worst case. Pointer <code>i</code> tracks the boundary of items &le; <code>pivot</code>. As <code>j</code> scans left-to-right, whenever <code>a[j] &lt;= pivot</code>, it grows the boundary (<code>i++</code>) and swaps <code>a[j]</code> into the small zone. Finally swaps the pivot into <code>a[i + 1]</code> and returns its locked index.</li><li><b><code>quickSort(a, low, high)</code>:</b> Calls <code>partition</code> to lock pivot at <code>pi</code>, then recursively sorts <code>low..pi-1</code> and <code>pi+1..high</code>. No combine step is needed!</li></ul></details>
 </div>
+<div class="cd"><h3>QuickSort in Plain English: The Benchmark Person (Pivot) Method</h3>
+<ol class="steps">
+<li><b>Pick a Pivot:</b> Choose one benchmark person (randomized or median-of-three to avoid sorted-input worst case).</li>
+<li><b>Partition:</b> Move everyone shorter/smaller to the left of the pivot and everyone taller/larger to the right. The pivot is now standing in its <b>permanent final sorted index</b>!</li>
+<li><b>Recurse:</b> Repeat on the left group and right group until each group has 0 or 1 item.</li>
+</ol>
+<div class="hood"><b>Worked Mini-Trace on <code>[7, 2, 9, 4, 5]</code> with Pivot = <code>5</code>:</b>
+<p>Items smaller than <code>5</code> (<code>2, 4</code>) move left; items larger (<code>7, 9</code>) move right &rarr; <code>[2, 4, <b>5</b>, 7, 9]</code>. Pivot <code>5</code> is permanently locked at <b>index 2</b>!</p></div>
+<h3>MergeSort vs. QuickSort vs. HeapSort &amp; Cache Locality</h3>
+<p>QuickSort scans adjacent array memory linearly, making it typically <b>2&ndash;3&times; faster in RAM</b> than HeapSort (which jumps across indices <code>i</code> and <code>2i+1</code>, causing CPU cache misses).</p>
+<div class="tw"><table>
+<thead><tr><th>Property</th><th>MergeSort</th><th>QuickSort</th><th>HeapSort</th></tr></thead>
+<tbody>
+<tr><td>Best / Avg</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td></tr>
+<tr><td>Worst</td><td><code>O(n log n)</code></td><td><code>O(n&sup2;)</code></td><td><code>O(n log n)</code></td></tr>
+<tr><td>Extra space</td><td><code>O(n)</code> buffer</td><td><code>O(log n)</code> stack</td><td><code>O(1)</code></td></tr>
+<tr><td>Stable</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Best for</td><td>Linked lists, disk, stability</td><td>General RAM arrays</td><td>Tight memory, safety-critical worst-case</td></tr>
+</tbody></table></div></div>
 
 <div class="vslot" data-d="16,17"></div>
 </section>
@@ -1703,45 +1923,86 @@ static int partition(int[] a, int low, int high) {  // Lomuto partition with ran
 
 <div class="cd">
 <p><span class="l">Formal</span>Non-comparison sorts bypass the <code>&Omega;(n log n)</code> comparison lower bound by exploiting integer/digit structure: <b>Counting Sort</b> <code>&Theta;(n + k)</code>, <b>LSD Radix Sort</b> <code>&Theta;(d(n + b))</code> (requires a stable digit sort!), and <b>Bucket Sort</b> <code>O(n + k)</code> average for uniform floats in <code>[0, 1)</code> (<code>O(n&sup2;)</code> worst case).</p>
-<pre>// Counting Sort (right-to-left placement keeps stability) &amp; LSD Radix Sort
-static void counting(int[] a, int k) {
+<pre>// Non-Comparison Sorts: Counting Sort, LSD Radix Sort &amp; Bucket Sort
+static void counting(int[] a, int k) {              // keys in 0..k; Theta(n + k), stable
   int[] c = new int[k + 1], out = new int[a.length];
-  for (int x : a) c[x]++;
-  for (int i = 1; i &lt;= k; i++) c[i] += c[i - 1];
-  for (int i = a.length - 1; i &gt;= 0; i--) out[--c[a[i]]] = a[i];
+  for (int x : a) c[x]++;                           // 1. tally how many times each value appears
+  for (int i = 1; i &lt;= k; i++) c[i] += c[i - 1];    // 2. prefix sums: c[v] = end position of v
+  for (int i = a.length - 1; i &gt;= 0; i--)           // 3. place RIGHT-to-LEFT to preserve stability
+    out[--c[a[i]]] = a[i];
   System.arraycopy(out, 0, a, 0, a.length); }
 
-static void radix(int[] a) {
+static void radix(int[] a) {                        // LSD Radix Sort: Theta(d(n + 10)), stable
   int max = 0; for (int x : a) max = Math.max(max, x);
-  for (int e = 1; max / e &gt; 0; e *= 10) {
+  for (int e = 1; max / e &gt; 0; e *= 10) {           // one pass per digit: ones(1), tens(10), hundreds(100)
     int[] c = new int[10], out = new int[a.length];
     for (int x : a) c[(x / e) % 10]++;
     for (int i = 1; i &lt; 10; i++) c[i] += c[i - 1];
     for (int i = a.length - 1; i &gt;= 0; i--) out[--c[(a[i] / e) % 10]] = a[i];
     System.arraycopy(out, 0, a, 0, a.length); } }
 
-// Lab 08 Task 4: Insertion Sort on Linked List | Task 6: Dutch National Flag (0,1,2) | Task 9: Merge 2 Sorted Lists
+static void bucket(double[] a) {                    // uniform floats in [0, 1); O(n + k) avg, O(n^2) worst
+  int n = a.length; List&lt;List&lt;Double&gt;&gt; b = new ArrayList&lt;&gt;();
+  for (int i = 0; i &lt; n; i++) b.add(new ArrayList&lt;&gt;());
+  for (double x : a) b.get((int)(x * n)).add(x);    // drop value into bucket floor(x * n)
+  int k = 0;
+  for (List&lt;Double&gt; l : b) { Collections.sort(l); for (double x : l) a[k++] = x; } }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Counting Sort, LSD Radix Sort & Bucket Sort</summary><p class="ce-sum"><b>What this code does:</b> Sorts numbers WITHOUT ever comparing two elements against each other, letting them run in linear O(n) time when keys have nice integer or uniform structure.</p><ul class="ce-list"><li><b><code>counting(a, k)</code>:</b> Step 1 counts how many times each value <code>0..k</code> appears in array <code>c</code>. Step 2 turns counts into cumulative prefix sums so <code>c[v]</code> tells you the exact ending index for value <code>v</code>. Step 3 walks the input <b>right-to-left</b>: <code>--c[a[i]]</code> reserves the slot and puts <code>a[i]</code> into <code>out</code>. Going backwards keeps equal items in their original order (stable!).</li><li><b><code>radix(a)</code>:</b> Finds the largest number <code>max</code> to know how many digits exist. Runs Counting Sort once for the ones digit (<code>e = 1</code>), then tens (<code>e = 10</code>), then hundreds (<code>e = 100</code>), extracting each digit via <code>(x / e) % 10</code>. Because each pass is stable, ties on later digits keep the sorted order from earlier digits!</li><li><b><code>bucket(a)</code>:</b> Creates <code>n</code> empty shelves (buckets) for decimals in <code>[0, 1)</code>. Multiplies each number by <code>n</code> (e.g., <code>0.78 * 10 = 7</code>) to drop it on its shelf, sorts each tiny shelf individually, and pours them back into <code>a</code> in order.</li></ul></details>
+<h3>Lab 08 Coding Patterns (Tasks 4–9 Complete)</h3>
+<pre>// Task 4: Insertion Sort on a Linked List (relink pointers, O(n^2) time, O(1) space)
 static LNode insertionSortList(LNode head) {
-  LNode dummy = new LNode(0), cur = head;
+  LNode dummy = new LNode(0), cur = head;           // dummy node anchors the new sorted list
   while (cur != null) {
-    LNode nxt = cur.next, p = dummy;
-    while (p.next != null &amp;&amp; p.next.v &lt;= cur.v) p = p.next;
-    cur.next = p.next; p.next = cur; cur = nxt; }
+    LNode nxt = cur.next, p = dummy;                // SAVE unsorted remainder first!
+    while (p.next != null &amp;&amp; p.next.v &lt;= cur.v) p = p.next; // find insert spot (&lt;= keeps stability)
+    cur.next = p.next; p.next = cur; cur = nxt; }   // splice cur in, advance to saved remainder
   return dummy.next; }
 
-static void sortColors(int[] a) {                   // Dutch National Flag: O(n) time, O(1) space
+// Task 5: Reconstruct a Shuffled Sentence (e.g. "is2 sentence4 This1 a3" -&gt; "This is a sentence")
+static String restore(String s) {
+  String[] w = s.split(" "), r = new String[w.length];
+  for (String x : w) {
+    int pos = x.charAt(x.length() - 1) - '0';       // convert trailing digit char to int 1..9
+    if (pos &lt; 1 || pos &gt; w.length || r[pos - 1] != null)
+      throw new IllegalArgumentException("bad position");
+    r[pos - 1] = x.substring(0, x.length() - 1); }  // strip digit, place at 0-based index pos-1
+  return String.join(" ", r); }
+
+// Task 6: Dutch National Flag — sort 0, 1, 2 in ONE pass: O(n) time, O(1) space
+static void sortColors(int[] a) {
   int lo = 0, mid = 0, hi = a.length - 1;
   while (mid &lt;= hi) {
     if (a[mid] == 0) { int t = a[lo]; a[lo++] = a[mid]; a[mid++] = t; }
     else if (a[mid] == 1) mid++;
     else { int t = a[mid]; a[mid] = a[hi]; a[hi--] = t; } } } // do NOT increment mid!
 
+// Task 7: Rearrange by Index Parity (even values at even indices, odd at odd indices): O(n)/O(1)
+static void parity(int[] a) {
+  int j = 1;                                        // j scans odd indices
+  for (int i = 0; i &lt; a.length; i += 2)             // i scans even indices
+    if (a[i] % 2 != 0) {                            // found an odd number sitting in an even seat
+      while (a[j] % 2 != 0) j += 2;                 // find an even number sitting in an odd seat
+      int t = a[i]; a[i] = a[j]; a[j] = t; } }      // swap the two mismatched items
+
+// Task 8: Sort Characters by Frequency (case-sensitive, highest frequency first)
+static String byFreq(String s) {
+  int[] f = new int[128];
+  for (char c : s.toCharArray()) f[c]++;            // count frequency of each ASCII char
+  Character[] cs = new Character[128];
+  for (int i = 0; i &lt; 128; i++) cs[i] = (char) i;
+  Arrays.sort(cs, (x, y) -&gt; f[y] - f[x]);           // sort chars by descending frequency
+  StringBuilder sb = new StringBuilder();
+  for (char c : cs) for (int k = 0; k &lt; f[c]; k++) sb.append(c);
+  return sb.toString(); }
+
+// Task 9: Merge Two Sorted Linked Lists (reuses existing nodes: O(m+n) time, O(1) space)
 static LNode mergeSortedLists(LNode a, LNode b) {
-  LNode d = new LNode(0), t = d;
+  LNode d = new LNode(0), t = d;                    // dummy head + moving tail pointer t
   while (a != null &amp;&amp; b != null) {
     if (a.v &lt;= b.v) { t.next = a; a = a.next; } else { t.next = b; b = b.next; }
     t = t.next; }
   t.next = (a != null) ? a : b; return d.next; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Lab 08 Coding Patterns (Tasks 4 through 9)</summary><p class="ce-sum"><b>What this code does:</b> Six classic exam & interview patterns using pointers, frequency tables, and linked-list rewiring.</p><ul class="ce-list"><li><b>Task 4 (<code>insertionSortList</code>):</b> Creates a fake <code>dummy</code> start node for the sorted list. Takes one node <code>cur</code> at a time (saving <code>nxt = cur.next</code> FIRST so the unsorted list isn't lost!), walks <code>p</code> from <code>dummy</code> to find the right spot, and splices <code>cur</code> right after <code>p</code>.</li><li><b>Task 5 (<code>restore</code>):</b> Splits the sentence into words. Each word ends with its 1-based seat number (like <code>'2' - '0' = 2</code>). Removes the trailing digit with <code>substring</code> and drops the clean word into <code>r[pos - 1]</code>, then joins everything with spaces.</li><li><b>Task 6 (<code>sortColors</code> — Dutch National Flag):</b> Splits the array into 3 zones using <code>lo</code> (0s), <code>mid</code> (current item), and <code>hi</code> (2s). A <code>0</code> swaps with <code>lo</code> and moves both <code>lo</code> and <code>mid</code>. A <code>1</code> stays put and moves <code>mid</code>. A <code>2</code> swaps with <code>hi</code> and shrinks <code>hi</code> — we do NOT move <code>mid</code> because the new item brought in from <code>hi</code> hasn't been inspected yet!</li><li><b>Task 7 (<code>parity</code>):</b> Walks even indices with <code>i</code> (0, 2, 4&hellip;). Whenever <code>a[i]</code> holds an odd number, advances odd-index pointer <code>j</code> (1, 3, 5&hellip;) until it finds an even number sitting in an odd seat, then swaps them so BOTH become right at once!</li><li><b>Task 8 (<code>byFreq</code>):</b> Counts every character in a 128-slot ASCII table <code>f[]</code>, sorts the 128 characters by descending count <code>f[y] - f[x]</code>, and appends each character <code>f[c]</code> times into a <code>StringBuilder</code>.</li><li><b>Task 9 (<code>mergeSortedLists</code>):</b> Uses a <code>dummy</code> starter node and tail pointer <code>t</code>. Repeatedly compares the front nodes of <code>a</code> and <code>b</code>, attaches the smaller existing node to <code>t.next</code>, and advances that list. When one list runs out, hooks the entire remaining tail of the other list in a single line (<code>t.next = (a != null) ? a : b</code>).</li></ul></details>
 <div class="tw"><table>
 <thead><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Aux Space</th><th>Stable</th></tr></thead>
 <tbody>
@@ -1806,6 +2067,12 @@ static LNode mergeSortedLists(LNode a, LNode b) {
 <tr><td>Double Hashing <code>h2 = 7 &minus; (k mod 7)</code></td><td><code>[0]44 [1]12 [2]13 [3]88 [6]23 [9]11 [10]94</code></td></tr>
 </tbody>
 </table></div>
+<div class="hood"><b>Tombstone &amp; Polynomial Rolling Hash Paper Traces:</b>
+<ul class="steps">
+<li><b>Delete 88 on linear-probing table:</b> <code>[3] = DELETED</code> (never <code>EMPTY</code>). Searching <code>23</code> checks <code>[1]12</code>, <code>[2]13</code>, skips <code>[3]DELETED</code>, and finds <code>23</code> at <code>[4]</code>! If <code>[3]</code> were <code>EMPTY</code>, search would stop and falsely report absent.</li>
+<li><b>Insert 55 (home 0) after deleting 88:</b> Probes <code>[0],[1],[2]</code> (full), remembers tombstone <code>[3]</code>, keeps probing until <code>EMPTY</code> (confirming 55 isn&rsquo;t already stored further along), then reuses <code>[3]</code>.</li>
+<li><b>Polynomial rolling hash (p = 31, Horner <code>h = h*31 + c</code>):</b> <code>&quot;stop&quot;</code> (115,116,111,112) &rarr; <code>3540994 mod 11 = 6</code>; <code>&quot;pots&quot;</code> (112,111,116,115) &rarr; <code>3446974 mod 11 = 3</code>. Plain ASCII sum is 454 for both (100% collision).</li>
+</ul></div>
 </div>
 
 <div class="cd">
@@ -1819,21 +2086,78 @@ static LNode mergeSortedLists(LNode a, LNode b) {
 </div>
 
 <div class="cd">
-<h3>21C. Master Viva &amp; Concept Bank</h3>
-<p><b>Why is HeapSort unstable?</b> Long-distance swaps between root and <code>arr[size]</code> jump across equal keys (e.g., <code>[5<sub>A</sub>, 5<sub>B</sub>, 3]</code>).</p>
-<p><b>Why is Floyd <code>buildHeap</code> <code>O(n)</code> instead of <code>O(n log n)</code>?</b> Half the nodes are leaves (0 swaps) and node counts halve at every height up; <code>&sum; k/2<sup>k</sup> = 2</code>.</p>
-<p><b>Why is bottom-up <code>isBalanced</code> <code>O(n)</code> while top-down is <code>O(n&sup2;)</code>?</b> Bottom-up computes height and checks balance in a single postorder pass, returning sentinel <code>&minus;2</code> immediately on violation.</p>
-<p><b>Why does AVL insertion need at most 1 rotation fix, while deletion may need <code>O(log n)</code>?</b> After insertion, rotating the lowest unbalanced ancestor restores its pre-insert height so higher ancestors see no change; deletion can shrink a subtree and propagate imbalance all the way to the root.</p>
-<p><b>Why use a tombstone (<code>DELETED</code>) instead of <code>EMPTY</code> in open addressing?</b> <code>EMPTY</code> terminates probe chains, making any key inserted after a collision beyond that slot unreachable.</p>
-<p><b>Why is <code>countNodes</code> on a complete tree <code>O(log&sup2; n)</code>?</b> Measuring leftmost and rightmost heights costs <code>O(log n)</code>; if equal, return <code>2<sup>h</sup> &minus; 1</code> immediately; otherwise at least one child is perfect, so recursion descends along only one path of length <code>O(log n)</code>.</p>
+<h3>21C. Short-Code Bank (Write From Memory for Theory Finals)</h3>
+<p class="fb">Compact 5&ndash;10 line exam-ready Java templates for the highest-frequency coding questions, each paired with a plain-English explanation.</p>
+
+<p><b>1. Traversals &amp; Tree Measures (Edge-Count Height: empty = &minus;1, leaf = 0)</b></p>
+<pre>void pre(Node n){ if(n==null) return; visit(n); pre(n.left); pre(n.right); }
+void in(Node n){ if(n==null) return; in(n.left); visit(n); in(n.right); }
+void post(Node n){ if(n==null) return; post(n.left); post(n.right); visit(n); }
+void level(Node r){ if(r==null) return; Queue&lt;Node&gt; q=new LinkedList&lt;&gt;(); q.add(r);
+  while(!q.isEmpty()){ Node n=q.remove(); visit(n);
+    if(n.left!=null) q.add(n.left); if(n.right!=null) q.add(n.right); } }
+int count(Node n){ return n==null?0:1+count(n.left)+count(n.right); }
+int leaves(Node n){ if(n==null) return 0; if(n.left==null&amp;&amp;n.right==null) return 1; return leaves(n.left)+leaves(n.right); }
+int height(Node n){ return n==null?-1:1+Math.max(height(n.left),height(n.right)); }
+int chk(Node n){ if(n==null) return -1; int l=chk(n.left); if(l==-2) return -2;
+  int r=chk(n.right); if(r==-2||Math.abs(l-r)&gt;1) return -2; return 1+Math.max(l,r); }
+boolean isBalanced(Node r){ return chk(r)!=-2; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Compact Tree Measures & Traversals</summary><p class="ce-sum"><b>What this code does:</b> Ultra-short exam versions of every basic tree traversal, node count, leaf count, height, and O(n) balance check.</p><ul class="ce-list"><li><b><code>pre / in / post</code>:</b> Identical 1-liners — only the position of <code>visit(n)</code> moves (first, middle, or last).</li><li><b><code>count(n)</code>:</b> Empty tree has 0 nodes; any real node counts itself (<code>1</code>) plus all nodes in its left and right subtrees.</li><li><b><code>leaves(n)</code>:</b> Empty returns 0; a node with BOTH children null is a leaf (returns 1); otherwise sum leaves on left + right.</li><li><b><code>height(n)</code> &amp; <code>chk(n)</code>:</b> Empty returns <code>-1</code> so a leaf returns <code>1 + max(-1, -1) = 0</code>. <code>chk(n)</code> returns <code>-2</code> the instant any subtree differs by &gt;1, avoiding slow O(n&sup2;) height recomputation.</li></ul></details>
+<p><b>2. Compact BST Search, Insert, Min &amp; Max</b></p>
+<pre>Node search(Node n,int k){ if(n==null||n.key==k) return n; return k&lt;n.key?search(n.left,k):search(n.right,k); }
+Node searchI(Node n,int k){ while(n!=null&amp;&amp;n.key!=k) n=k&lt;n.key?n.left:n.right; return n; }
+Node insert(Node n,int k){ if(n==null) return new Node(k);
+  if(k&lt;n.key) n.left=insert(n.left,k); else if(k&gt;n.key) n.right=insert(n.right,k); return n; }
+Node findMin(Node n){ while(n.left!=null) n=n.left; return n; }
+Node findMax(Node n){ while(n.right!=null) n=n.right; return n; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Compact BST Operations</summary><p class="ce-sum"><b>What this code does:</b> One-to-three-line versions of recursive search, iterative search, insert, min, and max.</p><ul class="ce-list"><li><b><code>search</code> &amp; <code>searchI</code>:</b> Stop immediately if <code>n == null</code> (not found) or <code>n.key == k</code> (found); otherwise step strictly left or right.</li><li><b><code>insert</code>:</b> Always assign <code>n.left = insert(...)</code> or <code>n.right = insert(...)</code> so a newly created leaf actually connects to its parent!</li><li><b><code>findMin / findMax</code>:</b> Keep sliding left for the smallest key or right for the largest key until the next link is <code>null</code>.</li></ul></details>
+<p><b>3. Compact Max-Heap siftUp/siftDown &amp; AVL Rotations</b></p>
+<pre>void siftUp(int[] a,int i){ while(i&gt;0){ int p=(i-1)/2; if(a[p]&gt;=a[i]) break; swap(a,p,i); i=p; } }
+void siftDown(int[] a,int n,int i){ while(2*i+1&lt;n){ int c=2*i+1;
+    if(c+1&lt;n&amp;&amp;a[c+1]&gt;a[c]) c++; if(a[i]&gt;=a[c]) break; swap(a,i,c); i=c; } }
+int h(Node n){ return n==null?0:n.h; }
+void fix(Node n){ n.h=1+Math.max(h(n.left),h(n.right)); }
+Node rotateRight(Node y){ Node x=y.left; y.left=x.right; x.right=y; fix(y); fix(x); return x; }
+Node rotateLeft(Node x){ Node y=x.right; x.right=y.left; y.left=x; fix(x); fix(y); return y; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Compact Heap Sifts & AVL Rotations</summary><p class="ce-sum"><b>What this code does:</b> Memorizable exam kernels for repairing a 0-based max-heap and performing single AVL rotations.</p><ul class="ce-list"><li><b><code>siftUp</code>:</b> Repeatedly checks parent <code>p = (i-1)/2</code>; if parent is already &ge; child, stops; otherwise swaps upward.</li><li><b><code>siftDown</code>:</b> Picks the larger existing child (<code>c++</code> if right child exists and is bigger); stops if parent is already &ge; child.</li><li><b><code>rotateRight(y)</code> / <code>rotateLeft(x)</code>:</b> Moves the pivot child up, transfers its inner child across to the old root, updates the <b>lower</b> node's height first, then the new root's height, and returns the new subtree root.</li></ul></details>
+<p><b>4. Compact Hash Table Chaining &amp; Linear Probing</b></p>
+<pre>// Separate Chaining: LinkedList&lt;Integer&gt;[] b
+void insertC(int k){ int i=k%M; if(!b[i].contains(k)) b[i].add(k); }
+boolean searchC(int k){ return b[k%M].contains(k); }
+// Linear Probing with Tombstones: EMPTY = -1, DEL = -2
+void insertP(int k){ int f=-1; for(int j=0;j&lt;M;j++){ int p=(k%M+j)%M;
+    if(t[p]==k) return; if(t[p]==DEL&amp;&amp;f&lt;0) f=p;
+    if(t[p]==EMPTY){ t[f&lt;0?p:f]=k; return; } } if(f&gt;=0) t[f]=k; }
+boolean searchP(int k){ for(int j=0;j&lt;M;j++){ int p=(k%M+j)%M;
+    if(t[p]==EMPTY) return false; if(t[p]==k) return true; } return false; }</pre>
+<details class="code-exp" open><summary>Plain-English Code Walkthrough: Compact Hash Table Insert & Search</summary><p class="ce-sum"><b>What this code does:</b> Shows both collision strategies in 4 lines each for quick exam writing.</p><ul class="ce-list"><li><b>Chaining (<code>insertC / searchC</code>):</b> Computes bucket <code>k % M</code> and delegates directly to Java's built-in <code>LinkedList</code>.</li><li><b>Linear Probing <code>insertP</code>:</b> Keeps probing even after seeing the first tombstone <code>f</code> so it can verify <code>k</code> isn't already stored further along. Only once it hits <code>EMPTY</code> does it write <code>k</code> into the saved tombstone <code>f</code> (or <code>p</code> if no tombstone was seen).</li><li><b>Linear Probing <code>searchP</code>:</b> Skips <code>DEL</code> automatically and only stops with <code>false</code> when hitting <code>EMPTY</code> or after checking all <code>M</code> slots.</li></ul></details>
+</div>
+
+<div class="cd">
+<h3>21D. Master Viva &amp; Concept Bank (15 High-Yield Questions)</h3>
+<p><b>1. Why is HeapSort unstable?</b> Long-distance swaps between root and <code>arr[size]</code> jump across equal keys (e.g., <code>[5<sub>A</sub>, 5<sub>B</sub>, 3]</code>).</p>
+<p><b>2. Why is Floyd <code>buildHeap</code> <code>O(n)</code> instead of <code>O(n log n)</code>?</b> Half the nodes are leaves (0 swaps) and node counts halve at every height up; <code>&sum; k/2<sup>k</sup> = 2</code>.</p>
+<p><b>3. How do you delete a BST node with two children?</b> Copy the in-order predecessor <code>max(left)</code> or successor <code>min(right)</code> into the node, then delete that donor (which has at most one child).</p>
+<p><b>4. What does inorder traversal of a BST give?</b> Keys in strictly sorted ascending order &mdash; also a clean way to validate a BST.</p>
+<p><b>5. Why is bottom-up <code>isBalanced</code> <code>O(n)</code> while top-down is <code>O(n&sup2;)</code>?</b> Top-down recomputes subtree heights at every node; bottom-up computes height and checks balance together in a single postorder pass, returning sentinel <code>&minus;2</code> immediately on violation.</p>
+<p><b>6. When does an AVL tree need a double rotation?</b> When the heavy child leans the opposite way (LR: +2/&minus;1 or RL: &minus;2/+1): rotate the child first to straighten the knee, then rotate the unbalanced ancestor.</p>
+<p><b>7. Why does the AVL lab use node-count height (null = 0, leaf = 1)?</b> So <code>h(null) = 0</code> works cleanly in arithmetic without negative heights; keep one convention per program.</p>
+<p><b>8. Why does AVL insertion need at most 1 rotation fix, while deletion may need <code>O(log n)</code>?</b> After insertion, rotating the lowest unbalanced ancestor restores its pre-insert height so higher ancestors see no change; deletion can shrink a subtree and propagate imbalance all the way to the root.</p>
+<p><b>9. What is the cost of a bad (skewed) BST?</b> Sorted or reverse-sorted insertions create a chain of height <code>n &minus; 1</code>, degrading search, insert, and delete to <code>O(n)</code>.</p>
+<p><b>10. Which elementary sort is best on nearly sorted data and why?</b> Insertion Sort (or flagged Bubble Sort): work is <code>&Theta;(n + inversions)</code>, dropping to <code>O(n)</code> when inversions are tiny.</p>
+<p><b>11. Why use a tombstone (<code>DELETED</code>) instead of <code>EMPTY</code> in open addressing?</b> <code>EMPTY</code> terminates probe chains, making any key inserted after a collision beyond that slot unreachable.</p>
+<p><b>12. Two-Sum in a BST (<code>findTarget</code>): what are the two approaches?</b> (a) <code>HashSet</code>: check <code>seen.contains(k - val)</code> before adding (<code>O(n)</code> time, <code>O(n)</code> space). (b) Inorder + Two Pointers: collect sorted inorder list in <code>O(n)</code>, then move left/right pointers inward (<code>O(n)</code> time, <code>O(n)</code> space).</p>
+<p><b>13. How does <code>rangeSumBST</code> avoid visiting the whole tree?</b> If <code>node.data &lt; low</code>, skip the entire left subtree; if <code>node.data &gt; high</code>, skip the entire right subtree. Only boundary paths and in-range nodes are visited.</p>
+<p><b>14. Why does <code>search(root, k)</code> return <code>boolean</code> while <code>searchBST(root, val)</code> returns a <code>Node</code>?</b> The boolean version only reports membership; the <code>Node</code> version returns the matching subtree root (or <code>null</code>) so callers can inspect or modify it. Both run in <code>O(h)</code>.</p>
+<p><b>15. Why is <code>countNodes</code> on a complete tree <code>O(log&sup2; n)</code>?</b> Measuring leftmost and rightmost heights costs <code>O(log n)</code>; if equal, return <code>2<sup>h</sup> &minus; 1</code> immediately; otherwise at least one child is perfect, so recursion descends along only one path of length <code>O(log n)</code>.</p>
 </div>
 </section>
 
 <!-- ==================== SECTION 22 ==================== -->
 <section class="sec" id="s22" data-part="core" style="--h:190">
-<h2>22. Searchable Glossary (75+ Terms)</h2>
+<h2>22. Searchable Glossary (100 Terms)</h2>
 <div class="cd">
-  <input type="search" id="gs" placeholder="Search 75+ terms &amp; definitions (e.g., tombstone, amortized, AVL, row-major, Hanoi)...">
+  <input type="search" id="gs" placeholder="Search 100 terms &amp; definitions (e.g., tombstone, amortized, AVL, row-major, Hanoi)...">
   <div class="chips" id="gf"></div>
   <div id="gl"></div>
 </div>
@@ -1841,7 +2165,7 @@ static LNode mergeSortedLists(LNode a, LNode b) {
 
 <!-- ==================== SECTION 23 ==================== -->
 <section class="sec" id="s23" data-part="core" style="--h:215">
-<h2>23. Shuffled Practice Quiz (85+ Questions)</h2>
+<h2>23. Shuffled Practice Quiz (104 Questions)</h2>
 <div class="cd">
   <div class="chips" id="qf"></div>
   <p id="sc"><b>Score 0 / 0</b> <button class="bt" id="rs">Restart &amp; Reshuffle</button> <button class="bt" id="rm" disabled>Retry Missed</button></p>
@@ -1994,7 +2318,7 @@ function applyScope(sc){
   $$('[data-scope]').forEach(function(b){b.classList.toggle('on',b.dataset.scope==sc)});
   $$('section.sec').forEach(function(s){
     var p=s.dataset.part;
-    var show=(sc=='all')||(p=='core')||(sc=='mid'&&p=='mid')||(sc=='fin'&&p=='fin');
+    var show=(sc=='all')||(p=='core')||(sc=='mid'&&p=='mid')||(sc=='fin'&&p=='fin')||(sc=='lab'&&p=='lab');
     s.hidden=!show;
     var lnk=$('#nav a[href="#'+s.id+'"]');
     if(lnk)lnk.hidden=!show;
@@ -2019,7 +2343,7 @@ $('#dl').onclick=function(){
   var b=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html'});
   var a=document.createElement('a');
   a.href=URL.createObjectURL(b);
-  a.download='DSA_Complete_Viva_Master_Guide.html';
+  a.download='DSA_Ultimate_Master_Guide.html';
   a.click();
 };
 
@@ -2233,6 +2557,22 @@ var G=[
   ['Labs','isBalanced (Lab 09)','Bottom-up postorder check returning edge-count height or -2 sentinel in O(n).'],
   ['Labs','countNodes (Lab 10)','Complete tree count in O(log^2 n): if leftmost == rightmost height h, return 2^h - 1.'],
   ['Labs','Dutch National Flag','Three-way in-place partition with lo, mid, hi pointers sorting 0/1/2 in O(n).']
+  ,['L08','Leaves (Full Tree)','L = I + 1 in any full binary tree with I internal nodes.']
+  ,['L09','Complete tree shape','Array-friendly heap shape: every level filled left-to-right with zero gaps.']
+  ,['L11','AVL minimum nodes','N(h) = N(h-1) + N(h-2) + 1 (Fibonacci-like growth bounding height <= 1.44 log2 n).']
+  ,['L11','AVL fix(n)','Recomputes n.h = 1 + max(h(left), h(right)); always call on the lower node before the new root after rotation.']
+  ,['L12','Big-Omega (Omega)','Lower bound ("at least"): comparison sorting requires at least Omega(n log n) worst-case comparisons.']
+  ,['L12','Big-O vs Best/Worst Case','Best/Worst describes the INPUT (sorted vs reverse); Big-O is an upper bound ("at most") that can describe any case.']
+  ,['L14','Primary clustering','Linear probing builds long contiguous runs of occupied slots that attract even more collisions.']
+  ,['L14','EMPTY vs DELETED','EMPTY terminates open-addressing probe chains; DELETED (tombstone) lets search continue while allowing insert reuse.']
+  ,['L14','h2(k) Design Rules','Use R - (k mod R) with prime R < M so step size is never 0 and shares no factors with M.']
+  ,['L14','Why Direct Rehash Copy Fails','Positions depend on k mod M; changing M changes remainders, so every active key must be re-inserted.']
+  ,['L14','Direct-address table','Uses key directly as array index (O(1)), impractical when key universe |U| is huge (e.g., 13-digit CNIC = 80 TB).']
+  ,['L13','Bucket Sort','Distributes uniform floats in [0, 1) across n buckets, sorts each bucket, concatenates: O(n + k) avg, O(n^2) worst.']
+  ,['Labs','Short-Code Bank (21C)','Ultra-compact 5-10 line exam-ready Java templates for trees, BSTs, heaps, AVL rotations, and hash tables.']
+  ,['Labs','Backtracking (StringBuilder)','Save sb.length() before descending a branch and restore sb.setLength(len) on return so sibling paths stay clean.']
+  ,['Labs','Two-Pointer Technique','Move two indices inward or at different speeds (e.g., sorted Two-Sum, Dutch National Flag, parity rearrange) in O(n) time.']
+
 ];
 var gt='All',gf=$('#gf');
 function gr(){
@@ -2363,6 +2703,13 @@ var Q=[
   ['Non-Comparison','Counting sort on n keys in range 0..k runs in','O(n + k)|O(n log n)|O(n^2)|O(k log n)',0,'Linear counting + prefix sums + placement pass.'],
   ['Non-Comparison','LSD radix sort on d-digit keys in base b runs in','O(d(n + b))|O(n^2)|O(n log n) always|O(b^d)',0,'d stable counting-sort passes of O(n + b) each.'],
   ['Non-Comparison','Why must the per-digit sort in LSD radix sort be stable?','Earlier digit order must survive ties|It must not be stable|Only matters for negatives|It does not matter',0,'Stability preserves the ordering established by less significant digits.']
+  ,['Hashing','Character-sum hash of "stop" and "pots" produces','a collision at 454|different slots|both 0|integer overflow',0,'Plain ASCII sums ignore letter order (115+116+111+112 = 454); polynomial rolling hash separates them.']
+  ,['Simple Sorts','Which sorting algorithm is BOTH stable and adaptive?','Insertion sort|Selection sort|Heap sort|Quick sort',0,'Insertion sort preserves equal-key order (stable) and speeds up to O(n + I) on nearly sorted inputs (adaptive).']
+  ,['Merge/Quick','Is MergeSort stable?','Yes, when ties take from the left run (L[i] <= R[j])|No, never|Only for distinct keys|Only with a heap',0,'Using <= picks the left element first on ties, preserving original input order.']
+  ,['Non-Comparison','Which of these sorting algorithms NEVER compares two elements?','Counting sort|Merge sort|Heap sort|Quick sort',0,'Counting sort uses key values directly as array indices instead of pairwise comparisons.']
+  ,['Non-Comparison','How many passes does LSD radix sort need for 4-digit decimal keys?','4|3|10|1',0,'One stable pass per digit place (ones, tens, hundreds, thousands).']
+  ,['Labs','In Lab 08 Task 6 (Dutch National Flag), why do we NOT increment mid after swapping a[mid] == 2 with a[hi]?','Because the new value brought in from a[hi] has not been inspected yet|Because hi already moved|Because 2s belong at lo|It would cause an infinite loop',0,'The swapped-in element from hi could be 0, 1, or 2 and must be checked before advancing mid.']
+
 ];
 
 var qt='All',qa=0,qn=0,curSet=[],tot=0,missRun=[];
@@ -2397,7 +2744,7 @@ $('#qz').onclick=function(e){
 $('#rs').onclick=function(){qr()};
 $('#rm').onclick=function(){var m=missRun.slice();if(m.length)qr(m)};
 var qf=$('#qf');
-['All','Complexity & Arrays','Linked Lists','Stacks & Queues','Recursion','Trees','Heaps','BST','AVL','Hashing','Simple Sorts','Merge/Quick','Non-Comparison'].forEach(function(t){
+['All','Complexity & Arrays','Linked Lists','Stacks & Queues','Recursion','Trees','Heaps','BST','AVL','Hashing','Simple Sorts','Merge/Quick','Non-Comparison','Labs'].forEach(function(t){
   var b=document.createElement('button');
   b.className='bt'+(t=='All'?' on':'');
   b.textContent=t;
@@ -2675,6 +3022,34 @@ if(dj){
   var ordered=[7,0,1,8,2,9,6,10,11,12,3,14,13,5,15,4,16,17,18].concat(QI);
   dj.innerHTML=ordered.map(function(k,idx){return '<a href="#demo-'+k+'">#'+(idx+1)+' '+VD[k].n.split('(')[0].trim()+'</a>';}).join('');
 }
+
+
+// 12. Toggle all Plain-English Code Walkthroughs & Built-in 25:00 Pomodoro Study Timer
+var ceOpen = true;
+$('#ce-tog').onclick = function() {
+  ceOpen = !ceOpen;
+  $$('details.code-exp').forEach(function(d){ d.open = ceOpen; });
+  this.textContent = ceOpen ? 'Hide Code Notes' : 'Show Code Notes';
+  this.classList.toggle('on', !ceOpen);
+};
+
+var tmSec = 25 * 60, tmId = null;
+function tmRender() {
+  var m = Math.floor(tmSec / 60), s = tmSec % 60;
+  $('#tm-disp').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+$('#tm-go').onclick = function() {
+  if (tmId) { clearInterval(tmId); tmId = null; this.textContent = 'Start'; return; }
+  this.textContent = 'Pause';
+  tmId = setInterval(function() {
+    if (tmSec > 0) { tmSec--; tmRender(); }
+    else { clearInterval(tmId); tmId = null; $('#tm-go').textContent = 'Done!'; }
+  }, 1000);
+};
+$('#tm-rst').onclick = function() {
+  if (tmId) { clearInterval(tmId); tmId = null; }
+  tmSec = 25 * 60; tmRender(); $('#tm-go').textContent = 'Start';
+};
 
 </script>
 </body>
