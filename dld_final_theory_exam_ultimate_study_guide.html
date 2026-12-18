@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DLD Final Theory Exam — Ultimate Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=STIX+Two+Text:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*,::before,::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+
+/* 6 Curated Study Themes */
+html[data-theme=aqua]{--bg:#eaf8fb;--gr:#0f7a9a20;--ink:#0a2a36;--mu:#426775;--cd:#ffffff;--bd:#0a3b4c;--sh:#0a3b4c;--sl:92%;--al:36%}
+html[data-theme=notebook]{--bg:#fbfaf2;--gr:#3b4fd320;--ink:#1a1f45;--mu:#4d5682;--cd:#fffffb;--bd:#252f7a;--sh:#252f7a;--sl:93%;--al:38%}
+html[data-theme=parchment]{--bg:#f2e6cb;--gr:#7a521e22;--ink:#3a2812;--mu:#695030;--cd:#fbf2de;--bd:#5a3d18;--sh:#5a3d18;--sl:90%;--al:34%}
+html[data-theme=bubblegum]{--bg:#ffe8f2;--gr:#c2307a20;--ink:#3b0f2e;--mu:#753c60;--cd:#fff5fa;--bd:#7d1f5a;--sh:#7d1f5a;--sl:93%;--al:36%}
+html[data-theme=midnight]{--bg:#0b1224;--gr:#7fa2ff1c;--ink:#e4ebff;--mu:#9fb0d8;--cd:#141d38;--bd:#7da3ff;--sh:#030611;--sl:22%;--al:72%;color-scheme:dark}
+html[data-theme=lagoon]{--bg:#def4ee;--gr:#0b7a6a20;--ink:#04302a;--mu:#3a6860;--cd:#f3fffb;--bd:#08574c;--sh:#08574c;--sl:90%;--al:32%}
+
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--gr) 1px,transparent 1px),linear-gradient(90deg,var(--gr) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--ink);
+  font:17px/1.66 'Figtree',system-ui,-apple-system,sans-serif;
+}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;line-height:1.18}
+#pb{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:5px;width:0;background:hsl(200 80% 45%);z-index:80;transition:width .08s linear}
+
+.wrap{
+  display:grid;
+  grid-template-columns:238px minmax(0,1fr);
+  gap:26px;
+  max-width:1220px;
+  margin:0 auto;
+  padding:18px max(16px,env(safe-area-inset-right)) 96px max(16px,env(safe-area-inset-left));
+}
+
+/* Sticky Sidebar Navigation */
+aside{
+  position:sticky;
+  top:16px;
+  align-self:start;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  max-height:calc(100vh - 32px);
+  overflow-y:auto;
+  padding-right:4px;
+}
+aside b{font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mu);margin:0 0 6px 10px;text-transform:uppercase}
+aside a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border:2px solid transparent;
+  border-radius:10px;
+  color:var(--ink);
+  text-decoration:none;
+  font:600 .83rem 'Figtree',sans-serif;
+  line-height:1.25;
+}
+aside a:hover{background:color-mix(in srgb,var(--cd) 65%,transparent)}
+aside a i{font:700 .72rem 'JetBrains Mono',monospace;font-style:normal;opacity:.72;min-width:20px}
+aside a.on{background:var(--cd);border-color:var(--bd);box-shadow:3px 3px 0 var(--sh)}
+
+/* Hero Header & Module Cards */
+header.hero{
+  border:2px solid var(--bd);
+  border-radius:18px;
+  background:var(--cd);
+  box-shadow:7px 7px 0 hsl(200 72% 40%);
+  padding:24px;
+  margin-bottom:28px;
+}
+header.hero h1{font-size:clamp(1.85rem,4.8vw,2.85rem);font-weight:800;margin:.15em 0 .25em}
+.lb{font:700 .75rem 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--mu);text-transform:uppercase;margin:0}
+.rm{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
+.rm a{border:2px solid var(--bd);border-radius:99px;padding:3px 11px;font:600 .77rem 'JetBrains Mono',monospace;color:var(--ink);text-decoration:none;background:var(--bg)}
+.rm a:hover{background:var(--cd)}
+
+section{
+  --h:200;
+  --a:hsl(var(--h) 70% var(--al));
+  --t:hsl(var(--h) 75% var(--sl));
+  margin:0 0 32px;
+  padding:22px;
+  background:var(--cd);
+  border:2px solid var(--bd);
+  border-radius:16px;
+  box-shadow:6px 6px 0 var(--a);
+  border-top:8px solid var(--a);
+}
+h2{margin:0 0 12px;font-size:1.68rem;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+h2 span.num{font:700 .8rem 'JetBrains Mono',monospace;background:var(--a);color:#fff;padding:3px 9px;border-radius:8px;border:1.5px solid var(--bd)}
+[data-theme=midnight] h2 span.num{color:#0b1224}
+h3{font-size:1.18rem;margin:22px 0 8px;color:var(--a);border-bottom:1.5px dashed color-mix(in srgb,var(--a) 35%,transparent);padding-bottom:3px}
+h4{font-size:1.01rem;margin:14px 0 6px}
+
+/* Dual Intuition vs Technical Panes */
+.dual,.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.pane{border:2px solid var(--bd);border-radius:12px;padding:12px 14px;background:var(--bg);box-shadow:3px 3px 0 var(--bd)}
+.pane.tech{background:var(--t);border-color:var(--a);box-shadow:3px 3px 0 var(--a)}
+.pane b.tag{display:inline-block;font:700 .7rem 'JetBrains Mono',monospace;letter-spacing:.08em;padding:2px 8px;border-radius:6px;margin-bottom:6px;border:1.5px solid var(--bd);background:var(--cd);color:var(--ink)}
+
+/* Callout Boxes */
+.box,.tip,.trap,.draw,.link,.how{
+  --c:var(--a);
+  border:2px solid var(--c);
+  border-radius:12px;
+  padding:11px 15px;
+  margin:14px 0;
+  background:color-mix(in srgb,var(--c) 10%,var(--cd));
+  box-shadow:3px 3px 0 var(--c);
+}
+.tip{--c:hsl(165 65% 34%)}
+.trap{--c:hsl(345 72% 48%)}
+.draw{--c:hsl(28 86% 44%)}
+.how{--c:hsl(195 75% 36%)}
+.link{--c:var(--a);border-left-width:9px;background:var(--cd)}
+.box::before,.tip::before,.trap::before,.draw::before,.link::before,.how::before{
+  display:block;
+  font:700 .7rem 'JetBrains Mono',monospace;
+  letter-spacing:.1em;
+  color:var(--c);
+  margin-bottom:3px;
+}
+.box::before{content:"KEY IDEA"}
+.tip::before{content:"EXAM TRICK / SHORTCUT"}
+.trap::before{content:"EXAM TRAP / ERRATA SHIELD"}
+.draw::before{content:"HOW TO DRAW IT YOURSELF (EXAM STEP-BY-STEP)"}
+.how::before{content:"HOW TO MASTER THIS MODULE"}
+.link::before{content:"HOW TOPICS CONNECT"}
+
+/* Worked Example Cards */
+.ex{border:2px solid var(--a);border-radius:12px;background:var(--t);box-shadow:4px 4px 0 var(--a);padding:14px 16px;margin:14px 0}
+.ex p{margin:.5em 0}
+.pill{font:700 .7rem 'JetBrains Mono',monospace;padding:2px 9px;border-radius:99px;color:#fff;margin-right:8px;vertical-align:middle}
+.e{background:hsl(165 65% 32%)}
+.m{background:hsl(212 72% 44%)}
+.h{background:hsl(265 55% 48%)}
+.qt{font-size:.94rem;color:var(--mu)}
+
+/* Pros & Cons */
+.pro,.con{border:2px solid var(--bd);border-radius:12px;padding:10px 14px}
+.pro{background:hsl(165 65% var(--sl))}
+.con{background:hsl(345 65% var(--sl))}
+.pro b,.con b{font:700 .74rem 'JetBrains Mono',monospace;text-transform:uppercase;display:block;margin-bottom:4px}
+.pro ul,.con ul{margin:4px 0;padding-left:18px}
+
+/* Math, Overbars & Chips */
+e{font:500 1.12em 'STIX Two Text',Georgia,serif}
+.fx{display:block;text-align:center;font:700 1.12em 'STIX Two Text',Georgia,serif;background:var(--t);border:2px solid var(--bd);border-radius:10px;padding:8px 12px;margin:10px 0;overflow-x:auto}
+n{text-decoration:overline;text-decoration-thickness:1.5px}
+code{font:500 .88em 'JetBrains Mono',monospace;background:var(--t);border-radius:5px;padding:1px 6px}
+
+.gc,.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.gc span,.chips span{font:700 .83rem 'JetBrains Mono',monospace;border:2px solid var(--bd);border-radius:99px;padding:3px 11px;background:var(--t);box-shadow:2px 2px 0 var(--sh)}
+
+/* Figures & SVGs */
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start;margin:12px 0}
+.fig{border:2px solid var(--bd);border-radius:12px;background:var(--cd);padding:11px;overflow-x:auto;max-width:100%;text-align:center}
+.fig small{display:block;color:var(--mu);font:600 .79rem 'Figtree',sans-serif;margin-top:6px}
+
+svg{display:block;max-width:100%;height:auto;margin:auto;color:var(--ink)}
+svg text{font:600 12.5px 'Figtree',sans-serif;fill:var(--ink)}
+svg text.t{fill:var(--mu);font-size:11px}
+svg .s{stroke:var(--ink);stroke-width:2;fill:none}
+svg .b{stroke:var(--ink);stroke-width:2;fill:var(--t)}
+svg .w{stroke:var(--a);stroke-width:2.8;fill:none}
+
+/* Tables */
+.tw{overflow-x:auto;margin:12px 0;border:2px solid var(--bd);border-radius:12px;background:var(--cd);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font:500 .9rem 'JetBrains Mono',monospace}
+th,td{border-bottom:1px solid var(--gr);border-right:1px solid var(--gr);padding:6px 10px;text-align:center}
+th:last-child,td:last-child{border-right:none}
+tr:last-child td{border-bottom:none}
+th{background:var(--t);font-weight:700;font-size:.78rem;text-transform:uppercase}
+tr.hl td,tr.on td{background:color-mix(in srgb,var(--a) 18%,transparent);font-weight:700}
+td.lf{text-align:left;font-family:'Figtree',sans-serif;font-size:.93rem}
+
+/* K-Map Grids */
+.km{margin:8px auto;text-align:center}
+.km table{width:auto;border-collapse:collapse;margin:0 auto}
+.km td{width:54px;height:54px;border:2px solid var(--bd);position:relative;text-align:center;font:700 1.32rem 'STIX Two Text',serif;background:var(--cd);padding:0}
+.km tr:last-child td{border-bottom:2px solid var(--bd)}
+.km td small{position:absolute;top:2px;left:5px;font:500 .62rem 'JetBrains Mono',monospace;opacity:.65}
+.km th{font:700 .78rem 'JetBrains Mono',monospace;padding:3px 8px;color:var(--mu);background:transparent;border:none}
+.lg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 2px}
+.lg span,.lg button.ch{font:600 .88rem 'STIX Two Text',serif;border:2px solid var(--c);border-radius:8px;padding:2px 9px;background:var(--cd);color:var(--ink)}
+.lg button.ch{cursor:pointer;min-height:40px}
+.lg small{font:500 .65rem 'JetBrains Mono',monospace;color:var(--mu);margin-left:4px}
+
+/* Interactive Controls & Simulators */
+details{border:2px solid var(--bd);border-radius:10px;margin:10px 0;background:var(--cd)}
+summary{cursor:pointer;padding:10px 14px;font-weight:700}
+details>div{padding:4px 16px 14px}
+details ol{padding-left:20px}
+details li{margin:7px 0}
+
+button.sa{font:700 .83rem 'JetBrains Mono',monospace;border:2px solid var(--bd);border-radius:10px;background:var(--t);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer;box-shadow:3px 3px 0 var(--sh);margin:4px 0}
+button.sa:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--sh)}
+.ab,.ai{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.ab label{font:600 .83rem 'JetBrains Mono',monospace;display:flex;gap:6px;align-items:center}
+.ai input,.ab input,.ab select{min-height:40px;font:500 .92rem 'JetBrains Mono',monospace;border:2px solid var(--bd);border-radius:10px;padding:5px 10px;background:var(--cd);color:var(--ink)}
+.ai input{flex:1 1 220px;min-width:0}
+
+.mg{--c:var(--a);border:2px solid var(--c);border-radius:12px;padding:9px 13px;margin:10px 0;background:color-mix(in srgb,var(--c) 10%,var(--cd));box-shadow:3px 3px 0 var(--c);font-size:.93rem;text-align:left}
+.mg.ok{--c:hsl(165 65% 34%)}.mg.no{--c:hsl(345 72% 48%)}.mg.warn{--c:hsl(32 88% 44%)}
+.mg::before{content:attr(data-l);display:block;font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--c);margin-bottom:2px}
+
+.km td button.c{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:pointer}
+.km td small{z-index:1;pointer-events:none}
+.km td.sel{outline:3px dashed var(--ink);outline-offset:-5px}
+
+button.tg{min-width:42px;min-height:40px;border:2px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--ink);font:700 .94rem 'JetBrains Mono',monospace;cursor:pointer}
+button.tg.on{background:hsl(165 65% 34%);color:#fff;border-color:#053b2c}
+button.tg.bad{background:color-mix(in srgb,hsl(345 72% 48%) 28%,var(--cd));border-color:hsl(345 72% 48%)}
+button.tg.good{background:color-mix(in srgb,hsl(165 65% 34%) 28%,var(--cd));border-color:hsl(165 65% 34%)}
+.it td,.it th,#tb td,#tb th{padding:4px 6px}
+
+.bit-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.bit-box{min-width:68px;padding:8px 10px;border:2px solid var(--bd);border-radius:10px;background:var(--cd);text-align:center;box-shadow:3px 3px 0 var(--sh)}
+.bit-box small{display:block;font:700 .7rem 'JetBrains Mono',monospace;color:var(--mu)}
+.bit-box b{display:block;font:800 1.45rem 'JetBrains Mono',monospace;color:var(--a)}
+
+.ck label{display:flex;gap:10px;align-items:flex-start;margin:9px 0;cursor:pointer}
+.ck input{width:20px;height:20px;flex:none;accent-color:var(--a);margin-top:3px}
+
+/* Bottom-Right Floating Theme Switcher */
+.th{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:7px;z-index:70;background:var(--cd);border:2px solid var(--bd);border-radius:99px;padding:6px 10px;box-shadow:3px 3px 0 var(--sh)}
+.th button{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);padding:0;cursor:pointer}
+.th button.on{outline:3px solid var(--bd);outline-offset:2px}
+.th [data-t=aqua]{background:#7fdbe8}.th [data-t=notebook]{background:#f3ecb8}.th [data-t=parchment]{background:#e8d3a2}.th [data-t=bubblegum]{background:#ff9cc8}.th [data-t=midnight]{background:#1b2a55}.th [data-t=lagoon]{background:#3bbfa9}
+
+@media(max-width:900px){
+  .wrap{display:block}
+  aside{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;flex-direction:row;overflow-x:auto;gap:6px;padding:8px 4px;margin:0 -4px 14px;background:var(--bg);border-bottom:2px solid var(--bd);max-height:none}
+  aside b{display:none}
+  aside a{white-space:nowrap;flex:none}
+  section{padding:15px}
+  .dual,.two{grid-template-columns:1fr}
+  .km td{width:46px;height:46px}
+}
+@media print{
+  aside,.th,#pb,button.sa{display:none!important}
+  .wrap{display:block;padding:0;max-width:none}
+  section,header.hero{box-shadow:none;break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<div id="pb"></div>
+<div class="wrap">
+<aside id="nav"><b>FINAL THEORY · DLD</b></aside>
+<main>
+
+<header class="hero">
+  <p class="lb">Digital Logic Design (DLD) · Final Theory Exam Only · No Labs · No Viva</p>
+  <h1>DLD Final Theory Exam — Ultimate Study Guide</h1>
+  <p>Everything in your <b>Final Theory Syllabus</b> arranged in logical order—from <b>Karnaugh Maps</b> and <b>Universal Gates</b> through <b>Adders, Comparators, Decoders, Encoders, MUX/DEMUX</b>, and into <b>Latches, Flip-Flops, Shift Registers, and Counters</b>. Packed with lecture examples, step-by-step drawing recipes, K-map derivations, errata alerts, interactive simulators, and a written mock exam.</p>
+  <nav class="rm">
+    <a href="#m0">00 Roadmap</a>
+    <a href="#m1">01 K-Maps</a>
+    <a href="#m2">02 Universal Gates</a>
+    <a href="#m3">03 Adders</a>
+    <a href="#m4">04 Comp / Dec / Enc</a>
+    <a href="#m5">05 MUX &amp; DEMUX</a>
+    <a href="#m6">06 Latches</a>
+    <a href="#m7">07 Flip-Flops</a>
+    <a href="#m8">08 Shift Registers</a>
+    <a href="#m9">09 Counters</a>
+    <a href="#m10">10 Exam Sheet &amp; Mock</a>
+  </nav>
+</header>
+
+<!-- ==================== MODULE 00 ==================== -->
+<section id="m0" data-t="00 Roadmap" style="--h:200">
+<h2><span class="num">00</span>Final Theory Syllabus Roadmap</h2>
+<div class="gc">
+  <span>01 Karnaugh Maps</span>→<span>02 Universal Gates</span>→<span>03 Binary Adders</span>→<span>04 Comp / Dec / Enc</span>→<span>05 MUX &amp; DEMUX</span>→<span>06 Latches</span>→<span>07 Flip-Flops</span>→<span>08 Shift Registers</span>→<span>09 Counters</span>
+</div>
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p>Your final exam has two halves. <b>Part A (Modules 01–05): Combinational Logic</b>—circuits with <i>no memory</i> that simplify logic (K-maps), build any gate (NAND/NOR), do math (Adders), compare, decode, encode, and route data (MUX/DEMUX). <b>Part B (Modules 06–09): Sequential Logic</b>—add feedback memory (Latches &amp; Flip-Flops) so circuits remember states, shift bits (Shift Registers), and count pulses (Counters).</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">CORE ARCHITECTURE</b>
+    <p><b>Combinational Logic:</b> Output depends strictly on present inputs: <e>Y = f(X)</e>.<br>
+    <b>Sequential Logic:</b> Combines combinational logic with bistable memory elements and feedback: <e>Q<sub>n+1</sub> = f(X, Q<sub>n</sub>)</e>. Notice how <b>K-Maps (Module 01)</b> reappear in <b>Flip-Flops (Module 07)</b> to derive characteristic equations and in <b>Synchronous Counters (Module 09)</b> to minimize flip-flop input equations!</p>
+  </div>
+</div>
+<div class="fig">
+  <svg viewBox="0 0 760 120" width="760" height="120" role="img" aria-label="Final theory syllabus architecture">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor"/></marker></defs>
+    <g stroke="currentColor" stroke-width="2" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" text-anchor="middle">
+      <rect x="8" y="16" width="128" height="46" rx="8" fill="var(--t)"/><text x="72" y="35">01–02 DESIGN</text><text x="72" y="51" class="t">K-Maps &amp; NAND/NOR</text>
+      <rect x="158" y="16" width="144" height="46" rx="8" fill="var(--t)"/><text x="230" y="35">03–05 MSI BLOCKS</text><text x="230" y="51" class="t">Adder, Comp, Dec, MUX</text>
+      <rect x="324" y="16" width="134" height="46" rx="8" fill="var(--t)"/><text x="391" y="35">06–07 MEMORY</text><text x="391" y="51" class="t">Latches &amp; Flip-Flops</text>
+      <rect x="480" y="16" width="140" height="46" rx="8" fill="var(--t)"/><text x="550" y="35">08–09 SYSTEMS</text><text x="550" y="51" class="t">Registers &amp; Counters</text>
+      <rect x="642" y="16" width="110" height="46" rx="8" fill="var(--t)"/><text x="697" y="35">10 EXAM</text><text x="697" y="51" class="t">Formulas &amp; Mock</text>
+      <path d="M136 39H155M302 39H321M458 39H477M620 39H639" fill="none" marker-end="url(#arr)"/>
+      <path d="M391 62V96H230V65" fill="none" stroke="var(--a)" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+      <text x="310" y="110" style="fill:var(--a);font-size:10.5px">FEEDBACK LOOP: Present State Q feeds back into Combinational Logic</text>
+    </g>
+  </svg>
+  <small>How every topic in your final theory exam builds directly on the previous one.</small>
+</div>
+</section>
+
+<!-- ==================== MODULE 01: KARNAUGH MAPS ==================== -->
+<section id="m1" data-t="01 Karnaugh Maps" style="--h:186">
+<h2><span class="num">01</span>Karnaugh Maps (K-Maps) &amp; Interactive Lab</h2>
+
+<div class="how">
+  Use this 5-step exam routine on every K-map question: <b>(1) Label in Gray code (<code>00, 01, 11, 10</code>) → (2) Plot <code>1</code>s/<code>0</code>s/<code>X</code>s → (3) Circle largest legal powers of 2 → (4) Read unchanging variables → (5) Sanity-check one minterm</b>.
+</div>
+
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p>Think of inputs <e>A, B, C, D</e> as switches and output <e>F</e> as a light bulb. A K-map folds the <e>2<sup>n</sup></e>-row truth table into a donut-shaped grid where touching cells differ in <b>only one switch</b>. Grouping 2, 4, or 8 touching <code>1</code>s cancels flipping variables automatically—no tedious Boolean algebra needed!</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">TECHNICAL DEFINITION</b>
+    <p>An <e>n</e>-variable K-map has <e>2<sup>n</sup></e> cells indexed in <b>Gray code</b> so geometrically adjacent cells have Hamming distance 1. Circling <e>2<sup>k</sup></e> adjacent minterms eliminates <e>k</e> variables via <e>XY + X<n>Y</n> = X</e>, leaving a product term of <e>n − k</e> literals.</p>
+  </div>
+</div>
+
+<div class="box">
+  <b>Quick SOP / POS Prerequisite Refresher (Before Plotting):</b><br>
+  • <b>SOP (Sum-of-Products / Minterms, 1-rows):</b> Plain letter = <code>1</code>, barred letter = <code>0</code>. Example: <e><n>A</n>BC = 011 = m<sub>3</sub></e>.<br>
+  • <b>POS (Product-of-Sums / Maxterms, 0-rows):</b> Plain letter = <code>0</code>, barred letter = <code>1</code>. Example: <e>(A + <n>B</n> + C) = 010 = M<sub>2</sub></e>.<br>
+  • <b>Complementarity:</b> Every cell without a <code>1</code> (or <code>X</code>) is a <code>0</code> maxterm.
+</div>
+
+<h3>1.1 Gray-Code K-Map Layouts (2-, 3-, and 4-Variable)</h3>
+<div class="trap">Truth tables count in plain binary (<code>00, 01, <b>10, 11</b></code>), whereas K-map rows and columns MUST use Gray code (<code>00, 01, <b>11, 10</b></code>). Notice that rows/columns 3 and 4 swap places—never copy truth table order blindly!</div>
+<div class="row">
+  <div class="km" data-k='{"v":2}'></div>
+  <div class="km" data-k='{"v":3}'></div>
+  <div class="km" data-k='{"v":4}'></div>
+</div>
+<div class="gc"><span>00</span>→<span>01</span>→<span>11</span>→<span>10</span><span>↺ wraps around to 00 (top↔bottom, left↔right, &amp; all 4 corners!)</span></div>
+
+<h3>1.2 Adjacency, Wrap-Around &amp; The 4 Grouping Rules</h3>
+<div class="box">
+  <b>The 4 Golden Grouping Rules:</b><br>
+  1. <b>Legal Sizes Only:</b> Groups MUST contain <b>1, 2, 4, 8, or 16</b> cells (<e>2<sup>k</sup></e>). Never circle 3, 5, 6, or 7 cells, and <b>never group diagonals</b>.<br>
+  2. <b>Go as Big as Possible:</b> Always form the largest legal rectangle (wrap-around edges and all 4 corners touch!).<br>
+  3. <b>Essential Prime Implicants First:</b> Start with "lonely <code>1</code>s" that only fit into one largest group. Overlapping is allowed if it makes a group bigger, but delete any redundant group whose <code>1</code>s are already completely covered.<br>
+  4. <b>Reading Rule (SOP):</b> Variable stays <code>1</code> → plain letter; stays <code>0</code> → barred letter; changes <code>0↔1</code> → disappears.
+</div>
+<div class="tw">
+<table>
+  <tr><th>Group Size (<e>2<sup>k</sup></e>)</th><th>Variables Eliminated (<e>k</e>)</th><th>3-Variable Map Term</th><th>4-Variable Map Term</th></tr>
+  <tr><td>1 cell (2<sup>0</sup>)</td><td>0</td><td>3 literals</td><td>4 literals</td></tr>
+  <tr><td>2 cells (2<sup>1</sup>)</td><td>1</td><td>2 literals</td><td>3 literals</td></tr>
+  <tr><td>4 cells (2<sup>2</sup>)</td><td>2</td><td>1 literal</td><td>2 literals</td></tr>
+  <tr><td>8 cells (2<sup>3</sup>)</td><td>3</td><td><e>F = 1</e></td><td>1 literal</td></tr>
+  <tr><td>16 cells (2<sup>4</sup>)</td><td>4</td><td>—</td><td><e>F = 1</e></td></tr>
+</table>
+</div>
+<div class="row">
+  <div class="km" data-k='{"v":4,"g":[[[0],"m0"],[[1,2,4,8],"4 neighbours of m0"]]}'></div>
+  <div class="km" data-k='{"v":4,"o":[0,2,8,10],"g":[[[0,2,8,10],"B′D′ (4 corners)"]]}'></div>
+  <div class="km" data-k='{"v":4,"o":[2,3,4,5,6,7,9,12,13,14,15],"g":[[[4,5,6,7,12,13,14,15],"B"],[[2,3,6,7],"A′C"],[[9,13],"AC′D"]]}'></div>
+</div>
+
+<h3>1.3 Don't-Cares (<code>X</code>), POS K-Maps &amp; Classic Design Examples</h3>
+<ul>
+  <li><b>Don't-Care Conditions (<code>X</code>):</b> Input states that never occur (like invalid BCD codes <code>1010–1111</code>, or SR invalid inputs). Include an <code>X</code> in a group <i>only</i> if it makes a group of real <code>1</code>s bigger; <b>never</b> form a group made solely of <code>X</code>s.</li>
+  <li><b>POS Simplification via K-Map:</b> Plot <code>0</code>s for maxterms, circle the <code>0</code>s using the exact same 4 rules, and <b>flip the reading rule</b>: constant <code>0</code> = plain letter, constant <code>1</code> = barred letter, ORed inside parentheses and ANDed together.</li>
+  <li><b>Classic Exam Patterns:</b>
+    <br>• <b>3-Tank Low-Level Alarm</b> (<e>≥2</e> tanks low: <e>m<sub>3</sub>, m<sub>5</sub>, m<sub>6</sub>, m<sub>7</sub></e>) → <b><e>Alarm = AB + AC + BC</e></b>.
+    <br>• <b>3-Bit Prime Detector</b> (<e>2, 3, 5, 7</e>) → <b><e>F = <n>A</n>B + AC</e></b> (<e>BC</e> is redundant!).
+    <br>• <b>Checkerboard Pattern</b> (XOR / Odd Parity) → diagonal <code>1</code>s cannot merge in SOP; implement with XOR gates.
+  </li>
+</ul>
+<div class="row">
+  <div class="km" data-k='{"v":3,"o":[2,3,5,7],"g":[[[2,3],"A′B"],[[5,7],"AC"]]}'></div>
+  <div class="km" data-k='{"v":4,"o":[0,2,3,5,6,7,8,9],"d":[10,11,12,13,14,15],"g":[[[8,9,10,11,12,13,14,15],"A"],[[2,3,6,7,10,11,14,15],"C"],[[5,7,13,15],"BD"],[[0,2,8,10],"B′D′"]]}'></div>
+  <div class="km" data-k='{"v":4,"z":1,"o":[0,2,5,7,8,10],"g":[[[0,2,8,10],"B+D"],[[5,7],"A+B′+D′"]]}'></div>
+</div>
+<p style="text-align:center;font-size:.9rem;color:var(--mu)">Left: Prime detector <b><e><n>A</n>B + AC</e></b> · Center: BCD 7-Seg <b><e>a = A + C + BD + <n>B</n><n>D</n></e></b> (using Don't-Cares) · Right: POS <b><e>(B+D)(A+<n>B</n>+<n>D</n>)</e></b></p>
+
+<div class="row">
+  <div class="ex" style="flex:1 1 300px">
+    <span class="pill e">WORKED</span><b>Plot Non-Standard SOP: <e>F = <n>A</n><n>B</n> + CD</e></b>
+    <p><e><n>A</n><n>B</n></e> fills row <code>AB=00</code>; <e>CD</e> fills column <code>CD=11</code>. Shared cell <code>m3</code> is plotted once.</p>
+    <div class="km" data-k='{"v":4,"o":[0,1,2,3,7,11,15],"g":[[[0,1,2,3],"A′B′"],[[3,7,11,15],"CD"]]}'></div>
+  </div>
+  <div class="ex" style="flex:1 1 300px">
+    <span class="pill m">WORKED</span><b>POS K-Map: Zeros at <e>m<sub>0</sub>, m<sub>1</sub>, m<sub>4</sub></e></b>
+    <p>Pair <code>m0+m1</code> → <e>(A+B)</e>; wrap/vertical pair <code>m0+m4</code> → <e>(B+C)</e>. Result: <b><e>F = (A+B)(B+C)</e></b>.</p>
+    <div class="km" data-k='{"v":3,"z":1,"o":[0,1,4],"g":[[[0,1],"A+B"],[[0,4],"B+C"]]}'></div>
+  </div>
+</div>
+
+<h3>1.4 Interactive Truth-Table Drills &amp; Builder</h3>
+<p class="qt">Click cells to cycle <b>– → 0 → 1</b>, then press <b>Check</b>.</p>
+<div class="row">
+  <div class="ex it" data-t='{"v":2,"h":[["B′","!B"]],"f":"A!B"}'><span class="pill e">DRILL 1</span><b><e>F = A<n>B</n></e></b></div>
+  <div class="ex it" data-t='{"v":3,"h":[["B′","!B"],["B′C","!BC"]],"f":"A+!BC"}'><span class="pill m">DRILL 2</span><b><e>F = A + <n>B</n>C</e></b></div>
+</div>
+<div class="ex it" data-t='{"v":3,"h":[["count",[0,1,1,2,1,2,2,3],1]],"f":[0,0,0,1,0,1,1,0]}'><span class="pill h">DRILL 3</span><b>Output = 1 when exactly two of A, B, C are 1</b></div>
+
+<div class="ex" id="tb">
+  <b>Interactive Truth-Table Builder → K-Map</b>
+  <p class="qt">Toggle outputs <e>F</e>, add optional helper columns, then click <b>Copy 1-rows to K-map</b> to minimize it automatically below.</p>
+  <div class="ab">
+    <label>Variables <select id="tbv" aria-label="Variables"><option>2</option><option selected>3</option><option>4</option></select></label>
+    <input id="tbn" type="text" maxlength="8" placeholder="helper name" aria-label="Helper column name">
+    <button class="sa" type="button" id="tbh">Add helper column</button>
+  </div>
+  <div class="tw" id="tbt"></div>
+  <div class="ab"><button class="sa" type="button" id="tbk">Copy 1-rows to K-map</button></div>
+  <div class="mg" id="tbm" hidden></div>
+</div>
+
+<h3>1.5 Exam K-Map Practice Bank (Q1–Q7 with Auto-Grader)</h3>
+<p class="lb" id="prc" aria-live="polite">SOLVED 0 / 7</p>
+<button class="sa" id="sa-km" type="button">Expand / Collapse all Q1–Q7</button>
+<div id="km-bank">
+  <details><summary>Q1 · 4-Variable SOP: Σm(0, 2, 5, 7, 8, 10, 13, 15)</summary><div class="pq" data-q='{"v":4,"o":[0,2,5,7,8,10,13,15]}'></div><div class="sol" hidden><div class="km" data-k='{"v":4,"o":[0,2,5,7,8,10,13,15],"g":[[[0,2,8,10],"B′D′"],[[5,7,13,15],"BD"]]}'></div><p>4-corner wrap + center quad: <b><e>F = <n>B</n><n>D</n> + BD</e></b>.</p></div></details>
+  <details><summary>Q2 · 3-Variable SOP: Σm(1, 3, 5, 6, 7)</summary><div class="pq" data-q='{"v":3,"o":[1,3,5,6,7]}'></div><div class="sol" hidden><p>Column quad m1,m3,m5,m7 → <e>C</e>; Pair m6+m7 → <e>AB</e>. <b><e>F = C + AB</e></b>.</p></div></details>
+  <details><summary>Q3 · 4-Variable Wrap &amp; Redundancy: Σm(0, 1, 2, 5, 6, 7, 8, 9, 10, 14)</summary><div class="pq" data-q='{"v":4,"o":[0,1,2,5,6,7,8,9,10,14]}'></div><div class="sol" hidden><div class="km" data-k='{"v":4,"o":[0,1,2,5,6,7,8,9,10,14],"g":[[[0,1,8,9],"B′C′"],[[2,6,10,14],"CD′"],[[5,7],"A′BD"]]}'></div><p>Top/bottom wrap quad <e><n>B</n><n>C</n></e>, column quad <e>C<n>D</n></e>, and pair <e><n>A</n>BD</e> (4-corner quad <e><n>B</n><n>D</n></e> is redundant). <b><e>F = <n>B</n><n>C</n> + C<n>D</n> + <n>A</n>BD</e></b>.</p></div></details>
+  <details><summary>Q4 · BCD Digit ≥ 5 with Don't-Cares at 10–15</summary><div class="pq" data-q='{"v":4,"o":[5,6,7,8,9],"d":[10,11,12,13,14,15]}'></div><div class="sol" hidden><p>Octet m8–m15 → <e>A</e>, quad m5,m7,m13,m15 → <e>BD</e>, quad m6,m7,m14,m15 → <e>BC</e>. <b><e>F = A + BD + BC</e></b>.</p></div></details>
+  <details><summary>Q5 · 3-Variable POS: Zeros at m2, m4, m6, m7</summary><div class="pq" data-q='{"v":3,"z":1,"o":[2,4,6,7]}'></div><div class="sol" hidden><p>Pairs m2+m6 → <e>(<n>B</n>+C)</e>, m4+m6 → <e>(<n>A</n>+C)</e>, m6+m7 → <e>(<n>A</n>+<n>B</n>)</e>. <b><e>F = (<n>B</n>+C)(<n>A</n>+C)(<n>A</n>+<n>B</n>)</e></b>.</p></div></details>
+  <details><summary>Q6 · 4-Bit Odd Parity (Checkerboard): Σm(1, 2, 4, 7, 8, 11, 13, 14)</summary><div class="pq" data-q='{"v":4,"o":[1,2,4,7,8,11,13,14],"ns":1}'></div><div class="sol" hidden><p>Pure checkerboard—<b>no two 1s touch</b>. No SOP simplification possible; use XOR: <b><e>F = A ⊕ B ⊕ C ⊕ D</e></b>.</p></div></details>
+  <details><summary>Q7 · Simplify <e><n>A</n><n>B</n><n>C</n> + <n>A</n>B<n>C</n> + A<n>B</n><n>C</n> + AB<n>C</n> + ABC</e></summary><div class="pq" data-q='{"v":3,"o":[0,2,4,6,7]}'></div><div class="sol" hidden><p>Ones at m0, m2, m4, m6, m7: Quad → <e><n>C</n></e>; Pair m6+m7 → <e>AB</e>. <b><e>F = <n>C</n> + AB</e></b>.</p></div></details>
+</div>
+
+<h3>1.6 Live K-Map Scratchpad &amp; Exact Minimal SOP / POS Solver</h3>
+<div class="ex" id="sp">
+  <p class="qt">Click cells to cycle <code>blank → 1 → 0 → X</code>, or switch tap mode to draw your own groups and verify against the exact minimal SOP &amp; POS solver.</p>
+  <div class="ab">
+    <label>Variables <select id="spv"><option>2</option><option selected>3</option><option>4</option></select></label>
+    <label>Tap <select id="spm"><option value="v" selected>sets value (blank → 1 → 0 → X)</option><option value="g">selects cells for a group</option></select></label>
+    <label>Target <select id="spz"><option value="0" selected>1s (SOP)</option><option value="1">0s (POS)</option></select></label>
+    <button class="sa" type="button" id="spr">Reset Map</button>
+  </div>
+  <div id="sppad"></div>
+  <h4>Live Minimal Solution</h4>
+  <div id="spres"></div>
+  <div id="spmap"></div>
+</div>
+</section>
+
+<!-- ==================== MODULE 02: UNIVERSAL GATES ==================== -->
+<section id="m2" data-t="02 Universal Gates" style="--h:174">
+<h2><span class="num">02</span>Universal Logic Gates &amp; Combinational Design</h2>
+
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p>A <b>universal gate</b> (NAND or NOR) is the universal Lego brick of digital design. Instead of buying separate NOT, AND, and OR chips, you can construct <i>every</i> basic gate—and therefore any digital circuit—using only NAND gates or only NOR gates.</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">TECHNICAL DEFINITION</b>
+    <p><b>NAND</b> and <b>NOR</b> are functionally complete. By DeMorgan's Theorems (<e><n>AB</n> = <n>A</n> + <n>B</n></e> and <e><n>A+B</n> = <n>A</n><n>B</n></e>), any two-level <b>AND-OR (SOP)</b> circuit converts directly to <b>NAND-NAND</b>, and any two-level <b>OR-AND (POS)</b> circuit converts directly to <b>NOR-NOR</b>.</p>
+  </div>
+</div>
+
+<h3>2.1 Building Basic Gates from NAND-Only &amp; NOR-Only</h3>
+<div class="dual">
+  <div class="pane">
+    <b class="tag">USING ONLY NAND GATES</b>
+    <ol style="margin:4px 0;padding-left:20px">
+      <li><b>NOT:</b> Tie both inputs together: <e><n>A · A</n> = <n>A</n></e>.</li>
+      <li><b>AND:</b> NAND followed by NAND-NOT: <e><n><n>A · B</n></n> = AB</e>.</li>
+      <li><b>OR:</b> Invert both inputs, then NAND: <e><n><n>A</n> · <n>B</n></n> = A + B</e>.</li>
+      <li><b>NOR:</b> Add one more NAND-NOT to the NAND-OR output.</li>
+    </ol>
+  </div>
+  <div class="pane">
+    <b class="tag">USING ONLY NOR GATES</b>
+    <ol style="margin:4px 0;padding-left:20px">
+      <li><b>NOT:</b> Tie both inputs together: <e><n>A + A</n> = <n>A</n></e>.</li>
+      <li><b>OR:</b> NOR followed by NOR-NOT: <e><n><n>A + B</n></n> = A + B</e>.</li>
+      <li><b>AND:</b> Invert both inputs, then NOR: <e><n><n>A</n> + <n>B</n></n> = AB</e>.</li>
+      <li><b>NAND:</b> Add one more NOR-NOT to the NOR-AND output.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="fig">
+  <svg viewBox="0 0 720 195" width="720" height="195" role="img" aria-label="NOT, AND, OR built from NAND-only and NOR-only gates">
+    <g stroke="currentColor" stroke-width="2" fill="var(--t)" font-family="JetBrains Mono,monospace" font-size="11">
+      <text x="175" y="18" stroke="none" font-weight="700" text-anchor="middle">Using ONLY NAND Gates</text>
+      <text x="18" y="48" stroke="none">NOT:</text>
+      <line x1="55" y1="44" x2="72" y2="44"/><line x1="72" y1="36" x2="72" y2="52"/><line x1="72" y1="36" x2="88" y2="36"/><line x1="72" y1="52" x2="88" y2="52"/>
+      <path d="M88 30 H106 A14 14 0 0 1 106 58 H88 Z"/><circle cx="124" cy="44" r="3.5" fill="var(--cd)"/><line x1="128" y1="44" x2="155" y2="44"/><text x="162" y="48" stroke="none">Ā</text>
+
+      <text x="18" y="98" stroke="none">AND:</text>
+      <line x1="55" y1="88" x2="80" y2="88"/><line x1="55" y1="102" x2="80" y2="102"/>
+      <path d="M80 82 H98 A13 13 0 0 1 98 108 H80 Z"/><circle cx="115" cy="95" r="3.5" fill="var(--cd)"/><line x1="119" y1="95" x2="145" y2="95"/>
+      <line x1="145" y1="88" x2="145" y2="102"/><line x1="145" y1="88" x2="160" y2="88"/><line x1="145" y1="102" x2="160" y2="102"/>
+      <path d="M160 82 H178 A13 13 0 0 1 178 108 H160 Z"/><circle cx="195" cy="95" r="3.5" fill="var(--cd)"/><line x1="199" y1="95" x2="225" y2="95"/><text x="232" y="99" stroke="none">AB</text>
+
+      <text x="18" y="155" stroke="none">OR:</text>
+      <line x1="55" y1="138" x2="75" y2="138"/><path d="M75 128 H88 A10 10 0 0 1 88 148 H75 Z"/><circle cx="101" cy="138" r="3" fill="var(--cd)"/><line x1="104" y1="138" x2="135" y2="138"/>
+      <line x1="55" y1="168" x2="75" y2="168"/><path d="M75 158 H88 A10 10 0 0 1 88 178 H75 Z"/><circle cx="101" cy="168" r="3" fill="var(--cd)"/><line x1="104" y1="168" x2="135" y2="168"/>
+      <path d="M135 132 H155 A20 20 0 0 1 155 172 H135 Z"/><circle cx="179" cy="152" r="3.5" fill="var(--cd)"/><line x1="183" y1="152" x2="210" y2="152"/><text x="216" y="156" stroke="none">A+B</text>
+
+      <line x1="355" y1="12" x2="355" y2="185" stroke="var(--gr)" stroke-dasharray="4 4"/>
+
+      <text x="535" y="18" stroke="none" font-weight="700" text-anchor="middle">Using ONLY NOR Gates</text>
+      <text x="375" y="48" stroke="none">NOT:</text>
+      <line x1="412" y1="44" x2="428" y2="44"/><line x1="428" y1="36" x2="428" y2="52"/><line x1="428" y1="36" x2="446" y2="36"/><line x1="428" y1="52" x2="446" y2="52"/>
+      <path d="M442 30 Q466 30 480 44 Q466 58 442 58 Q450 44 442 30 Z"/><circle cx="484" cy="44" r="3.5" fill="var(--cd)"/><line x1="488" y1="44" x2="514" y2="44"/><text x="520" y="48" stroke="none">Ā</text>
+
+      <text x="375" y="98" stroke="none">OR:</text>
+      <line x1="412" y1="88" x2="438" y2="88"/><line x1="412" y1="102" x2="438" y2="102"/>
+      <path d="M434 82 Q458 82 472 95 Q458 108 434 108 Q442 95 434 82 Z"/><circle cx="476" cy="95" r="3.5" fill="var(--cd)"/><line x1="480" y1="95" x2="512" y2="95"/>
+      <path d="M508 82 Q532 82 546 95 Q532 108 508 108 Q516 95 508 82 Z"/><circle cx="550" cy="95" r="3.5" fill="var(--cd)"/><line x1="554" y1="95" x2="580" y2="95"/><text x="586" y="99" stroke="none">A+B</text>
+
+      <text x="375" y="155" stroke="none">AND:</text>
+      <line x1="412" y1="138" x2="432" y2="138"/><path d="M429 128 Q447 128 457 138 Q447 148 429 148 Q435 138 429 128 Z"/><circle cx="461" cy="138" r="3" fill="var(--cd)"/><line x1="464" y1="138" x2="495" y2="138"/>
+      <line x1="412" y1="168" x2="432" y2="168"/><path d="M429 158 Q447 158 457 168 Q447 178 429 178 Q435 168 429 158 Z"/><circle cx="461" cy="168" r="3" fill="var(--cd)"/><line x1="464" y1="168" x2="495" y2="168"/>
+      <path d="M491 132 Q521 132 537 152 Q521 172 491 172 Q501 152 491 132 Z"/><circle cx="541" cy="152" r="3.5" fill="var(--cd)"/><line x1="545" y1="152" x2="572" y2="152"/><text x="578" y="156" stroke="none">AB</text>
+    </g>
+  </svg>
+  <small>Standard universal gate constructions for NOT, AND, and OR.</small>
+</div>
+
+<div class="two">
+  <div class="pro"><b>Pros of Universal Gates</b><ul><li>Build an entire circuit from a single IC type (lower cost &amp; simpler PCB layout)</li><li>Double-inversion bubbles cancel, often using the same gate count as AND-OR</li></ul></div>
+  <div class="con"><b>Cons</b><ul><li>Harder to read at a glance until you master DeMorgan bubble-pushing</li></ul></div>
+</div>
+
+<h3>2.2 Alternate Gate Symbols (DeMorgan Equivalents) &amp; Bubble-Pushing</h3>
+<div class="tw">
+<table>
+  <tr><th>Standard Gate</th><th>Alternate DeMorgan Symbol</th><th>Boolean Identity</th></tr>
+  <tr><td><b>NAND</b></td><td>Negative-OR (bubbles on OR inputs)</td><td><e><n>AB</n> = <n>A</n> + <n>B</n></e></td></tr>
+  <tr><td><b>NOR</b></td><td>Negative-AND (bubbles on AND inputs)</td><td><e><n>A+B</n> = <n>A</n> · <n>B</n></e></td></tr>
+  <tr><td><b>AND</b></td><td>Negative-NOR (bubbles on NOR inputs)</td><td><e>AB = <n><n>A</n> + <n>B</n></n></e></td></tr>
+  <tr><td><b>OR</b></td><td>Negative-NAND (bubbles on NAND inputs)</td><td><e>A + B = <n><n>A</n> · <n>B</n></n></e></td></tr>
+</table>
+</div>
+
+<div class="draw">
+  1. Draw the original simplified AND/OR/NOT circuit.<br>
+  2. <b>For NAND-only:</b> Put bubbles on the <i>outputs</i> of AND gates and the <i>inputs</i> of OR gates (since Negative-OR ≡ NAND).<br>
+  3. <b>For NOR-only:</b> Put bubbles on the <i>outputs</i> of OR gates and the <i>inputs</i> of AND gates (since Negative-AND ≡ NOR).<br>
+  4. <b>Bubble Cancellation:</b> Two bubbles on the same wire cancel out! Wherever a wire has only <b>one</b> unmatched bubble, insert a 1-input NAND/NOR inverter on that wire to keep the logic identical.
+</div>
+
+<h3>2.3 Lecture Practice Problems &amp; Full Solutions</h3>
+<div class="ex"><span class="pill m">PROBLEM SET 1</span><b>Universal Gate Implementations (Lecture 5)</b>
+<ol>
+  <li><b>NAND-only for <e>X = <n>A</n> + B</e>:</b> Double-invert → <e>X = <n>A · <n>B</n></n></e>. Invert <e>B</e> with NAND-1, then feed <e>A</e> and <e><n>B</n></e> into NAND-2 (<b>2 NAND gates</b>).</li>
+  <li><b>NAND-only for <e>X = A<n>B</n></e>:</b> Rewrite → <e>X = <n><n>A · <n>B</n></n></n></e>. Invert <e>B</e> (NAND-1), NAND with <e>A</e> (NAND-2), then invert output (NAND-3) (<b>3 NAND gates</b>).</li>
+  <li><b>NOR-only for <e>X = <n>A</n> + B</e>:</b> Rewrite → <e>X = <n><n><n>A</n> + B</n></n></e>. Invert <e>A</e> (NOR-1), NOR with <e>B</e> (NOR-2), then invert output (NOR-3) (<b>3 NOR gates</b>).</li>
+  <li><b>NOR-only for <e>X = A<n>B</n></e>:</b> Rewrite → <e>X = <n><n>A</n> + B</n></e>. Invert <e>A</e> (NOR-1), then feed <e><n>A</n></e> and <e>B</e> into NOR-2 (<b>2 NOR gates</b>).</li>
+  <li><b>Bonus — 2-Input XOR from NAND-only (4 gates):</b> <e>N<sub>1</sub> = <n>AB</n></e>, <e>N<sub>2</sub> = <n>A·N<sub>1</sub></n></e>, <e>N<sub>3</sub> = <n>B·N<sub>1</sub></n></e>, <e>X = <n>N<sub>2</sub>·N<sub>3</sub></n> = A ⊕ B</e>.</li>
+</ol></div>
+
+<div class="ex"><span class="pill h">PROBLEM SET 2</span><b>Combinational Circuit Design from Specifications</b>
+<p><b>1. 4-Input Circuit (Output = <code>1</code> only when <i>exactly three</i> inputs are <code>1</code>):</b></p>
+<span class="fx">X = <n>A</n>BCD + A<n>B</n>CD + AB<n>C</n>D + ABC<n>D</n></span>
+<p><b>2. Truth-Table SOP Design (1-rows at <code>011, 101, 110</code> — exactly two inputs HIGH):</b></p>
+<span class="fx">X = <n>A</n>BC + A<n>B</n>C + AB<n>C</n> &nbsp; (three 3-input AND gates feeding one 3-input OR gate)</span>
+</div>
+</section>
+
+<!-- ==================== MODULE 03: BINARY ADDERS ==================== -->
+<section id="m3" data-t="03 Binary Adders" style="--h:240">
+<h2><span class="num">03</span>Binary Adders (Half, Full, 4-Bit Parallel &amp; 8-Bit Expansion)</h2>
+
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p>Every CPU Arithmetic Logic Unit (ALU) adds numbers column-by-column just like pencil-and-paper math. A <b>Half-Adder</b> adds the rightmost column (two bits, no carry-in); a <b>Full-Adder</b> adds any middle column (two bits plus a carry-in from the right).</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">CORE EQUATIONS</b>
+    <p><b>Half-Adder (HA):</b> <e>Sum (Σ) = A ⊕ B</e>, &nbsp;<e>C<sub>out</sub> = A · B</e>.<br>
+    <b>Full-Adder (FA):</b> <e>Sum (Σ) = (A ⊕ B) ⊕ C<sub>in</sub></e>, &nbsp;<e>C<sub>out</sub> = AB + (A ⊕ B)C<sub>in</sub></e>.</p>
+  </div>
+</div>
+
+<h3>3.1 Half-Adder &amp; Full-Adder Truth Tables</h3>
+<div class="row">
+  <div class="fig">
+    <table>
+      <tr><th colspan="4">Half-Adder (2 Inputs)</th></tr>
+      <tr><th>A</th><th>B</th><th>Sum (Σ)</th><th>C<sub>out</sub></th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr class="hl"><td>1</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+    </table>
+    <small>Limitation: Cannot accept a carry-in from a previous stage.</small>
+  </div>
+  <div class="fig">
+    <table>
+      <tr><th colspan="5">Full-Adder (3 Inputs)</th></tr>
+      <tr><th>A</th><th>B</th><th>C<sub>in</sub></th><th>Sum (Σ)</th><th>C<sub>out</sub></th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr class="hl"><td>0</td><td>1</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr class="hl"><td>1</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+      <tr class="hl"><td>1</td><td>1</td><td>0</td><td>0</td><td><b>1</b></td></tr>
+      <tr class="hl"><td>1</td><td>1</td><td>1</td><td><b>1</b></td><td><b>1</b></td></tr>
+    </table>
+    <small>Sum = 1 for odd count of 1s; C<sub>out</sub> = 1 when ≥ 2 inputs are 1.</small>
+  </div>
+</div>
+
+<h3>3.2 Implementing a Full-Adder with Two Half-Adders</h3>
+<div class="fig">
+  <svg viewBox="0 0 720 165" width="720" height="165" role="img" aria-label="Full adder built from two half adders and an OR gate">
+    <g stroke="currentColor" stroke-width="2" fill="none" font-family="JetBrains Mono,monospace" font-size="11">
+      <text x="310" y="18" stroke="none" font-weight="700" text-anchor="middle">Full Adder = Two Half Adders + OR Gate</text>
+      <rect x="80" y="34" width="96" height="58" rx="8" fill="var(--t)"/>
+      <text x="128" y="60" stroke="none" font-weight="700" text-anchor="middle">HALF</text>
+      <text x="128" y="75" stroke="none" font-weight="700" text-anchor="middle">ADDER 1</text>
+      <line x1="25" y1="48" x2="80" y2="48"/><text x="12" y="52" stroke="none">A</text>
+      <line x1="25" y1="76" x2="80" y2="76"/><text x="12" y="80" stroke="none">B</text>
+
+      <rect x="245" y="34" width="96" height="58" rx="8" fill="var(--t)"/>
+      <text x="293" y="60" stroke="none" font-weight="700" text-anchor="middle">HALF</text>
+      <text x="293" y="75" stroke="none" font-weight="700" text-anchor="middle">ADDER 2</text>
+
+      <line x1="176" y1="48" x2="245" y2="48"/><text x="210" y="42" stroke="none" class="t">A⊕B</text>
+      <path d="M25 110 H215 V76 H245" stroke="var(--a)"/><text x="8" y="114" stroke="none" font-weight="700">Cin</text>
+
+      <line x1="341" y1="48" x2="435" y2="48"/><text x="442" y="52" stroke="none" font-weight="700">Sum = (A⊕B)⊕Cin</text>
+
+      <path d="M176 76 H195 V136 H375"/><text x="190" y="148" stroke="none" class="t">C1 = AB</text>
+      <path d="M341 76 H358 V120 H375"/><text x="352" y="114" stroke="none" class="t">C2 = (A⊕B)Cin</text>
+      <path d="M372 112 Q400 112 416 128 Q400 144 372 144 Q382 128 372 112 Z" fill="var(--t)"/>
+      <line x1="416" y1="128" x2="435" y2="128"/><text x="442" y="132" stroke="none" font-weight="700">Cout = C1 + C2</text>
+    </g>
+  </svg>
+  <small>HA1 computes Sum₁ = A⊕B and C₁ = AB; HA2 adds Sum₁ + Cᵢₙ; OR combines C₁ + C₂ into Cₒᵤₜ.</small>
+</div>
+
+<h3>3.3 4-Bit Parallel Binary Adder &amp; 8-Bit Cascading</h3>
+<ul>
+  <li><b>4-Bit Parallel (Ripple-Carry) Adder:</b> Connects 4 Full-Adders side-by-side. The <e>C<sub>out</sub></e> of bit 0 feeds <e>C<sub>in</sub></e> of bit 1, and so on (with bit 0's <e>C<sub>0</sub> = 0</e> for plain addition).</li>
+  <li><b>8-Bit Expansion:</b> Cascade two 4-bit adder blocks (e.g., <code>74LS283</code> / <code>74HC283</code>) by wiring the Carry-Out (<e>C<sub>4</sub></e>) of the lower 4-bit stage into the Carry-In (<e>C<sub>0</sub></e>) of the upper 4-bit stage.</li>
+</ul>
+<div class="fig">
+  <svg viewBox="0 0 680 120" width="680" height="120" role="img" aria-label="8-bit adder formed by cascading two 4-bit adders">
+    <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor"/></marker></defs>
+    <g stroke="currentColor" stroke-width="2" fill="none" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">
+      <rect x="95" y="24" width="180" height="68" rx="10" fill="var(--t)"/>
+      <text x="185" y="52" stroke="none" font-weight="700">Upper 4-Bit Adder</text>
+      <text x="185" y="70" stroke="none" class="t">MSBs: A7..A4 + B7..B4</text>
+      <rect x="385" y="24" width="180" height="68" rx="10" fill="var(--t)"/>
+      <text x="475" y="52" stroke="none" font-weight="700">Lower 4-Bit Adder</text>
+      <text x="475" y="70" stroke="none" class="t">LSBs: A3..A0 + B3..B0</text>
+      <path d="M625 58 H568" marker-end="url(#arr2)"/><text x="646" y="62" stroke="none" font-weight="700">C0=0</text>
+      <path d="M385 58 H278" stroke="var(--a)" stroke-width="2.6" marker-end="url(#arr2)"/><text x="332" y="48" stroke="none" style="fill:var(--a);font-weight:700">C4 → Cin</text>
+      <path d="M95 58 H32" marker-end="url(#arr2)"/><text x="18" y="62" stroke="none" font-weight="700">C8</text>
+      <text x="185" y="110" stroke="none">Σ7 Σ6 Σ5 Σ4</text><text x="475" y="110" stroke="none">Σ3 Σ2 Σ1 Σ0</text>
+    </g>
+  </svg>
+  <small>Cascading two 4-bit adders into an 8-bit adder: carry ripples right-to-left from LSB stage to MSB stage.</small>
+</div>
+<div class="two">
+  <div class="pro"><b>Pro (Ripple-Carry Parallel Adder)</b><ul><li>Simple, modular, easily expanded to 8, 16, or 32 bits</li></ul></div>
+  <div class="con"><b>Con (Propagation Delay)</b><ul><li>Higher bits must wait for carries to ripple through every lower stage (solved in fast CPUs via Carry-Lookahead)</li></ul></div>
+</div>
+</section>
+
+<!-- ==================== MODULE 04: COMPARATORS, DECODERS & ENCODERS ==================== -->
+<section id="m4" data-t="04 Comp / Dec / Enc" style="--h:252">
+<h2><span class="num">04</span>Comparators, Decoders &amp; Encoders</h2>
+
+<h3>4.1 Magnitude Comparators (1-Bit, 2-Bit, 4-Bit &amp; 8-Bit Cascading)</h3>
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p>A <b>digital thermostat</b> compares room temperature (<e>A</e>) with your setpoint (<e>B</e>). If <e>A &lt; B</e>, the heater turns ON; if <e>A = B</e>, it holds steady.</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">1-BIT COMPARATOR EQUATIONS</b>
+    <p>• <e>(A &lt; B) = <n>A</n>B</e> &nbsp;|&nbsp; • <e>(A &gt; B) = A<n>B</n></e><br>
+    • <e>(A = B) = AB + <n>A</n><n>B</n> = A ⊙ B</e> (XNOR) &nbsp;or&nbsp; <e><n><n>A</n>B + A<n>B</n></n></e> (NOR of the other two).</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="fig">
+    <table>
+      <tr><th>A</th><th>B</th><th>A = B</th><th>A &lt; B</th><th>A &gt; B</th></tr>
+      <tr class="hl"><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td><b>1</b></td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td></tr>
+      <tr class="hl"><td>1</td><td>1</td><td><b>1</b></td><td>0</td><td>0</td></tr>
+    </table>
+    <small>1-Bit Magnitude Comparator Truth Table</small>
+  </div>
+  <div class="fig" style="flex:1 1 380px">
+    <svg viewBox="0 0 500 140" width="500" height="140" role="img" aria-label="8-bit cascaded magnitude comparator">
+      <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor"/></marker></defs>
+      <g stroke="currentColor" stroke-width="2" fill="none" font-family="JetBrains Mono,monospace" font-size="10.5">
+        <rect x="85" y="18" width="135" height="98" rx="8" fill="var(--t)"/>
+        <text x="152" y="38" stroke="none" font-weight="700" text-anchor="middle">LSB 4-Bit (74HC85)</text>
+        <text x="152" y="54" stroke="none" class="t" text-anchor="middle">A0..A3 vs B0..B3</text>
+        <rect x="295" y="18" width="135" height="98" rx="8" fill="var(--t)"/>
+        <text x="362" y="38" stroke="none" font-weight="700" text-anchor="middle">MSB 4-Bit (74HC85)</text>
+        <text x="362" y="54" stroke="none" class="t" text-anchor="middle">A4..A7 vs B4..B7</text>
+        <text x="6" y="72" stroke="none">0 →</text><line x1="34" y1="68" x2="83" y2="68"/><text x="90" y="72" stroke="none" class="t">A&gt;B</text>
+        <text x="6" y="90" stroke="none" style="fill:var(--a);font-weight:700">1 →</text><line x1="34" y1="86" x2="83" y2="86" stroke="var(--a)"/><text x="90" y="90" stroke="none" class="t">A=B</text>
+        <text x="6" y="108" stroke="none">0 →</text><line x1="34" y1="104" x2="83" y2="104"/><text x="90" y="108" stroke="none" class="t">A&lt;B</text>
+        <line x1="220" y1="68" x2="292" y2="68" marker-end="url(#arr3)"/>
+        <line x1="220" y1="86" x2="292" y2="86" stroke="var(--a)" marker-end="url(#arr3)"/>
+        <line x1="220" y1="104" x2="292" y2="104" marker-end="url(#arr3)"/>
+        <line x1="430" y1="68" x2="462" y2="68"/><text x="466" y="72" stroke="none">A&gt;B</text>
+        <line x1="430" y1="86" x2="462" y2="86" stroke="var(--a)"/><text x="466" y="90" stroke="none">A=B</text>
+        <line x1="430" y1="104" x2="462" y2="104"/><text x="466" y="108" stroke="none">A&lt;B</text>
+      </g>
+    </svg>
+    <small>8-Bit Cascading: Tie LSB stage cascading inputs to (A=B)=1, (A&gt;B)=0, (A&lt;B)=0; feed LSB outputs into MSB stage.</small>
+  </div>
+</div>
+<p><b>2-Bit Examples:</b> <code>10</code> vs <code>10</code> → <e>A = B</e> HIGH (all bit pairs XNOR to 1: <e>(A<sub>1</sub>⊙B<sub>1</sub>)(A<sub>0</sub>⊙B<sub>0</sub>)</e>). <code>11</code> vs <code>10</code> → MSB ties (<e>1=1</e>), LSB has <e>1 &gt; 0</e>, so <e>A &gt; B</e> HIGH.</p>
+
+<h3>4.2 Decoders (Basic, 4-to-16, BCD-to-Decimal &amp; BCD-to-7-Segment)</h3>
+<ul>
+  <li><b>Definition:</b> Detects a specific <e>n</e>-bit binary code on its <e>n</e> inputs and activates <b>1</b> (or more, for display drivers) of up to <e>2<sup>n</sup></e> output lines. Real-life uses: <b>RAM address selection</b> and <b>digital clock displays</b>.</li>
+  <li><b>Active-HIGH vs Active-LOW:</b> Use <b>AND gates</b> for Active-HIGH outputs; use <b>NAND gates</b> for Active-LOW outputs.</li>
+  <li><b>Decoding Rule:</b> To decode a specific binary pattern (Active-HIGH), <b>complement every bit that is <code>0</code></b> and AND them together:
+    <br>• Decode <code>1001</code> → <e>X = A<sub>3</sub><n>A<sub>2</sub></n><n>A<sub>1</sub></n>A<sub>0</sub></e> &nbsp;|&nbsp; Decode <code>1011</code> → <e>X = A<sub>3</sub><n>A<sub>2</sub></n>A<sub>1</sub>A<sub>0</sub></e>
+    <br>• Practice: <code>1101</code> → <e>A<sub>3</sub>A<sub>2</sub><n>A<sub>1</sub></n>A<sub>0</sub></e> &nbsp;|&nbsp; <code>1110</code> → <e>A<sub>3</sub>A<sub>2</sub>A<sub>1</sub><n>A<sub>0</sub></n></e>.
+  </li>
+  <li><b>Standard Decoder Types:</b>
+    <br>1. <b>4-to-16 Decoder (1-of-16):</b> 4 inputs, <e>2<sup>4</sup> = 16</e> outputs (16 AND/NAND gates).
+    <br>2. <b>BCD-to-Decimal Decoder (4-to-10 / 1-of-10):</b> Decodes 4-bit BCD (<code>0000</code>–<code>1001</code>) into 10 decimal lines (<code>0–9</code>); invalid codes <code>1010–1111</code> activate none.
+    <br>3. <b>BCD-to-7-Segment Decoder:</b> Accepts 4-bit BCD and activates multiple segment outputs (<code>a–g</code>) simultaneously to illuminate decimal digits.
+  </li>
+</ul>
+<div class="tw">
+<table>
+  <tr><th>Decimal</th><th>A<sub>3</sub> A<sub>2</sub> A<sub>1</sub> A<sub>0</sub></th><th>Decoding Function</th><th>Decimal</th><th>A<sub>3</sub> A<sub>2</sub> A<sub>1</sub> A<sub>0</sub></th><th>Decoding Function</th></tr>
+  <tr><td><b>0</b></td><td>0 0 0 0</td><td><e><n>A</n><sub>3</sub><n>A</n><sub>2</sub><n>A</n><sub>1</sub><n>A</n><sub>0</sub></e></td><td><b>5</b></td><td>0 1 0 1</td><td><e><n>A</n><sub>3</sub>A<sub>2</sub><n>A</n><sub>1</sub>A<sub>0</sub></e></td></tr>
+  <tr><td><b>1</b></td><td>0 0 0 1</td><td><e><n>A</n><sub>3</sub><n>A</n><sub>2</sub><n>A</n><sub>1</sub>A<sub>0</sub></e></td><td><b>6</b></td><td>0 1 1 0</td><td><e><n>A</n><sub>3</sub>A<sub>2</sub>A<sub>1</sub><n>A</n><sub>0</sub></e></td></tr>
+  <tr><td><b>2</b></td><td>0 0 1 0</td><td><e><n>A</n><sub>3</sub><n>A</n><sub>2</sub>A<sub>1</sub><n>A</n><sub>0</sub></e></td><td><b>7</b></td><td>0 1 1 1</td><td><e><n>A</n><sub>3</sub>A<sub>2</sub>A<sub>1</sub>A<sub>0</sub></e></td></tr>
+  <tr><td><b>3</b></td><td>0 0 1 1</td><td><e><n>A</n><sub>3</sub><n>A</n><sub>2</sub>A<sub>1</sub>A<sub>0</sub></e></td><td><b>8</b></td><td>1 0 0 0</td><td><e>A<sub>3</sub><n>A</n><sub>2</sub><n>A</n><sub>1</sub><n>A</n><sub>0</sub></e></td></tr>
+  <tr><td><b>4</b></td><td>0 1 0 0</td><td><e><n>A</n><sub>3</sub>A<sub>2</sub><n>A</n><sub>1</sub><n>A</n><sub>0</sub></e></td><td><b>9</b></td><td>1 0 0 1</td><td><e>A<sub>3</sub><n>A</n><sub>2</sub><n>A</n><sub>1</sub>A<sub>0</sub></e></td></tr>
+</table>
+</div>
+
+<h3>4.3 Encoders (Decimal-to-BCD &amp; Keypad Application)</h3>
+<p>An <b>encoder</b> is the reverse of a decoder—converting up to <e>2<sup>n</sup></e> active input lines (e.g., calculator keypad keys <code>0–9</code>) into an <e>n</e>-bit binary/BCD code. A <b>Priority Encoder</b> resolves simultaneous key presses by encoding only the highest-priority active input.</p>
+<div class="box">
+  <b>Decimal-to-BCD Encoder OR-Gate Equations (Memorize for Exam!):</b><br>
+  • <e>A<sub>0</sub> (LSB) = 1 + 3 + 5 + 7 + 9</e><br>
+  • <e>A<sub>1</sub> = 2 + 3 + 6 + 7</e><br>
+  • <e>A<sub>2</sub> = 4 + 5 + 6 + 7</e><br>
+  • <e>A<sub>3</sub> (MSB) = 8 + 9</e><br>
+  <i>Note:</i> Key <code>0</code> needs <b>no gate connection</b>—when no key (or <code>0</code>) is pressed, all OR gates output <code>0</code>, automatically producing BCD <code>0000</code>!
+</div>
+</section>
+
+<!-- ==================== MODULE 05: MUX & DEMUX ==================== -->
+<section id="m5" data-t="05 MUX &amp; DEMUX" style="--h:208">
+<h2><span class="num">05</span>Multiplexers (MUX) &amp; Demultiplexers (DEMUX)</h2>
+
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p><b>MUX:</b> Like a <b>TV HDMI selector</b>—4 input cables enter, and your remote (Select lines) chooses <b>1</b> to display on the single screen.<br>
+    <b>DEMUX:</b> Like a <b>postal sorting belt</b>—1 conveyor belt of letters arrives, and the zip code (Select lines) routes each letter to <b>1</b> of many output bins.</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">TECHNICAL EQUATIONS</b>
+    <p><b>4:1 MUX (<e>2<sup>n</sup></e> data + <e>n</e> select → 1 out):</b><br>
+    <e>Y = D<sub>0</sub><n>S</n><sub>1</sub><n>S</n><sub>0</sub> + D<sub>1</sub><n>S</n><sub>1</sub>S<sub>0</sub> + D<sub>2</sub>S<sub>1</sub><n>S</n><sub>0</sub> + D<sub>3</sub>S<sub>1</sub>S<sub>0</sub></e><br>
+    <b>1:4 DEMUX (1 data + <e>n</e> select → <e>2<sup>n</sup></e> outs):</b><br>
+    <e>Y<sub>0</sub> = D<n>S</n><sub>1</sub><n>S</n><sub>0</sub></e>, <e>Y<sub>1</sub> = D<n>S</n><sub>1</sub>S<sub>0</sub></e>, <e>Y<sub>2</sub> = DS<sub>1</sub><n>S</n><sub>0</sub></e>, <e>Y<sub>3</sub> = DS<sub>1</sub>S<sub>0</sub></e>.</p>
+  </div>
+</div>
+
+<div class="fig">
+  <svg viewBox="0 0 640 145" width="640" height="145" role="img" aria-label="4:1 MUX and 1:4 DEMUX block diagrams">
+    <g stroke="currentColor" stroke-width="2" fill="var(--t)" font-family="JetBrains Mono,monospace" font-size="11">
+      <polygon points="85,18 165,36 165,94 85,112"/>
+      <text x="125" y="69" stroke="none" font-weight="700" text-anchor="middle">4 : 1 MUX</text>
+      <line x1="45" y1="30" x2="85" y2="30"/><text x="24" y="34" stroke="none">D0</text>
+      <line x1="45" y1="52" x2="85" y2="52"/><text x="24" y="56" stroke="none">D1</text>
+      <line x1="45" y1="74" x2="85" y2="74"/><text x="24" y="78" stroke="none">D2</text>
+      <line x1="45" y1="96" x2="85" y2="96"/><text x="24" y="100" stroke="none">D3</text>
+      <line x1="165" y1="65" x2="210" y2="65"/><text x="216" y="69" stroke="none" font-weight="700">Y</text>
+      <line x1="112" y1="106" x2="112" y2="128"/><line x1="138" y1="100" x2="138" y2="128"/>
+      <text x="125" y="141" stroke="none" text-anchor="middle">S1 &nbsp; S0</text>
+
+      <polygon points="415,36 495,18 495,112 415,94"/>
+      <text x="455" y="69" stroke="none" font-weight="700" text-anchor="middle">1 : 4 DEMUX</text>
+      <line x1="365" y1="65" x2="415" y2="65"/><text x="332" y="69" stroke="none" font-weight="700">Din</text>
+      <line x1="495" y1="30" x2="535" y2="30"/><text x="542" y="34" stroke="none">Y0 = Din·S1'S0'</text>
+      <line x1="495" y1="52" x2="535" y2="52"/><text x="542" y="56" stroke="none">Y1 = Din·S1'S0</text>
+      <line x1="495" y1="74" x2="535" y2="74"/><text x="542" y="78" stroke="none">Y2 = Din·S1S0'</text>
+      <line x1="495" y1="96" x2="535" y2="96"/><text x="542" y="100" stroke="none">Y3 = Din·S1S0</text>
+      <line x1="442" y1="100" x2="442" y2="128"/><line x1="468" y1="106" x2="468" y2="128"/>
+      <text x="455" y="141" stroke="none" text-anchor="middle">S1 &nbsp; S0</text>
+    </g>
+  </svg>
+  <small>4:1 MUX (also 8:1 MUX like 74HC151 uses 3 select lines S2 S1 S0) and 1:4 DEMUX.</small>
+</div>
+
+<div class="tw">
+<table>
+  <tr><th>Data Input</th><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>Y<sub>3</sub></th><th>Y<sub>2</sub></th><th>Y<sub>1</sub></th><th>Y<sub>0</sub></th><th>DEMUX Active Equation</th></tr>
+  <tr><td>D</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>D</b></td><td><e>Y<sub>0</sub> = D<n>S</n><sub>1</sub><n>S</n><sub>0</sub></e></td></tr>
+  <tr><td>D</td><td>0</td><td>1</td><td>0</td><td>0</td><td><b>D</b></td><td>0</td><td><e>Y<sub>1</sub> = D<n>S</n><sub>1</sub>S<sub>0</sub></e></td></tr>
+  <tr><td>D</td><td>1</td><td>0</td><td>0</td><td><b>D</b></td><td>0</td><td>0</td><td><e>Y<sub>2</sub> = DS<sub>1</sub><n>S</n><sub>0</sub></e></td></tr>
+  <tr><td>D</td><td>1</td><td>1</td><td><b>D</b></td><td>0</td><td>0</td><td>0</td><td><e>Y<sub>3</sub> = DS<sub>1</sub>S<sub>0</sub></e></td></tr>
+</table>
+</div>
+
+<div class="tip">
+  <b>Two High-Yield Theory Exam Tricks:</b><br>
+  1. <b>MUX as a Universal Logic Generator:</b> Any 3-variable truth table <e>F(A,B,C)</e> can be built with a single 8:1 MUX (<code>74HC151</code>)—connect <e>A,B,C</e> to select lines <e>S<sub>2</sub>S<sub>1</sub>S<sub>0</sub></e> and tie each data input <e>D<sub>i</sub></e> to <code>1</code> (if minterm <e>m<sub>i</sub></e> is in <e>F</e>) or <code>0</code> otherwise! For waveform questions, read <e>S<sub>1</sub>S<sub>0</sub></e> in each time slice and copy that <e>D<sub>i</sub></e> directly to <e>Y</e>.<br>
+  2. <b>Decoder as a DEMUX:</b> A <b>4-to-16 decoder</b> becomes a <b>1-to-16 DEMUX</b> by using its 4 code inputs as <b>select lines</b> and its <b>Enable input</b> as the <b>serial data input</b>!
+</div>
+
+<h3>5.1 Interactive 4:1 MUX &amp; 1:4 DEMUX Logic Visualizer</h3>
+<div class="ex" id="muxsim">
+  <div class="ab">
+    <label>S<sub>1</sub> (MSB) = <button type="button" class="tg" id="ms1">0</button></label>
+    <label>S<sub>0</sub> (LSB) = <button type="button" class="tg" id="ms0">0</button></label>
+    <label>D<sub>0</sub> = <button type="button" class="tg on" id="md0">1</button></label>
+    <label>D<sub>1</sub> = <button type="button" class="tg" id="md1">0</button></label>
+    <label>D<sub>2</sub> = <button type="button" class="tg on" id="md2">1</button></label>
+    <label>D<sub>3</sub> = <button type="button" class="tg" id="md3">0</button></label>
+    <label>DEMUX D<sub>in</sub> = <button type="button" class="tg on" id="mdin">1</button></label>
+  </div>
+  <div class="mg ok" id="muxout" data-l="ROUTING EVALUATION"></div>
+</div>
+
+<div class="link">Everything in Modules 01–05 is memoryless <b>combinational logic</b>. Next, we add feedback loops to store 1 bit of memory—entering <b>Sequential Logic</b>!</div>
+</section>
+
+<!-- ==================== MODULE 06: SEQUENTIAL LOGIC & LATCHES ==================== -->
+<section id="m6" data-t="06 Latches" style="--h:265">
+<h2><span class="num">06</span>Sequential Logic &amp; Latches</h2>
+
+<h3>6.1 Combinational vs. Sequential Logic Circuits</h3>
+<span class="fx">Sequential Circuit = Combinational Logic + Memory Elements (with Feedback)</span>
+<div class="tw">
+<table>
+  <tr><th>Feature</th><th>Combinational Circuits</th><th>Sequential Circuits</th></tr>
+  <tr><td><b>Output depends on</b></td><td>Present inputs <b>only</b></td><td>Present inputs <b>+ past state</b></td></tr>
+  <tr><td><b>Memory &amp; Feedback</b></td><td>No memory, no feedback path</td><td>Has memory elements + state feedback</td></tr>
+  <tr><td><b>Examples</b></td><td>Adders, Comparators, Decoders, MUX</td><td>Latches, Flip-Flops, Shift Registers, Counters</td></tr>
+</table>
+</div>
+
+<h3>6.2 What Is a Latch? &amp; Latch vs. Flip-Flop (Crucial!)</h3>
+<p>A <b>latch</b> is a bistable storage device holding <b>1 bit</b> (<code>0</code> or <code>1</code>) via cross-coupled feedback. Its two stable states are <b>SET</b> (<e>Q=1, <n>Q</n>=0</e>) and <b>RESET</b> (<e>Q=0, <n>Q</n>=1</e>); in <b>HOLD</b> it retains the stored bit after the input pulse ends.</p>
+<div class="dual">
+  <div class="pane">
+    <b class="tag">LATCH = WINDOW BLIND (LEVEL-SENSITIVE)</b>
+    <p>While Enable is HIGH (<code>EN = 1</code>), the blind is open—the latch is <b>transparent</b> and output <e>Q</e> continuously tracks input changes. When <code>EN = 0</code>, the blind closes and freezes the last value.</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">FLIP-FLOP = CAMERA SHUTTER (EDGE-TRIGGERED)</b>
+    <p>Takes a snapshot <b>only at the exact instant</b> of an active clock edge (rising ↑ or falling ↓ of <code>CLK</code>). Changes before or after that edge are completely ignored—immune to mid-pulse glitches.</p>
+  </div>
+</div>
+
+<div class="fig">
+  <svg viewBox="0 0 582 182" width="582" role="img" aria-label="Timing comparison of transparent D latch vs rising-edge D flip-flop">
+    <text x="5" y="29">CLK / EN</text><path class="w" d="M75 35 h54 V13 h64 V35 h64 V13 h64 V35 h64 V13 h64 V35 h64"/>
+    <text x="5" y="74">D input</text><path class="w" d="M75 80 h22 V58 h64 V80 h128 V58 h96 V80 h128"/>
+    <text x="5" y="119">Q (Latch)</text><path class="w" d="M75 125 h54 V103 h32 V125 h128 V103 h32 V125 h192"/>
+    <text x="5" y="164">Q (FF ↑)</text><path class="w" d="M75 170 h54 V148 h128 V170 h256"/>
+    <path stroke="var(--mu)" stroke-dasharray="4 4" d="M129 10V176 M257 10V176 M385 10V176"/>
+  </svg>
+  <small>During pulse 1, D drops mid-pulse: the transparent Latch drops immediately with D, while the rising-edge Flip-Flop holds 1 until the next rising edge ↑.</small>
+</div>
+
+<div class="draw">
+  <b>How to Draw Latch vs. Flip-Flop Timing Diagrams:</b><br>
+  • <b>For a Latch:</b> Lightly shade every interval where <code>EN = 1</code>. Inside shaded regions, copy <code>D</code> (or follow S/R) directly onto <code>Q</code>. Outside shaded regions (<code>EN = 0</code>), draw a flat horizontal line holding the last level.<br>
+  • <b>For a Flip-Flop:</b> Draw vertical dashed lines <b>only</b> at triggering edges (↑ for positive-edge, ↓ for negative-edge). At each dashed line, sample the inputs right before the edge, update <code>Q</code>, and keep <code>Q</code> completely flat until the next dashed line.
+</div>
+
+<h3>6.3 SR Latches: NAND (Active-Low) &amp; NOR (Active-High)</h3>
+<div class="row">
+  <div class="fig">
+    <svg viewBox="0 0 380 165" width="350" role="img" aria-label="Cross-coupled NOR SR Latch">
+      <rect class="b" x="130" y="16" width="80" height="44" rx="12"/><text x="170" y="43" text-anchor="middle">NOR</text>
+      <rect class="b" x="130" y="104" width="80" height="44" rx="12"/><text x="170" y="131" text-anchor="middle">NOR</text>
+      <path class="s" d="M45 28H130M45 136H130M210 38H335M210 126H335M250 38V92H102V116H130M250 126V72H102V48H130"/>
+      <text x="16" y="33">R</text><text x="16" y="141">S</text><text x="342" y="43">Q</text><text x="342" y="131">Q̄</text>
+    </svg>
+    <small>NOR SR Latch (Active-HIGH: R on top gate → Q, S on bottom gate → Q̄)</small>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 380 165" width="350" role="img" aria-label="Cross-coupled NAND SR Latch">
+      <rect class="b" x="130" y="16" width="80" height="44" rx="12"/><text x="170" y="43" text-anchor="middle">NAND</text>
+      <rect class="b" x="130" y="104" width="80" height="44" rx="12"/><text x="170" y="131" text-anchor="middle">NAND</text>
+      <path class="s" d="M45 28H130M45 136H130M210 38H335M210 126H335M250 38V92H102V116H130M250 126V72H102V48H130"/>
+      <text x="12" y="33">S̄</text><text x="12" y="141">R̄</text><text x="342" y="43">Q</text><text x="342" y="131">Q̄</text>
+    </svg>
+    <small>NAND SR Latch (Active-LOW: S̄ on top gate → Q, R̄ on bottom gate → Q̄)</small>
+  </div>
+</div>
+<div class="tw">
+<table>
+  <tr><th>S</th><th>R</th><th>NOR Latch (Active-HIGH)</th><th>NAND Latch (Active-LOW)</th></tr>
+  <tr><td>0</td><td>0</td><td><b>Hold</b> (<e>Q<sub>prev</sub></e>)</td><td><b>Invalid / Forbidden</b> (<e>Q = <n>Q</n> = 1</e>)</td></tr>
+  <tr><td>0</td><td>1</td><td><b>Reset</b> (<e>Q = 0, <n>Q</n> = 1</e>)</td><td><b>Set</b> (<e>Q = 1, <n>Q</n> = 0</e>)</td></tr>
+  <tr><td>1</td><td>0</td><td><b>Set</b> (<e>Q = 1, <n>Q</n> = 0</e>)</td><td><b>Reset</b> (<e>Q = 0, <n>Q</n> = 1</e>)</td></tr>
+  <tr><td>1</td><td>1</td><td><b>Invalid / Forbidden</b> (<e>Q = <n>Q</n> = 0</e>)</td><td><b>Hold</b> (<e>Q<sub>prev</sub></e>)</td></tr>
+</table>
+</div>
+
+<h3>6.4 Gated SR Latch &amp; Gated D Latch</h3>
+<ul>
+  <li><b>Gated SR Latch:</b> Adds an <code>EN</code> input via two steering gates. When <code>EN = 0</code> → Hold; when <code>EN = 1</code> → responds to S and R normally (<e>S=1, R=0 →</e> Set; <e>S=0, R=1 →</e> Reset; <e>S=R=1 →</e> Invalid).
+    <br>• <i>Lecture Example 7-2 (Initially RESET):</i> 1st <code>EN</code> pulse (<code>S=1, R=0</code>) → <e>Q</e> HIGH; 2nd pulse (<code>S=0, R=1</code>) → <e>Q</e> LOW; 3rd pulse (<code>S=1, R=0</code>) → <e>Q</e> HIGH; 4th pulse (<code>S=0, R=0</code>) → <e>Q</e> holds HIGH.
+  </li>
+  <li><b>Gated D Latch:</b> Eliminates the invalid <e>S=R=1</e> state by connecting <e>D</e> to <e>S</e> and <e><n>D</n></e> (via inverter) to <e>R</e>. When <code>EN = 0</code> → Hold; when <code>EN = 1</code> → <e>Q = D</e>.
+    <br>• <i>Lecture Figure 7-11:</i> During short <code>EN</code> pulses, <e>Q</e> captures <e>D</e> and holds it; while <code>EN</code> stays continuously HIGH, <e>Q</e> mirrors <e>D</e> in real time.
+  </li>
+</ul>
+<div class="trap"><b>Slide Errata Shield (Gated SR Latch):</b> One lecture slide draws NAND steering gates feeding a NOR latch core. That combination is invalid because when <code>EN = 0</code>, both NAND gates output <code>1</code>, driving a NOR core into the invalid <e>Q = <n>Q</n> = 0</e> state! Valid gated SR pairs are <b>AND steering + NOR core</b> or <b>NAND steering + NAND core</b>.</div>
+</section>
+
+<!-- ==================== MODULE 07: FLIP-FLOPS ==================== -->
+<section id="m7" data-t="07 Flip-Flops" style="--h:170">
+<h2><span class="num">07</span>Edge-Triggered Flip-Flops (SR, JK, D, T)</h2>
+
+<div class="how">
+  Follow the 5-part study flow for every flip-flop: <b>Circuit → Truth Table → Characteristic Table → Excitation Table → Characteristic Equation (K-Map Derivation)</b>. Remember: <b>Characteristic</b> = analysis (inputs + <e>Q<sub>n</sub></e> → <e>Q<sub>n+1</sub></e>); <b>Excitation</b> = design (desired <e>Q<sub>n</sub> → Q<sub>n+1</sub></e> → needed inputs).
+</div>
+
+<h3>7.1 Master Flip-Flop Summary &amp; Excitation Table</h3>
+<div class="tw">
+<table>
+  <tr><th>Flip-Flop</th><th>Inputs</th><th>Characteristic Equation</th><th>Truth Table Behaviour</th><th>Key Trait</th></tr>
+  <tr><td><b>SR</b></td><td>S, R</td><td><e>Q<sub>n+1</sub> = S + <n>R</n>Q<sub>n</sub> &nbsp;(SR=0)</e></td><td>00 Hold, 01 Reset, 10 Set, 11 Invalid</td><td>Has forbidden state <e>S=R=1</e></td></tr>
+  <tr><td><b>JK</b></td><td>J, K</td><td><e>Q<sub>n+1</sub> = J<n>Q</n><sub>n</sub> + <n>K</n>Q<sub>n</sub></e></td><td>00 Hold, 01 Reset, 10 Set, <b>11 Toggle</b></td><td>Universal, no invalid state</td></tr>
+  <tr><td><b>D</b></td><td>D</td><td><e>Q<sub>n+1</sub> = D</e></td><td>Copies <e>D</e> at active clock edge</td><td>Data storage &amp; shift registers</td></tr>
+  <tr><td><b>T</b></td><td>T</td><td><e>Q<sub>n+1</sub> = T ⊕ Q<sub>n</sub></e></td><td>T=0 Hold, T=1 Toggle (<e><n>Q</n><sub>n</sub></e>)</td><td>Counters &amp; ÷2 frequency dividers</td></tr>
+</table>
+</div>
+
+<div class="tw">
+<table>
+  <tr><th>Present <e>Q<sub>n</sub></e></th><th>Next <e>Q<sub>n+1</sub></e></th><th>Transition</th><th>S</th><th>R</th><th>J</th><th>K</th><th>D</th><th>T</th></tr>
+  <tr><td>0</td><td>0</td><td>Hold 0</td><td>0</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td></tr>
+  <tr class="on"><td>0</td><td>1</td><td>Set (0 → 1)</td><td>1</td><td>0</td><td>1</td><td>X</td><td>1</td><td>1</td></tr>
+  <tr class="on"><td>1</td><td>0</td><td>Reset (1 → 0)</td><td>0</td><td>1</td><td>X</td><td>1</td><td>0</td><td>1</td></tr>
+  <tr><td>1</td><td>1</td><td>Hold 1</td><td>X</td><td><b>0</b></td><td>X</td><td>0</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+<div class="trap"><b>Handwritten Notes Errata Alert:</b> In the <e>1 → 1</e> row of the SR excitation table, the true entry is <b><e>S = X, R = 0</e></b> (because <e>R=1</e> would force Reset to 0!). Double-check this before counter design questions.</div>
+
+<h3>7.2 Deriving Characteristic Equations with K-Maps (Exam Favorite!)</h3>
+<p>Order the 3-variable K-map as <b><e>SR \ Q<sub>n</sub></e></b> (or <b><e>JK \ Q<sub>n</sub></e></b>) using Gray code rows <code>00, 01, 11, 10</code>:</p>
+<div class="row">
+  <div class="fig">
+    <b>SR Flip-Flop K-Map (AB = SR, C = Q<sub>n</sub>)</b>
+    <div class="km" data-k='{"v":3,"o":[1,4,5],"d":[6,7],"g":[[[4,5,6,7],"A (S)"],[[1,5],"B′C (R′Qn)"]]}'></div>
+    <small>Quad (S=1, using X at SR=11) → <b>S</b>; Pair → <b><n>R</n>Q<sub>n</sub></b>. Equation: <b>Q<sub>n+1</sub> = S + <n>R</n>Q<sub>n</sub></b></small>
+  </div>
+  <div class="fig">
+    <b>JK Flip-Flop K-Map (AB = JK, C = Q<sub>n</sub>)</b>
+    <div class="km" data-k='{"v":3,"o":[1,4,5,6],"g":[[[4,6],"AC′ (JQn′)"],[[1,5],"B′C (K′Qn)"]]}'></div>
+    <small>Pair (J=1, Q<sub>n</sub>=0) → <b>J<n>Q</n><sub>n</sub></b>; Pair (K=0, Q<sub>n</sub>=1) → <b><n>K</n>Q<sub>n</sub></b>. Equation: <b>Q<sub>n+1</sub> = J<n>Q</n><sub>n</sub> + <n>K</n>Q<sub>n</sub></b></small>
+  </div>
+</div>
+
+<h3>7.3 JK Toggle Proof, Race-Around Condition &amp; Conversions</h3>
+<div class="box">
+  <b>How JK Toggle Works (Feedback Proof):</b> Feedback wires connect <e><n>Q</n></e> to the 3-input <e>J</e> NAND gate and <e>Q</e> to the 3-input <e>K</e> NAND gate.<br>
+  • <b>Case 1 (<e>J=K=1, Q<sub>n</sub>=1, <n>Q</n><sub>n</sub>=0</e>):</b> Top (<e>J</e>) NAND sees <code>0</code> from <e><n>Q</n></e> → outputs <code>1</code>; bottom (<e>K</e>) NAND sees all <code>1</code>s → outputs <code>0</code> → core resets to <b><e>Q<sub>n+1</sub> = 0</e></b>.<br>
+  • <b>Case 2 (<e>J=K=1, Q<sub>n</sub>=0, <n>Q</n><sub>n</sub>=1</e>):</b> Top (<e>J</e>) NAND sees all <code>1</code>s → outputs <code>0</code>; bottom (<e>K</e>) NAND outputs <code>1</code> → core sets to <b><e>Q<sub>n+1</sub> = 1</e></b>.<br>
+  <b>Race-Around Condition:</b> In a level-triggered JK flip-flop with <e>J=K=1</e>, if clock pulse width exceeds propagation delay (<e>t<sub>W</sub> &gt; t<sub>pd</sub></e>), the output toggles repeatedly (<e>0→1→0…</e>) while CLK is HIGH. <b>Solutions:</b> Edge-triggering or Master-Slave architecture.
+</div>
+
+<div class="fig">
+  <svg viewBox="0 0 680 125" width="680" height="125" role="img" aria-label="Flip-Flop conversions: D from SR and D/T from JK">
+    <g stroke="currentColor" stroke-width="2" fill="none" font-family="JetBrains Mono,monospace" font-size="11">
+      <text x="165" y="16" stroke="none" font-weight="700" text-anchor="middle">D Flip-Flop from SR (S = D, R = D̄)</text>
+      <rect x="145" y="30" width="84" height="76" rx="8" fill="var(--t)"/>
+      <text x="155" y="48" stroke="none">S</text><text x="155" y="96" stroke="none">R</text>
+      <text x="212" y="48" stroke="none">Q</text><text x="208" y="96" stroke="none">Q̄</text>
+      <polygon points="145,64 155,70 145,76" fill="currentColor"/>
+      <line x1="35" y1="44" x2="145" y2="44"/><text x="20" y="48" stroke="none" font-weight="700">D</text>
+      <path d="M62 44 V92 H82"/><circle cx="62" cy="44" r="3" fill="currentColor" stroke="none"/>
+      <polygon points="82,82 82,102 104,92" fill="var(--cd)"/><circle cx="108" cy="92" r="3.5" fill="var(--cd)"/>
+      <line x1="112" y1="92" x2="145" y2="92"/>
+      <line x1="35" y1="70" x2="145" y2="70"/><text x="12" y="74" stroke="none">CLK</text>
+      <line x1="229" y1="44" x2="265" y2="44"/><line x1="229" y1="92" x2="265" y2="92"/>
+
+      <line x1="340" y1="12" x2="340" y2="115" stroke="var(--gr)" stroke-dasharray="4 4"/>
+
+      <text x="515" y="16" stroke="none" font-weight="700" text-anchor="middle">D from JK (J=D, K=D̄) · T from JK (J=K=T)</text>
+      <rect x="495" y="30" width="84" height="76" rx="8" fill="var(--t)"/>
+      <text x="505" y="48" stroke="none">J</text><text x="505" y="96" stroke="none">K</text>
+      <text x="562" y="48" stroke="none">Q</text><text x="558" y="96" stroke="none">Q̄</text>
+      <polygon points="495,64 505,70 495,76" fill="currentColor"/>
+      <line x1="385" y1="44" x2="495" y2="44"/><text x="370" y="48" stroke="none" font-weight="700">D</text>
+      <path d="M412 44 V92 H432"/><circle cx="412" cy="44" r="3" fill="currentColor" stroke="none"/>
+      <polygon points="432,82 432,102 454,92" fill="var(--cd)"/><circle cx="458" cy="92" r="3.5" fill="var(--cd)"/>
+      <line x1="462" y1="92" x2="495" y2="92"/>
+      <line x1="385" y1="70" x2="495" y2="70"/><text x="362" y="74" stroke="none">CLK</text>
+      <line x1="579" y1="44" x2="615" y2="44"/><line x1="579" y1="92" x2="615" y2="92"/>
+    </g>
+  </svg>
+  <small>Asynchronous overrides: Active-LOW Preset (PRĒ) immediately sets Q=1 and Clear (CLR̄) immediately resets Q=0 regardless of CLK.</small>
+</div>
+
+<h3>7.4 Interactive Flip-Flop State &amp; Equation Simulator</h3>
+<div class="ex" id="ffsim">
+  <div class="ab">
+    <label>Type <select id="fft"><option value="JK" selected>JK Flip-Flop</option><option value="SR">SR Flip-Flop</option><option value="D">D Flip-Flop</option><option value="T">T Flip-Flop</option></select></label>
+    <label id="ffl1">J = <button type="button" class="tg" id="ffi1">1</button></label>
+    <label id="ffl2">K = <button type="button" class="tg" id="ffi2">1</button></label>
+    <label>Present Q<sub>n</sub> = <button type="button" class="tg" id="ffq">0</button></label>
+    <button type="button" class="sa" id="ffclk">Pulse Clock Edge (↑)</button>
+  </div>
+  <div class="mg ok" id="ffout" data-l="NEXT STATE EVALUATION"></div>
+</div>
+</section>
+
+<!-- ==================== MODULE 08: SHIFT REGISTERS ==================== -->
+<section id="m8" data-t="08 Shift Registers" style="--h:220">
+<h2><span class="num">08</span>Shift Registers (SISO, SIPO, PISO, PIPO &amp; Ring/Johnson)</h2>
+
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p>A shift register is a <b>conveyor belt</b> holding bits—each clock edge moves every bit one flip-flop to the right (or left). Used inside <b>USB/serial links</b> (converting parallel CPU data to 1-wire serial and back) and <b>digital time delays</b>.</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">STORAGE CAPACITY &amp; TIMING</b>
+    <p>Each D flip-flop stores <b>1 bit</b>, so <e>N</e> flip-flops = <e>N</e>-bit capacity sharing a common <code>CLK</code> and asynchronous <e><n>CLR</n></e>.<br>
+    <b>SISO Time Delay:</b> <e>Δt = N / f = N · T</e> (e.g., 4 bits at 1 MHz → 4 µs delay).</p>
+  </div>
+</div>
+
+<h3>8.1 The 7 Shift Register Movement Types &amp; 4 Core Architectures</h3>
+<div class="chips">
+  <span>1. Serial-In / Shift-Right / Serial-Out</span>
+  <span>2. Serial-In / Shift-Left / Serial-Out</span>
+  <span>3. Parallel-In / Serial-Out (PISO)</span>
+  <span>4. Serial-In / Parallel-Out (SIPO)</span>
+  <span>5. Parallel-In / Parallel-Out (PIPO)</span>
+  <span>6. Rotate Right (Ring)</span>
+  <span>7. Rotate Left</span>
+</div>
+
+<div class="fig">
+  <svg viewBox="0 0 600 155" width="580" role="img" aria-label="4-bit SISO shift register using D flip-flops">
+    <rect class="b" x="55" y="25" width="76" height="76"/><text x="63" y="46">D</text><text x="108" y="46">Q0</text><text x="60" y="92">&gt;CLK</text><path class="s" d="M12 43H55"/><path class="s" d="M75 101V132"/>
+    <rect class="b" x="190" y="25" width="76" height="76"/><text x="198" y="46">D</text><text x="243" y="46">Q1</text><text x="195" y="92">&gt;CLK</text><path class="s" d="M131 43H190"/><path class="s" d="M210 101V132"/>
+    <rect class="b" x="325" y="25" width="76" height="76"/><text x="333" y="46">D</text><text x="378" y="46">Q2</text><text x="330" y="92">&gt;CLK</text><path class="s" d="M266 43H325"/><path class="s" d="M345 101V132"/>
+    <rect class="b" x="460" y="25" width="76" height="76"/><text x="468" y="46">D</text><text x="513" y="46">Q3</text><text x="465" y="92">&gt;CLK</text><path class="s" d="M401 43H460"/><path class="s" d="M480 101V132"/>
+    <path class="s" d="M12 132H480"/><path class="s" d="M536 43H585"/>
+    <text x="8" y="34">Data In</text><text x="542" y="34">Serial Out</text><text x="10" y="149">Common CLK</text>
+  </svg>
+  <small>4-Bit SISO Shift Register (SRG 4). Tap Q0–Q3 simultaneously for SIPO; add SHIFT/LOAD' AND-OR steering gates for PISO.</small>
+</div>
+
+<div class="tw">
+<table>
+  <tr><th>Type</th><th>Load Time (N-bit)</th><th>Read Time (N-bit)</th><th>Key Mechanism &amp; Application</th></tr>
+  <tr><td><b>SISO</b></td><td><e>N</e> clocks (serial)</td><td><e>N−1</e> more clocks (serial)</td><td class="lf">1 wire in, 1 wire out; digital delay line (<e>Δt = N/f</e>).</td></tr>
+  <tr><td><b>SIPO</b></td><td><e>N</e> clocks (serial)</td><td>All outputs at once</td><td class="lf">Serial-to-parallel converter (every <e>Q<sub>i</sub></e> tapped out).</td></tr>
+  <tr><td><b>PISO</b></td><td>1 clock (parallel)</td><td><e>N−1</e> more clocks (serial)</td><td class="lf">Uses <code>SHIFT/<n>LOAD</n></code> pin: <code>0</code> = parallel load (<e>G<sub>1</sub>–G<sub>4</sub></e>); <code>1</code> = shift right (<e>G<sub>5</sub>–G<sub>7</sub></e>).</td></tr>
+  <tr><td><b>PIPO</b></td><td>1 clock (parallel)</td><td>All outputs at once</td><td class="lf">Fast parallel storage buffer register (all bits in &amp; out in 1 clock).</td></tr>
+</table>
+</div>
+
+<h3>8.2 Lecture Worked Traces (1010 Trace &amp; Examples 8-1, 8-2, 8-3)</h3>
+<div class="row">
+  <div class="fig">
+    <b>Shifting <code>1010</code> In (CLK 1–4) &amp; Out (CLK 5–8)</b>
+    <table>
+      <tr><th>CLK</th><th>Data In</th><th>Q<sub>0</sub> Q<sub>1</sub> Q<sub>2</sub> Q<sub>3</sub></th><th>Status</th></tr>
+      <tr><td>Init</td><td>—</td><td>0 0 0 0</td><td>Cleared</td></tr>
+      <tr><td>1</td><td>0 (LSB)</td><td>0 0 0 0</td><td>Loading</td></tr>
+      <tr><td>2</td><td>1</td><td>1 0 0 0</td><td>Loading</td></tr>
+      <tr><td>3</td><td>0</td><td>0 1 0 0</td><td>Loading</td></tr>
+      <tr class="hl"><td>4</td><td>1 (MSB)</td><td><b>1 0 1 0</b></td><td><b>Stored!</b></td></tr>
+      <tr><td>5</td><td>0</td><td>0 1 0 1</td><td>Shifting out</td></tr>
+      <tr><td>6</td><td>0</td><td>0 0 1 0</td><td>Shifting out</td></tr>
+      <tr><td>7</td><td>0</td><td>0 0 0 1</td><td>Shifting out</td></tr>
+      <tr><td>8</td><td>0</td><td>0 0 0 0</td><td>Cleared</td></tr>
+    </table>
+  </div>
+  <div class="ex" style="flex:1 1 320px;margin:0">
+    <span class="pill m">LECTURE EXAMPLES</span><b>Examples 8-1, 8-2 &amp; 8-3</b>
+    <ul style="padding-left:18px;margin:8px 0">
+      <li><b>Example 8-1 (5-Bit SISO, init <code>00000</code>):</b> Feeding <code>1, 1, 0, 1, 0</code> (left-to-right over 5 clocks) leaves <b><e>Q<sub>0</sub>=0, Q<sub>1</sub>=1, Q<sub>2</sub>=0, Q<sub>3</sub>=1, Q<sub>4</sub>=1</e></b>.</li>
+      <li><b>Example 8-2 (4-Bit SIPO, init <code>1111</code>):</b> Feeding <code>0, 1, 1, 0</code> over 4 clocks produces: <code>0111</code> → <code>1011</code> → <code>1101</code> → <b><code>0110</code></b>.</li>
+      <li><b>Example 8-3 (4-Bit PISO):</b> When <code>SHIFT/<n>LOAD</n> = 0</code>, parallel inputs load immediately onto <e>Q<sub>0</sub>–Q<sub>3</sub></e> (so <e>Q<sub>3</sub> = D<sub>3</sub></e>). When <code>SHIFT/<n>LOAD</n> = 1</code>, each rising <code>CLK</code> shifts <e>Q<sub>2</sub> → Q<sub>3</sub></e>, <e>Q<sub>1</sub> → Q<sub>2</sub></e>, <e>Q<sub>0</sub> → Q<sub>1</sub></e>.</li>
+    </ul>
+    <p><b>Shift-Register Counters:</b> Feedback <e>Q<sub>n−1</sub> → D<sub>0</sub></e> = <b>Ring Counter</b> (<e>n</e> states). Inverted feedback <e><n>Q</n><sub>n−1</sub> → D<sub>0</sub></e> = <b>Johnson (Twisted-Ring) Counter</b> (<e>2n</e> states; e.g., 8 states for 4 bits).</p>
+  </div>
+</div>
+
+<div class="two">
+  <div class="pro"><b>Serial (SISO) Pros / Cons</b><ul><li><b>Pro:</b> Only 1 data wire (cheap for long distances)</li><li><b>Con:</b> Slower (<e>N</e> clock cycles for <e>N</e> bits)</li></ul></div>
+  <div class="con"><b>Parallel (PIPO) Pros / Cons</b><ul><li><b>Pro:</b> Ultra-fast (all <e>N</e> bits in 1 clock cycle)</li><li><b>Con:</b> Requires <e>N</e> separate wires (bulky/costly)</li></ul></div>
+</div>
+
+<h3>8.3 Interactive 4-Bit Shift Register Simulator</h3>
+<div class="ex" id="srsim">
+  <div class="ab">
+    <label>Mode <select id="srmode"><option value="siso" selected>Shift Right (SISO / SIPO)</option><option value="ring">Ring Counter (Q3 → D0)</option><option value="john">Johnson Counter (Q3' → D0)</option></select></label>
+    <label id="srdin-wrap">Serial Data In = <button type="button" class="tg on" id="srdin">1</button></label>
+    <button type="button" class="sa" id="srclk">Pulse CLK (↑)</button>
+    <button type="button" class="sa" id="srload">Load 1000</button>
+    <button type="button" class="sa" id="srclr">CLR (0000)</button>
+  </div>
+  <div class="bit-row">
+    <div class="bit-box"><small>FF0 (Q0)</small><b id="srq0">0</b></div>
+    <div class="bit-box"><small>FF1 (Q1)</small><b id="srq1">0</b></div>
+    <div class="bit-box"><small>FF2 (Q2)</small><b id="srq2">0</b></div>
+    <div class="bit-box"><small>FF3 (Q3 Out)</small><b id="srq3">0</b></div>
+  </div>
+  <div class="mg ok" id="srout" data-l="REGISTER TRACE"></div>
+</div>
+</section>
+
+<!-- ==================== MODULE 09: COUNTERS ==================== -->
+<section id="m9" data-t="09 Counters" style="--h:268">
+<h2><span class="num">09</span>Counters (Asynchronous Ripple &amp; Synchronous Design)</h2>
+
+<div class="dual">
+  <div class="pane">
+    <b class="tag">EASY INTUITION</b>
+    <p>A <b>stopwatch / car odometer</b> is an <b>Up Counter</b> (0, 1, 2…). A <b>microwave timer</b> is a <b>Down Counter</b> (7, 6, 5…). Counters also naturally divide clock frequencies by powers of 2.</p>
+  </div>
+  <div class="pane tech">
+    <b class="tag">KEY COUNTER FORMULAS</b>
+    <p>• <b>Max States:</b> <e>2<sup>n</sup></e> for <e>n</e> flip-flops (3-bit = 8 states, <code>000–111</code>).<br>
+    • <b>MOD-N Flip-Flop Count:</b> Choose smallest <e>n</e> with <e>2<sup>n</sup> ≥ N</e> (MOD-6 → 3 FFs, clears at <code>110</code>; BCD MOD-10 → 4 FFs, clears at <code>1010</code>).<br>
+    • <b>Frequency Division:</b> <e>Q<sub>0</sub> = f/2, Q<sub>1</sub> = f/4, Q<sub>2</sub> = f/8 … Q<sub>k</sub> = f / 2<sup>k+1</sup></e>.<br>
+    • <b>Ripple Max Frequency:</b> <e>f<sub>max</sub> ≤ 1 / (n · t<sub>pd</sub>)</e>.</p>
+  </div>
+</div>
+
+<h3>9.1 Synchronous vs. Asynchronous (Ripple) Counters</h3>
+<div class="tw">
+<table>
+  <tr><th>Feature</th><th>Asynchronous (Ripple) Counter</th><th>Synchronous Counter</th></tr>
+  <tr><td><b>Clock Connection</b></td><td>Cascaded (<e>Q<sub>0</sub></e> clocks FF1, <e>Q<sub>1</sub></e> clocks FF2…)</td><td><b>Common <code>CLK</code></b> drives every flip-flop</td></tr>
+  <tr><td><b>Design Complexity</b></td><td><b>Pro:</b> Very simple wiring, no extra logic gates</td><td><b>Con:</b> Needs state table, K-maps &amp; combinational gates</td></tr>
+  <tr><td><b>Speed &amp; Delay</b></td><td><b>Con:</b> Slower—propagation delay ripples (<e>n·t<sub>pd</sub></e>)</td><td><b>Pro:</b> Very fast—all bits update simultaneously</td></tr>
+</table>
+</div>
+<p><b>Worked Numericals:</b> (a) 3-bit ripple counter with <e>t<sub>pd</sub> = 10 ns</e>/FF → <e>f<sub>max</sub> = 1 / (3 × 10 ns) = <b>33.3 MHz</b></e>. &nbsp; (b) With an <code>8 kHz</code> input clock → <e>Q<sub>0</sub> = 4 kHz</e>, <e>Q<sub>1</sub> = 2 kHz</e>, <e>Q<sub>2</sub> = 1 kHz</e>.</p>
+
+<h3>9.2 3-Bit Asynchronous (Ripple) Up &amp; Down Counters</h3>
+<ul>
+  <li><b>Up Counter:</b> Tie all <e>T</e> inputs (or all <e>J, K</e> inputs) to <b>Logic <code>1</code></b> (Toggle). Use <b>negative-edge (falling ↓)</b> triggered FFs: <code>CLK</code> drives FF0; <e>Q<sub>0</sub></e> drives FF1's clock; <e>Q<sub>1</sub></e> drives FF2's clock. Read outputs <e>Q<sub>2</sub> Q<sub>1</sub> Q<sub>0</sub></e>.</li>
+  <li><b>Down Counter:</b> Keep the exact same clock wiring, <b>but read the outputs from the inverted pins <e><n>Q</n><sub>2</sub> <n>Q</n><sub>1</sub> <n>Q</n><sub>0</sub></e></b> (or clock each next stage from <e><n>Q</n></e> and read <e>Q</e>).</li>
+</ul>
+<div class="row">
+  <div class="fig">
+    <svg viewBox="0 0 490 124" width="465" role="img" aria-label="3-bit asynchronous ripple counter">
+      <rect class="b" x="55" y="28" width="76" height="76"/><text x="63" y="49">J,K=1</text><text x="110" y="49">Q0</text><text x="60" y="95">o&gt;CLK</text><path class="s" d="M10 90H55"/>
+      <rect class="b" x="195" y="28" width="76" height="76"/><text x="203" y="49">J,K=1</text><text x="250" y="49">Q1</text><text x="200" y="95">o&gt;CLK</text><path class="s" d="M131 45H165V90H195"/>
+      <rect class="b" x="335" y="28" width="76" height="76"/><text x="343" y="49">J,K=1</text><text x="390" y="49">Q2</text><text x="340" y="95">o&gt;CLK</text><path class="s" d="M271 45H305V90H335"/>
+      <path class="s" d="M411 45H445"/><text x="6" y="81">CLK</text>
+      <text x="55" y="17">All J=K=1 (or T=1) · Negative-edge triggered · Q clocks next FF</text>
+    </svg>
+    <small>3-Bit Ripple Up Counter (read Q̄2 Q̄1 Q̄0 for 7→0 Down Counter)</small>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 380 142" width="355" role="img" aria-label="3-bit ripple counter timing diagram">
+      <text x="5" y="28">Q0</text><path class="w" d="M50 34 h32 V12 h32 V34 h32 V12 h32 V34 h32 V12 h32 V34 h32 V12 h32 V34 h32"/>
+      <text x="5" y="72">Q1</text><path class="w" d="M50 78 h64 V56 h64 V78 h64 V56 h64 V78 h32"/>
+      <text x="5" y="116">Q2</text><path class="w" d="M50 122 h128 V100 h128 V122 h32"/>
+      <text x="62" y="138" class="t">000</text><text x="94" y="138" class="t">001</text><text x="126" y="138" class="t">010</text><text x="158" y="138" class="t">011</text>
+      <text x="190" y="138" class="t">100</text><text x="222" y="138" class="t">101</text><text x="254" y="138" class="t">110</text><text x="286" y="138" class="t">111</text>
+    </svg>
+    <small>Ripple timing diagram: each waveform runs at half the frequency of the one above it.</small>
+  </div>
+</div>
+
+<div class="draw">
+  <b>How to Draw a 3-Bit Ripple Counter Timing Diagram in an Exam:</b><br>
+  1. Draw 8 clean clock pulses for <code>CLK</code> and mark every <b>falling edge (↓)</b>.<br>
+  2. <b>Draw <e>Q<sub>0</sub></e>:</b> Start at <code>0</code>; toggle (<code>0 ↔ 1</code>) at <b>every falling edge of <code>CLK</code></b>.<br>
+  3. <b>Draw <e>Q<sub>1</sub></e>:</b> Start at <code>0</code>; ignore <code>CLK</code> and toggle at <b>every falling edge of <e>Q<sub>0</sub></e></b>.<br>
+  4. <b>Draw <e>Q<sub>2</sub></e>:</b> Start at <code>0</code>; toggle at <b>every falling edge of <e>Q<sub>1</sub></e></b>.<br>
+  5. Read vertically from bottom (<e>Q<sub>2</sub></e>) to top (<e>Q<sub>0</sub></e>) to verify: <code>000 (0), 001 (1), 010 (2) … 111 (7)</code>.
+</div>
+
+<h3>9.3 Synchronous Counter Design — Complete 5-Step Exam Method</h3>
+<div class="gc"><span>Step 1: Specs</span>→<span>Step 2: Excitation Table</span>→<span>Step 3: State Diagram &amp; Table</span>→<span>Step 4: K-Maps</span>→<span>Step 5: Logic Circuit</span></div>
+
+<div class="ex"><span class="pill h">COMPLETE WORKED DESIGN</span><b>2-Bit Synchronous Up Counter Using JK Flip-Flops</b>
+<p><b>Step 1 (Specs):</b> 2-bit binary counter (4 states: <code>00 → 01 → 10 → 11 → 00</code>) using 2 JK flip-flops sharing a common <code>CLK</code>.<br>
+<b>Step 2 (JK Excitation Table):</b> <code>0→0: (0, X)</code> · <code>0→1: (1, X)</code> · <code>1→0: (X, 1)</code> · <code>1→1: (X, 0)</code>.</p>
+<p><b>Step 3 (State Diagram &amp; State Table):</b></p>
+<div class="row">
+  <div class="fig">
+    <svg viewBox="0 0 210 175" width="200" height="170" role="img" aria-label="2-bit counter state diagram">
+      <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor"/></marker></defs>
+      <g stroke="currentColor" stroke-width="2" fill="var(--t)" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" text-anchor="middle">
+        <circle cx="55" cy="45" r="24"/><text x="55" y="50" stroke="none">00</text>
+        <circle cx="155" cy="45" r="24"/><text x="155" y="50" stroke="none">01</text>
+        <circle cx="155" cy="130" r="24"/><text x="155" y="135" stroke="none">10</text>
+        <circle cx="55" cy="130" r="24"/><text x="55" y="135" stroke="none">11</text>
+        <path d="M80 45 H128" fill="none" marker-end="url(#arr4)"/>
+        <path d="M155 70 V103" fill="none" marker-end="url(#arr4)"/>
+        <path d="M130 130 H82" fill="none" marker-end="url(#arr4)"/>
+        <path d="M55 105 V72" fill="none" marker-end="url(#arr4)"/>
+      </g>
+    </svg>
+    <small>State Diagram (00→01→10→11→00)</small>
+  </div>
+  <div class="fig" style="flex:1 1 300px">
+    <table>
+      <tr><th>Present Q<sub>1</sub>Q<sub>0</sub></th><th>Next Q<sub>1</sub><sup>+</sup>Q<sub>0</sub><sup>+</sup></th><th>J<sub>1</sub></th><th>K<sub>1</sub></th><th>J<sub>0</sub></th><th>K<sub>0</sub></th></tr>
+      <tr><td>0 0</td><td>0 1</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+      <tr><td>0 1</td><td>1 0</td><td>1</td><td>X</td><td>X</td><td>1</td></tr>
+      <tr><td>1 0</td><td>1 1</td><td>X</td><td>0</td><td>1</td><td>X</td></tr>
+      <tr><td>1 1</td><td>0 0</td><td>X</td><td>1</td><td>X</td><td>1</td></tr>
+    </table>
+    <small>Excitation State Table for JK Flip-Flops</small>
+  </div>
+</div>
+<p><b>Step 4 (2-Variable K-Maps — Row = Q<sub>1</sub>, Col = Q<sub>0</sub>):</b></p>
+<div class="row">
+  <div class="fig"><small><b>J<sub>1</sub> = Q<sub>0</sub></b></small><div class="km" data-k='{"v":2,"o":[1],"d":[2,3],"g":[[[1,3],"B (Q0)"]]}'></div></div>
+  <div class="fig"><small><b>K<sub>1</sub> = Q<sub>0</sub></b></small><div class="km" data-k='{"v":2,"o":[3],"d":[0,1],"g":[[[1,3],"B (Q0)"]]}'></div></div>
+  <div class="fig"><small><b>J<sub>0</sub> = 1</b></small><div class="km" data-k='{"v":2,"o":[0,2],"d":[1,3],"g":[[[0,1,2,3],"1"]]}'></div></div>
+  <div class="fig"><small><b>K<sub>0</sub> = 1</b></small><div class="km" data-k='{"v":2,"o":[1,3],"d":[0,2],"g":[[[0,1,2,3],"1"]]}'></div></div>
+</div>
+<p><b>Step 5 (Logic Circuit):</b> Tie both <code>CLK</code> pins together. Tie <e>J<sub>0</sub> = K<sub>0</sub> = 1</e>. Connect <e>Q<sub>0</sub></e> directly to both <e>J<sub>1</sub></e> and <e>K<sub>1</sub></e>.<br>
+<i>3-Bit Extension:</i> Add FF2 with <e>J<sub>2</sub> = K<sub>2</sub> = Q<sub>1</sub> · Q<sub>0</sub></e> (an AND gate feeding J<sub>2</sub> &amp; K<sub>2</sub> so FF2 toggles only when <code>Q1Q0 = 11</code>).</p>
+<div class="fig">
+  <svg viewBox="0 0 480 140" width="460" role="img" aria-label="2-bit synchronous up counter circuit">
+    <g stroke="currentColor" stroke-width="2" fill="none" font-family="JetBrains Mono,monospace" font-size="11">
+      <rect class="b" x="95" y="20" width="84" height="84" rx="6"/>
+      <text x="103" y="40" stroke="none">J0</text><text x="154" y="40" stroke="none">Q0</text>
+      <text x="103" y="92" stroke="none">K0</text><text x="103" y="66" stroke="none">&gt;CLK</text>
+      <rect class="b" x="285" y="20" width="84" height="84" rx="6"/>
+      <text x="293" y="40" stroke="none">J1</text><text x="344" y="40" stroke="none">Q1</text>
+      <text x="293" y="92" stroke="none">K1</text><text x="293" y="66" stroke="none">&gt;CLK</text>
+      <path d="M20 36 H95 M55 36 V88 H95"/><circle cx="55" cy="36" r="3" fill="currentColor" stroke="none"/>
+      <text x="10" y="28" stroke="none" font-weight="700">Logic "1"</text>
+      <path d="M179 36 H285 M235 36 V88 H285 M235 36 V10"/><circle cx="235" cy="36" r="3" fill="currentColor" stroke="none"/>
+      <text x="242" y="16" stroke="none" font-weight="700">Q0 (LSB)</text>
+      <path d="M369 36 H425"/><text x="430" y="40" stroke="none" font-weight="700">Q1 (MSB)</text>
+      <path d="M20 122 H260 V62 H285 M70 122 V62 H95" stroke="var(--a)"/><circle cx="70" cy="122" r="3" fill="var(--a)" stroke="none"/>
+      <text x="12" y="116" stroke="none" style="fill:var(--a);font-weight:700">Common CLK</text>
+    </g>
+  </svg>
+</div>
+</div>
+
+<h3>9.4 Interactive 3-Bit Counter &amp; Frequency Divider Simulator</h3>
+<div class="ex" id="cntsim">
+  <div class="ab">
+    <label>Direction <select id="cntdir"><option value="up" selected>Up Counter (0 → 7)</option><option value="down">Down Counter (7 → 0)</option></select></label>
+    <label>Modulus <select id="cntmod"><option value="8" selected>MOD-8 (Full 3-Bit: 0–7)</option><option value="6">MOD-6 (Truncated: 0–5)</option></select></label>
+    <button type="button" class="sa" id="cntclk">Pulse CLK</button>
+    <button type="button" class="sa" id="cntrst">Reset</button>
+  </div>
+  <div class="bit-row">
+    <div class="bit-box"><small>Q2 (MSB · f/8)</small><b id="cq2">0</b></div>
+    <div class="bit-box"><small>Q1 (f/4)</small><b id="cq1">0</b></div>
+    <div class="bit-box"><small>Q0 (LSB · f/2)</small><b id="cq0">0</b></div>
+    <div class="bit-box" style="border-color:var(--a)"><small>Decimal</small><b id="cdec">0</b></div>
+  </div>
+  <div class="mg ok" id="cntout" data-l="COUNTER STATUS"></div>
+</div>
+</section>
+
+<!-- ==================== MODULE 10: FORMULA SHEET, TRAPS & WRITTEN MOCK EXAM ==================== -->
+<section id="m10" data-t="10 Exam Sheet &amp; Mock" style="--h:215">
+<h2><span class="num">10</span>Final Theory Formula Sheet, Traps &amp; Written Mock Exam</h2>
+
+<h3>10.1 One-Page Final Theory Formula Sheet</h3>
+<div class="tw">
+<table>
+  <tr><th>Topic</th><th>Must-Know Formula / Rule</th><th>Topic</th><th>Must-Know Formula / Rule</th></tr>
+  <tr><td><b>K-Map SOP</b></td><td>Group <code>1</code>s (1,2,4,8,16); const <code>1</code>=plain, <code>0</code>=bar</td><td><b>K-Map POS</b></td><td>Group <code>0</code>s; const <code>0</code>=plain, <code>1</code>=bar; AND sums</td></tr>
+  <tr><td><b>DeMorgan</b></td><td><e><n>AB</n> = <n>A</n> + <n>B</n></e> · <e><n>A+B</n> = <n>A</n><n>B</n></e></td><td><b>Full Adder</b></td><td><e>Σ = A⊕B⊕C<sub>in</sub></e> · <e>C<sub>out</sub> = AB + (A⊕B)C<sub>in</sub></e></td></tr>
+  <tr><td><b>1-Bit Comp</b></td><td><e>A&gt;B: A<n>B</n> | A=B: A⊙B | A&lt;B: <n>A</n>B</e></td><td><b>Dec→BCD Enc</b></td><td><e>A<sub>3</sub>=8+9, A<sub>2</sub>=4..7, A<sub>1</sub>=2,3,6,7, A<sub>0</sub>=1,3,5,7,9</e></td></tr>
+  <tr><td><b>4:1 MUX</b></td><td><e>Y = D<sub>0</sub><n>S</n><sub>1</sub><n>S</n><sub>0</sub> + D<sub>1</sub><n>S</n><sub>1</sub>S<sub>0</sub> + D<sub>2</sub>S<sub>1</sub><n>S</n><sub>0</sub> + D<sub>3</sub>S<sub>1</sub>S<sub>0</sub></e></td><td><b>FF Equations</b></td><td><e>SR: S+<n>R</n>Q | JK: J<n>Q</n>+<n>K</n>Q | D: D | T: T⊕Q</e></td></tr>
+  <tr><td><b>Shift Delay</b></td><td><e>Δt = N / f</e> · Ring=<e>N</e> states · Johnson=<e>2N</e></td><td><b>Counters</b></td><td><e>2<sup>n</sup>≥N</e> · <e>f<sub>max</sub>≤1/(n·t<sub>pd</sub>)</e> · <e>Q<sub>k</sub>=f/2<sup>k+1</sup></e></td></tr>
+</table>
+</div>
+
+<div class="trap">
+  <b>Top 7 Written Theory Exam Traps to Avoid:</b><br>
+  1. Labeling K-map rows/columns in binary (<code>00, 01, 10, 11</code>) instead of Gray code (<code>00, 01, 11, 10</code>).<br>
+  2. Grouping 3 or 6 cells, grouping diagonals, circling Don't-Cares alone, or forgetting 4-corner wrap-around.<br>
+  3. Forgetting that a <b>NOR SR Latch</b> is active-HIGH (invalid at <code>1,1</code>) while a <b>NAND SR Latch</b> is active-LOW (invalid at <code>0,0</code>).<br>
+  4. Drawing a Gated Latch waveform like an edge-triggered Flip-Flop—a Latch follows inputs for the <i>entire time</i> <code>EN = 1</code>!<br>
+  5. Writing <e>R = 1</e> in the <e>1 → 1</e> row of the SR Excitation Table (correct value: <b><e>S = X, R = 0</e></b>).<br>
+  6. Forgetting to tie the LSB stage's <e>A = B</e> cascading input to <code>1</code> (and <e>A&gt;B, A&lt;B</e> to <code>0</code>) in an 8-bit comparator.<br>
+  7. In a ripple counter timing diagram, toggling <e>Q<sub>1</sub></e> on <code>CLK</code> instead of on the falling edge of <e>Q<sub>0</sub></e>.
+</div>
+
+<h3>10.2 Written Final Exam Practice Questions (10 Full-Credit Problems)</h3>
+<p class="qt">Solve each problem on paper first, then expand to check your full step-by-step written solution.</p>
+<button class="sa" id="sa-mock" type="button">Reveal / Hide all mock solutions</button>
+<div id="mock-bank">
+  <details><summary>Exam Q1 (K-Map + Don't-Care) · Minimize <e>F(A,B,C,D) = Σm(0,2,5,7,8,10) + d(13,15)</e> in SOP.</summary><div><p>Plot <code>1</code>s at 0,2,5,7,8,10 and <code>X</code>s at 13,15. The 4 corners (<code>m0,m2,m8,m10</code>) form quad <b><e><n>B</n><n>D</n></e></b>. Cells <code>m5,m7</code> combine with don't-cares <code>m13,m15</code> to form center quad <b><e>BD</e></b>. Minimal SOP: <b><e>F = <n>B</n><n>D</n> + BD</e></b>.</p></div></details>
+  <details><summary>Exam Q2 (POS K-Map) · Find minimal POS for <e>F(A,B,C) = ΠM(0, 1, 4, 5)</e>.</summary><div><p>Plot <code>0</code>s at <code>m0, m1, m4, m5</code> (top row <code>00</code> and bottom row <code>10</code>). Wrap top-to-bottom into a 4-cell quad: <e>A</e> and <e>C</e> vary while <e>B = 0</e> stays constant. For POS, constant <code>0</code> reads as a plain letter → <b><e>F = B</e></b>.</p></div></details>
+  <details><summary>Exam Q3 (Universal Gates) · Implement <e>X = AB + C<n>D</n></e> using only NAND gates (assume complemented literals not available).</summary><div><p>Double-invert: <e>X = <n><n>AB</n> · <n>C<n>D</n></n></n></e>. (1) Invert <e>D</e> with NAND-1. (2) Feed <e>A, B</e> into NAND-2 → <e><n>AB</n></e>. (3) Feed <e>C, <n>D</n></e> into NAND-3 → <e><n>C<n>D</n></n></e>. (4) Feed outputs of NAND-2 and NAND-3 into NAND-4 → <b><e>X = AB + C<n>D</n></e></b> (4 NAND gates total).</p></div></details>
+  <details><summary>Exam Q4 (Adders) · Show algebraically that a Full-Adder carry built from two Half-Adders equals <e>AB + BC<sub>in</sub> + AC<sub>in</sub></e>.</summary><div><p>From two HAs + OR: <e>C<sub>out</sub> = AB + (A⊕B)C<sub>in</sub> = AB + (A<n>B</n> + <n>A</n>B)C<sub>in</sub> = AB + A<n>B</n>C<sub>in</sub> + <n>A</n>BC<sub>in</sub></e>. Using <e>X + <n>X</n>Y = X + Y</e>: <e>AB + A<n>B</n>C<sub>in</sub> = A(B + <n>B</n>C<sub>in</sub>) = A(B + C<sub>in</sub>) = AB + AC<sub>in</sub></e>, and similarly <e>AB + <n>A</n>BC<sub>in</sub> = B(A + <n>A</n>C<sub>in</sub>) = AB + BC<sub>in</sub></e>. Combining gives <b><e>C<sub>out</sub> = AB + BC<sub>in</sub> + AC<sub>in</sub></e></b>.</p></div></details>
+  <details><summary>Exam Q5 (MUX Logic) · Implement <e>F(A,B,C) = Σm(1, 2, 6, 7)</e> using one 8:1 MUX.</summary><div><p>Connect inputs <e>A, B, C</e> to select lines <e>S<sub>2</sub>, S<sub>1</sub>, S<sub>0</sub></e>. Tie data inputs <b><e>D<sub>1</sub> = D<sub>2</sub> = D<sub>6</sub> = D<sub>7</sub> = 1</e></b> and <b><e>D<sub>0</sub> = D<sub>3</sub> = D<sub>4</sub> = D<sub>5</sub> = 0</e></b>. Output <e>Y</e> realizes <e>F(A,B,C)</e> directly.</p></div></details>
+  <details><summary>Exam Q6 (Decoders &amp; Encoders) · Write the active-HIGH decoding function for binary <code>1101</code> and explain how a 4-to-16 decoder acts as a 1-to-16 DEMUX.</summary><div><p>Complement the 0 bit (<e>A<sub>1</sub></e>) and AND all bits: <b><e>X = A<sub>3</sub>A<sub>2</sub><n>A</n><sub>1</sub>A<sub>0</sub></e></b>. To use a 4-to-16 decoder as a 1-to-16 DEMUX, use the 4 address inputs as <b>select lines</b> and feed the <b>serial data input</b> into the decoder's <b>Enable</b> pin.</p></div></details>
+  <details><summary>Exam Q7 (Latches vs Flip-Flops) · A D Latch and a positive-edge D Flip-Flop start at <e>Q = 0</e>. While <code>EN/CLK</code> is HIGH, <code>D</code> starts at <code>1</code> then drops to <code>0</code> before <code>EN/CLK</code> falls. Compare their outputs.</summary><div><p>• <b>D Latch:</b> Goes HIGH when <code>EN</code> rises (since <code>D=1</code>), then drops back to <code>0</code> mid-pulse when <code>D</code> drops, and holds <code>0</code> after <code>EN</code> falls.<br>• <b>D Flip-Flop:</b> Samples <code>D=1</code> strictly at the rising edge ↑, sets <e>Q = 1</e>, ignores <code>D</code> dropping mid-pulse, and holds <e>Q = 1</e> until the next rising edge.</p></div></details>
+  <details><summary>Exam Q8 (Flip-Flops) · Derive the characteristic equation of a JK flip-flop and explain why Race-Around occurs.</summary><div><p>From the 8-row JK characteristic table, <e>Q<sub>n+1</sub> = 1</e> at <e>(J,K,Q<sub>n</sub>) = (0,0,1), (1,0,0), (1,0,1), (1,1,0)</e>. Grouping on a 3-variable K-map gives <b><e>Q<sub>n+1</sub> = J<n>Q</n><sub>n</sub> + <n>K</n>Q<sub>n</sub></e></b>. Race-around occurs in a level-triggered JK FF when <e>J=K=1</e> and <e>t<sub>W</sub> &gt; t<sub>pd</sub></e>, causing repeated toggling while CLK=1; eliminated via edge-triggering or Master-Slave design.</p></div></details>
+  <details><summary>Exam Q9 (Shift Registers) · A 4-bit SIPO register initially holds <code>1111</code>. Trace its contents after 4 rising clock edges if serial data <code>0, 1, 1, 0</code> enters (left-to-right), and find the SISO delay at <e>f = 2 MHz</e>.</summary><div><p>Init: <code>1111</code> → CLK 1 (in <code>0</code>): <code>0111</code> → CLK 2 (in <code>1</code>): <code>1011</code> → CLK 3 (in <code>1</code>): <code>1101</code> → CLK 4 (in <code>0</code>): <b><code>0110</code></b>.<br>4-bit SISO delay at <e>f = 2 MHz</e>: <e>Δt = N / f = 4 / (2 × 10<sup>6</sup>) = <b>2 µs</b></e>.</p></div></details>
+  <details><summary>Exam Q10 (Counters) · (a) How many FFs are needed for a MOD-10 (BCD) counter? (b) Find <e>f<sub>max</sub></e> for a 4-bit ripple counter with <e>t<sub>pd</sub> = 12.5 ns</e>/FF. (c) Give the JK input equations for a 3-bit synchronous up-counter.</summary><div><p>(a) <e>2<sup>n</sup> ≥ 10 → 2<sup>4</sup> = 16 ≥ 10</e> → <b>4 flip-flops</b> (resets asynchronously at <code>1010</code>).<br>(b) <e>f<sub>max</sub> = 1 / (4 × 12.5 ns) = 1 / 50 ns = <b>20 MHz</b></e>.<br>(c) <b><e>J<sub>0</sub> = K<sub>0</sub> = 1</e></b>, &nbsp;<b><e>J<sub>1</sub> = K<sub>1</sub> = Q<sub>0</sub></e></b>, &nbsp;<b><e>J<sub>2</sub> = K<sub>2</sub> = Q<sub>1</sub>Q<sub>0</sub></e></b>.</p></div></details>
+</div>
+
+<h3>10.3 Final Theory Readiness Checklist (<span id="dn">0</span> / 9 Mastered)</h3>
+<div class="ck">
+  <label><input type="checkbox"> Draw 2-, 3-, and 4-variable K-maps in Gray code, simplify SOP &amp; POS, use wrap-around, 4 corners, and Don't-Cares</label>
+  <label><input type="checkbox"> Convert any Boolean expression or AND-OR circuit into NAND-only or NOR-only using DeMorgan bubble-pushing</label>
+  <label><input type="checkbox"> Derive Half-Adder, Full-Adder (from two HAs), 4-bit parallel adder, and 8-bit carry cascading</label>
+  <label><input type="checkbox"> Write 1-bit comparator equations, cascade 4-bit comparators to 8-bit, decode binary codes, and write Decimal-to-BCD encoder OR equations</label>
+  <label><input type="checkbox"> Write 4:1 MUX &amp; 1:4 DEMUX equations, implement truth tables with a MUX, and configure a Decoder as a DEMUX</label>
+  <label><input type="checkbox"> Contrast Combinational vs Sequential and Level-Sensitive Latches vs Edge-Triggered Flip-Flops (including timing diagrams)</label>
+  <label><input type="checkbox"> Reproduce Truth, Characteristic, Excitation tables &amp; K-map equations for SR, JK, D, and T flip-flops (plus conversions &amp; race-around)</label>
+  <label><input type="checkbox"> Trace SISO, SIPO, PISO (<code>SHIFT/LOAD'</code>), PIPO, Ring, and Johnson shift registers and calculate delay <e>Δt = N/f</e></label>
+  <label><input type="checkbox"> Draw a 3-bit ripple Up/Down counter &amp; timing diagram, compute <e>f<sub>max</sub></e>, and execute the 5-step synchronous counter design method</label>
+</div>
+</section>
+
+</main>
+</div>
+
+<!-- Bottom-Right Floating Theme Switcher -->
+<div class="th" role="group" aria-label="Color Theme">
+  <button data-t="aqua" title="Aqua (Default)" aria-label="Aqua theme" class="on"></button>
+  <button data-t="notebook" title="Notebook" aria-label="Notebook theme"></button>
+  <button data-t="parchment" title="Parchment" aria-label="Parchment theme"></button>
+  <button data-t="bubblegum" title="Bubblegum" aria-label="Bubblegum theme"></button>
+  <button data-t="midnight" title="Midnight" aria-label="Midnight theme"></button>
+  <button data-t="lagoon" title="Lagoon" aria-label="Lagoon theme"></button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fx=s=>s.replace(/([A-DQR])['′]/g,'<n>$1</n>');
+$$('e').forEach(e=>e.innerHTML=fx(e.innerHTML));
+
+// Build Sidebar Navigation & Scroll Progress
+const secs=$$('section[id]'),nav=$('#nav');
+secs.forEach(s=>{
+  const a=document.createElement('a');
+  a.href='#'+s.id;a.dataset.id=s.id;
+  a.innerHTML='<i>'+s.id.replace('m','').padStart(2,'0')+'</i>'+s.dataset.t.replace(/^\d+\s*/,'');
+  nav.appendChild(a);
+});
+const navLinks=$$('aside a'),pb=$('#pb');
+function onScroll(){
+  const H=document.documentElement,mx=H.scrollHeight-innerHeight;
+  pb.style.width=(mx>0?scrollY/mx*100:0)+'%';
+  let cur=secs[0];
+  secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s});
+  pb.style.background='hsl('+cur.style.getPropertyValue('--h')+' 80% 48%)';
+  navLinks.forEach(a=>{
+    const on=a.dataset.id===cur.id;
+    a.classList.toggle('on',on);
+    if(on&&innerWidth<=900)nav.scrollLeft=a.offsetLeft-20;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// Theme Switcher
+const T=document.documentElement,thBtns=$$('.th button');
+function setTheme(t,save){
+  T.dataset.theme=t;
+  thBtns.forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(save)try{localStorage.setItem('dldTheoryTheme',t)}catch(e){}
+}
+thBtns.forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+try{const st=localStorage.getItem('dldTheoryTheme');if(st)setTheme(st,false);else setTheme('aqua',false)}catch(e){setTheme('aqua',false)}
+
+// Static K-Map Renderer
+const GC=['00','01','11','10'],GV=[0,1,3,2];
+const PAL=['hsl(200 85% 42%)','hsl(335 80% 52%)','hsl(32 90% 46%)','hsl(150 65% 36%)','hsl(268 65% 55%)','hsl(8 80% 50%)'];
+$$('.km[data-k]').forEach(d=>{
+  const k=JSON.parse(d.dataset.k),v=k.v,o=k.o||[],x=k.d||[],g=k.g||[],z=k.z;
+  const R=v==2?['0','1']:GC,C=v==4?GC:['0','1'];
+  const ix=(r,c)=>v==2?r*2+c:v==3?GV[r]*2+c:GV[r]*4+GV[c];
+  let h='<table><tr><th>'+{2:'A╲B',3:'AB╲C',4:'AB╲CD'}[v]+'</th>'+C.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+  R.forEach((rl,r)=>{
+    h+='<tr><th>'+rl+'</th>';
+    C.forEach((cl,c)=>{
+      const m=ix(r,c),gs=g.map((q,i)=>[q,i]).filter(p=>p[0][0].includes(m));
+      const sh=gs.map((p,i)=>'inset 0 0 0 '+(3*(i+1))+'px '+PAL[p[1]]).join(',');
+      const bg=gs.length?'color-mix(in srgb,'+PAL[gs[0][1]]+' 16%,var(--cd))':'';
+      const sym=o.includes(m)?(z?0:1):x.includes(m)?'X':'';
+      h+='<td'+(gs.length?' style="box-shadow:'+sh+';background:'+bg+'"':'')+'><small>m'+m+'</small>'+sym+'</td>';
+    });
+    h+='</tr>';
+  });
+  h+='</table>';
+  if(g.length)h+='<div class="lg">'+g.map((q,i)=>'<span style="--c:'+PAL[i]+'">'+fx(q[1])+'<small>m'+q[0].join(',')+'</small></span>').join('')+'</div>';
+  d.innerHTML=h;
+});
+
+// Expand/Collapse Toggles
+let kmOpen=false,mockOpen=false;
+$('#sa-km').onclick=e=>{kmOpen=!kmOpen;$$('#km-bank details').forEach(d=>d.open=kmOpen)};
+$('#sa-mock').onclick=e=>{mockOpen=!mockOpen;$$('#mock-bank details').forEach(d=>d.open=mockOpen)};
+
+// Unified K-Map Engine: Grader, Truth-Table Drills, Builder & Live Scratchpad
+const KE=(()=>{
+  const LT='ABCD',pc=n=>{let c=0;for(;n;n>>=1)c+=n&1;return c};
+  function cubes(v){const N=1<<v,r=[];for(let m=0;m<N;m++)for(let b=0;b<N;b++)if(!(b&~m)){const s=[];for(let i=0;i<N;i++)if((i&m)==b)s.push(i);r.push({m,b,s})}return r}
+  function cubeOf(S,v){let a=-1,o=0;S.forEach(i=>{a&=i;o|=i});const f=o&~a;if(S.length!=1<<pc(f))return null;const m=((1<<v)-1)&~f;return{m,b:a&m,s:S}}
+  function term(v,c,z){const l=[];for(let i=0;i<v;i++){const j=v-1-i;if(c.m>>j&1)l.push(LT[i]+((c.b>>j&1)==(z?0:1)?'':'′'))}return l.length?l.join(z?'+':''):(z?'0':'1')}
+  function vg(S,sp){
+    const c=cubeOf(S,sp.v);
+    if(!c)return{e:S.length+' cell'+(S.length>1?'s':'')+(![1,2,4,8,16].includes(S.length)?' cannot form a group (must be 1, 2, 4, 8, or 16).':' do not form a legal rectangle (check Gray-code adjacency & wrap-around).')};
+    const b=S.filter(m=>!sp.on.includes(m)&&!sp.dc.includes(m));
+    if(b.length)return{e:'Group includes '+(sp.z?'a 1':'a 0')+' (m'+b.join(', m')+').'};
+    if(!S.some(m=>sp.on.includes(m)))return{e:'Group contains only X cells; include at least one '+(sp.z?'0':'1')+'.'};
+    return{c,t:term(sp.v,c,sp.z)}
+  }
+  function solve(v,on,dc){
+    const ok=new Set([...on,...dc]),vc=cubes(v).filter(c=>c.s.every(i=>ok.has(i))&&c.s.some(i=>on.includes(i)));
+    const pr=vc.filter(c=>!vc.some(d=>d.s.length>c.s.length&&c.s.every(i=>d.s.includes(i))));
+    let best=[],bc=1e9;
+    const go=(rem,ch,k)=>{if(k>=bc)return;if(!rem.length){best=ch;bc=k;return}
+      let tp;for(const x of rem){const p=pr.filter(c=>c.s.includes(x));if(!tp||p.length<tp.length)tp=p}
+      for(const c of tp)go(rem.filter(x=>!c.s.includes(x)),[...ch,c],k+100+pc(c.m))};
+    go(on,[],0);return{vc,pr,best}
+  }
+  function parse(s,v){
+    const t=s.toUpperCase().replace(/[\s·*&.]/g,'').replace(/[′’`]/g,"'").replace(/\|/g,'+').split('');let p=0;
+    const fl=(o,l)=>l.flatMap(x=>x.o==o?x.l:[x]);
+    const e=()=>{const l=[a()];while(t[p]=='+'){p++;l.push(a())}return l.length>1?{o:'+',l:fl('+',l)}:l[0]};
+    const a=()=>{const l=[n()];while(p<t.length&&/[A-D(!~]/.test(t[p]))l.push(n());return l.length>1?{o:'*',l:fl('*',l)}:l[0]};
+    const n=()=>{let x;if(t[p]=='!'||t[p]=='~'){p++;return{o:'!',x:n()}}
+      if(t[p]=='('){p++;x=e();if(t[p++]!=')')throw 0}else if(/[A-D]/.test(t[p])){const i=LT.indexOf(t[p++]);if(i>=v)throw 0;x={i}}else throw 0;
+      while(t[p]=="'"){p++;x={o:'!',x}}return x};
+    const r=e();if(p<t.length)throw 0;return r
+  }
+  const ev=(n,m,v)=>n.o=='+'?n.l.some(x=>ev(x,m,v)):n.o=='*'?n.l.every(x=>ev(x,m,v)):n.o=='!'?!ev(n.x,m,v):(m>>(v-1-n.i)&1)==1;
+  const isL=n=>n.i!==undefined||(n.o=='!'&&n.x.i!==undefined);
+  const cnt=n=>isL(n)?1:n.o=='!'?cnt(n.x):n.l.reduce((s,x)=>s+cnt(x),0);
+  const parts=(r,z)=>{const o=z?'*':'+';return r.o==o?r.l:[r]};
+  const shape=(r,z)=>{const i=z?'+':'*';return parts(r,z).every(x=>isL(x)||(x.o==i&&x.l.every(isL)))};
+  function grade(q,sol,txt){
+    const v=q.v,N=1<<v,d=q.d||[];
+    if(q.ns&&/no\s*simpl|cannot|can'?t|none|irreduc/i.test(txt))return['ok','Correct: checkerboard pattern—no adjacent 1s merge in SOP.',1];
+    let r;try{r=parse(txt,v)}catch(e){return['no','Could not parse. Use A–'+LT[v-1]+', + for OR, A′ or !A for NOT, and ( ) for POS.']}
+    const mi=[],ex=[];for(let m=0;m<N;m++){if(d.includes(m))continue;const t=q.o.includes(m)?(q.z?0:1):(q.z?1:0);if(+ev(r,m,v)!=t)(t?mi:ex).push(m)}
+    const ml=a=>a.map(m=>'m'+m).join(', ');
+    if(mi.length||ex.length)return['no','Not equivalent yet. '+(mi.length?'Gives 0 where F=1 on '+ml(mi)+'. ':'')+(ex.length?'Gives 1 where F=0 on '+ml(ex)+'.':'')];
+    if(!shape(r,q.z))return['warn','Right function, but write it as '+(q.z?'POS like (A+B)(C′+D).':'SOP like AB + C′D.')];
+    const T=parts(r,q.z).length,K=cnt(r),mt=sol.best.length,mk=sol.best.reduce((s,c)=>s+pc(c.m),0);
+    if(T>mt)return['warn','Correct, but not minimal: '+(T-mt)+' term(s) can be saved (minimum is '+mt+').'];
+    if(K>mk)return['warn','Correct, but '+(K-mk)+' literal(s) can be saved—make a group larger.'];
+    return['ok','Correct and minimal!',1];
+  }
+  return{LT,pc,cubeOf,term,vg,solve,parse,ev,grade};
+})();
+
+(()=>{
+  const {LT,pc,term,vg,solve,grade,parse,ev}=KE;
+  const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+  const fmt=(b,v,z)=>b.length?b.map(c=>{const t=term(v,c,z);return z&&pc(c.m)>1?'('+t+')':t}).join(z?'':' + '):(z?'1':'0');
+  function mapH(v,f,ro){
+    const R=v==2?['0','1']:GC,C=v==4?GC:['0','1'],ix=(r,c)=>v==2?r*2+c:v==3?GV[r]*2+c:GV[r]*4+GV[c];
+    let h='<table><tr><th>'+{2:'A╲B',3:'AB╲C',4:'AB╲CD'}[v]+'</th>'+C.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+    R.forEach((rl,r)=>{
+      h+='<tr><th>'+rl+'</th>';
+      C.forEach((cl,c)=>{
+        const m=ix(r,c),o=f(m),cs=o.c||[];
+        h+='<td'+(o.x?' class="sel"':'')+(cs.length?' style="box-shadow:'+cs.map((k,i)=>'inset 0 0 0 '+3*(i+1)+'px '+PAL[k%6]).join(',')+';background:color-mix(in srgb,'+PAL[cs[0]%6]+' 16%,var(--cd))"':'')+'><small>m'+m+'</small>'+(ro?o.s:'<button type="button" class="c" data-m="'+m+'" aria-label="m'+m+'">'+o.s+'</button>')+'</td>';
+      });
+      h+='</tr>';
+    });
+    return h+'</table>';
+  }
+
+  // Q1-Q7 Practice Pads
+  const pqs=$$('.pq'),solved=new Set();
+  const updPrc=()=>{$('#prc').textContent='SOLVED '+solved.size+' / '+pqs.length};
+  pqs.forEach((el,qi)=>{
+    const q=JSON.parse(el.dataset.q),sol=solve(q.v,q.o,q.d||[]),st={g:[]},sel=new Set();
+    el.innerHTML='<div class="km"></div><div class="ab"><button class="sa" type="button" data-a="mk">Make group</button><button class="sa" type="button" data-a="un">Undo</button><button class="sa" type="button" data-a="cl">Clear</button></div><div class="lg"></div><div class="ai"><input type="text" placeholder="Type minimal '+(q.z?'POS e.g. (A+B)(C′+D)':'SOP e.g. B′D′ + BD')+'" aria-label="Your expression"><button class="sa" type="button" data-a="ck">Check</button><button class="sa" type="button" data-a="sh">Show solution</button></div><div class="mg" hidden></div>';
+    const [mp,,lg,ai,mg]=el.children,inp=ai.querySelector('input'),solDiv=el.nextElementSibling;
+    const sp={v:q.v,z:q.z,on:q.o,dc:q.d||[]};
+    const say=(t,k)=>{mg.hidden=!t;mg.className='mg '+(k||'');mg.dataset.l={ok:'CORRECT',no:'TRY AGAIN',warn:'ALMOST'}[k]||'NOTE';mg.innerHTML=t||''};
+    const draw=()=>{
+      const gi=m=>st.g.map((S,i)=>S.includes(m)?i:-1).filter(i=>i>=0);
+      mp.innerHTML=mapH(q.v,m=>({s:q.o.includes(m)?(q.z?0:1):(q.d||[]).includes(m)?'X':'',c:gi(m),x:sel.has(m)}));
+      lg.innerHTML=st.g.map((S,i)=>'<button type="button" class="ch" style="--c:'+PAL[i%6]+'" data-i="'+i+'">'+fx(vg(S,sp).t)+' <small>✕</small></button>').join('');
+    };
+    el.onclick=e=>{
+      const t=e.target,c=t.closest('button.c'),a=t.closest('[data-a]'),h=t.closest('.ch');
+      if(c){const m=+c.dataset.m;sel.has(m)?sel.delete(m):sel.add(m);draw();return}
+      if(h){st.g.splice(+h.dataset.i,1);draw();return}
+      if(!a)return;
+      const k=a.dataset.a;
+      if(k=='mk'){const S=[...sel].sort((x,y)=>x-y);if(!S.length)return say('Select cells on the map first.');const r=vg(S,sp);if(r.e)return say(r.e,'no');st.g.push(S);sel.clear();say('Added group <e>'+fx(r.t)+'</e>.','ok');draw()}
+      if(k=='un'){st.g.pop();draw()}
+      if(k=='cl'){st.g=[];sel.clear();say('');draw()}
+      if(k=='ck'){const [cls,msg,ok]=grade(q,sol,inp.value);say(esc(msg),cls);if(ok){solved.add(qi);updPrc()}}
+      if(k=='sh'){solDiv.hidden=!solDiv.hidden;a.textContent=solDiv.hidden?'Show solution':'Hide solution'}
+    };
+    draw();
+  });
+
+  // Live Scratchpad
+  let v=3,cv=Array(16).fill(''),md='v',z=0;
+  const st={g:[]},sel=new Set(),root=$('#sppad'),res=$('#spres'),rm=$('#spmap');
+  root.innerHTML='<div class="km"></div><div class="ab"><button class="sa" type="button" data-a="mk">Make group</button><button class="sa" type="button" data-a="un">Undo</button><button class="sa" type="button" data-a="cl">Clear groups</button></div><div class="lg"></div><div class="mg" hidden></div>';
+  const [mp,,lg,mg]=root.children;
+  const say=(t,k)=>{mg.hidden=!t;mg.className='mg '+(k||'');mg.dataset.l={ok:'GROUP ADDED',no:'INVALID GROUP'}[k]||'NOTE';mg.innerHTML=t||''};
+  const sp=()=>{const a=[...Array(1<<v).keys()];return{v,z,dc:a.filter(m=>cv[m]=='X'),on:a.filter(m=>z?cv[m]!='1'&&cv[m]!='X':cv[m]=='1')}};
+  const drawScratch=()=>{
+    const curSp=sp();
+    st.g=st.g.filter(S=>!vg(S,curSp).e);
+    const gi=m=>st.g.map((S,i)=>S.includes(m)?i:-1).filter(i=>i>=0);
+    mp.innerHTML=mapH(v,m=>({s:cv[m],c:gi(m),x:sel.has(m)}));
+    lg.innerHTML=st.g.map((S,i)=>'<button type="button" class="ch" style="--c:'+PAL[i%6]+'" data-i="'+i+'">'+fx(vg(S,curSp).t)+' <small>✕</small></button>').join('');
+    const a=[...Array(1<<v).keys()],one=a.filter(m=>cv[m]=='1'),zr=a.filter(m=>cv[m]!='1'&&cv[m]!='X'),dc=a.filter(m=>cv[m]=='X');
+    const S1=solve(v,one,dc),S0=solve(v,zr,dc),cur=z?S0:S1;
+    res.innerHTML='<div class="mg" data-l="MINIMUM SOP">F = <e>'+fx(fmt(S1.best,v,0))+'</e></div><div class="mg" data-l="MINIMUM POS">F = <e>'+fx(fmt(S0.best,v,1))+'</e></div>';
+    rm.innerHTML='<div class="km">'+mapH(v,m=>({s:cv[m],c:cur.best.map((c,i)=>c.s.includes(m)?i:-1).filter(i=>i>=0)}),1)+'</div><div class="lg">'+cur.best.map((c,i)=>'<span style="--c:'+PAL[i%6]+'">'+fx(term(v,c,z))+'<small>m'+c.s.join(',')+'</small></span>').join('')+'</div>';
+  };
+  root.onclick=e=>{
+    const t=e.target,c=t.closest('button.c'),a=t.closest('[data-a]'),h=t.closest('.ch');
+    if(c){const m=+c.dataset.m;if(md=='v'){const o=['','1','0','X'];cv[m]=o[(o.indexOf(cv[m])+1)%4]}else{sel.has(m)?sel.delete(m):sel.add(m)}drawScratch();return}
+    if(h){st.g.splice(+h.dataset.i,1);say('Group removed.');drawScratch();return}
+    if(!a)return;
+    const k=a.dataset.a,curSp=sp();
+    if(k=='mk'){const S=[...sel].sort((x,y)=>x-y);if(!S.length)return say('Select cells first.');const r=vg(S,curSp);if(r.e)return say(r.e,'no');st.g.push(S);sel.clear();say('Group term: <e>'+fx(r.t)+'</e>.','ok');drawScratch()}
+    if(k=='un'){st.g.pop();drawScratch()}
+    if(k=='cl'){st.g=[];sel.clear();say('');drawScratch()}
+  };
+  $('#spv').onchange=e=>{v=+e.target.value;cv.fill('');st.g=[];sel.clear();say('');drawScratch()};
+  $('#spm').onchange=e=>{md=e.target.value;say(md=='v'?'Tap cells to cycle blank → 1 → 0 → X.':'Tap cells to select, then click Make group.')};
+  $('#spz').onchange=e=>{z=+e.target.value;st.g=[];sel.clear();say('');drawScratch()};
+  $('#spr').onclick=()=>{cv.fill('');st.g=[];sel.clear();say('');drawScratch()};
+  drawScratch();
+
+  // Interactive Truth-Table Drills
+  $$('.it').forEach(el=>{
+    const c=JSON.parse(el.dataset.t),vv=c.v,N=1<<vv,L=LT.slice(0,vv);
+    const val=d=>typeof d=='string'?[...Array(N).keys()].map(m=>+ev(parse(d,vv),m,vv)):d;
+    const cols=(c.h||[]).map(h=>({n:h[0],a:val(h[1])})).concat({n:'F',a:val(c.f)}),u=cols.map(()=>Array(N).fill(-1));
+    let h='<div class="tw"><table><tr><th>m'+[...L].map(x=>'<th>'+x).join('')+cols.map(k=>'<th>'+fx(k.n)).join('')+'</tr>';
+    for(let i=0;i<N;i++){
+      h+='<tr><td>'+i;for(let j=vv-1;j>=0;j--)h+='<td>'+(i>>j&1);
+      cols.forEach((k,ci)=>h+='<td><button type="button" class="tg" data-c="'+ci+'" data-r="'+i+'">–</button>');
+      h+='</tr>';
+    }
+    el.insertAdjacentHTML('beforeend',h+'</table></div><div class="ab"><button class="sa" type="button" data-a="ck">Check</button><button class="sa" type="button" data-a="sh">Show answer</button></div><div class="mg" hidden></div>');
+    const mg=el.lastElementChild,cell=(ci,r)=>el.querySelector('[data-c="'+ci+'"][data-r="'+r+'"]');
+    el.onclick=e=>{
+      const b=e.target.closest('button.tg'),a=e.target.closest('[data-a]');
+      if(b){const ci=+b.dataset.c,r=+b.dataset.r;u[ci][r]=u[ci][r]<1?u[ci][r]+1:0;b.textContent=u[ci][r];b.classList.remove('bad','good');return}
+      if(!a)return;
+      if(a.dataset.a=='ck'){
+        let bad=0;cols.forEach((k,ci)=>{for(let r=0;r<N;r++){const x=cell(ci,r),ok=u[ci][r]==k.a[r];x.classList.toggle('bad',!ok);x.classList.toggle('good',ok);bad+=ok?0:1}});
+        mg.hidden=false;mg.className='mg '+(bad?'no':'ok');mg.dataset.l=bad?'NOT YET':'CORRECT';
+        mg.textContent=bad?bad+' cell(s) incorrect or blank (red).':'Every row is right!';
+      }
+      if(a.dataset.a=='sh'){
+        cols.forEach((k,ci)=>{u[ci]=k.a.slice();for(let r=0;r<N;r++){const x=cell(ci,r);x.classList.remove('bad','good');x.textContent=u[ci][r]}});
+        mg.hidden=true;
+      }
+    };
+  });
+
+  // Truth-Table Builder
+  let tbV=3,output=[],helpers=[];
+  const tbVars=$('#tbv'),helperName=$('#tbn'),addHelper=$('#tbh'),copyMap=$('#tbk'),table=$('#tbt'),message=$('#tbm');
+  const drawTb=()=>{
+    const rows=1<<tbV;
+    let h='<table><tr><th>m';
+    for(let i=tbV-1;i>=0;i--)h+='<th>'+LT[tbV-1-i];
+    helpers.forEach(helper=>h+='<th>'+helper.name);
+    h+='<th>F</tr>';
+    for(let m=0;m<rows;m++){
+      h+='<tr><td>'+m;
+      for(let i=tbV-1;i>=0;i--)h+='<td>'+((m>>i)&1);
+      helpers.forEach((helper,ci)=>{h+='<td><button type="button" class="tg" data-help="'+ci+'" data-row="'+m+'">'+helper.values[m]+'</button>'});
+      h+='<td><button type="button" class="tg" data-output="'+m+'">'+output[m]+'</button></tr>';
+    }
+    table.innerHTML=h+'</table>';
+  };
+  const resetTb=()=>{output=Array(1<<tbV).fill(0);helpers=[];helperName.value='';message.hidden=true;drawTb()};
+  tbVars.onchange=()=>{tbV=+tbVars.value;resetTb()};
+  addHelper.onclick=()=>{
+    if(helpers.length>=4)return;
+    const name=(helperName.value.trim()||('H'+(helpers.length+1))).replace(/[<>]/g,'');
+    helpers.push({name,values:Array(1<<tbV).fill(0)});
+    helperName.value='';drawTb();
+  };
+  table.onclick=e=>{
+    const b=e.target.closest('button.tg');if(!b)return;
+    if(b.hasAttribute('data-output')){const m=+b.dataset.output;output[m]=output[m]?0:1;b.textContent=output[m];return}
+    const ci=+b.dataset.help,m=+b.dataset.row;helpers[ci].values[m]=helpers[ci].values[m]?0:1;b.textContent=helpers[ci].values[m];
+  };
+  copyMap.onclick=()=>{
+    const ones=output.map((val,m)=>val?m:-1).filter(m=>m>=0);
+    v=tbV;$('#spv').value=String(tbV);
+    cv.fill('');ones.forEach(m=>cv[m]='1');
+    st.g=[];sel.clear();say('');drawScratch();
+    message.hidden=false;message.className='mg ok';message.dataset.l='COPIED TO K-MAP';
+    message.textContent='F = 1 on '+(ones.length?ones.map(m=>'m'+m).join(', '):'no rows')+'. Minimized SOP & POS updated below!';
+    $('#sp').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  resetTb();
+})();
+
+// Interactive 4:1 MUX & 1:4 DEMUX Logic Visualizer
+(()=>{
+  const st={ms1:0,ms0:0,md0:1,md1:0,md2:1,md3:0,mdin:1};
+  const upd=()=>{
+    const sel=(st.ms1<<1)|st.ms0;
+    const ds=[st.md0,st.md1,st.md2,st.md3];
+    const y=ds[sel];
+    const dm=[0,0,0,0]; dm[sel]=st.mdin;
+    $('#muxout').innerHTML=`Select <b>S<sub>1</sub>S<sub>0</sub> = ${st.ms1}${st.ms0}</b> (Channel <b>${sel}</b>):<br>• <b>4:1 MUX Output:</b> Routes <b>D<sub>${sel}</sub></b> → <b>Y = ${y}</b><br>• <b>1:4 DEMUX Outputs:</b> Routes D<sub>in</sub>=${st.mdin} to <b>Y<sub>${sel}</sub></b> → [Y<sub>3</sub>, Y<sub>2</sub>, Y<sub>1</sub>, Y<sub>0</sub>] = <b>[${dm[3]}, ${dm[2]}, ${dm[1]}, ${dm[0]}]</b>`;
+  };
+  Object.keys(st).forEach(id=>{
+    const b=$('#'+id);
+    b.onclick=()=>{st[id]^=1;b.textContent=st[id];b.classList.toggle('on',st[id]==1);upd()};
+  });
+  upd();
+})();
+
+// Interactive Flip-Flop State & Equation Simulator
+(()=>{
+  let type='JK',i1=1,i2=1,qn=0;
+  const fft=$('#fft'),b1=$('#ffi1'),b2=$('#ffi2'),bq=$('#ffq'),l1=$('#ffl1'),l2=$('#ffl2'),out=$('#ffout');
+  const render=(pulsed)=>{
+    l2.style.display=(type=='D'||type=='T')?'none':'flex';
+    l1.firstChild.textContent=type=='JK'?'J = ':type=='SR'?'S = ':type+' = ';
+    if(type=='SR')l2.firstChild.textContent='R = ';
+    if(type=='JK')l2.firstChild.textContent='K = ';
+    b1.textContent=i1;b2.textContent=i2;bq.textContent=qn;
+    let qnext=qn,mode='',formula='';
+    if(type=='JK'){
+      qnext=(i1&&!qn)||(!i2&&qn)?1:0;
+      mode=i1==0&&i2==0?'Hold':i1==0&&i2==1?'Reset':i1==1&&i2==0?'Set':'Toggle';
+      formula=`Q<sub>n+1</sub> = J·<n>Q</n><sub>n</sub> + <n>K</n>·Q<sub>n</sub> = (${i1}·${1-qn}) + (${1-i2}·${qn}) = <b>${qnext}</b>`;
+    }else if(type=='SR'){
+      if(i1==1&&i2==1){out.className='mg no';out.innerHTML='<b>INVALID / FORBIDDEN (S=1, R=1):</b> Both outputs forced equal; unpredictable race if released together.';return}
+      qnext=i1||(!i2&&qn)?1:0;
+      mode=i1==0&&i2==0?'Hold':i1==0&&i2==1?'Reset':'Set';
+      formula=`Q<sub>n+1</sub> = S + <n>R</n>·Q<sub>n</sub> = ${i1} + (${1-i2}·${qn}) = <b>${qnext}</b>`;
+    }else if(type=='D'){
+      qnext=i1;mode=i1?'Set (Data 1)':'Reset (Data 0)';
+      formula=`Q<sub>n+1</sub> = D = <b>${qnext}</b>`;
+    }else{
+      qnext=i1^qn;mode=i1?'Toggle':'Hold';
+      formula=`Q<sub>n+1</sub> = T ⊕ Q<sub>n</sub> = ${i1} ⊕ ${qn} = <b>${qnext}</b>`;
+    }
+    out.className='mg ok';
+    out.innerHTML=`Mode: <b>${mode}</b> &nbsp;|&nbsp; ${formula}${pulsed?' &nbsp;→ <i>Clock edge triggered! Q<sub>n</sub> updated.</i>':''}`;
+  };
+  fft.onchange=()=>{type=fft.value;render(false)};
+  b1.onclick=()=>{i1^=1;render(false)};
+  b2.onclick=()=>{i2^=1;render(false)};
+  bq.onclick=()=>{qn^=1;render(false)};
+  $('#ffclk').onclick=()=>{
+    if(type=='SR'&&i1==1&&i2==1)return render(false);
+    if(type=='JK')qn=(i1&&!qn)||(!i2&&qn)?1:0;
+    else if(type=='SR')qn=i1||(!i2&&qn)?1:0;
+    else if(type=='D')qn=i1;
+    else qn=i1^qn;
+    render(true);
+  };
+  render(false);
+})();
+
+// Interactive 4-Bit Shift Register Simulator
+(()=>{
+  let bits=[0,0,0,0],din=1,clks=0,mode='siso';
+  const upd=(note)=>{
+    bits.forEach((b,i)=>$('#srq'+i).textContent=b);
+    $('#srdin-wrap').style.display=mode==='siso'?'flex':'none';
+    const nextIn=mode==='siso'?din:mode==='ring'?bits[3]:(1-bits[3]);
+    $('#srout').innerHTML=`Clock Pulses: <b>${clks}</b> · State (Q<sub>0</sub>Q<sub>1</sub>Q<sub>2</sub>Q<sub>3</sub>) = <b>${bits.join('')}</b> · Next D<sub>0</sub> = <b>${nextIn}</b>${note?' — '+note:''}`;
+  };
+  $('#srmode').onchange=e=>{mode=e.target.value;upd('Mode changed')};
+  $('#srdin').onclick=e=>{din^=1;e.target.textContent=din;e.target.classList.toggle('on',din==1);upd()};
+  $('#srclk').onclick=()=>{
+    const inp=mode==='siso'?din:mode==='ring'?bits[3]:(1-bits[3]);
+    bits=[inp,bits[0],bits[1],bits[2]];clks++;
+    upd('Shifted right on rising edge ↑');
+  };
+  $('#srload').onclick=()=>{bits=[1,0,0,0];clks=0;upd('Parallel loaded 1000 (ideal start for Ring counter)')};
+  $('#srclr').onclick=()=>{bits=[0,0,0,0];clks=0;upd('Asynchronous CLR̄ → 0000')};
+  upd('Ready');
+})();
+
+// Interactive 3-Bit Counter Simulator
+(()=>{
+  let val=0,clks=0;
+  const upd=()=>{
+    const dir=$('#cntdir').value,mod=+$('#cntmod').value;
+    const b2=(val>>2)&1,b1=(val>>1)&1,b0=val&1;
+    $('#cq2').textContent=b2;$('#cq1').textContent=b1;$('#cq0').textContent=b0;$('#cdec').textContent=val;
+    $('#cntout').innerHTML=`Pulses: <b>${clks}</b> · Binary Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub> = <b>${b2}${b1}${b0}</b> (Decimal <b>${val}</b>) · MOD-<b>${mod}</b> (${dir==='up'?'Up':'Down'}) · Frequency: Q<sub>0</sub>=f/2, Q<sub>1</sub>=f/4, Q<sub>2</sub>=f/8`;
+  };
+  $('#cntdir').onchange=()=>{val=$('#cntdir').value==='up'?0:(+$('#cntmod').value-1);clks=0;upd()};
+  $('#cntmod').onchange=()=>{val=$('#cntdir').value==='up'?0:(+$('#cntmod').value-1);clks=0;upd()};
+  $('#cntclk').onclick=()=>{
+    const dir=$('#cntdir').value,mod=+$('#cntmod').value;
+    val=dir==='up'?(val+1)%mod:(val-1+mod)%mod;clks++;upd();
+  };
+  $('#cntrst').onclick=()=>{val=$('#cntdir').value==='up'?0:(+$('#cntmod').value-1);clks=0;upd()};
+  upd();
+})();
+
+// Checklist Persistence
+const cbs=$$('.ck input');let sv={};
+try{sv=JSON.parse(localStorage.getItem('dldTheoryFinalCk')||'{}')}catch(e){}
+const updCk=()=>$('#dn').textContent=cbs.filter(c=>c.checked).length;
+cbs.forEach((c,i)=>{c.checked=!!sv[i];c.onchange=()=>{sv[i]=c.checked;try{localStorage.setItem('dldTheoryFinalCk',JSON.stringify(sv))}catch(e){}updCk()}});
+updCk();
+</script>
+</body>
+</html>
